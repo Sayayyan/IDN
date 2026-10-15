@@ -4,11 +4,21 @@ import { siteConfig } from "@/config/site";
 
 const footerSections = [
   {
-    title: "Platform",
+    title: "Explore",
     links: [
-      { label: "Explore", href: "/#explore" },
+      { label: "Cultures", href: "/#explore" },
       { label: "How It Works", href: "/#how-it-works" },
       { label: "Scenario Demo", href: "/scenarios/1" },
+      { label: "Featured Journey", href: "/journeys/meeting-new-people-japan" },
+    ],
+  },
+  {
+    title: "Learn",
+    links: [
+      { label: "Japan", href: "/explore/japan" },
+      { label: "South Korea", href: "/explore/south-korea" },
+      { label: "Indonesia", href: "/explore/indonesia" },
+      { label: "United Kingdom", href: "/explore/united-kingdom" },
     ],
   },
   {
@@ -17,56 +27,56 @@ const footerSections = [
       { label: "Login", href: "/login" },
       { label: "Get Started", href: "/register" },
       { label: "Dashboard", href: "/dashboard" },
+      { label: "Culture Passport", href: "/passport" },
     ],
   },
   {
-    title: "Legal",
+    title: "About",
     links: [
+      { label: "Our Mission", href: "/#impact" },
+      { label: "Features", href: "/#features" },
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
-      { label: "Contact", href: "/contact" },
     ],
   },
 ];
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-bg">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-8 lg:grid-cols-[1.5fr_2fr]">
+    <footer className="border-t border-border bg-card py-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           {/* Brand column */}
-          <div className="flex flex-col gap-3">
-            <Logo />
-            <p className="max-w-xs text-sm leading-relaxed text-text-muted">
+          <div className="col-span-2 md:col-span-1">
+            <div className="mb-4">
+              <Logo />
+            </div>
+            <p className="text-sm text-muted">
               {siteConfig.description}
             </p>
-            <p className="text-xs text-text-subtle">
+            <p className="mt-3 text-xs text-text-subtle">
               Built for cross-cultural understanding.
             </p>
           </div>
 
           {/* Link columns */}
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
-            {footerSections.map((section) => (
-              <div key={section.title} className="flex flex-col gap-3">
-                <p className="text-xs font-semibold uppercase tracking-wide text-text-subtle">
-                  {section.title}
-                </p>
-                <ul className="flex flex-col gap-2">
-                  {section.links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          {footerSections.map((section) => (
+            <div key={section.title}>
+              <h4 className="mb-3 font-semibold text-foreground">{section.title}</h4>
+              <ul className="space-y-2 text-sm text-muted">
+                {section.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-border pt-6 text-xs text-text-subtle sm:flex-row">

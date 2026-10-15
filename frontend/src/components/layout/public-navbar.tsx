@@ -10,99 +10,105 @@ import { publicNav } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 export function PublicNavbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/80 backdrop-blur-md supports-[backdrop-filter]:bg-bg/70">
-      <nav
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
-        aria-label="Main"
-      >
-        <Link
-          href="/"
-          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-md"
-        >
-          <Logo />
-        </Link>
-
-        <div className="hidden items-center gap-1 md:flex">
-          {publicNav.map((item) => {
-            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
-                  active
-                    ? "text-primary"
-                    : "text-text-muted hover:bg-surface-elevated hover:text-fg"
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </div>
-
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <Link href="/login" className="hidden sm:block">
-            <Button variant="ghost" size="sm">
-              Login
-            </Button>
-          </Link>
-          <Link href="/register" className="hidden sm:block">
-            <Button size="sm">Get Started</Button>
-          </Link>
-          <button
-            type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle menu"
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-fg hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg md:hidden"
+    <nav className="sticky top-0 z-50 border-b border-border bg-white/80 backdrop-blur-md dark:bg-background/80">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between">
+          {/* Logo */}
+          <Link
+            href="/"
+            className="flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
-            {mobileOpen ? (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                <path d="M18 6 6 18M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                <path d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
-          </button>
-        </div>
-      </nav>
+            <Logo />
+          </Link>
 
-      {mobileOpen && (
-        <div id="mobile-nav" className="border-t border-border bg-bg md:hidden">
-          <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:px-6">
+          {/* Desktop nav */}
+          <div className="hidden items-center gap-6 md:flex">
             {publicNav.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "rounded-md px-3 py-2.5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                    active ? "bg-primary/10 text-primary" : "text-fg hover:bg-surface-elevated"
+                    "rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                    active
+                      ? "text-primary"
+                      : "text-muted hover:text-foreground"
                   )}
                 >
                   {item.label}
                 </Link>
               );
             })}
-            <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3">
-              <Link href="/login" onClick={() => setMobileOpen(false)}>
+          </div>
+
+          {/* Desktop actions */}
+          <div className="hidden items-center gap-3 md:flex">
+            <ThemeToggle />
+            <Link href="/login">
+              <Button variant="outline" size="sm">
+                Login
+              </Button>
+            </Link>
+            <Link href="/register">
+              <Button size="sm">Get Started</Button>
+            </Link>
+          </div>
+
+          {/* Mobile toggle */}
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={isOpen}
+            aria-controls="mobile-nav"
+            className="rounded-lg p-2 text-foreground hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:hidden"
+          >
+            {isOpen ? (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
+          </button>
+        </div>
+
+        {/* Mobile menu */}
+        <div
+          id="mobile-nav"
+          className="overflow-hidden transition-all duration-300 ease-in-out md:hidden"
+          style={{ maxHeight: isOpen ? "480px" : "0px", opacity: isOpen ? 1 : 0 }}
+        >
+          <div className="flex flex-col gap-1 pb-4 pt-2">
+            {publicNav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-surface-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="my-2 border-t border-border" />
+            <div className="flex items-center justify-between px-3 py-1">
+              <span className="text-sm font-medium text-muted">Theme</span>
+              <ThemeToggle />
+            </div>
+            <div className="mt-2 flex flex-col gap-2">
+              <Link href="/login" onClick={() => setIsOpen(false)}>
                 <Button variant="outline" size="md" className="w-full">
                   Login
                 </Button>
               </Link>
-              <Link href="/register" onClick={() => setMobileOpen(false)}>
+              <Link href="/register" onClick={() => setIsOpen(false)}>
                 <Button size="md" className="w-full">
                   Get Started
                 </Button>
@@ -110,7 +116,7 @@ export function PublicNavbar() {
             </div>
           </div>
         </div>
-      )}
-    </header>
+      </div>
+    </nav>
   );
 }
