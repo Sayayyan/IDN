@@ -255,7 +255,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
             {stats.map((stat, index) => (
               <Reveal key={stat.label} delay={index * 100}>
-                <div className="rounded-xl border border-border bg-card p-6 text-center">
+                <div className="hover-lift rounded-2xl border border-border bg-card p-6 text-center">
                   <div className="mb-3 text-3xl" aria-hidden="true">{stat.icon}</div>
                   <div className="mb-1 font-heading text-3xl font-bold text-foreground sm:text-4xl">
                     <Counter to={stat.value} suffix={stat.suffix} />
