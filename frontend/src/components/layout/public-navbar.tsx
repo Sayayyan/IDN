@@ -2,32 +2,48 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { Button } from "@/components/ui/button";
-import { publicNav, siteConfig } from "@/config/site";
+import { publicNav } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 export function PublicNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur supports-[backdrop-filter]:bg-bg/80">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6" aria-label="Main">
-        <Link href="/" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-md">
+    <header className="sticky top-0 z-40 border-b border-border bg-bg/80 backdrop-blur-md supports-[backdrop-filter]:bg-bg/70">
+      <nav
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
+        aria-label="Main"
+      >
+        <Link
+          href="/"
+          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-md"
+        >
           <Logo />
         </Link>
 
         <div className="hidden items-center gap-1 md:flex">
-          {publicNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-text-muted transition-colors hover:bg-surface-elevated hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {publicNav.map((item) => {
+            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+                  active
+                    ? "text-primary"
+                    : "text-text-muted hover:bg-surface-elevated hover:text-fg"
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </div>
 
         <div className="flex items-center gap-2">
@@ -38,9 +54,7 @@ export function PublicNavbar() {
             </Button>
           </Link>
           <Link href="/register" className="hidden sm:block">
-            <Button size="sm">
-              Get Started
-            </Button>
+            <Button size="sm">Get Started</Button>
           </Link>
           <button
             type="button"
@@ -66,16 +80,22 @@ export function PublicNavbar() {
       {mobileOpen && (
         <div id="mobile-nav" className="border-t border-border bg-bg md:hidden">
           <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:px-6">
-            {publicNav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-md px-3 py-2.5 text-sm font-medium text-fg hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {publicNav.map((item) => {
+              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-md px-3 py-2.5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                    active ? "bg-primary/10 text-primary" : "text-fg hover:bg-surface-elevated"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
             <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3">
               <Link href="/login" onClick={() => setMobileOpen(false)}>
                 <Button variant="outline" size="md" className="w-full">

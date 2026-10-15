@@ -1,21 +1,22 @@
 import { forwardRef, type ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "secondary" | "outline" | "ghost" | "danger" | "gold";
+type Variant = "primary" | "secondary" | "outline" | "ghost" | "danger" | "gold" | "subtle";
 type Size = "sm" | "md" | "lg" | "icon";
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-primary text-white hover:bg-primary-dark focus-visible:bg-primary-dark",
+    "bg-primary text-white hover:bg-primary-dark focus-visible:bg-primary-dark shadow-sm",
   secondary:
-    "bg-secondary text-white hover:bg-indigo-700 focus-visible:bg-indigo-700",
+    "bg-secondary text-white hover:bg-indigo-700 focus-visible:bg-indigo-700 shadow-sm",
   outline:
     "border border-border-strong bg-transparent text-fg hover:bg-surface-elevated focus-visible:bg-surface-elevated",
   ghost:
     "bg-transparent text-fg hover:bg-surface-elevated focus-visible:bg-surface-elevated",
   danger:
-    "bg-danger text-white hover:bg-red-700 focus-visible:bg-red-700",
-  gold: "bg-accent text-dark hover:bg-amber-600 focus-visible:bg-amber-600",
+    "bg-danger text-white hover:bg-red-700 focus-visible:bg-red-700 shadow-sm",
+  gold: "bg-accent text-white hover:bg-amber-600 focus-visible:bg-amber-600 shadow-sm",
+  subtle: "bg-surface-elevated text-fg border border-border hover:border-primary/40 hover:text-primary",
 };
 
 const sizeClasses: Record<Size, string> = {

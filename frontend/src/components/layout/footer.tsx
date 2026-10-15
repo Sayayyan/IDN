@@ -1,37 +1,77 @@
 import Link from "next/link";
+import { Logo } from "@/components/layout/logo";
 import { siteConfig } from "@/config/site";
+
+const footerSections = [
+  {
+    title: "Platform",
+    links: [
+      { label: "Explore", href: "/explore" },
+      { label: "How It Works", href: "/how-it-works" },
+      { label: "About", href: "/about" },
+    ],
+  },
+  {
+    title: "Account",
+    links: [
+      { label: "Login", href: "/login" },
+      { label: "Get Started", href: "/register" },
+      { label: "Dashboard", href: "/dashboard" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+];
 
 export function Footer() {
   return (
     <footer className="border-t border-border bg-bg">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-10 sm:flex-row sm:px-6">
-        <div className="flex flex-col gap-2">
-          <p className="font-heading text-base font-semibold text-fg">{siteConfig.name}</p>
-          <p className="max-w-xs text-sm text-text-muted">{siteConfig.description}</p>
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="grid gap-8 lg:grid-cols-[1.5fr_2fr]">
+          {/* Brand column */}
+          <div className="flex flex-col gap-3">
+            <Logo />
+            <p className="max-w-xs text-sm leading-relaxed text-text-muted">
+              {siteConfig.description}
+            </p>
+            <p className="text-xs text-text-subtle">
+              Built for cross-cultural understanding.
+            </p>
+          </div>
+
+          {/* Link columns */}
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
+            {footerSections.map((section) => (
+              <div key={section.title} className="flex flex-col gap-3">
+                <p className="text-xs font-semibold uppercase tracking-wide text-text-subtle">
+                  {section.title}
+                </p>
+                <ul className="flex flex-col gap-2">
+                  {section.links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="text-sm text-text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="grid grid-cols-2 gap-x-12 gap-y-2 sm:grid-cols-3">
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-text-subtle">Platform</p>
-            <Link href="/explore" className="text-sm text-text-muted hover:text-fg">Explore</Link>
-            <Link href="/how-it-works" className="text-sm text-text-muted hover:text-fg">How It Works</Link>
-            <Link href="/about" className="text-sm text-text-muted hover:text-fg">About</Link>
-          </div>
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-text-subtle">Account</p>
-            <Link href="/login" className="text-sm text-text-muted hover:text-fg">Login</Link>
-            <Link href="/register" className="text-sm text-text-muted hover:text-fg">Get Started</Link>
-          </div>
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-text-subtle">Legal</p>
-            <Link href="/privacy" className="text-sm text-text-muted hover:text-fg">Privacy</Link>
-            <Link href="/terms" className="text-sm text-text-muted hover:text-fg">Terms</Link>
-          </div>
-        </div>
-      </div>
-      <div className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-text-subtle sm:flex-row sm:px-6">
-          <p>© {new Date().getFullYear()} {siteConfig.name}. MIT License.</p>
-          <p>Built for cross-cultural understanding.</p>
+
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-border pt-6 text-xs text-text-subtle sm:flex-row">
+          <p>© {new Date().getFullYear()} {siteConfig.name}.</p>
+          <p>Made for learners, by learners.</p>
         </div>
       </div>
     </footer>
