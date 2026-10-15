@@ -80,7 +80,15 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                 >
                   {i + 1}
                 </span>
-                <span className="flex-1 text-sm font-medium text-fg">{lesson.title}</span>
+                <div className="flex-1">
+                  <Link
+                    href={`/journeys/${journey.slug}/lessons/${lesson.id}`}
+                    className="font-medium text-fg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    {lesson.title}
+                  </Link>
+                  <p className="text-xs text-text-subtle">Lesson {lesson.order}</p>
+                </div>
                 <Badge variant="outline">Not started</Badge>
               </li>
             ))}

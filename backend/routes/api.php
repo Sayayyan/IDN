@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CountryController;
 use App\Http\Controllers\Api\JourneyController;
 use App\Http\Controllers\Api\MeController;
+use App\Http\Controllers\Api\ScenarioController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
@@ -14,14 +15,20 @@ Route::prefix('auth')->group(function () {
 });
 
 Route::get('countries', [CountryController::class, 'index']);
-Route::get('countries/{country}', [CountryController::class, 'show']);
+Route::get('countries/{slug}', [CountryController::class, 'show']);
 
 Route::get('journeys', [JourneyController::class, 'index']);
-Route::get('journeys/{journey}', [JourneyController::class, 'show']);
-Route::get('journeys/{journey}/lessons', [JourneyController::class, 'lessons']);
-Route::get('journeys/{journey}/lessons/{lesson}', [JourneyController::class, 'lesson']);
+Route::get('journeys/{slug}', [JourneyController::class, 'show']);
+Route::get('journeys/{slug}/lessons', [JourneyController::class, 'lessons']);
+Route::get('journeys/{slug}/lessons/{lessonId}', [JourneyController::class, 'lesson']);
+
+Route::get('scenarios/{scenario}', [ScenarioController::class, 'show']);
 
 Route::middleware('auth:sanctum')->group(function () {
+    Route::post('scenarios/{scenario}/attempts', [ScenarioController::class, 'startAttempt']);
+    Route::post('scenarios/attempts/{attempt}/choices', [ScenarioController::class, 'submitChoice'])->name('api.scenarios.attempts.choices');
+    Route::post('scenarios/attempts/{attempt}/complete', [ScenarioController::class, 'completeAttempt']);
+
     Route::get('me/profile', [MeController::class, 'profile']);
     Route::post('me/onboarding', [MeController::class, 'onboarding']);
 });

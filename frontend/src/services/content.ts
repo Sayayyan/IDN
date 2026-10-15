@@ -16,4 +16,6 @@ export const contentApi = {
     unwrap(api.get<ApiResponse<Journey>>(`/journeys/${slug}`)),
   journeyLessons: (journeySlug: string) =>
     unwrap(api.get<ApiResponse<Lesson[]>>(`/journeys/${journeySlug}/lessons`)),
+  lesson: (journeySlug: string, lessonId: number) =>
+    unwrap(api.get<ApiResponse<Lesson>>(`/journeys/${journeySlug}/lessons/${lessonId}`)),
 };

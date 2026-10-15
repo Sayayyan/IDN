@@ -48,6 +48,11 @@ class User extends Authenticatable
         return $this->hasMany(UserJourneyProgress::class);
     }
 
+    public function scenarioAttempts(): HasMany
+    {
+        return $this->hasMany(UserScenarioAttempt::class);
+    }
+
     public function achievements(): BelongsToMany
     {
         return $this->belongsToMany(Achievement::class, 'user_achievements')->withPivot('unlocked_at');

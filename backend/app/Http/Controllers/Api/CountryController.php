@@ -24,10 +24,9 @@ class CountryController extends Controller
         ]);
     }
 
-    public function show(Request $request, Country $country): JsonResponse
+    public function show(Request $request, string $slug): JsonResponse
     {
-        abort_unless($country->is_published, 404);
-
+        $country = Country::where('slug', $slug)->published()->firstOrFail();
         $country->load(['journeys' => fn ($j) => $j->published()->withCount('lessons')]);
 
         return response()->json([

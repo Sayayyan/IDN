@@ -15,8 +15,8 @@ class LessonResource extends JsonResource
             'title' => $this->title,
             'order' => $this->order,
             'content' => $this->content,
-            'expressions' => ExpressionResource::collection($this->whenLoaded('expressions')),
-            'cultureInsights' => CultureInsightResource::collection($this->whenLoaded('cultureInsights')),
+            'expressions' => $this->whenLoaded('expressions', fn () => ExpressionResource::collection($this->expressions)),
+            'cultureInsights' => $this->whenLoaded('cultureInsights', fn () => CultureInsightResource::collection($this->cultureInsights)),
         ];
     }
 }

@@ -20,14 +20,14 @@ class JourneyResource extends JsonResource
             'difficulty' => $this->difficulty,
             'sortOrder' => $this->sort_order,
             'xpReward' => $this->xp_reward,
-            'country' => new CountryResource($this->whenLoaded('country')),
+            'country' => $this->whenLoaded('country', fn () => new CountryResource($this->country)),
             'category' => $this->whenLoaded('category', fn () => [
                 'id' => $this->category->id,
                 'name' => $this->category->name,
                 'slug' => $this->category->slug,
             ]),
             'lessonCount' => $this->whenCounted('lessons'),
-            'lessons' => LessonResource::collection($this->whenLoaded('lessons')),
+            'lessons' => $this->whenLoaded('lessons', fn () => LessonResource::collection($this->lessons)),
         ];
     }
 }

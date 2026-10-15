@@ -105,6 +105,7 @@ export interface Scenario {
   description: string;
   coverImage: string | null;
   isPublished: boolean;
+  situations?: ScenarioSituation[];
 }
 
 export interface ScenarioSituation {

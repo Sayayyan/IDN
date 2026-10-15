@@ -44,6 +44,11 @@ class Journey extends Model
         return $this->hasMany(Lesson::class)->orderBy('order');
     }
 
+    public function scenarios(): HasMany
+    {
+        return $this->hasMany(Scenario::class);
+    }
+
     #[Scope]
     protected function published(Builder $query): void
     {

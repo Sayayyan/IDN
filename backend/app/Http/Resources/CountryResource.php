@@ -19,7 +19,7 @@ class CountryResource extends JsonResource
             'keyTopics' => $this->key_topics ?? [],
             'sortOrder' => $this->sort_order,
             'journeyCount' => $this->whenCounted('journeys'),
-            'journeys' => JourneyResource::collection($this->whenLoaded('journeys')),
+            'journeys' => $this->whenLoaded('journeys', fn () => JourneyResource::collection($this->journeys)),
         ];
     }
 }

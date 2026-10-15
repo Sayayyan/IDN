@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             CountrySeeder::class,
             CategorySeeder::class,
             JourneySeeder::class,
+            ScenarioSeeder::class,
             AdminUserSeeder::class,
         ]);
     }

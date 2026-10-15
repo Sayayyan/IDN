@@ -27,21 +27,18 @@ class JourneyController extends Controller
         ]);
     }
 
-    public function show(Request $request, Journey $journey): JsonResponse
+    public function show(string $slug): JsonResponse
     {
-        abort_unless($journey->is_published, 404);
-
-        $journey->load(['country', 'category']);
+        $journey = Journey::where('slug', $slug)->published()->with(['country', 'category'])->firstOrFail();
 
         return response()->json([
-            'data' => (new JourneyResource($journey))->toArray($request),
+            'data' => (new JourneyResource($journey))->toArray(request()),
         ]);
     }
 
-    public function lessons(Request $request, Journey $journey): JsonResponse
+    public function lessons(string $slug): JsonResponse
     {
-        abort_unless($journey->is_published, 404);
-
+        $journey = Journey::where('slug', $slug)->published()->firstOrFail();
         $lessons = $journey->lessons()->orderBy('order')->get();
 
         return response()->json([
@@ -49,15 +46,13 @@ class JourneyController extends Controller
         ]);
     }
 
-    public function lesson(Request $request, Journey $journey, Lesson $lesson): JsonResponse
+    public function lesson(string $slug, int $lessonId): JsonResponse
     {
-        abort_unless($journey->is_published, 404);
-        abort_unless($lesson->journey_id === $journey->id, 404);
-
-        $lesson->load(['expressions', 'cultureInsights']);
+        $journey = Journey::where('slug', $slug)->published()->firstOrFail();
+        $lesson = $journey->lessons()->with(['expressions', 'cultureInsights'])->findOrFail($lessonId);
 
         return response()->json([
-            'data' => (new LessonResource($lesson))->toArray($request),
+            'data' => (new LessonResource($lesson))->toArray(request()),
         ]);
     }
 }
