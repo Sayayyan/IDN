@@ -2,14 +2,15 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
-import { ApiError } from "@/services/api";
 
 export default function LoginPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const redirectTarget = searchParams.get("redirect") ?? "/dashboard";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -43,7 +44,7 @@ export default function LoginPage() {
         return;
       }
 
-      router.push("/dashboard");
+      router.push(redirectTarget);
       router.refresh();
     } catch {
       setFormError("Network error. Please check your connection.");
@@ -98,6 +99,10 @@ export default function LoginPage() {
         <Link href="/register" className="font-medium text-primary hover:underline">
           Create one
         </Link>
+      </p>
+
+      <p className="mt-4 text-center text-sm text-text-subtle">
+        <Link href="/forgot-password" className="hover:text-fg">Forgot password?</Link>
       </p>
 
       <div className="mt-8 rounded-md border border-dashed border-border p-4 text-xs text-text-subtle">

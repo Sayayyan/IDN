@@ -11,9 +11,9 @@ export const apiConfig = {
 };
 
 export const publicNav = [
-  { label: "Explore", href: "/explore" },
-  { label: "How It Works", href: "/how-it-works" },
-  { label: "About", href: "/about" },
+  { label: "Explore", href: "/#explore" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Scenario Demo", href: "/scenarios/1" },
 ] as const;
 
 export const userNav = [

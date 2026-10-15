@@ -128,8 +128,8 @@ export function ScenarioPreviewSection() {
         </div>
 
         <div className="mt-8 flex justify-center">
-          <Link href="/register">
-            <Button size="lg">Try the full scenario</Button>
+          <Link href="/scenarios/1">
+            <Button size="lg">Try the demo scenario</Button>
           </Link>
         </div>
       </div>

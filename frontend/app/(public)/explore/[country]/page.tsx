@@ -42,7 +42,7 @@ export default async function CountryPage({ params }: PageProps) {
       <nav aria-label="Breadcrumb" className="mb-6">
         <ol className="flex items-center gap-2 text-sm text-text-muted">
           <li>
-            <Link href="/explore" className="hover:text-fg">Explore</Link>
+            <Link href="/#explore" className="hover:text-fg">Explore</Link>
           </li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" className="text-fg">{country.name}</li>

@@ -1,0 +1,207 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { contentApi } from "@/services/content";
+import { getAuthToken } from "@/services/server";
+import type { Scenario } from "@/types";
+import { serverFetch } from "@/services/server";
+
+export const dynamic = "force-dynamic";
+
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps) {
+  const { slug } = await params;
+  try {
+    const journey = await contentApi.journey(slug);
+    return { title: journey.title, description: journey.description };
+  } catch {
+    return { title: "Journey not found" };
+  }
+}
+
+export default async function JourneyDetailPage({ params }: PageProps) {
+  const { slug } = await params;
+  const token = await getAuthToken();
+  const isLoggedIn = !!token;
+
+  let journey;
+  try {
+    journey = await contentApi.journey(slug);
+  } catch {
+    notFound();
+  }
+
+  let lessons: Awaited<ReturnType<typeof contentApi.journeyLessons>> = [];
+  try {
+    lessons = await contentApi.journeyLessons(slug);
+  } catch {
+    lessons = [];
+  }
+
+  // Cari scenario pertama untuk journey ini (guest demo)
+  // Karena scenario API pakai ID, kita hardcode demo scenario untuk Japan journey
+  // (scenario_id 1 = First Day at School, journey_id 1 = Meeting New People)
+  let demoScenario: Scenario | null = null;
+  try {
+    const res = await serverFetch<{ data: Scenario }>(`/scenarios/1`);
+    demoScenario = res?.data ?? null;
+  } catch {
+    demoScenario = null;
+  }
+
+  const isDemoJourney = journey.slug === "meeting-new-people-japan";
+
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:py-16">
+      <nav aria-label="Breadcrumb" className="mb-6 text-sm text-text-muted">
+        <Link href="/#explore" className="hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          Explore
+        </Link>
+        <span className="mx-2" aria-hidden="true">/</span>
+        <span className="text-fg">{journey.title}</span>
+      </nav>
+
+      <header className="mb-8">
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          {journey.country && (
+            <span className="text-sm text-text-muted">
+              {journey.country.flagEmoji} {journey.country.name}
+            </span>
+          )}
+          <Badge variant="outline">{journey.difficulty}</Badge>
+          <Badge variant="gold">{journey.xpReward} XP</Badge>
+        </div>
+        <h1 className="font-heading text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
+          {journey.title}
+        </h1>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-text-muted">
+          {journey.description}
+        </p>
+      </header>
+
+      {/* Journey stage overview */}
+      <section className="mb-8 rounded-2xl border border-border bg-surface p-5">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-text-subtle">
+          Journey stages
+        </p>
+        <ol className="flex flex-wrap items-center gap-2 text-sm">
+          {["Language", "Practice", "Culture Insight", "Scenario", "Final Challenge"].map((stage, i, arr) => (
+            <li key={stage} className="flex items-center gap-2">
+              <span className="font-medium text-fg">{stage}</span>
+              {i < arr.length - 1 && (
+                <span aria-hidden="true" className="text-text-subtle">→</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Lessons preview */}
+      <section aria-labelledby="lessons-title" className="mb-8">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 id="lessons-title" className="font-heading text-lg font-semibold text-fg">
+            Lessons in this journey
+          </h2>
+          <Badge variant="outline">{lessons.length} lessons</Badge>
+        </div>
+
+        {lessons.length === 0 ? (
+          <p className="text-sm text-text-muted">No lessons published yet.</p>
+        ) : (
+          <ol className="flex flex-col divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
+            {lessons.map((lesson, i) => (
+              <li key={lesson.id} className="flex items-center gap-4 p-4">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border text-sm font-medium text-text-muted"
+                >
+                  {i + 1}
+                </span>
+                <div className="flex-1">
+                  {isLoggedIn ? (
+                    <Link
+                      href={`/journeys/${journey.slug}/lessons/${lesson.id}`}
+                      className="font-medium text-fg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                    >
+                      {lesson.title}
+                    </Link>
+                  ) : (
+                    <p className="font-medium text-fg">{lesson.title}</p>
+                  )}
+                  <p className="text-xs text-text-subtle">Lesson {lesson.order}</p>
+                </div>
+                {isLoggedIn ? (
+                  <Badge variant="outline">Not started</Badge>
+                ) : (
+                  <span className="text-xs text-text-subtle">Login to access</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+
+      {/* Demo scenario — guest accessible */}
+      {isDemoJourney && demoScenario && (
+        <section aria-labelledby="scenario-title" className="mb-8">
+          <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6">
+            <div className="mb-3 flex items-center gap-2">
+              <span aria-hidden="true" className="text-lg">🎮</span>
+              <Badge variant="primary">Interactive Scenario</Badge>
+              {!isLoggedIn && <Badge variant="success">Free demo</Badge>}
+            </div>
+            <h2 id="scenario-title" className="font-heading text-xl font-semibold text-fg">
+              {demoScenario.title}
+            </h2>
+            <p className="mt-2 text-sm text-text-muted">{demoScenario.description}</p>
+
+            <div className="mt-4">
+              <Link href={`/scenarios/${demoScenario.id}`}>
+                <Button>{isLoggedIn ? "Play scenario" : "Try the demo (no login needed)"}</Button>
+              </Link>
+            </div>
+            {!isLoggedIn && (
+              <p className="mt-3 text-xs text-text-subtle">
+                This is CultureBridge&apos;s flagship feature. Try it free, then create an
+                account to track your progress and unlock more.
+              </p>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* CTA */}
+      <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          {isLoggedIn ? (
+            <p className="text-sm text-text-muted">
+              Ready to begin? Start with the first lesson.
+            </p>
+          ) : (
+            <p className="text-sm text-text-muted">
+              Create a free account to track progress, earn XP, and build your Culture Passport.
+            </p>
+          )}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {isLoggedIn ? (
+            <Button disabled={lessons.length === 0}>Begin journey</Button>
+          ) : (
+            <>
+              <Link href="/register">
+                <Button>Get Started Free</Button>
+              </Link>
+              <Link href="/login">
+                <Button variant="outline">Login</Button>
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

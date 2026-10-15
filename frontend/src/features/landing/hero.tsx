@@ -37,10 +37,10 @@ export function LandingHero() {
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Link href="/explore">
+            <Link href="/#explore">
               <Button size="lg">Start Exploring</Button>
             </Link>
-            <Link href="#how-it-works">
+            <Link href="/#how-it-works">
               <Button variant="outline" size="lg">
                 How It Works
               </Button>

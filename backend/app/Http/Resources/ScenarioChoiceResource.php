@@ -9,7 +9,11 @@ class ScenarioChoiceResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
-        $revealed = $request->routeIs('api.scenarios.attempts.choices');
+        // Reveal feedback only when:
+        // 1. Submitting a choice (attempt flow — backend authoritative)
+        // 2. Demo mode (?demo=1) — guest can play scenario client-side without saving
+        $revealed = $request->routeIs('api.scenarios.attempts.choices')
+            || $request->boolean('demo');
 
         return [
             'id' => $this->id,
