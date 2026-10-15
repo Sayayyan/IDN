@@ -114,30 +114,3 @@ export function Footer() {
     </footer>
   );
 }
-
-/**
- * Dark bottom bar — only rendered on the landing page.
- * Black background to visually separate from the rest of the site.
- */
-export function LandingBottomBar() {
-  return (
-    <div className="bg-black text-slate-400">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-4 text-xs sm:flex-row sm:px-6 lg:px-8">
-        <p className="flex items-center gap-2">
-          <span aria-hidden="true">🌍</span>
-          CultureBridge — bridging cultures, one journey at a time.
-        </p>
-        <div className="flex items-center gap-4">
-          <Link href="/privacy" className="transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
-            Privacy
-          </Link>
-          <Link href="/terms" className="transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
-            Terms
-          </Link>
-          <span className="text-slate-700" aria-hidden="true">|</span>
-          <span className="text-slate-500">© {new Date().getFullYear()} CultureBridge</span>
-        </div>
-      </div>
-    </div>
-  );
-}
