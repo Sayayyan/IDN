@@ -5,6 +5,7 @@ import { CountryCard, type CountryCardData } from "@/components/country-card";
 import { CountryCardSkeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { LandingBottomBar } from "@/components/layout/footer";
 import { contentApi } from "@/services/content";
 import type { Country } from "@/types";
 
@@ -617,6 +618,9 @@ export default async function HomePage() {
           </Reveal>
         </div>
       </section>
+
+      {/* ===== DARK BOTTOM BAR — landing page only ===== */}
+      <LandingBottomBar />
     </div>
   );
 }
