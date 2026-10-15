@@ -17,8 +17,13 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('role')->default('user')->index();
+            $table->unsignedInteger('xp_total')->default(0);
+            $table->unsignedInteger('level')->default(1);
             $table->rememberToken();
             $table->timestamps();
+
+            $table->index(['role', 'xp_total']);
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

@@ -1,0 +1,140 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Alert } from "@/components/ui/alert";
+
+export default function RegisterPage() {
+  const router = useRouter();
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    password: "",
+    passwordConfirmation: "",
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [formError, setFormError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  function update(field: keyof typeof form, value: string) {
+    setForm((f) => ({ ...f, [field]: value }));
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setErrors({});
+    setFormError("");
+
+    if (form.password !== form.passwordConfirmation) {
+      setErrors({ passwordConfirmation: "Passwords do not match." });
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await fetch("/api/auth?action=register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          password: form.password,
+          password_confirmation: form.passwordConfirmation,
+        }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        if (data.errors) {
+          const fieldErrors: Record<string, string> = {};
+          Object.entries(data.errors).forEach(([key, msgs]) => {
+            const field = key === "password_confirmation" ? "passwordConfirmation" : key;
+            fieldErrors[field] = (msgs as string[])[0];
+          });
+          setErrors(fieldErrors);
+        } else {
+          setFormError(data.message ?? "Registration failed.");
+        }
+        return;
+      }
+
+      router.push("/onboarding");
+      router.refresh();
+    } catch {
+      setFormError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-4 py-12 sm:px-6">
+      <div className="mb-8">
+        <h1 className="font-heading text-2xl font-semibold text-fg">Create your account</h1>
+        <p className="mt-1 text-sm text-text-muted">
+          Start exploring cultures today. It&apos;s free.
+        </p>
+      </div>
+
+      {formError && (
+        <Alert variant="danger" className="mb-4">{formError}</Alert>
+      )}
+
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+        <Input
+          label="Name"
+          name="name"
+          autoComplete="name"
+          required
+          value={form.name}
+          onChange={(e) => update("name", e.target.value)}
+          error={errors.name}
+        />
+        <Input
+          label="Email"
+          type="email"
+          name="email"
+          autoComplete="email"
+          required
+          value={form.email}
+          onChange={(e) => update("email", e.target.value)}
+          error={errors.email}
+        />
+        <Input
+          label="Password"
+          type="password"
+          name="password"
+          autoComplete="new-password"
+          required
+          hint="At least 8 characters."
+          value={form.password}
+          onChange={(e) => update("password", e.target.value)}
+          error={errors.password}
+        />
+        <Input
+          label="Confirm password"
+          type="password"
+          name="passwordConfirmation"
+          autoComplete="new-password"
+          required
+          value={form.passwordConfirmation}
+          onChange={(e) => update("passwordConfirmation", e.target.value)}
+          error={errors.passwordConfirmation}
+        />
+        <Button type="submit" isLoading={loading} className="mt-2">
+          Create account
+        </Button>
+      </form>
+
+      <p className="mt-6 text-center text-sm text-text-muted">
+        Already have an account?{" "}
+        <Link href="/login" className="font-medium text-primary hover:underline">
+          Login
+        </Link>
+      </p>
+    </div>
+  );
+}

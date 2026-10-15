@@ -39,6 +39,7 @@ export interface Country {
   journeyCount?: number;
   progress?: number;
   keyTopics?: string[];
+  journeys?: Journey[];
 }
 
 export interface Category {

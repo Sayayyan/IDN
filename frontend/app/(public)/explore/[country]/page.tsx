@@ -1,0 +1,136 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
+import { contentApi } from "@/services/content";
+import type { Country, Journey } from "@/types";
+
+export const dynamic = "force-dynamic";
+
+interface PageProps {
+  params: Promise<{ country: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps) {
+  const { country: slug } = await params;
+  try {
+    const country = await contentApi.country(slug);
+    return {
+      title: country.name,
+      description: country.introduction?.slice(0, 160),
+    };
+  } catch {
+    return { title: "Country not found" };
+  }
+}
+
+export default async function CountryPage({ params }: PageProps) {
+  const { country: slug } = await params;
+
+  let country: Country;
+  try {
+    country = await contentApi.country(slug);
+  } catch {
+    notFound();
+  }
+
+  const journeys: Journey[] = country.journeys ?? [];
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:py-16">
+      <nav aria-label="Breadcrumb" className="mb-6">
+        <ol className="flex items-center gap-2 text-sm text-text-muted">
+          <li>
+            <Link href="/explore" className="hover:text-fg">Explore</Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" className="text-fg">{country.name}</li>
+        </ol>
+      </nav>
+
+      <header className="mb-10 flex items-start gap-4">
+        <span className="text-5xl" aria-hidden="true">{country.flagEmoji}</span>
+        <div className="flex-1">
+          <h1 className="font-heading text-3xl font-semibold text-fg sm:text-4xl">
+            {country.name}
+          </h1>
+          <p className="mt-3 max-w-2xl text-text-muted">{country.introduction}</p>
+        </div>
+      </header>
+
+      <section aria-labelledby="topics-title" className="mb-10 border-y border-border py-6">
+        <h2 id="topics-title" className="mb-3 text-xs font-semibold uppercase tracking-wide text-text-subtle">
+          Key cultural topics
+        </h2>
+        <div className="flex flex-wrap gap-2">
+          {(country.keyTopics ?? []).map((topic) => (
+            <Badge key={topic} variant="primary">{topic}</Badge>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="journeys-title">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <h2 id="journeys-title" className="font-heading text-2xl font-semibold text-fg">
+              Journeys in {country.name}
+            </h2>
+            <p className="mt-1 text-sm text-text-muted">
+              {journeys.length} {journeys.length === 1 ? "journey" : "journeys"} available
+            </p>
+          </div>
+        </div>
+
+        {journeys.length === 0 ? (
+          <div className="rounded-md border border-border p-8 text-center text-sm text-text-muted">
+            No journeys published yet for this culture.
+          </div>
+        ) : (
+          <ul className="flex flex-col divide-y divide-border rounded-md border border-border">
+            {journeys.map((journey) => (
+              <li key={journey.id}>
+                <Link
+                  href={`/journeys/${journey.slug}`}
+                  className="flex flex-col gap-2 p-5 transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-heading text-base font-semibold text-fg">
+                        {journey.title}
+                      </h3>
+                      <Badge variant="outline">{journey.difficulty}</Badge>
+                    </div>
+                    <p className="mt-1 line-clamp-2 text-sm text-text-muted">
+                      {journey.description}
+                    </p>
+                    <p className="mt-2 text-xs text-text-subtle">
+                      {journey.lessonCount ?? 0} lessons · {journey.xpReward} XP
+                    </p>
+                  </div>
+                  <span className="text-sm font-medium text-primary sm:ml-4">
+                    Start →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <div className="mt-12 rounded-md border border-dashed border-border p-6 text-center">
+        <p className="text-sm text-text-muted">
+          Want to track your progress across {country.name}?
+        </p>
+        <div className="mt-3 flex justify-center gap-3">
+          <Link href="/register">
+            <Button size="sm">Create free account</Button>
+          </Link>
+          <Link href="/login">
+            <Button variant="outline" size="sm">Login</Button>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
