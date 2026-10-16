@@ -75,7 +75,7 @@ export default async function ExplorePage() {
           }
         />
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2">
           {countries.map((country) => {
             const countryJourneys = journeys.filter((j) => j.countryId === country.id);
             const total = countryJourneys.length;
