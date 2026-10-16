@@ -42,10 +42,9 @@ export function Reveal({ children, className, delay = 0, variant = "up", as = "d
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-          }
+          // Reversible: show when scrolled into view, hide again when the
+          // user scrolls back up past it.
+          setVisible(entry.isIntersecting);
         }
       },
       { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }

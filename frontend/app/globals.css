@@ -184,18 +184,18 @@
 .reveal {
   opacity: 0;
   will-change: opacity, transform;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  transform: translateY(40px) scale(0.985);
+  transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 .reveal[data-inview] {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
-.reveal-up { transform: translateY(24px); }
-.reveal-up[data-inview] { transform: translateY(0); }
-.reveal-left { transform: translateX(-32px); }
+.reveal-up { transform: translateY(40px) scale(0.985); }
+.reveal-up[data-inview] { transform: translateY(0) scale(1); }
+.reveal-left { transform: translateX(-48px); }
 .reveal-left[data-inview] { transform: translateX(0); }
-.reveal-right { transform: translateX(32px); }
+.reveal-right { transform: translateX(48px); }
 .reveal-right[data-inview] { transform: translateX(0); }
 
 .reveal-load {
