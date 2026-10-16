@@ -71,70 +71,73 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-4 py-12 sm:px-6">
-      <div className="mb-8">
-        <h1 className="font-heading text-2xl font-semibold text-fg">Create your account</h1>
-        <p className="mt-1 text-sm text-text-muted">
-          Start exploring cultures today. It&apos;s free.
+    <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
+      <div className="rounded-2xl border border-border bg-card p-6 shadow-lg sm:p-8">
+        <div className="mb-8">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Start learning</p>
+          <h1 className="font-heading text-2xl font-semibold text-fg">Create your account</h1>
+          <p className="mt-2 text-sm leading-relaxed text-text-muted">
+            Start exploring languages and cultures today. It&apos;s free.
+          </p>
+        </div>
+
+        {formError && (
+          <Alert variant="danger" className="mb-4">{formError}</Alert>
+        )}
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+          <Input
+            label="Name"
+            name="name"
+            autoComplete="name"
+            required
+            value={form.name}
+            onChange={(e) => update("name", e.target.value)}
+            error={errors.name}
+          />
+          <Input
+            label="Email"
+            type="email"
+            name="email"
+            autoComplete="email"
+            required
+            value={form.email}
+            onChange={(e) => update("email", e.target.value)}
+            error={errors.email}
+          />
+          <Input
+            label="Password"
+            type="password"
+            name="password"
+            autoComplete="new-password"
+            required
+            hint="At least 8 characters."
+            value={form.password}
+            onChange={(e) => update("password", e.target.value)}
+            error={errors.password}
+          />
+          <Input
+            label="Confirm password"
+            type="password"
+            name="passwordConfirmation"
+            autoComplete="new-password"
+            required
+            value={form.passwordConfirmation}
+            onChange={(e) => update("passwordConfirmation", e.target.value)}
+            error={errors.passwordConfirmation}
+          />
+          <Button type="submit" isLoading={loading} className="mt-2 w-full">
+            Create account
+          </Button>
+        </form>
+
+        <p className="mt-6 border-t border-border pt-5 text-center text-sm text-text-muted">
+          Already have an account?{" "}
+          <Link href="/login" className="font-medium text-primary hover:underline">
+            Login
+          </Link>
         </p>
       </div>
-
-      {formError && (
-        <Alert variant="danger" className="mb-4">{formError}</Alert>
-      )}
-
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
-        <Input
-          label="Name"
-          name="name"
-          autoComplete="name"
-          required
-          value={form.name}
-          onChange={(e) => update("name", e.target.value)}
-          error={errors.name}
-        />
-        <Input
-          label="Email"
-          type="email"
-          name="email"
-          autoComplete="email"
-          required
-          value={form.email}
-          onChange={(e) => update("email", e.target.value)}
-          error={errors.email}
-        />
-        <Input
-          label="Password"
-          type="password"
-          name="password"
-          autoComplete="new-password"
-          required
-          hint="At least 8 characters."
-          value={form.password}
-          onChange={(e) => update("password", e.target.value)}
-          error={errors.password}
-        />
-        <Input
-          label="Confirm password"
-          type="password"
-          name="passwordConfirmation"
-          autoComplete="new-password"
-          required
-          value={form.passwordConfirmation}
-          onChange={(e) => update("passwordConfirmation", e.target.value)}
-          error={errors.passwordConfirmation}
-        />
-        <Button type="submit" isLoading={loading} className="mt-2">
-          Create account
-        </Button>
-      </form>
-
-      <p className="mt-6 text-center text-sm text-text-muted">
-        Already have an account?{" "}
-        <Link href="/login" className="font-medium text-primary hover:underline">
-          Login
-        </Link>
-      </p>
     </div>
   );
 }

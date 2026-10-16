@@ -60,56 +60,60 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-4 py-12 sm:px-6">
-      <div className="mb-8">
-        <h1 className="font-heading text-2xl font-semibold text-fg">Welcome back</h1>
-        <p className="mt-1 text-sm text-text-muted">
-          Continue your cross-cultural journey.
+    <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
+      <div className="rounded-2xl border border-border bg-card p-6 shadow-lg sm:p-8">
+        <div className="mb-8">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Welcome back</p>
+          <h1 className="font-heading text-2xl font-semibold text-fg">Login to CultureBridge</h1>
+          <p className="mt-2 text-sm leading-relaxed text-text-muted">
+            Continue your cross-cultural learning journey.
+          </p>
+        </div>
+
+        {formError && (
+          <Alert variant="danger" className="mb-4">
+            {formError}
+          </Alert>
+        )}
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+          <Input
+            label="Email"
+            type="email"
+            name="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            error={errors.email}
+          />
+          <Input
+            label="Password"
+            type="password"
+            name="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            error={errors.password}
+          />
+          <div className="flex justify-end">
+            <Link href="/forgot-password" className="text-xs font-medium text-primary hover:underline">
+              Forgot password?
+            </Link>
+          </div>
+          <Button type="submit" isLoading={loading} className="mt-1 w-full">
+            Login
+          </Button>
+        </form>
+
+        <p className="mt-6 border-t border-border pt-5 text-center text-sm text-text-muted">
+          Don&apos;t have an account?{" "}
+          <Link href="/register" className="font-medium text-primary hover:underline">
+            Create one
+          </Link>
         </p>
       </div>
-
-      {formError && (
-        <Alert variant="danger" className="mb-4">
-          {formError}
-        </Alert>
-      )}
-
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
-        <Input
-          label="Email"
-          type="email"
-          name="email"
-          autoComplete="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          error={errors.email}
-        />
-        <Input
-          label="Password"
-          type="password"
-          name="password"
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          error={errors.password}
-        />
-        <Button type="submit" isLoading={loading} className="mt-2">
-          Login
-        </Button>
-      </form>
-
-      <p className="mt-6 text-center text-sm text-text-muted">
-        Don&apos;t have an account?{" "}
-        <Link href="/register" className="font-medium text-primary hover:underline">
-          Create one
-        </Link>
-      </p>
-
-      <p className="mt-4 text-center text-sm text-text-subtle">
-        <Link href="/forgot-password" className="hover:text-fg">Forgot password?</Link>
-      </p>
 
     </div>
   );
