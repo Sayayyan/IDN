@@ -4,7 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./logo";
-import { userNav } from "@/config/site";
+import { LogoutButton } from "./logout-button";
+import { userNav, userFooterNav } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/components/locale-provider";
 import {
@@ -171,6 +172,24 @@ export function UserSidebar({ locked = false }: UserSidebarProps) {
             </p>
           )}
         </nav>
+
+        {/* Bottom: Settings link + Logout stay here; Profile lives in the top bar. */}
+        {!locked && (
+          <div className="border-t border-border px-3 py-3">
+            <nav aria-label={isId ? "Navigasi akun" : "Account navigation"}>
+              <ul className="flex flex-col gap-1">
+                {userFooterNav.map((item) => (
+                  <li key={item.href}>
+                    {renderItem(item.href, labels[item.label] ?? item.label, () => setMobileOpen(false))}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="mt-2 border-t border-border pt-2">
+              <LogoutButton isId={isId} />
+            </div>
+          </div>
+        )}
       </aside>
     </>
   );

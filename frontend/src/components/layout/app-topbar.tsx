@@ -5,8 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeToggle } from "./theme-toggle";
-import { LogoutButton } from "./logout-button";
-import { UserIcon, SettingsIcon, XIcon } from "./sidebar-icons";
+import { UserIcon, XIcon } from "./sidebar-icons";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/components/locale-provider";
 
@@ -105,19 +104,6 @@ export function AppTopbar({ name, email, locked = false }: AppTopbarProps) {
                     <UserIcon className="h-4 w-4" />
                     {isId ? "Profil" : "Profile"}
                   </Link>
-                </li>
-                <li>
-                  <Link
-                    role="menuitem"
-                    href="/settings"
-                    className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium text-text-muted transition-colors hover:bg-surface-elevated hover:text-fg"
-                  >
-                    <SettingsIcon className="h-4 w-4" />
-                    {isId ? "Pengaturan" : "Settings"}
-                  </Link>
-                </li>
-                <li className="border-t border-border pt-1.5">
-                  <LogoutButton isId={isId} />
                 </li>
               </ul>
             </div>
