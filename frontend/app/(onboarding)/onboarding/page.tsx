@@ -35,8 +35,8 @@ export default async function OnboardingPage() {
         </h1>
         <p className="mt-1 text-sm text-text-muted">
           {isId
-            ? "Lengkapi tiga langkah singkat untuk menyiapkan perjalananmu. Navigasi akan terbuka setelah selesai."
-            : "Complete three short steps to set up your journey. Navigation unlocks when you're done."}
+            ? "Lengkapi tiga langkah singkat untuk menyiapkan perjalananmu."
+            : "Complete three short steps to set up your journey."}
         </p>
       </header>
       <div className="flex flex-1 items-start justify-center">

@@ -75,17 +75,31 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
     <div className="w-full max-w-3xl">
       <nav aria-label={isId ? "Progres" : "Progress"} className="mb-10">
         <ol className="flex items-center justify-center gap-0">
-          {steps.map((label, i) => (
+          {steps.map((label, i) => {
+            const done = i < step;
+            const current = i === step;
+            return (
             <li key={label} className="flex items-center">
               <div className="flex flex-col items-center gap-2">
                 <span
-                  className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                    i <= step
-                      ? "bg-primary"
-                      : "border border-border-strong bg-surface"
+                  className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold transition-colors ${
+                    done
+                      ? "bg-success text-white"
+                      : current
+                        ? "bg-primary text-white ring-4 ring-primary/20"
+                        : "border border-border-strong bg-surface text-text-subtle"
                   }`}
-                  aria-current={i === step ? "step" : undefined}
-                />
+                  aria-current={current ? "step" : undefined}
+                >
+                  {done ? (
+                    <span aria-hidden="true">✓</span>
+                  ) : (
+                    <span aria-hidden="true">{i + 1}</span>
+                  )}
+                  <span className="sr-only">
+                    {done ? `${label} ✓` : `${label}${current ? ` (${isId ? "saat ini" : "current"})` : ""}`}
+                  </span>
+                </span>
                 <span
                   className={`text-xs font-medium ${i <= step ? "text-fg" : "text-text-subtle"}`}
                 >
@@ -95,11 +109,12 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
               {i < steps.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className={`mx-3 mb-5 h-px w-16 sm:w-28 ${i < step ? "bg-primary" : "bg-border"}`}
+                  className={`mx-3 mb-5 h-0.5 w-16 rounded-full sm:w-28 ${i < step ? "bg-success" : i === step ? "bg-primary/40" : "bg-border"}`}
                 />
               )}
             </li>
-          ))}
+            );
+          })}
         </ol>
       </nav>
 
@@ -128,6 +143,9 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
               >
                 <span className="text-4xl" aria-hidden="true">{c.flagEmoji}</span>
                 <span className="text-sm font-medium text-fg">{c.name}</span>
+                {originId === c.id && (
+                  <Badge variant="primary">{isId ? "Dipilih" : "Selected"}</Badge>
+                )}
               </button>
             ))}
           </div>

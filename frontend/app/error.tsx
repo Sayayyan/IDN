@@ -17,7 +17,7 @@ export default function Error({
   // "Home" for a signed-in user is the dashboard, not the landing page.
   const [homeHref, setHomeHref] = useState("/");
   useEffect(() => {
-    fetch("/api/auth/me", { method: "GET" })
+    fetch("/api/auth", { method: "GET" })
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
         if (json?.data) setHomeHref("/dashboard");

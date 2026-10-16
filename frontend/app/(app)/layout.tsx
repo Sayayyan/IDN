@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { redirect } from "next/navigation";
 import { UserSidebar } from "@/components/layout/user-sidebar";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { AppTopbar } from "@/components/layout/app-topbar";
@@ -6,6 +7,10 @@ import { getCurrentUser } from "@/services/server";
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  if (user.role === "user" && !user.profile?.onboardingCompleted) {
+    redirect("/onboarding");
+  }
   const onboardingIncomplete =
     !!user && user.role === "user" && !user.profile?.onboardingCompleted;
 
