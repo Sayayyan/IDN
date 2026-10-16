@@ -7,6 +7,7 @@ import type { Country, Journey } from "@/types";
 import { getLocale } from "@/services/locale";
 import { getAuthToken } from "@/services/server";
 import { labelDifficulty } from "@/lib/labels";
+import { tx } from "@/lib/content-id";
 
 export const dynamic = "force-dynamic";
 
@@ -18,12 +19,14 @@ export async function generateMetadata({ params }: PageProps) {
   const { country: slug } = await params;
   try {
     const country = await contentApi.country(slug);
+    const locale = await getLocale();
     return {
-      title: country.name,
-      description: country.introduction?.slice(0, 160),
+      title: tx(country.name, locale),
+      description: tx(country.introduction, locale)?.slice(0, 160),
     };
   } catch {
-    return { title: "Country not found" };
+    const locale = await getLocale();
+    return { title: locale === "id" ? "Negara tidak ditemukan" : "Country not found" };
   }
 }
 
@@ -50,7 +53,7 @@ export default async function CountryPage({ params }: PageProps) {
             <Link href={isLoggedIn ? "/explore" : "/#cultures"} className="hover:text-fg">{isId ? "Jelajah" : "Explore"}</Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li aria-current="page" className="text-fg">{country.name}</li>
+          <li aria-current="page" className="text-fg">{tx(country.name, locale)}</li>
         </ol>
       </nav>
 
@@ -58,9 +61,9 @@ export default async function CountryPage({ params }: PageProps) {
         <span className="text-5xl" aria-hidden="true">{country.flagEmoji}</span>
         <div className="flex-1">
           <h1 className="font-heading text-3xl font-semibold text-fg sm:text-4xl">
-            {country.name}
+            {tx(country.name, locale)}
           </h1>
-          <p className="mt-3 max-w-2xl text-text-muted">{country.introduction}</p>
+          <p className="mt-3 max-w-2xl text-text-muted">{tx(country.introduction, locale)}</p>
         </div>
       </header>
 
@@ -69,8 +72,8 @@ export default async function CountryPage({ params }: PageProps) {
           {isId ? "Topik budaya utama" : "Key cultural topics"}
         </h2>
         <div className="flex flex-wrap gap-2">
-          {(country.keyTopics ?? []).map((topic) => (
-            <Badge key={topic} variant="primary">{topic}</Badge>
+          {tx(country.keyTopics ?? [], locale).map((topic, i) => (
+            <Badge key={`${topic}-${i}`} variant="primary">{topic}</Badge>
           ))}
         </div>
       </section>
@@ -79,7 +82,7 @@ export default async function CountryPage({ params }: PageProps) {
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
             <h2 id="journeys-title" className="font-heading text-2xl font-semibold text-fg">
-              {isId ? `Perjalanan di ${country.name}` : `Journeys in ${country.name}`}
+              {isId ? `Perjalanan di ${tx(country.name, locale)}` : `Journeys in ${country.name}`}
             </h2>
             <p className="mt-1 text-sm text-text-muted">
               {journeys.length} {isId ? "perjalanan tersedia" : `${journeys.length === 1 ? "journey" : "journeys"} available`}
@@ -102,12 +105,12 @@ export default async function CountryPage({ params }: PageProps) {
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
                       <h3 className="font-heading text-base font-semibold text-fg">
-                        {journey.title}
+                        {tx(journey.title, locale)}
                       </h3>
                       <Badge variant="outline">{labelDifficulty(journey.difficulty, locale)}</Badge>
                     </div>
                     <p className="mt-1 line-clamp-2 text-sm text-text-muted">
-                      {journey.description}
+                      {tx(journey.description, locale)}
                     </p>
                     <p className="mt-2 text-xs text-text-subtle">
                       {journey.lessonCount ?? 0} {isId ? "pelajaran" : "lessons"} · {journey.xpReward} XP
@@ -129,7 +132,7 @@ export default async function CountryPage({ params }: PageProps) {
           <>
             <p className="text-sm text-text-muted">
               {isId
-                ? `Ingin mencatat progres Anda di ${country.name}? Buka salah satu perjalanan di atas, atau lihat ringkasan di Jejak Budaya.`
+                ? `Ingin mencatat progres Anda di ${tx(country.name, locale)}? Buka salah satu perjalanan di atas, atau lihat ringkasan di Jejak Budaya.`
                 : `Want to track your progress across ${country.name}? Open one of the journeys above, or see the summary in your Culture Passport.`}
             </p>
             <div className="mt-3 flex justify-center gap-3">
@@ -144,7 +147,7 @@ export default async function CountryPage({ params }: PageProps) {
         ) : (
           <>
             <p className="text-sm text-text-muted">
-              {isId ? `Ingin mencatat progres Anda di ${country.name}?` : `Want to track your progress across ${country.name}?`}
+              {isId ? `Ingin mencatat progres Anda di ${tx(country.name, locale)}?` : `Want to track your progress across ${country.name}?`}
             </p>
             <div className="mt-3 flex justify-center gap-3">
               <Link href="/register">

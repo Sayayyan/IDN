@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import type { Country, LearningGoal } from "@/types";
 import { useLocale } from "@/components/locale-provider";
+import { tx } from "@/lib/content-id";
 
 export function OnboardingForm({ countries }: { countries: Country[] }) {
   const router = useRouter();
@@ -142,7 +143,7 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
                 }`}
               >
                 <span className="text-4xl" aria-hidden="true">{c.flagEmoji}</span>
-                <span className="text-sm font-medium text-fg">{c.name}</span>
+                <span className="text-sm font-medium text-fg">{tx(c.name, locale)}</span>
                 {originId === c.id && (
                   <Badge variant="primary">{isId ? "Dipilih" : "Selected"}</Badge>
                 )}
@@ -180,7 +181,7 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
                 }`}
               >
                 <span className="text-4xl" aria-hidden="true">{c.flagEmoji}</span>
-                <span className="text-sm font-medium text-fg">{c.name}</span>
+                <span className="text-sm font-medium text-fg">{tx(c.name, locale)}</span>
                 {interestIds.includes(c.id) && (
                   <Badge variant="primary">{isId ? "Dipilih" : "Selected"}</Badge>
                 )}

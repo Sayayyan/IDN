@@ -19,6 +19,7 @@ import { CountUp } from "@/components/count-up";
 import { serverFetch, getAuthToken } from "@/services/server";
 import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
+import { tx, txCat } from "@/lib/content-id";
 import type {
   User,
   Journey,
@@ -27,6 +28,7 @@ import type {
   Achievement,
   AnalyticsXpPoint,
 } from "@/types";
+import type { Locale } from "@/lib/locale";
 
 export const dynamic = "force-dynamic";
 
@@ -185,7 +187,7 @@ export default async function DashboardPage() {
               <h2 id="starter-title" className="mb-4 font-heading text-lg font-semibold text-fg">
                 {isId ? "Perjalanan Awal yang Direkomendasikan" : "Recommended starter journeys"}
               </h2>
-              <JourneyCards journeys={recommendations} isId={isId} />
+              <JourneyCards journeys={recommendations} isId={isId} locale={locale} />
             </section>
           )}
         </>
@@ -267,7 +269,7 @@ export default async function DashboardPage() {
                   <li key={country.id}>
                     <div className="mb-1.5 flex items-center justify-between text-sm">
                       <span className="font-medium text-fg">
-                        {country.flagEmoji} {country.name}
+                        {country.flagEmoji} {tx(country.name, locale)}
                       </span>
                       {percent === 0 ? (
                         <Link
@@ -326,7 +328,7 @@ export default async function DashboardPage() {
                   {isId ? "Lihat semua" : "View all"}
                 </Link>
               </div>
-              <JourneyCards journeys={recommendations} isId={isId} />
+              <JourneyCards journeys={recommendations} isId={isId} locale={locale} />
             </section>
           )}
 
@@ -349,9 +351,9 @@ export default async function DashboardPage() {
                       ★
                     </span>
                     <div className="min-w-0">
-                      <p className="font-medium text-fg">{recentAchievement.name}</p>
+                      <p className="font-medium text-fg">{tx(recentAchievement.name, locale)}</p>
                       <p className="mt-0.5 text-xs text-text-muted">
-                        {recentAchievement.description}
+                        {tx(recentAchievement.description, locale)}
                       </p>
                       <p className="mt-1.5 text-xs text-text-subtle">
                         {isId ? "Dibuka" : "Unlocked"}:{" "}
@@ -412,7 +414,7 @@ export default async function DashboardPage() {
                     .map(({ country, percent }) => (
                       <li key={country.id}>
                         <Badge variant="default">
-                          {country.flagEmoji} {country.name} · {percent}%
+                          {country.flagEmoji} {tx(country.name, locale)} · {percent}%
                         </Badge>
                       </li>
                     ))}
@@ -440,7 +442,7 @@ export default async function DashboardPage() {
 }
 
 /** Shared journey recommendation card row. */
-function JourneyCards({ journeys, isId }: { journeys: Journey[]; isId: boolean }) {
+function JourneyCards({ journeys, isId, locale }: { journeys: Journey[]; isId: boolean; locale: Locale }) {
   return (
     <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {journeys.map((j) => (
@@ -450,18 +452,18 @@ function JourneyCards({ journeys, isId }: { journeys: Journey[]; isId: boolean }
         >
           {j.country && (
             <p className="text-xs text-text-subtle">
-              {j.country.flagEmoji} {j.country.name}
+              {j.country.flagEmoji} {tx(j.country.name, locale)}
             </p>
           )}
           <h3 className="mt-1 font-heading text-base font-semibold text-fg">
-            {j.title}
+            {tx(j.title, locale)}
           </h3>
           <p className="mt-1 text-xs text-text-subtle">
-            {j.category?.name ? `${j.category.name} · ` : ""}
+            {j.category?.name ? `${txCat(j.category.name, locale)} · ` : ""}
             {j.lessonCount ?? 0} {isId ? "pelajaran" : "lessons"}
           </p>
           <p className="mt-2 line-clamp-2 flex-1 text-sm text-text-muted">
-            {j.description}
+            {tx(j.description, locale)}
           </p>
           <div className="mt-3 flex items-center gap-1.5 text-[11px] text-text-subtle">
             <span className="flex items-center gap-1">

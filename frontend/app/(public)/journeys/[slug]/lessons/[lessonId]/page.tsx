@@ -9,6 +9,7 @@ import { CompleteLessonButton } from "@/features/journey/complete-lesson-button"
 import { contentApi } from "@/services/content";
 import { getAuthToken, serverFetch } from "@/services/server";
 import { getLocale } from "@/services/locale";
+import { tx } from "@/lib/content-id";
 import type { LearnerProgress } from "@/types";
 
 export const dynamic = "force-dynamic";
@@ -19,11 +20,12 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps) {
   const { slug, lessonId } = await params;
+  const locale = await getLocale();
   try {
     const lesson = await contentApi.lesson(slug, Number(lessonId));
-    return { title: lesson.title };
+    return { title: tx(lesson.title, locale) };
   } catch {
-    return { title: "Lesson not found" };
+    return { title: locale === "id" ? "Pelajaran tidak ditemukan" : "Lesson not found" };
   }
 }
 
@@ -99,10 +101,10 @@ export default async function LessonPage({ params }: PageProps) {
       <header className="mb-8">
         <Badge variant="outline">{isId ? "Pelajaran" : "Lesson"} {lesson.order}</Badge>
         <h1 className="mt-2 font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-          {lesson.title}
+          {tx(lesson.title, locale)}
         </h1>
         {lesson.content && (
-          <p className="mt-3 text-text-muted">{lesson.content}</p>
+          <p className="mt-3 text-text-muted">{tx(lesson.content, locale)}</p>
         )}
       </header>
 
@@ -116,7 +118,7 @@ export default async function LessonPage({ params }: PageProps) {
       )}
 
       {lesson.cultureInsights && lesson.cultureInsights.length > 0 && (
-        <CultureInsightList insights={lesson.cultureInsights} isId={isId} />
+        <CultureInsightList insights={lesson.cultureInsights} locale={locale} />
       )}
 
       {wordPractice && (

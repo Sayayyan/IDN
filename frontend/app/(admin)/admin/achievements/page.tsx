@@ -54,7 +54,7 @@ export default async function AdminAchievementsPage() {
       hideOnMobile: true,
       cell: (a) => (
         <span className="text-text-muted">
-          {requirementLabel(a.requirementType)} â‰¥ {a.requirementValue}
+          {requirementLabel(a.requirementType)} ≥ {a.requirementValue}
         </span>
       ),
     },

@@ -5,12 +5,16 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { getLocale } from "@/services/locale";
+import { tx } from "@/lib/content-id";
 import { cn } from "@/lib/utils";
 import type { Achievement } from "@/types";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Achievements" };
+export async function generateMetadata() {
+  const isId = (await getLocale()) === "id";
+  return { title: isId ? "Pencapaian" : "Achievements" };
+}
 
 interface AchievementsResponse {
   data: Achievement[];
@@ -130,8 +134,8 @@ export default async function AchievementsPage() {
                         : "Locked"}
                   </Badge>
                 </div>
-                <p className="font-heading text-sm font-semibold text-fg">{a.name}</p>
-                <p className="text-xs text-text-muted">{a.description}</p>
+                <p className="font-heading text-sm font-semibold text-fg">{tx(a.name, locale)}</p>
+                <p className="text-xs text-text-muted">{tx(a.description, locale)}</p>
                 <p className="mt-auto text-xs font-medium text-text-subtle">
                   +{a.xpReward} XP
                 </p>

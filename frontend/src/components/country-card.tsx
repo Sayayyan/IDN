@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/components/locale-provider";
+import { tx } from "@/lib/content-id";
 
 export interface CountryCardData {
   id: number;
@@ -51,10 +52,10 @@ export function CountryCard({ country, className }: { country: CountryCardData; 
   const { locale } = useLocale();
   const isId = locale === "id";
   const accent = countryAccent[country.slug] ?? defaultAccent;
-  const blurb =
-    country.introduction && country.introduction.length > 100
-      ? `${country.introduction.slice(0, 100).trim()}…`
-      : country.introduction ?? (isId ? "Jelajahi perjalanan budaya" : "Explore cultural journeys");
+  const blurb = (() => {
+    const intro = tx(country.introduction, locale) || (isId ? "Jelajahi perjalanan budaya" : "Explore cultural journeys");
+    return intro.length > 100 ? `${intro.slice(0, 100).trim()}…` : intro;
+  })();
 
   return (
     <Link
@@ -78,7 +79,7 @@ export function CountryCard({ country, className }: { country: CountryCardData; 
         {country.flagEmoji}
       </div>
 
-      <h3 className="font-heading text-lg font-semibold text-foreground">{country.name}</h3>
+      <h3 className="font-heading text-lg font-semibold text-foreground">{tx(country.name, locale)}</h3>
 
       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{blurb}</p>
 

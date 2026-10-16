@@ -9,6 +9,7 @@ import { Alert } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
 import type { Quiz, QuizAttemptResult } from "@/types";
 import { useLocale } from "@/components/locale-provider";
+import { tx } from "@/lib/content-id";
 
 type Phase = "intro" | "playing" | "result";
 
@@ -134,7 +135,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
           </h2>
           <p className="max-w-md text-sm text-text-muted">
             {isId
-              ? `Kuis ini berisi ${total} pertanyaan tentang ${journeyTitle}. Anda dapat mengulang kuis ini, tetapi XP hanya diberikan sekali saat pertama kali lulus.`
+              ? `Kuis ini berisi ${total} pertanyaan tentang ${tx(journeyTitle, locale)}. Anda dapat mengulang kuis ini, tetapi XP hanya diberikan sekali saat pertama kali lulus.`
               : `This quiz has ${total} questions about ${journeyTitle}. You can retake it, but XP is only awarded the first time you pass.`}
           </p>
           <Button size="lg" onClick={begin} isLoading={loading}>
@@ -162,7 +163,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
               id="quiz-question-title"
               className="mb-4 font-heading text-lg font-semibold leading-snug text-fg"
             >
-              {current.questionText}
+              {tx(current.questionText, locale)}
             </legend>
 
             <ul className="flex flex-col gap-2">
@@ -189,7 +190,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
                       >
                         {letter}
                       </span>
-                      <span className="text-sm text-fg">{option.optionText}</span>
+                      <span className="text-sm text-fg">{tx(option.optionText, locale)}</span>
                     </button>
                   </li>
                 );
@@ -263,7 +264,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
               <div className="flex flex-wrap justify-center gap-2">
                 {result.unlockedAchievements.map((a) => (
                   <Badge key={a.id} variant="gold">
-                    {isId ? "Lencana" : "Badge"}: {a.name}
+                    {isId ? "Lencana" : "Badge"}: {tx(a.name, locale)}
                   </Badge>
                 ))}
               </div>
@@ -291,7 +292,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
                     </span>
                     <div>
                       <p className="text-sm font-medium text-fg">
-                        {i + 1}. {q.questionText}
+                        {i + 1}. {tx(q.questionText, locale)}
                       </p>
                       <p className="mt-1 text-xs text-text-muted">
                         {item?.isCorrect
@@ -325,7 +326,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
                             {isCorrectOption ? "✓" : isChosen ? "•" : ""}
                           </span>
                           <span>
-                            {option.optionText}
+                            {tx(option.optionText, locale)}
                             {isChosen && !isCorrectOption && (
                               <span className="ml-1 text-xs">
                                 ({isId ? "pilihan Anda" : "your choice"})
@@ -344,7 +345,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
 
                   {item?.explanation && (
                     <p className="mt-3 border-t border-border pt-3 text-xs leading-relaxed text-text-muted">
-                      {item.explanation}
+                      {tx(item.explanation, locale)}
                     </p>
                   )}
                 </li>

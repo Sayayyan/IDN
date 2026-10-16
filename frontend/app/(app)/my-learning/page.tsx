@@ -9,6 +9,7 @@ import { serverFetch, getAuthToken } from "@/services/server";
 import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
 import { labelDifficulty } from "@/lib/labels";
+import { tx } from "@/lib/content-id";
 import { journeyPercent } from "@/features/dashboard/journey-stages";
 import type { Journey, LearnerProgress, User } from "@/types";
 
@@ -39,8 +40,8 @@ export default async function MyLearningPage() {
         >
           <p className="text-sm text-text-muted">
             {isId
-              ? "Progres belum dapat dimuat. Data Anda aman â€” silakan muat ulang halaman ini."
-              : "Progress couldn't be loaded. Your data is safe â€” please reload this page."}
+              ? "Progres belum dapat dimuat. Data Anda aman, silakan muat ulang halaman ini."
+              : "Progress couldn't be loaded. Your data is safe, please reload this page."}
           </p>
           <div className="mt-4">
             <Link href="/my-learning">
@@ -114,14 +115,14 @@ export default async function MyLearningPage() {
               >
                 {journey.country && (
                   <p className="text-xs text-text-subtle">
-                    {journey.country.flagEmoji} {journey.country.name}
+                    {journey.country.flagEmoji} {tx(journey.country.name, locale)}
                   </p>
                 )}
                 <Link
                   href={`/journeys/${journey.slug}`}
                   className="mt-1 font-heading text-base font-semibold text-fg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  {journey.title}
+                  {tx(journey.title, locale)}
                 </Link>
                 <div className="mt-3">
                   <Progress
@@ -129,8 +130,8 @@ export default async function MyLearningPage() {
                     max={100}
                     label={
                       isId
-                        ? `${journeyPercent(p)}% pelajaran selesai Â· ${labelDifficulty(journey.difficulty, locale)}`
-                        : `${journeyPercent(p)}% lessons complete Â· ${labelDifficulty(journey.difficulty, locale)}`
+                        ? `${journeyPercent(p)}% pelajaran selesai · ${labelDifficulty(journey.difficulty, locale)}`
+                        : `${journeyPercent(p)}% lessons complete · ${labelDifficulty(journey.difficulty, locale)}`
                     }
                   />
                 </div>
@@ -142,7 +143,7 @@ export default async function MyLearningPage() {
                     href={`/journeys/${journey.slug}`}
                     className="text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
-                    {isId ? "Lanjutkan â†’" : "Continue â†’"}
+                    {isId ? "Lanjutkan →" : "Continue →"}
                   </Link>
                 </div>
               </li>
@@ -178,14 +179,14 @@ export default async function MyLearningPage() {
               >
                 {journey.country && (
                   <p className="text-xs text-text-subtle">
-                    {journey.country.flagEmoji} {journey.country.name}
+                    {journey.country.flagEmoji} {tx(journey.country.name, locale)}
                   </p>
                 )}
                 <Link
                   href={`/journeys/${journey.slug}`}
                   className="mt-1 font-heading text-base font-semibold text-fg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  {journey.title}
+                  {tx(journey.title, locale)}
                 </Link>
                 <div className="mt-4 flex items-center justify-between">
                   <Badge variant="success">{isId ? "Selesai" : "Completed"}</Badge>
@@ -193,7 +194,7 @@ export default async function MyLearningPage() {
                     href={`/journeys/${journey.slug}`}
                     className="text-sm font-medium text-text-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
-                    {isId ? "Ulangi" : "Review"} â†’
+                    {isId ? "Ulangi" : "Review"} →
                   </Link>
                 </div>
               </li>

@@ -8,6 +8,8 @@ import { Alert } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
 import type { Scenario, ScenarioChoice, ScenarioFeedback, ScenarioSituation } from "@/types";
 import { useLocale } from "@/components/locale-provider";
+import type { Locale } from "@/lib/locale";
+import { tx } from "@/lib/content-id";
 
 const feedbackStyles = {
   great: { badge: "success" as const, alert: "success" as const, icon: "✓" },
@@ -157,7 +159,7 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
           )}
 
           <h2 id="situation-title" className="sr-only">{isId ? "Situasi" : "Situation"} {visitedCount}</h2>
-          <p className="mb-6 text-lg leading-relaxed text-fg">{current.storyText}</p>
+          <p className="mb-6 text-lg leading-relaxed text-fg">{tx(current.storyText, locale)}</p>
 
           <fieldset>
             <legend className="mb-3 text-sm font-semibold text-fg">{isId ? "Apa yang akan Anda lakukan?" : "What would you do?"}</legend>
@@ -184,7 +186,7 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
                       >
                         {letter}
                       </span>
-                      <span className="text-sm text-fg">{choice.choiceText}</span>
+                      <span className="text-sm text-fg">{tx(choice.choiceText, locale)}</span>
                     </button>
                   </li>
                 );
@@ -196,7 +198,7 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
 
       {phase === "feedback" && selectedChoice && (
         <section aria-labelledby="feedback-title">
-          <FeedbackCard choice={selectedChoice} isId={isId} />
+          <FeedbackCard choice={selectedChoice} locale={locale} />
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <ScoreChip label={isId ? "Komunikasi" : "Communication"} value={scores.communication} />
@@ -249,7 +251,8 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
   );
 }
 
-function FeedbackCard({ choice, isId }: { choice: ScenarioChoice; isId: boolean }) {
+function FeedbackCard({ choice, locale }: { choice: ScenarioChoice; locale: Locale }) {
+  const isId = locale === "id";
   const fb = choice as ScenarioChoice & {
     feedbackCategory?: ScenarioFeedback;
     feedbackTitle?: string;
@@ -261,12 +264,12 @@ function FeedbackCard({ choice, isId }: { choice: ScenarioChoice; isId: boolean 
     ? { great: "Pilihan Sangat Baik", good: "Pendekatan Baik", could_be_better: "Dapat Ditingkatkan" }
     : { great: "Great Choice", good: "Good Approach", could_be_better: "Could Be Better" };
   return (
-    <Alert variant={style.alert} title={fb.feedbackTitle ?? (isId ? "Umpan balik" : "Feedback")}>
+    <Alert variant={style.alert} title={tx(fb.feedbackTitle, locale) || (isId ? "Umpan balik" : "Feedback")}>
       <div className="flex items-center gap-2">
         <span aria-hidden="true" className="font-semibold">{style.icon}</span>
         <Badge variant={style.badge}>{labels[category]}</Badge>
       </div>
-      <p className="mt-2">{fb.feedbackBody ?? (isId ? "Umpan balik belum tersedia." : "No feedback available.")}</p>
+      <p className="mt-2">{tx(fb.feedbackBody, locale) || (isId ? "Umpan balik belum tersedia." : "No feedback available.")}</p>
     </Alert>
   );
 }

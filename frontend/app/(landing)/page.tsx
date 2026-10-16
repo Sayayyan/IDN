@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/layout/logo";
 import { Reveal } from "@/components/reveal";
 import { CountUp } from "@/components/count-up";
+import { tx } from "@/lib/content-id";
 import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
 import type { Country, Journey } from "@/types";
@@ -103,9 +104,11 @@ function HeroPreview({ isId }: { isId: boolean }) {
 }
 
 function CountryItem({ country, isId }: { country: Country; isId: boolean }) {
-  const description = country.introduction.length > 128
-    ? `${country.introduction.slice(0, 128).trim()}…`
-    : country.introduction;
+  const locale = isId ? "id" : "en";
+  const intro = tx(country.introduction ?? "", locale);
+  const description = intro.length > 128
+    ? `${intro.slice(0, 128).trim()}…`
+    : intro;
 
   return (
     <Link
@@ -116,7 +119,7 @@ function CountryItem({ country, isId }: { country: Country; isId: boolean }) {
         <span className="text-2xl" aria-hidden="true">{country.flagEmoji}</span>
         <ArrowIcon className="text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary" />
       </div>
-      <h3 className="text-sm font-semibold text-foreground">{country.name}</h3>
+      <h3 className="text-sm font-semibold text-foreground">{tx(country.name, isId ? "id" : "en")}</h3>
       <p className="mt-2 min-h-14 text-xs leading-relaxed text-muted">{description}</p>
       <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
         {country.journeyCount ?? 0} {isId ? "perjalanan" : "journeys"}
@@ -126,10 +129,11 @@ function CountryItem({ country, isId }: { country: Country; isId: boolean }) {
 }
 
 function FeaturedJourney({ journey, isId }: { journey: Journey | null; isId: boolean }) {
-  const title = journey?.title ?? "Meeting New People";
+  const locale = isId ? "id" : "en";
+  const title = journey ? tx(journey.title, locale) : (isId ? "Bertemu Orang Baru" : "Meeting New People");
   const slug = journey?.slug ?? "meeting-new-people-japan";
-  const description = journey?.description
-    ?? (isId
+  const description = journey ? tx(journey.description, locale)
+    : (isId
       ? "Pelajari sapaan, perkenalan diri, dan cara membaca tingkat formalitas saat bertemu seseorang di Jepang."
       : "Learn greetings, self-introductions, and how to read formality when meeting someone in Japan.");
 
@@ -139,7 +143,7 @@ function FeaturedJourney({ journey, isId }: { journey: Journey | null; isId: boo
         <div className="mb-9 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
             <h2 className="text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
-              Japan <span className="font-normal text-muted">→</span> {title}
+              {tx("Japan", locale)} <span className="font-normal text-muted">→</span> {title}
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{description}</p>
           </div>

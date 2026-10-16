@@ -5,7 +5,10 @@ import { getAuthToken, getCurrentUser } from "@/services/server";
 import { getLocale } from "@/services/locale";
 import type { Country } from "@/types";
 
-export const metadata = { title: "Onboarding" };
+export async function generateMetadata() {
+  const isId = (await getLocale()) === "id";
+  return { title: isId ? "Orientasi" : "Onboarding" };
+}
 export const dynamic = "force-dynamic";
 
 export default async function OnboardingPage() {

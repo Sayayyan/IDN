@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { getLocale } from "@/services/locale";
 
 export interface SkeletonProps {
   className?: string;
@@ -30,10 +31,11 @@ export function CountryCardSkeleton() {
   );
 }
 
-export function LandingPageSkeleton() {
+export async function LandingPageSkeleton() {
+  const isId = (await getLocale()) === "id";
   return (
     <div className="bg-white dark:bg-[#0c1220]" aria-busy="true" aria-live="polite">
-      <span className="sr-only">Loading CultureBridge</span>
+      <span className="sr-only">{isId ? "Memuat CultureBridge" : "Loading CultureBridge"}</span>
 
       <section className="border-b border-border py-16 sm:py-24 lg:py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-20">

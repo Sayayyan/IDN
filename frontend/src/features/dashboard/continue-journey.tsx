@@ -5,6 +5,7 @@ import { PlayCircleIcon, ArrowRightIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import type { Journey, JourneyProgress } from "@/types";
 import { JOURNEY_STAGES, currentStageIndex, journeyPercent } from "./journey-stages";
+import { tx } from "@/lib/content-id";
 
 interface ContinueJourneyProps {
   journey: Journey;
@@ -28,6 +29,7 @@ const TODO_DOT = "bg-border-strong";
  * the stage derivation is display-only (see journey-stages.ts).
  */
 export function ContinueJourney({ journey, progress, isId }: ContinueJourneyProps) {
+  const locale = isId ? "id" : "en";
   const percent = journeyPercent(progress);
   const currentStage = currentStageIndex(progress);
   const stagesDone = progress.status === "completed" ? JOURNEY_STAGES.length : currentStage;
@@ -44,9 +46,9 @@ export function ContinueJourney({ journey, progress, isId }: ContinueJourneyProp
               <span aria-hidden="true" className="mr-2">{journey.country.flagEmoji}</span>
             )}
             {journey.country && (
-              <span className="text-text-muted">{journey.country.name} · </span>
+              <span className="text-text-muted">{tx(journey.country.name, locale)} · </span>
             )}
-            {journey.title}
+            {tx(journey.title, locale)}
           </h2>
 
           {/* Stage progression. */}

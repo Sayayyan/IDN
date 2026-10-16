@@ -8,6 +8,7 @@ import { getAuthToken } from "@/services/server";
 import { serverFetch } from "@/services/server";
 import { getLocale } from "@/services/locale";
 import { labelDifficulty } from "@/lib/labels";
+import { tx } from "@/lib/content-id";
 import type { LearnerProgress } from "@/types";
 
 export const dynamic = "force-dynamic";
@@ -18,11 +19,12 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
+  const locale = await getLocale();
   try {
     const journey = await contentApi.journey(slug);
-    return { title: journey.title, description: journey.description };
+    return { title: tx(journey.title, locale), description: tx(journey.description, locale) };
   } catch {
-    return { title: "Journey not found" };
+    return { title: locale === "id" ? "Perjalanan tidak ditemukan" : "Journey not found" };
   }
 }
 
@@ -91,7 +93,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
           {isId ? "Jelajah" : "Explore"}
         </Link>
         <span className="mx-2" aria-hidden="true">/</span>
-        <span className="text-fg">{journey.title}</span>
+        <span className="text-fg">{tx(journey.title, locale)}</span>
       </nav>
 
       {/* Compact header: identity + progress + primary action in one place. */}
@@ -99,7 +101,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
         <div className="mb-2 flex flex-wrap items-center gap-2">
           {journey.country && (
             <span className="text-sm text-text-muted">
-              {journey.country.flagEmoji} {journey.country.name}
+              {journey.country.flagEmoji} {tx(journey.country.name, locale)}
             </span>
           )}
           <Badge variant="outline">{labelDifficulty(journey.difficulty, locale)}</Badge>
@@ -114,10 +116,10 @@ export default async function JourneyDetailPage({ params }: PageProps) {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="min-w-0 flex-1 basis-64">
             <h1 className="font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-              {journey.title}
+              {tx(journey.title, locale)}
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">
-              {journey.description}
+              {tx(journey.description, locale)}
             </p>
           </div>
           {isLoggedIn && nextLesson && (
@@ -197,7 +199,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                   ? (isId ? "Segera hadir" : "Coming soon")
                   : scenarioDone
                     ? (isId ? "Skenario selesai" : "Scenario complete")
-                    : demoScenario.title}
+                    : tx(demoScenario.title, locale)}
               </p>
             </div>
             {demoScenario ? (
@@ -286,10 +288,10 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                         href={`/journeys/${journey.slug}/lessons/${lesson.id}`}
                         className="block truncate font-medium text-fg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
                       >
-                        {lesson.title}
+                        {tx(lesson.title, locale)}
                       </Link>
                     ) : (
-                      <p className="truncate font-medium text-fg">{lesson.title}</p>
+                      <p className="truncate font-medium text-fg">{tx(lesson.title, locale)}</p>
                     )}
                   </div>
                   {isLoggedIn ? (

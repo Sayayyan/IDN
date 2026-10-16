@@ -8,6 +8,8 @@ import { Alert } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
 import type { ScenarioChoice, ScenarioSituation } from "@/types";
 import { useLocale } from "@/components/locale-provider";
+import type { Locale } from "@/lib/locale";
+import { tx } from "@/lib/content-id";
 
 const feedbackStyles = {
   great: { badge: "success" as const, alert: "success" as const, icon: "✓" },
@@ -136,7 +138,7 @@ export function ScenarioPlayer({
           )}
 
           <h2 id="situation-title" className="sr-only">{isId ? "Situasi" : "Situation"} {visitedCount}</h2>
-          <p className="mb-6 text-lg leading-relaxed text-fg">{situation.storyText}</p>
+          <p className="mb-6 text-lg leading-relaxed text-fg">{tx(situation.storyText, locale)}</p>
 
           <fieldset>
             <legend className="mb-3 text-sm font-semibold text-fg">{isId ? "Apa yang akan Anda lakukan?" : "What would you do?"}</legend>
@@ -165,7 +167,7 @@ export function ScenarioPlayer({
                       >
                         {letter}
                       </span>
-                      <span className="text-sm text-fg">{choice.choiceText}</span>
+                      <span className="text-sm text-fg">{tx(choice.choiceText, locale)}</span>
                     </button>
                   </li>
                 );
@@ -177,7 +179,7 @@ export function ScenarioPlayer({
 
       {phase === "feedback" && feedback && (
         <section aria-labelledby="feedback-title">
-          <FeedbackCard feedback={feedback} isId={isId} />
+          <FeedbackCard feedback={feedback} locale={locale} />
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <ScoreChip label={isId ? "Komunikasi" : "Communication"} value={scores.communication} />
@@ -214,18 +216,19 @@ export function ScenarioPlayer({
   );
 }
 
-function FeedbackCard({ feedback, isId }: { feedback: ChoiceFeedback; isId: boolean }) {
+function FeedbackCard({ feedback, locale }: { feedback: ChoiceFeedback; locale: Locale }) {
+  const isId = locale === "id";
   const style = feedbackStyles[feedback.choice.feedbackCategory] ?? feedbackStyles.could_be_better;
   const labels = isId
     ? { great: "Pilihan Sangat Baik", good: "Pendekatan Baik", could_be_better: "Dapat Ditingkatkan" }
     : { great: "Great Choice", good: "Good Approach", could_be_better: "Could Be Better" };
   return (
-    <Alert variant={style.alert} title={feedback.choice.feedbackTitle}>
+    <Alert variant={style.alert} title={tx(feedback.choice.feedbackTitle, locale)}>
       <div className="flex items-center gap-2">
         <span aria-hidden="true" className="font-semibold">{style.icon}</span>
         <Badge variant={style.badge}>{labels[feedback.choice.feedbackCategory] ?? labels.could_be_better}</Badge>
       </div>
-      <p className="mt-2">{feedback.choice.feedbackBody}</p>
+      <p className="mt-2">{tx(feedback.choice.feedbackBody, locale)}</p>
     </Alert>
   );
 }

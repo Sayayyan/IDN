@@ -9,6 +9,7 @@ import { CountUp } from "@/components/count-up";
 import { serverFetch, getAuthToken } from "@/services/server";
 import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
+import { tx } from "@/lib/content-id";
 import type { LearnerProgress, Journey, Country, User } from "@/types";
 
 export const dynamic = "force-dynamic";
@@ -41,8 +42,8 @@ export default async function PassportPage() {
         >
           <p className="text-sm text-text-muted">
             {isId
-              ? "Progres belum dapat dimuat. Data Anda aman â€” silakan muat ulang halaman ini."
-              : "Progress couldn't be loaded. Your data is safe â€” please reload this page."}
+              ? "Progres belum dapat dimuat. Data Anda aman, silakan muat ulang halaman ini."
+              : "Progress couldn't be loaded. Your data is safe, please reload this page."}
           </p>
           <div className="mt-4">
             <Link href="/passport">
@@ -146,10 +147,10 @@ export default async function PassportPage() {
               <li key={country.id} className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between text-sm">
                   <span className="font-medium text-fg">
-                    {country.flagEmoji} {country.name}
+                    {country.flagEmoji} {tx(country.name, locale)}
                   </span>
                   <span className="text-xs text-text-muted">
-                    {completed}/{total} {isId ? "perjalanan" : "journeys"} Â· {percent}%
+                    {completed}/{total} {isId ? "perjalanan" : "journeys"} · {percent}%
                   </span>
                 </div>
                 <Progress value={percent} max={100} />
@@ -191,7 +192,7 @@ export default async function PassportPage() {
                         href={`/journeys/${journey.slug}`}
                         className="rounded-sm font-medium text-fg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
-                        {journey.title}
+                        {tx(journey.title, locale)}
                       </Link>
                     ) : (
                       <span className="font-medium text-fg">
@@ -200,7 +201,7 @@ export default async function PassportPage() {
                     )}
                     {journey?.country && (
                       <p className="text-xs text-text-subtle">
-                        {journey.country.flagEmoji} {journey.country.name}
+                        {journey.country.flagEmoji} {tx(journey.country.name, locale)}
                       </p>
                     )}
                   </div>

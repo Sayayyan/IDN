@@ -1,9 +1,11 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { getLocale } from "@/services/locale";
 
-export default function Loading() {
+export default async function Loading() {
+  const isId = (await getLocale()) === "id";
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6" aria-busy="true" aria-live="polite">
-      <span className="sr-only">Loading page</span>
+      <span className="sr-only">{isId ? "Memuat halaman" : "Loading page"}</span>
       <Skeleton className="h-3 w-28 rounded-none" />
       <Skeleton className="mt-5 h-10 w-80 max-w-full rounded-none" />
       <Skeleton className="mt-4 h-4 w-[34rem] max-w-full rounded-none" />

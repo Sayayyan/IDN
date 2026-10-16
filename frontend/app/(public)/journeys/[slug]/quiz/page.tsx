@@ -5,6 +5,7 @@ import { QuizPlayer } from "@/features/journey/quiz-player";
 import { contentApi } from "@/services/content";
 import { getAuthToken } from "@/services/server";
 import { getLocale } from "@/services/locale";
+import { tx } from "@/lib/content-id";
 
 export const dynamic = "force-dynamic";
 
@@ -14,11 +15,12 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
+  const locale = await getLocale();
   try {
     const journey = await contentApi.journey(slug);
-    return { title: `${journey.title} · Quiz` };
+    return { title: `${tx(journey.title, locale)} · Quiz` };
   } catch {
-    return { title: "Quiz not found" };
+    return { title: locale === "id" ? "Kuis tidak ditemukan" : "Quiz not found" };
   }
 }
 
@@ -59,15 +61,15 @@ export default async function JourneyQuizPage({ params }: PageProps) {
         <div className="mb-2 flex flex-wrap items-center gap-2">
           {journey.country && (
             <span className="text-sm text-text-muted">
-              {journey.country.flagEmoji} {journey.country.name}
+              {journey.country.flagEmoji} {tx(journey.country.name, locale)}
             </span>
           )}
         </div>
         <h1 className="font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-          {quiz?.title ?? (isId ? "Kuis perjalanan" : "Journey quiz")}
+          {quiz ? tx(quiz.title, locale) : (isId ? "Kuis perjalanan" : "Journey quiz")}
         </h1>
         {quiz?.description && (
-          <p className="mt-3 text-text-muted">{quiz.description}</p>
+          <p className="mt-3 text-text-muted">{tx(quiz.description, locale)}</p>
         )}
       </header>
 

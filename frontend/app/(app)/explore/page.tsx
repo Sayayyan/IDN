@@ -7,6 +7,7 @@ import { ArrowRightIcon } from "@/components/ui/icons";
 import { contentApi } from "@/services/content";
 import { serverFetch, getAuthToken } from "@/services/server";
 import { getLocale } from "@/services/locale";
+import { tx } from "@/lib/content-id";
 import type { Country, Journey, LearnerProgress } from "@/types";
 
 export const dynamic = "force-dynamic";
@@ -58,8 +59,9 @@ export default async function ExplorePage({
   };
 
   const visibleCountries = countries.filter((country) => {
-    if (query && !`${country.name} ${country.introduction}`.toLowerCase().includes(query)) {
-      return false;
+    if (query) {
+      const haystack = `${country.name} ${tx(country.name, locale)} ${country.introduction} ${tx(country.introduction, locale)}`.toLowerCase();
+      if (!haystack.includes(query)) return false;
     }
     if (status !== "all" && countryState(country) !== status) return false;
     return true;
@@ -96,7 +98,7 @@ export default async function ExplorePage({
               name="q"
               type="search"
               defaultValue={q}
-              placeholder={isId ? "Cari budayaâ€¦" : "Search culturesâ€¦"}
+              placeholder={isId ? "Cari budaya…" : "Search cultures…"}
               className="h-10 w-full rounded-md border border-border bg-surface px-3 text-sm text-fg placeholder:text-text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             />
             <button
@@ -176,10 +178,9 @@ export default async function ExplorePage({
             const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
             const state =
               percent > 0 ? "in_progress" : started > 0 ? "in_progress" : "not_started";
+            const intro = tx(country.introduction, locale);
             const description =
-              country.introduction.length > 120
-                ? `${country.introduction.slice(0, 120).trim()}â€¦`
-                : country.introduction;
+              intro.length > 120 ? `${intro.slice(0, 120).trim()}…` : intro;
 
             return (
               <li
@@ -194,12 +195,12 @@ export default async function ExplorePage({
                   <span className="text-3xl">{country.flagEmoji}</span>
                   <span className="text-xs font-medium text-text-subtle">
                     {total} {isId ? "perjalanan" : total === 1 ? "Journey" : "Journeys"}
-                    {completed > 0 && ` Â· ${completed} ${isId ? "selesai" : "done"}`}
+                    {completed > 0 && ` · ${completed} ${isId ? "selesai" : "done"}`}
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <h2 className="font-heading text-lg font-semibold text-fg">
-                    {country.name}
+                    {tx(country.name, locale)}
                   </h2>
                   <p className="mt-1.5 flex-1 text-sm leading-relaxed text-text-muted">
                     {description}
@@ -233,7 +234,7 @@ export default async function ExplorePage({
                     href={`/explore/${country.slug}`}
                     className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-primary transition-transform hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
-                    {isId ? `Jelajahi ${country.name}` : `Explore ${country.name}`}
+                    {isId ? `Jelajahi ${tx(country.name, locale)}` : `Explore ${country.name}`}
                     <ArrowRightIcon className="h-4 w-4" />
                   </Link>
                 </div>
@@ -245,7 +246,7 @@ export default async function ExplorePage({
 
       <p className="mt-8 text-center text-xs text-text-subtle">
         <Link href="/passport" className="hover:text-primary">
-          {isId ? "Lihat semua progres di Jejak Budaya â†’" : "See all progress in Culture Passport â†’"}
+          {isId ? "Lihat semua progres di Jejak Budaya →" : "See all progress in Culture Passport →"}
         </Link>
       </p>
     </div>

@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { getAuthToken, serverFetch } from "@/services/server";
 import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
+import { tx } from "@/lib/content-id";
 import type { User, Country } from "@/types";
 
 export const dynamic = "force-dynamic";
@@ -111,7 +112,7 @@ export default async function ProfilePage() {
               </dt>
               <dd className="text-sm font-medium text-fg">
                 {originCountry
-                  ? `${originCountry.flagEmoji} ${originCountry.name}`
+                  ? `${originCountry.flagEmoji} ${tx(originCountry.name, locale)}`
                   : isId
                     ? "Belum diatur"
                     : "Not set"}
@@ -128,7 +129,7 @@ export default async function ProfilePage() {
             <div className="flex items-center justify-between py-3">
               <dt className="text-sm text-text-muted">{isId ? "Level" : "Level"}</dt>
               <dd className="text-sm font-medium text-fg">
-                {user.level} Â· {user.xpTotal} XP
+                {user.level} · {user.xpTotal} XP
               </dd>
             </div>
           </dl>

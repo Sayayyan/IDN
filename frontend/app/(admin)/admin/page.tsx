@@ -308,7 +308,7 @@ export default async function AdminPage() {
                     </div>
                     <p className="text-xs text-text-muted">{u.email}</p>
                     <p className="mt-1 text-xs text-text-subtle">
-                      {isId ? "Level" : "Level"} {u.level} Â· {u.xpTotal} XP
+                      {isId ? "Level" : "Level"} {u.level} · {u.xpTotal} XP
                     </p>
                   </div>
                 ))}

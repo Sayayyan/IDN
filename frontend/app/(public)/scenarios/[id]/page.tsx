@@ -6,6 +6,7 @@ import { GuestScenarioPlayer } from "@/features/journey/guest-scenario-player";
 import { serverFetch, getAuthToken } from "@/services/server";
 import type { Scenario } from "@/types";
 import { getLocale } from "@/services/locale";
+import { tx } from "@/lib/content-id";
 
 export const dynamic = "force-dynamic";
 
@@ -77,10 +78,10 @@ export default async function ScenarioPage({ params }: PageProps) {
           {isDemo && !isLoggedIn && <Badge variant="success">{isId ? "Demo gratis" : "Free demo"}</Badge>}
         </div>
         <h1 className="font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-          {scenario.title}
+          {tx(scenario.title, locale)}
         </h1>
         {scenario.description && (
-          <p className="mt-3 text-text-muted">{scenario.description}</p>
+          <p className="mt-3 text-text-muted">{tx(scenario.description, locale)}</p>
         )}
       </header>
 

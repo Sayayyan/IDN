@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import type { Expression } from "@/types";
 import { useLocale } from "@/components/locale-provider";
 import { labelFormality } from "@/lib/labels";
+import { tx } from "@/lib/content-id";
 
 const formalityVariant: Record<string, "primary" | "success" | "warning" | "outline"> = {
   formal: "primary",
@@ -68,16 +69,16 @@ function ExpressionCard({ expression, index }: { expression: Expression; index: 
         </Badge>
       </div>
 
-      <p className="text-base font-medium text-fg">{expression.translation}</p>
+      <p className="text-base font-medium text-fg">{tx(expression.translation, locale)}</p>
 
       {expression.usageExplanation && (
-        <p className="text-sm text-text-muted">{expression.usageExplanation}</p>
+        <p className="text-sm text-text-muted">{tx(expression.usageExplanation, locale)}</p>
       )}
 
       {expression.exampleSituation && (
         <p className="border-l-2 border-primary/30 pl-3 text-sm text-text-muted">
           <span className="font-medium text-fg">{isId ? "Contoh: " : "Example: "}</span>
-          {expression.exampleSituation}
+          {tx(expression.exampleSituation, locale)}
         </p>
       )}
 

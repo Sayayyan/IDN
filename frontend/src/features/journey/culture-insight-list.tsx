@@ -1,6 +1,9 @@
 import type { CultureInsight } from "@/types";
+import type { Locale } from "@/lib/locale";
+import { tx } from "@/lib/content-id";
 
-export function CultureInsightList({ insights, isId = false }: { insights: CultureInsight[]; isId?: boolean }) {
+export function CultureInsightList({ insights, locale = "en" }: { insights: CultureInsight[]; locale?: Locale }) {
+  const isId = locale === "id";
   if (insights.length === 0) return null;
 
   return (
@@ -21,9 +24,9 @@ export function CultureInsightList({ insights, isId = false }: { insights: Cultu
               {isId ? "Wawasan" : "Insight"} {i + 1}
             </p>
             <h3 className="mt-1 font-heading text-base font-semibold text-fg">
-              {insight.title}
+              {tx(insight.title, locale)}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-text-muted">{insight.body}</p>
+            <p className="mt-2 text-sm leading-relaxed text-text-muted">{tx(insight.body, locale)}</p>
           </li>
         ))}
       </ul>
