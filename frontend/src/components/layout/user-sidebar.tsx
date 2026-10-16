@@ -4,10 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./logo";
-import { ThemeToggle } from "./theme-toggle";
-import { LanguageSwitcher } from "@/components/language-switcher";
-import { LogoutButton } from "./logout-button";
-import { userNav, userFooterNav } from "@/config/site";
+import { userNav } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/components/locale-provider";
 import {
@@ -174,29 +171,6 @@ export function UserSidebar({ locked = false }: UserSidebarProps) {
             </p>
           )}
         </nav>
-
-        <div className="border-t border-border px-3 py-3">
-          <nav aria-label={isId ? "Navigasi akun" : "Account navigation"}>
-            <ul className="flex flex-col gap-1">
-              {userFooterNav.map((item) => (
-                <li key={item.href}>
-                  {renderItem(item.href, labels[item.label] ?? item.label, () => setMobileOpen(false))}
-                </li>
-              ))}
-            </ul>
-          </nav>
-          {!locked && (
-            <>
-              <div className="mt-3 flex items-center justify-end gap-1 px-1">
-                <LanguageSwitcher />
-                <ThemeToggle />
-              </div>
-              <div className="mt-2 border-t border-border pt-2">
-                <LogoutButton isId={isId} />
-              </div>
-            </>
-          )}
-        </div>
       </aside>
     </>
   );

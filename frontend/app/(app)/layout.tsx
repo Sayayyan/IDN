@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { UserSidebar } from "@/components/layout/user-sidebar";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { AppTopbar } from "@/components/layout/app-topbar";
 import { getCurrentUser } from "@/services/server";
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
@@ -11,6 +12,11 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-bg">
       <UserSidebar locked={onboardingIncomplete} />
+      <AppTopbar
+        name={user?.name ?? ""}
+        email={user?.email ?? ""}
+        locked={onboardingIncomplete}
+      />
       <div className="min-h-screen lg:pl-64">
         <main
           id="main-content"
