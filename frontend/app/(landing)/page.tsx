@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/layout/logo";
 import { Reveal } from "@/components/reveal";
+import { CountUp } from "@/components/count-up";
 import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
 import type { Country, Journey } from "@/types";
@@ -338,13 +339,19 @@ export default async function LandingPage() {
 
           <Reveal delay={100}>
             <dl className="mt-12 grid gap-8 sm:grid-cols-3">
-              {statItems.map((item) => (
-                <div key={item.label} className="border-t border-border pt-5">
-                  <dd className="text-3xl font-semibold tracking-[-0.04em] text-foreground">{item.value}</dd>
-                  <dt className="mt-3 text-xs font-semibold text-foreground">{item.label}</dt>
-                  <p className="mt-2 text-xs leading-relaxed text-muted">{item.body}</p>
-                </div>
-              ))}
+              {statItems.map((item) => {
+                const numeric = parseInt(item.value.replace(/\D/g, ""), 10) || 0;
+                const suffix = item.value.includes("+") ? "+" : "";
+                return (
+                  <div key={item.label} className="border-t border-border pt-5">
+                    <dd className="text-3xl font-semibold tracking-[-0.04em] text-foreground">
+                      <CountUp end={numeric} suffix={suffix} />
+                    </dd>
+                    <dt className="mt-3 text-xs font-semibold text-foreground">{item.label}</dt>
+                    <p className="mt-2 text-xs leading-relaxed text-muted">{item.body}</p>
+                  </div>
+                );
+              })}
             </dl>
           </Reveal>
         </div>

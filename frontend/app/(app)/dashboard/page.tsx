@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/icons";
 import { ContinueJourney } from "@/features/dashboard/continue-journey";
 import { LearningActivityChart } from "@/features/dashboard/learning-activity-chart";
+import { CountUp } from "@/components/count-up";
 import { serverFetch, getAuthToken } from "@/services/server";
 import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
@@ -220,25 +221,25 @@ export default async function DashboardPage() {
           >
             <StatCard
               label="XP"
-              value={summary?.totalXp ?? user.xpTotal}
+              value={<CountUp end={summary?.totalXp ?? user.xpTotal} />}
               tone="amber"
               icon={<ZapIcon className="h-5 w-5" />}
             />
             <StatCard
               label={isId ? "Perjalanan Selesai" : "Journeys done"}
-              value={summary?.journeysCompleted ?? 0}
+              value={<CountUp end={summary?.journeysCompleted ?? 0} />}
               tone="emerald"
               icon={<CheckCircleIcon className="h-5 w-5" />}
             />
             <StatCard
               label={isId ? "Budaya Dijelajahi" : "Cultures explored"}
-              value={summary?.culturesExplored ?? 0}
+              value={<CountUp end={summary?.culturesExplored ?? 0} />}
               tone="slate"
               icon={<GlobeIcon className="h-5 w-5" />}
             />
             <StatCard
               label={isId ? "Pencapaian" : "Achievements"}
-              value={unlockedAchievements.length}
+              value={<CountUp end={unlockedAchievements.length} />}
               tone="amber"
               icon={<AwardIcon className="h-5 w-5" />}
             />

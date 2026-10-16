@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { EmptyState } from "@/components/ui/empty-state";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
+import { CountUp } from "@/components/count-up";
 import { serverFetch, getAuthToken } from "@/services/server";
 import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
@@ -103,19 +104,19 @@ export default async function PassportPage() {
       <section aria-label={isId ? "Ringkasan" : "Summary"} className="mb-8 grid gap-4 sm:grid-cols-4">
         <div className="border-l-2 border-primary/40 pl-4">
           <p className="text-xs uppercase text-text-subtle">{isId ? "Budaya" : "Cultures"}</p>
-          <p className="font-heading text-2xl font-semibold text-fg">{summary.culturesExplored}</p>
+          <p className="font-heading text-2xl font-semibold text-fg"><CountUp end={summary.culturesExplored} /></p>
         </div>
         <div className="border-l-2 border-primary/40 pl-4">
           <p className="text-xs uppercase text-text-subtle">{isId ? "Perjalanan" : "Journeys"}</p>
-          <p className="font-heading text-2xl font-semibold text-fg">{summary.journeysCompleted}</p>
+          <p className="font-heading text-2xl font-semibold text-fg"><CountUp end={summary.journeysCompleted} /></p>
         </div>
         <div className="border-l-2 border-primary/40 pl-4">
           <p className="text-xs uppercase text-text-subtle">{isId ? "Pelajaran" : "Lessons"}</p>
-          <p className="font-heading text-2xl font-semibold text-fg">{summary.lessonsCompleted}</p>
+          <p className="font-heading text-2xl font-semibold text-fg"><CountUp end={summary.lessonsCompleted} /></p>
         </div>
         <div className="border-l-2 border-primary/40 pl-4">
           <p className="text-xs uppercase text-text-subtle">Total XP</p>
-          <p className="font-heading text-2xl font-semibold text-fg">{summary.totalXp}</p>
+          <p className="font-heading text-2xl font-semibold text-fg"><CountUp end={summary.totalXp} /></p>
         </div>
       </section>
 
