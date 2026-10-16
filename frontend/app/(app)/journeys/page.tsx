@@ -21,7 +21,7 @@ export default async function JourneysPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="flex min-h-[calc(100vh-8rem)] w-full flex-col">
       <header className="mb-8">
         <h1 className="font-heading text-2xl font-semibold text-fg sm:text-3xl">{isId ? "Perjalanan Saya" : "My Journeys"}</h1>
         <p className="mt-1 text-sm text-text-muted">
@@ -30,11 +30,12 @@ export default async function JourneysPage() {
       </header>
 
       {errored ? (
-        <div className="rounded-md border border-border p-6 text-sm text-text-muted">
+        <div className="flex flex-1 items-center justify-center rounded-md border border-border p-6 text-sm text-text-muted">
           {isId ? "Perjalanan tidak dapat dimuat. Silakan coba lagi nanti." : "Could not load journeys. Please try again later."}
         </div>
       ) : journeys.length === 0 ? (
         <EmptyState
+          className="flex-1 rounded-md border border-border"
           title={isId ? "Belum ada perjalanan" : "No journeys yet"}
           description={isId ? "Perjalanan akan muncul di sini setelah diterbitkan." : "Journeys will appear here once published."}
           action={
@@ -44,7 +45,7 @@ export default async function JourneysPage() {
           }
         />
       ) : (
-        <ul className="flex flex-col divide-y divide-border rounded-md border border-border">
+        <ul className="flex flex-1 flex-col divide-y divide-border rounded-md border border-border">
           {journeys.map((journey) => (
             <li key={journey.id}>
               <Link

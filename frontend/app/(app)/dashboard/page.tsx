@@ -31,7 +31,7 @@ export default async function DashboardPage() {
   const recommended = journeys.slice(0, 3);
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="flex min-h-[calc(100vh-8rem)] w-full flex-col">
       <header className="mb-8">
         <p className="text-sm text-text-muted">{isId ? "Selamat datang kembali," : "Welcome back,"}</p>
         <h1 className="font-heading text-2xl font-semibold text-fg sm:text-3xl">
@@ -61,7 +61,7 @@ export default async function DashboardPage() {
         )}
       </section>
 
-      <section aria-labelledby="recommended-title" className="mb-10">
+      <section aria-labelledby="recommended-title" className="mb-10 flex-1">
         <h2 id="recommended-title" className="mb-4 font-heading text-lg font-semibold text-fg">
           {isId ? "Rekomendasi untuk Anda" : "Recommended for you"}
         </h2>
@@ -71,7 +71,7 @@ export default async function DashboardPage() {
             description={isId ? "Kunjungi kembali nanti—perjalanan baru sedang ditambahkan." : "Check back soon — new journeys are being added."}
           />
         ) : (
-          <ul className="grid gap-4 sm:grid-cols-3">
+          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {recommended.map((j) => (
               <li key={j.id}>
                 <Link

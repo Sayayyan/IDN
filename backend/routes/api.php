@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CountryController;
+use App\Http\Controllers\Api\GoogleAuthController;
 use App\Http\Controllers\Api\JourneyController;
 use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\ScenarioController;
@@ -10,6 +11,8 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('auth')->group(function () {
     Route::post('register', [AuthController::class, 'register']);
     Route::post('login', [AuthController::class, 'login']);
+    Route::get('google/authorization-url', [GoogleAuthController::class, 'authorizationUrl'])->middleware('throttle:20,1');
+    Route::post('google/callback', [GoogleAuthController::class, 'callback'])->middleware('throttle:10,1');
     Route::post('logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
     Route::get('me', [AuthController::class, 'me'])->middleware('auth:sanctum');
 });

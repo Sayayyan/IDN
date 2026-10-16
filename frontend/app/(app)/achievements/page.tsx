@@ -16,7 +16,7 @@ export default async function AchievementsPage() {
   if (!token) redirect("/login");
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="flex min-h-[calc(100vh-8rem)] w-full flex-col">
       <header className="mb-8">
         <h1 className="font-heading text-2xl font-semibold text-fg">{isId ? "Pencapaian" : "Achievements"}</h1>
         <p className="mt-1 text-sm text-text-muted">
@@ -25,6 +25,7 @@ export default async function AchievementsPage() {
       </header>
 
       <EmptyState
+        className="flex-1 rounded-md border border-border bg-surface"
         title={isId ? "Pencapaian pertama Anda menanti" : "Your first achievement is waiting"}
         description={isId ? "Selesaikan perjalanan, skenario, atau kuis untuk mulai mendapatkan lencana." : "Complete a journey, scenario, or quiz to start earning badges."}
         action={

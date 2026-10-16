@@ -16,7 +16,7 @@ export default async function CulturalProgressPage() {
   if (!token) redirect("/login");
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="flex min-h-[calc(100vh-8rem)] w-full flex-col">
       <header className="mb-8 border-b border-border pb-6">
         <p className="text-xs font-semibold uppercase tracking-wide text-accent">{isId ? "Jejak Budaya" : "Cultural Progress"}</p>
         <h1 className="mt-1 font-heading text-3xl font-semibold text-fg">{isId ? "Perjalanan Budaya Anda" : "Your Cultural Journey"}</h1>
@@ -41,6 +41,7 @@ export default async function CulturalProgressPage() {
       </section>
 
       <EmptyState
+        className="flex-1 rounded-md border border-border bg-surface"
         title={isId ? "Belum ada pencapaian budaya" : "No cultural milestones yet"}
         description={isId ? "Selesaikan perjalanan budaya untuk mencatat pencapaian pertama Anda." : "Complete a cultural journey to record your first milestone."}
         action={

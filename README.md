@@ -27,7 +27,7 @@ CultureBridge does not only teach users **what to say**, but also:
 - **Language Lessons** — contextual expressions with audio, usage, and formality notes
 - **Interactive Cultural Scenarios** — branching story simulator with cultural feedback
 - **Final Challenges** — quizzes evaluating vocabulary, listening, and cultural context
-- **Culture Passport** — visual record of cultures explored, journeys completed, and stamps earned
+- **Cultural Progress** — visual record of cultures explored, journeys completed, and milestones earned
 - **Achievements & XP** — meaningful progression tied to real learning actions
 - **Admin CMS** — manage all educational content without editing source code
 
@@ -38,7 +38,7 @@ CultureBridge does not only teach users **what to say**, but also:
 | Frontend | Next.js 16 + TypeScript + Tailwind CSS v4 (App Router) |
 | Backend | Laravel 13 (REST API) |
 | Database | MySQL 8 |
-| Auth | Laravel Sanctum (token-based, httpOnly cookie via Next.js BFF) |
+| Auth | Laravel Sanctum + Google OAuth (httpOnly cookie via Next.js BFF) |
 
 ## Architecture
 
@@ -97,6 +97,9 @@ DB_PORT=3306
 DB_DATABASE=culturebridge
 DB_USERNAME=root
 DB_PASSWORD=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=http://localhost:3000/api/auth/google
 ```
 
 **Frontend** (`frontend/.env.local`):
@@ -105,6 +108,22 @@ DB_PASSWORD=
 NEXT_PUBLIC_API_URL=http://localhost:8000/api
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
+
+### 4. Google Login Setup
+
+1. Open [Google Cloud Console](https://console.cloud.google.com/) and create or select a project.
+2. Configure the OAuth consent screen.
+3. Create an **OAuth 2.0 Client ID** with application type **Web application**.
+4. Add this authorized redirect URI:
+
+```text
+http://localhost:3000/api/auth/google
+```
+
+5. Copy the Client ID and Client Secret into `backend/.env` as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+6. Run `php artisan config:clear`, then restart the Laravel server.
+
+Google tokens and the Laravel Sanctum token never enter browser JavaScript. The Next.js BFF validates the OAuth state and stores the Sanctum token in an `httpOnly` cookie.
 
 ## Development Commands
 
@@ -122,7 +141,7 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 | Role | Access |
 | ---- | ------ |
 | Guest | Landing, Explore, country previews, one scenario demo |
-| User | Dashboard, journeys, lessons, scenarios, quizzes, passport, achievements |
+| User | Dashboard, journeys, lessons, scenarios, quizzes, cultural progress, achievements |
 | Admin | Full CMS: countries, journeys, scenarios, quizzes, achievements, users, analytics |
 
 Authorization is enforced by Laravel policies and middleware. The frontend never trusts client-side role checks.

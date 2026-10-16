@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { useLocale } from "@/components/locale-provider";
+import { GoogleAuthButton } from "@/components/google-auth-button";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -22,6 +23,16 @@ export default function LoginPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
+  const googleError = searchParams.get("google_error");
+  const googleErrorMessage = googleError
+    ? googleError === "not_configured"
+      ? (isId ? "Login Google belum dikonfigurasi oleh administrator." : "Google login has not been configured by the administrator.")
+      : googleError === "cancelled"
+        ? (isId ? "Login Google dibatalkan." : "Google login was cancelled.")
+        : googleError === "invalid_state"
+          ? (isId ? "Sesi login Google tidak valid atau telah kedaluwarsa. Silakan coba lagi." : "The Google login session is invalid or expired. Please try again.")
+          : (isId ? "Login Google gagal. Silakan coba lagi." : "Google login failed. Please try again.")
+    : "";
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -73,11 +84,19 @@ export default function LoginPage() {
           </p>
         </div>
 
-        {formError && (
+        {(formError || googleErrorMessage) && (
           <Alert variant="danger" className="mb-4">
-            {formError}
+            {formError || googleErrorMessage}
           </Alert>
         )}
+
+        <GoogleAuthButton redirect={requestedRedirect} />
+
+        <div className="my-5 flex items-center gap-3" aria-hidden="true">
+          <span className="h-px flex-1 bg-border" />
+          <span className="text-xs text-text-subtle">{isId ? "atau gunakan email" : "or use email"}</span>
+          <span className="h-px flex-1 bg-border" />
+        </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
           <Input

@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { useLocale } from "@/components/locale-provider";
+import { GoogleAuthButton } from "@/components/google-auth-button";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -87,6 +88,14 @@ export default function RegisterPage() {
         {formError && (
           <Alert variant="danger" className="mb-4">{formError}</Alert>
         )}
+
+        <GoogleAuthButton />
+
+        <div className="my-5 flex items-center gap-3" aria-hidden="true">
+          <span className="h-px flex-1 bg-border" />
+          <span className="text-xs text-text-subtle">{isId ? "atau daftar dengan email" : "or register with email"}</span>
+          <span className="h-px flex-1 bg-border" />
+        </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
           <Input

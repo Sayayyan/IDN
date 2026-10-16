@@ -17,6 +17,8 @@ MySQL 8
 - Laravel Sanctum issues plain-text API tokens on login/register.
 - Tokens are stored in an **httpOnly cookie** via Next.js Route Handlers (BFF pattern) — never in localStorage.
 - Frontend reads token server-side and forwards `Authorization: Bearer <token>` to Laravel.
+- Google OAuth uses an authorization-code flow. The Next.js BFF validates a short-lived `state` cookie, Laravel exchanges the code directly with Google, and only the resulting Sanctum token is stored in the browser's `httpOnly` cookie.
+- A verified Google email creates a user or links the matching existing account without changing its role. New Google users continue through onboarding.
 - Role authorization enforced by Laravel policies + middleware (`role:admin`).
 
 ## User Roles
@@ -24,14 +26,14 @@ MySQL 8
 | Role | Access |
 | ---- | ------ |
 | Guest | Landing, Explore, country previews, one scenario demo |
-| User | Dashboard, journeys, lessons, scenarios, quizzes, passport, achievements |
+| User | Dashboard, journeys, lessons, scenarios, quizzes, cultural progress, achievements |
 | Admin | Full CMS + analytics |
 
 ## ERD (Conceptual)
 
 ### User & Profile
 
-- `users` (id, name, email, password, role, xp_total, level, timestamps)
+- `users` (id, name, email, google_id nullable unique, password, role, xp_total, level, timestamps)
 - `user_profiles` (user_id 1:1, origin_country_id, learning_goal, display_name, avatar, preferred_theme, onboarding_completed)
 - `user_culture_interests` (user_id, country_id) — M:N pivot
 
@@ -75,6 +77,8 @@ MySQL 8
 
 ```
 POST   /api/auth/{register,login,logout,forgot-password,reset-password}
+GET    /api/auth/google/authorization-url
+POST   /api/auth/google/callback
 GET    /api/auth/me
 
 GET    /api/countries
