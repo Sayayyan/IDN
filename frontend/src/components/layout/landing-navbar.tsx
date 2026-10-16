@@ -68,7 +68,7 @@ export function LandingNavbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-border bg-surface px-5 py-4 md:hidden">
+        <div className="absolute inset-x-0 top-full z-50 border-b border-border bg-surface px-5 py-4 shadow-lg md:hidden">
           <div className="mx-auto flex max-w-6xl flex-col gap-1">
             {links.map((link) => (
               <Link

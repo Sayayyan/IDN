@@ -363,7 +363,8 @@ export default async function LandingPage() {
 
       <footer className="border-t border-border bg-surface text-fg">
         <div className="mx-auto max-w-6xl px-5 pb-8 pt-8 sm:px-8 sm:pb-10">
-          <div className="border-t border-border pt-8">
+          <div className="pt-8">
+          {/* <div className="border-t border-border pt-8"> */}
             <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
               <div className="max-w-sm">
                 <Logo />
