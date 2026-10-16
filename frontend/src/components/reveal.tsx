@@ -47,7 +47,7 @@ export function Reveal({ children, className, delay = 0, variant = "up", as = "d
           setVisible(entry.isIntersecting);
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0, rootMargin: "0px 0px -20% 0px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
