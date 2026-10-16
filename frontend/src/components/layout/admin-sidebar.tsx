@@ -23,7 +23,7 @@ export function AdminSidebar() {
     Management: isId ? "Manajemen" : "Management",
   };
   const itemLabels: Record<string, string> = {
-    Dashboard: "Dashboard",
+    Dashboard: isId ? "Dasbor" : "Dashboard",
     Countries: isId ? "Negara" : "Countries",
     Categories: isId ? "Kategori" : "Categories",
     Journeys: isId ? "Perjalanan" : "Journeys",

@@ -125,7 +125,7 @@ export default async function AdminPage() {
       label: isId ? "Total pengguna" : "Total users",
       value: d?.users.total ?? 0,
       icon: <UsersIcon className="h-5 w-5" />,
-      tone: "blue",
+      tone: "slate",
     },
     {
       label: isId ? "Pembelajar aktif" : "Active learners",
@@ -137,25 +137,25 @@ export default async function AdminPage() {
       label: isId ? "Pengguna baru (7 hari)" : "New users (7d)",
       value: d?.users.newThisWeek ?? 0,
       icon: <TrendingUpIcon className="h-5 w-5" />,
-      tone: "emerald",
+      tone: "slate",
     },
     {
       label: isId ? "Total XP" : "Total XP",
       value: d?.gamification.totalXp ?? 0,
       icon: <ZapIcon className="h-5 w-5" />,
-      tone: "amber",
+      tone: "slate",
     },
     {
       label: isId ? "Negara" : "Countries",
       value: countries.length,
       icon: <GlobeIcon className="h-5 w-5" />,
-      tone: "cyan",
+      tone: "slate",
     },
     {
       label: isId ? "Perjalanan" : "Journeys",
       value: journeys.length,
       icon: <BookOpenIcon className="h-5 w-5" />,
-      tone: "violet",
+      tone: "slate",
     },
   ];
 
@@ -349,7 +349,7 @@ export default async function AdminPage() {
                     </div>
                   </div>
                   <span className="flex items-center gap-1.5 text-sm text-text-muted">
-                    <AwardIcon className="h-4 w-4 text-amber-500" />
+                    <AwardIcon className="h-4 w-4 text-primary" />
                     {a.unlockCount}
                   </span>
                 </li>

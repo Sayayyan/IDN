@@ -39,7 +39,7 @@ export function MobileNav({ locked = false }: { locked?: boolean }) {
   const moreRef = useRef<HTMLDivElement>(null);
 
   const labels: Record<string, string> = {
-    Dashboard: "Dashboard",
+    Dashboard: isId ? "Dasbor" : "Dashboard",
     Explore: isId ? "Jelajah" : "Explore",
     "My Learning": isId ? "Belajar" : "Learn",
     "Cultural Progress": isId ? "Jejak" : "Passport",

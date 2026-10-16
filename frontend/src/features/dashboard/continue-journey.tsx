@@ -12,14 +12,9 @@ interface ContinueJourneyProps {
   isId: boolean;
 }
 
-/** Stage accent colors — semantic journey color language. */
-const stageAccents: Record<string, string> = {
-  language: "bg-primary",
-  practice: "bg-lavender",
-  culture: "bg-coral",
-  scenario: "bg-sky",
-  challenge: "bg-accent",
-};
+/** Stage dots use one accent only: filled once reached or current. */
+const DONE_DOT = "bg-primary";
+const TODO_DOT = "bg-border-strong";
 
 /**
  * The dashboard's primary feature: shows where the user stopped and the
@@ -34,13 +29,11 @@ export function ContinueJourney({ journey, progress, isId }: ContinueJourneyProp
   return (
     <section
       aria-labelledby="continue-learning-title"
-      className="overflow-hidden rounded-xl border border-border bg-surface"
+      className="rounded-lg border border-border bg-surface p-6 shadow-sm"
     >
-      {/* Accent strip — small colored area, not a gradient. */}
-      <div className="h-1 w-full bg-primary" aria-hidden="true" />
-      <div className="grid gap-6 p-6 sm:grid-cols-[1fr_auto] sm:items-center">
+      <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-subtle">
             {isId ? "Lanjutkan Belajar" : "Continue Learning"}
           </p>
           <h2 id="continue-learning-title" className="mt-2 font-heading text-xl font-semibold text-fg">
@@ -59,14 +52,13 @@ export function ContinueJourney({ journey, progress, isId }: ContinueJourneyProp
             aria-label={isId ? "Tahap perjalanan" : "Journey stages"}
           >
             {JOURNEY_STAGES.map((stage, i) => {
-              const dot = stageAccents[stage.key];
               const isDone = i < stagesDone;
               const isCurrent = i === stagesDone && progress.status === "in_progress";
               return (
                 <li key={stage.key} className="flex items-center gap-1.5">
                   <span
                     aria-hidden="true"
-                    className={cn("h-2 w-2 rounded-full", isDone || isCurrent ? dot : "bg-border-strong")}
+                    className={cn("h-2 w-2 rounded-full", isDone || isCurrent ? DONE_DOT : TODO_DOT)}
                   />
                   <span
                     className={cn(

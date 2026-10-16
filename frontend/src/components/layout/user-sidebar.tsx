@@ -41,7 +41,7 @@ export function UserSidebar({ locked = false }: UserSidebarProps) {
   const { locale } = useLocale();
   const isId = locale === "id";
   const labels: Record<string, string> = {
-    Dashboard: "Dashboard",
+    Dashboard: isId ? "Dasbor" : "Dashboard",
     Explore: isId ? "Jelajah" : "Explore",
     "My Learning": isId ? "Perjalanan Saya" : "My Learning",
     "Cultural Progress": isId ? "Jejak Budaya" : "Culture Passport",
@@ -49,6 +49,19 @@ export function UserSidebar({ locked = false }: UserSidebarProps) {
     Profile: isId ? "Profil" : "Profile",
     Settings: isId ? "Pengaturan" : "Settings",
   };
+
+  const sections = [
+    {
+      key: "main",
+      label: isId ? "Utama" : "Main",
+      items: userNav.slice(0, 3),
+    },
+    {
+      key: "progress",
+      label: isId ? "Progres" : "Progress",
+      items: userNav.slice(3),
+    },
+  ];
 
   // Prefix matching so nested routes (e.g. /explore/japan) keep the parent active.
   const isActive = (href: string) =>
@@ -74,11 +87,11 @@ export function UserSidebar({ locked = false }: UserSidebarProps) {
         onClick={onNavigate}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "group relative flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+          "group relative flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
           active
-            ? "bg-primary/10 text-primary"
-            : "text-text-muted hover:bg-surface-elevated hover:text-fg"
+            ? "bg-primary/10 font-semibold text-primary"
+            : "font-medium text-text-muted hover:bg-surface-elevated hover:text-fg"
         )}
       >
         {/* Active indicator bar — works together with tint, not color alone. */}
@@ -146,20 +159,20 @@ export function UserSidebar({ locked = false }: UserSidebarProps) {
           className="flex flex-1 flex-col gap-6 overflow-y-auto px-3 py-5"
           aria-label={isId ? "Navigasi utama" : "Main navigation"}
         >
-          <ul className="flex flex-col gap-1">
-            {userNav.slice(0, 3).map((item) => (
-              <li key={item.href}>
-                {renderItem(item.href, labels[item.label] ?? item.label, () => setMobileOpen(false))}
-              </li>
-            ))}
-          </ul>
-          <ul className="flex flex-col gap-1">
-            {userNav.slice(3).map((item) => (
-              <li key={item.href}>
-                {renderItem(item.href, labels[item.label] ?? item.label, () => setMobileOpen(false))}
-              </li>
-            ))}
-          </ul>
+          {sections.map((section) => (
+            <div key={section.key}>
+              <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-subtle">
+                {section.label}
+              </p>
+              <ul className="flex flex-col gap-1">
+                {section.items.map((item) => (
+                  <li key={item.href}>
+                    {renderItem(item.href, labels[item.label] ?? item.label, () => setMobileOpen(false))}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
           {locked && (
             <p
@@ -173,9 +186,12 @@ export function UserSidebar({ locked = false }: UserSidebarProps) {
           )}
         </nav>
 
-        {/* Bottom: Settings link + Logout stay here; Profile lives in the top bar. */}
+        {/* Bottom: account section stays here; Profile lives in the top bar too. */}
         {!locked && (
           <div className="border-t border-border px-3 py-3">
+            <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-subtle">
+              {isId ? "Akun" : "Account"}
+            </p>
             <nav aria-label={isId ? "Navigasi akun" : "Account navigation"}>
               <ul className="flex flex-col gap-1">
                 {userFooterNav.map((item) => (

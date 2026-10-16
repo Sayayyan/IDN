@@ -134,15 +134,20 @@ export default async function DashboardPage() {
       {!hasAnyProgress ? (
         /* ---------- Empty state: new user ---------- */
         <>
-          <section className="mb-8 rounded-xl border border-border bg-surface p-8 text-center sm:p-12">
-            <span className="text-4xl" aria-hidden="true">ðŸ§­</span>
+          <section className="mb-8 rounded-lg border border-border bg-surface p-8 text-center shadow-sm sm:p-12">
+            <span
+              aria-hidden="true"
+              className="mx-auto flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary"
+            >
+              <GlobeIcon className="h-5 w-5" />
+            </span>
             <h2 className="mt-4 font-heading text-xl font-semibold text-fg sm:text-2xl">
               {isId ? "Perjalananmu dimulai di sini." : "Your journey starts here."}
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-text-muted">
               {isId
-                ? "Jelajahi budaya pertamamu dan mulai perjalanan budaya â€” pelajari bahasanya, pahami konteksnya, hadapi skenarionya."
-                : "Explore your first culture and start a Culture Journey â€” learn the language, understand the context, face the scenario."}
+                ? "Jelajahi budaya pertamamu dan mulai perjalanan budaya — pelajari bahasanya, pahami konteksnya, hadapi skenarionya."
+                : "Explore your first culture and start a Culture Journey — learn the language, understand the context, face the scenario."}
             </p>
             <div className="mt-6">
               <Link href="/explore">
@@ -172,8 +177,8 @@ export default async function DashboardPage() {
               <ContinueJourney journey={primary} progress={primaryProgress} isId={isId} />
             </div>
           ) : (
-            <section className="mb-6 rounded-xl border border-lime/40 bg-surface p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-success">
+            <section className="mb-6 rounded-lg border border-border bg-surface p-6 shadow-sm">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-subtle">
                 {isId ? "Semua aktif selesai" : "All caught up"}
               </p>
               <h2 className="mt-2 font-heading text-lg font-semibold text-fg">
@@ -191,7 +196,7 @@ export default async function DashboardPage() {
             </section>
           )}
 
-          {/* 2. Progress summary â€” compact, not giant KPI cards. */}
+          {/* 2. Progress summary. */}
           <section
             aria-label={isId ? "Ringkasan progres" : "Progress summary"}
             className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4"
@@ -205,19 +210,19 @@ export default async function DashboardPage() {
             <StatCard
               label={isId ? "Perjalanan Selesai" : "Journeys done"}
               value={summary?.journeysCompleted ?? 0}
-              tone="emerald"
+              tone="slate"
               icon={<CheckCircleIcon className="h-5 w-5" />}
             />
             <StatCard
               label={isId ? "Budaya Dijelajahi" : "Cultures explored"}
               value={summary?.culturesExplored ?? 0}
-              tone="violet"
+              tone="slate"
               icon={<GlobeIcon className="h-5 w-5" />}
             />
             <StatCard
               label={isId ? "Pencapaian" : "Achievements"}
               value={unlockedAchievements.length}
-              tone="amber"
+              tone="slate"
               icon={<AwardIcon className="h-5 w-5" />}
             />
           </section>
@@ -226,17 +231,17 @@ export default async function DashboardPage() {
           <div className="mb-6 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
             <section
               aria-labelledby="culture-progress-title"
-              className="rounded-xl border border-border bg-surface p-6"
+              className="rounded-lg border border-border bg-surface p-6 shadow-sm"
             >
               <div className="flex items-center justify-between">
                 <h2 id="culture-progress-title" className="font-heading text-base font-semibold text-fg">
-                  {isId ? "Progress Budaya" : "Culture progress"}
+                  {isId ? "Progres Budaya" : "Culture progress"}
                 </h2>
                 <Link
                   href="/passport"
                   className="text-xs font-medium text-primary hover:text-primary-dark"
                 >
-                  {isId ? "Jejak Budaya" : "Passport"} â†’
+                  {isId ? "Jejak Budaya" : "Passport"} →
                 </Link>
               </div>
               <ul className="mt-4 flex flex-col gap-4">
@@ -251,15 +256,15 @@ export default async function DashboardPage() {
                           href={`/explore/${country.slug}`}
                           className="text-xs font-medium text-primary hover:text-primary-dark"
                         >
-                          {isId ? "Belum dijelajahi Â· Mulai â†’" : "Not explored Â· Start â†’"}
+                          {isId ? "Belum dijelajahi · Mulai →" : "Not explored · Start →"}
                         </Link>
                       ) : (
                         <span className="text-xs text-text-muted tabular-nums">
-                          {completed}/{total} Â· {percent}%
+                          {completed}/{total} · {percent}%
                         </span>
                       )}
                     </div>
-                    <Progress value={percent} max={100} indicatorClassName="bg-lavender" />
+                    <Progress value={percent} max={100} />
                   </li>
                 ))}
               </ul>
@@ -267,13 +272,13 @@ export default async function DashboardPage() {
 
             <section
               aria-labelledby="activity-title"
-              className="rounded-xl border border-border bg-surface p-6"
+              className="rounded-lg border border-border bg-surface p-6 shadow-sm"
             >
               <h2 id="activity-title" className="font-heading text-base font-semibold text-fg">
                 {isId ? "Aktivitas Belajar" : "Learning activity"}
               </h2>
               <p className="mt-0.5 text-xs text-text-muted">
-                {isId ? "XP per hari Â· 7 hari terakhir" : "XP per day Â· last 7 days"}
+                {isId ? "XP per hari · 7 hari terakhir" : "XP per day · last 7 days"}
               </p>
               <div className="mt-4">
                 {activityRes ? (
@@ -311,7 +316,7 @@ export default async function DashboardPage() {
           <div className="grid gap-6 lg:grid-cols-2">
             <section
               aria-labelledby="recent-achievement-title"
-              className="rounded-xl border border-border bg-surface p-6"
+              className="rounded-lg border border-border bg-surface p-6 shadow-sm"
             >
               <h2 id="recent-achievement-title" className="font-heading text-base font-semibold text-fg">
                 {isId ? "Pencapaian Terbaru" : "Recent achievement"}
@@ -321,9 +326,9 @@ export default async function DashboardPage() {
                   <div className="flex items-start gap-3">
                     <span
                       aria-hidden="true"
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/15 text-lg"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-lg text-primary"
                     >
-                      â˜…
+                      ★
                     </span>
                     <div className="min-w-0">
                       <p className="font-medium text-fg">{recentAchievement.name}</p>
@@ -336,7 +341,7 @@ export default async function DashboardPage() {
                           isId ? "id-ID" : "en-US",
                           { day: "numeric", month: "short", year: "numeric" }
                         )}{" "}
-                        Â· +{recentAchievement.xpReward} XP
+                        · +{recentAchievement.xpReward} XP
                       </p>
                     </div>
                   </div>
@@ -371,9 +376,9 @@ export default async function DashboardPage() {
 
             <section
               aria-labelledby="passport-preview-title"
-              className="rounded-xl border border-border bg-surface p-6"
+              className="rounded-lg border border-border bg-surface p-6 shadow-sm"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-coral">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
                 {isId ? "Jejak Budaya" : "Culture Passport"}
               </p>
               <h2 id="passport-preview-title" className="mt-2 font-heading text-base font-semibold text-fg">
@@ -381,8 +386,8 @@ export default async function DashboardPage() {
               </h2>
               <p className="mt-1 text-sm text-text-muted">
                 {isId
-                  ? `${summary?.culturesExplored ?? 0} budaya dijelajahi Â· ${summary?.journeysCompleted ?? 0} perjalanan selesai`
-                  : `${summary?.culturesExplored ?? 0} cultures explored Â· ${summary?.journeysCompleted ?? 0} journeys completed`}
+                  ? `${summary?.culturesExplored ?? 0} budaya dijelajahi · ${summary?.journeysCompleted ?? 0} perjalanan selesai`
+                  : `${summary?.culturesExplored ?? 0} cultures explored · ${summary?.journeysCompleted ?? 0} journeys completed`}
               </p>
               {cultureProgress.filter((c) => c.percent > 0).length > 0 ? (
                 <ul className="mt-4 flex flex-wrap gap-2" aria-label={isId ? "Budaya terbaru" : "Recent cultures"}>
@@ -392,7 +397,7 @@ export default async function DashboardPage() {
                     .map(({ country, percent }) => (
                       <li key={country.id}>
                         <Badge variant="default">
-                          {country.flagEmoji} {country.name} Â· {percent}%
+                          {country.flagEmoji} {country.name} · {percent}%
                         </Badge>
                       </li>
                     ))}
@@ -426,7 +431,7 @@ function JourneyCards({ journeys, isId }: { journeys: Journey[]; isId: boolean }
       {journeys.map((j) => (
         <li
           key={j.id}
-          className="flex flex-col rounded-xl border border-border bg-surface p-5 transition-colors hover:border-primary/40"
+          className="flex flex-col rounded-lg border border-border bg-surface p-5 shadow-sm transition-colors hover:border-primary/40"
         >
           {j.country && (
             <p className="text-xs text-text-subtle">
@@ -437,7 +442,7 @@ function JourneyCards({ journeys, isId }: { journeys: Journey[]; isId: boolean }
             {j.title}
           </h3>
           <p className="mt-1 text-xs text-text-subtle">
-            {j.category?.name ? `${j.category.name} Â· ` : ""}
+            {j.category?.name ? `${j.category.name} · ` : ""}
             {j.lessonCount ?? 0} {isId ? "pelajaran" : "lessons"}
           </p>
           <p className="mt-2 line-clamp-2 flex-1 text-sm text-text-muted">
@@ -447,9 +452,9 @@ function JourneyCards({ journeys, isId }: { journeys: Journey[]; isId: boolean }
             <span className="flex items-center gap-1">
               <BookOpenIcon className="h-3 w-3" /> {isId ? "Bahasa" : "Language"}
             </span>
-            <span aria-hidden="true">Â·</span>
+            <span aria-hidden="true">·</span>
             <span>{isId ? "Budaya" : "Culture"}</span>
-            <span aria-hidden="true">Â·</span>
+            <span aria-hidden="true">·</span>
             <span>{isId ? "Skenario" : "Scenario"}</span>
           </div>
           <Link

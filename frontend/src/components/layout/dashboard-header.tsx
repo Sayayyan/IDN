@@ -9,9 +9,9 @@ export interface DashboardHeaderProps {
 }
 
 /**
- * Dashboard page header: optional eyebrow, big title, subtitle, and an
- * optional right-aligned actions slot. Mirrors the reference dashboard
- * header layout (title + subtitle + actions on one row on desktop).
+ * Dashboard page header: small eyebrow, compact title, subtitle, and an
+ * optional right-aligned actions slot. Kept deliberately flat so the
+ * numbers below stay the focus.
  */
 export function DashboardHeader({
   eyebrow,
@@ -21,15 +21,15 @@ export function DashboardHeader({
   className,
 }: DashboardHeaderProps) {
   return (
-    <header className={"mb-6 sm:mb-8 " + (className ?? "")}>
+    <header className={"mb-6 " + (className ?? "")}>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1 pl-14 lg:pl-0">
           {eyebrow && (
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-subtle">
               {eyebrow}
             </p>
           )}
-          <h1 className="mt-1 font-heading text-2xl font-bold text-fg sm:text-3xl">
+          <h1 className="mt-1 font-heading text-xl font-bold text-fg sm:text-2xl">
             {title}
           </h1>
           {subtitle && (
