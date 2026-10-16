@@ -45,7 +45,7 @@ export default function RegisterPage() {
           password_confirmation: form.passwordConfirmation,
         }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
         if (data.errors) {

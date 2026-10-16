@@ -6,7 +6,7 @@ const footerSections = [
   {
     title: "Explore",
     links: [
-      { label: "Cultures", href: "/#explore" },
+      { label: "Cultures", href: "/#cultures" },
       { label: "How It Works", href: "/#how-it-works" },
       { label: "Scenario Demo", href: "/scenarios/1" },
       { label: "Featured Journey", href: "/journeys/meeting-new-people-japan" },
@@ -27,7 +27,7 @@ const footerSections = [
       { label: "Login", href: "/login" },
       { label: "Get Started", href: "/register" },
       { label: "Dashboard", href: "/dashboard" },
-      { label: "Culture Passport", href: "/passport" },
+      { label: "Cultural Progress", href: "/cultural-progress" },
     ],
   },
   {

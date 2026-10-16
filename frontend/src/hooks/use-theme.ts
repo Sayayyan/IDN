@@ -1,13 +1,20 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 import type { ThemePreference } from "@/types";
 
 const STORAGE_KEY = "culturebridge-theme";
+const THEME_CHANGE_EVENT = "culturebridge-theme-change";
 
 function getSystemTheme(): "light" | "dark" {
   if (typeof window === "undefined") return "light";
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function getStoredTheme(): ThemePreference {
+  if (typeof window === "undefined") return "system";
+  const stored = localStorage.getItem(STORAGE_KEY);
+  return stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
 }
 
 function applyTheme(theme: ThemePreference) {
@@ -15,46 +22,47 @@ function applyTheme(theme: ThemePreference) {
   document.documentElement.classList.toggle("dark", resolved === "dark");
 }
 
+function subscribeToTheme(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(THEME_CHANGE_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(THEME_CHANGE_EVENT, callback);
+  };
+}
+
+function subscribeToSystemTheme(callback: () => void) {
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function subscribeToHydration() {
+  return () => undefined;
+}
+
 export function useTheme() {
-  const [theme, setThemeState] = useState<ThemePreference>("system");
-  const [resolved, setResolved] = useState<"light" | "dark">("light");
-  const [mounted, setMounted] = useState(false);
+  const theme = useSyncExternalStore<ThemePreference>(subscribeToTheme, getStoredTheme, () => "system");
+  const systemTheme = useSyncExternalStore<"light" | "dark">(subscribeToSystemTheme, getSystemTheme, () => "light");
+  const mounted = useSyncExternalStore(subscribeToHydration, () => true, () => false);
+  const resolved = theme === "system" ? systemTheme : theme;
 
   useEffect(() => {
-    const stored = (localStorage.getItem(STORAGE_KEY) as ThemePreference | null) ?? "system";
-    setThemeState(stored);
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
     applyTheme(theme);
-    setResolved(theme === "system" ? getSystemTheme() : theme);
-  }, [theme, mounted]);
-
-  useEffect(() => {
-    if (theme !== "system") return;
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const handler = () => {
-      applyTheme("system");
-      setResolved(getSystemTheme());
-    };
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, [theme]);
+  }, [theme, systemTheme]);
 
   const setTheme = useCallback((next: ThemePreference) => {
-    setThemeState(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      // ignore storage errors
+      // The visual theme can still be applied when storage is unavailable.
     }
+    applyTheme(next);
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   }, []);
 
   const toggle = useCallback(() => {
-    const next: ThemePreference = resolved === "dark" ? "light" : "dark";
-    setTheme(next);
+    setTheme(resolved === "dark" ? "light" : "dark");
   }, [resolved, setTheme]);
 
   return { theme, resolved, setTheme, toggle, mounted };

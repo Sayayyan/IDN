@@ -11,7 +11,7 @@ export const apiConfig = {
 };
 
 export const publicNav = [
-  { label: "Explore", href: "/#explore" },
+  { label: "Explore", href: "/#cultures" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Scenario Demo", href: "/scenarios/1" },
 ] as const;
@@ -20,7 +20,7 @@ export const userNav = [
   { label: "Dashboard", href: "/dashboard" },
   { label: "Explore", href: "/explore" },
   { label: "My Journey", href: "/journeys" },
-  { label: "Culture Passport", href: "/passport" },
+  { label: "Cultural Progress", href: "/cultural-progress" },
   { label: "Achievements", href: "/achievements" },
 ] as const;
 

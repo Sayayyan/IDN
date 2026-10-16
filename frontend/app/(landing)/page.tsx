@@ -11,7 +11,7 @@ const steps = [
   { number: "03", title: "Masuk ke situasi", body: "Hadapi percakapan interaktif yang dekat dengan kehidupan nyata." },
   { number: "04", title: "Ambil keputusan", body: "Pilih responsmu dan lihat bagaimana alur cerita berkembang." },
   { number: "05", title: "Pahami dampaknya", body: "Dapatkan umpan balik yang menjelaskan nuansa setiap pilihan." },
-  { number: "06", title: "Bangun passport", body: "Simpan progres, kumpulkan XP, dan buka stempel budaya." },
+  { number: "06", title: "Lihat perkembangan", body: "Simpan progres, kumpulkan XP, dan buka pencapaian budaya." },
 ];
 
 const statItems = [
@@ -300,7 +300,7 @@ export default async function LandingPage() {
             Kemajuan Anda terlihat, bukan hanya tersimpan
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-            Culture Passport merangkum budaya yang dijelajahi, perjalanan yang selesai, XP, stempel, dan perkembangan awareness Anda.
+            Jejak Budaya merangkum budaya yang dijelajahi, perjalanan yang selesai, XP, pencapaian, dan perkembangan awareness Anda.
           </p>
 
           <dl className="mt-12 grid gap-8 sm:grid-cols-3">

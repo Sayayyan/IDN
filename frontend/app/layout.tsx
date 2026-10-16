@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     "cultural learning",
     "cross-cultural",
     "interactive scenarios",
-    "culture passport",
+    "cultural progress",
   ],
   authors: [{ name: "CultureBridge" }],
   openGraph: {

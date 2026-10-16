@@ -190,23 +190,23 @@ export interface Achievement {
   unlockedAt?: string | null;
 }
 
-export interface PassportStamp {
+export interface CulturalMilestone {
   id: number;
   userId: number;
   countryId: number;
-  stampType: string;
-  stampName: string;
+  milestoneType: string;
+  milestoneName: string;
   unlockedAt: string;
   country?: Country;
 }
 
-export interface Passport {
+export interface CulturalProgress {
   user: User;
   explorerLevel: number;
   totalXp: number;
   countriesExplored: number;
   journeysCompleted: number;
-  stamps: PassportStamp[];
+  milestones: CulturalMilestone[];
 }
 
 export interface ApiResponse<T> {

@@ -2,12 +2,10 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { EmptyState } from "@/components/ui/empty-state";
 import { serverFetch, getAuthToken } from "@/services/server";
 import { contentApi } from "@/services/content";
 import type { User, Journey } from "@/types";
-import { apiConfig } from "@/config/site";
 
 export const dynamic = "force-dynamic";
 
@@ -92,7 +90,7 @@ export default async function DashboardPage() {
         )}
       </section>
 
-      <section aria-labelledby="passport-summary-title" className="mb-10 grid gap-4 sm:grid-cols-3">
+      <section aria-label="Cultural progress summary" className="mb-10 grid gap-4 sm:grid-cols-3">
         <div className="border-l-2 border-border pl-4">
           <p className="text-xs uppercase tracking-wide text-text-subtle">Cultures explored</p>
           <p className="mt-1 font-heading text-2xl font-semibold text-fg">0</p>
@@ -108,8 +106,8 @@ export default async function DashboardPage() {
       </section>
 
       <div className="flex gap-3">
-        <Link href="/passport">
-          <Button variant="outline">View Culture Passport</Button>
+        <Link href="/cultural-progress">
+          <Button variant="outline">View Cultural Progress</Button>
         </Link>
         <Link href="/explore">
           <Button variant="ghost">Explore more cultures</Button>

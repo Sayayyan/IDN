@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
-import { apiConfig } from "@/config/site";
 import type { Country, LearningGoal } from "@/types";
 
 const learningGoals: Array<{ value: LearningGoal; label: string; desc: string }> = [
@@ -38,14 +37,9 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
     setLoading(true);
     setError("");
     try {
-      const tokenRes = await fetch("/api/auth", { method: "GET" });
-      const token = (await tokenRes.json())?.token;
-      const res = await fetch(`${apiConfig.baseUrl}/me/onboarding`, {
+      const res = await fetch("/api/onboarding", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           originCountryId: originId,
           cultureInterestIds: interestIds,
@@ -53,7 +47,7 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
         }),
       });
       if (!res.ok) {
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         setError(data.message ?? "Failed to save onboarding.");
         return;
       }

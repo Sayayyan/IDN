@@ -58,7 +58,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:py-16">
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-text-muted">
-        <Link href="/#explore" className="hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+        <Link href="/#cultures" className="hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
           Explore
         </Link>
         <span className="mx-2" aria-hidden="true">/</span>
@@ -183,7 +183,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
             </p>
           ) : (
             <p className="text-sm text-text-muted">
-              Create a free account to track progress, earn XP, and build your Culture Passport.
+              Create a free account to track progress, earn XP, and review your cultural progress.
             </p>
           )}
         </div>

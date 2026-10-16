@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Alert } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
-import type { ScenarioChoice, ScenarioSituation, ScenarioFeedback } from "@/types";
+import type { ScenarioChoice, ScenarioSituation } from "@/types";
 
 const feedbackStyles = {
   great: { badge: "success" as const, alert: "success" as const, label: "Great Choice", icon: "✓" },

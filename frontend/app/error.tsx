@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 export default function Error({
@@ -22,9 +23,9 @@ export default function Error({
       </p>
       <div className="mt-2 flex gap-3">
         <Button onClick={reset}>Try again</Button>
-        <a href="/">
+        <Link href="/">
           <Button variant="outline">Back home</Button>
-        </a>
+        </Link>
       </div>
     </div>
   );

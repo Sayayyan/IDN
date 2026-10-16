@@ -10,7 +10,10 @@ import { Alert } from "@/components/ui/alert";
 export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectTarget = searchParams.get("redirect") ?? "/dashboard";
+  const requestedRedirect = searchParams.get("redirect");
+  const redirectTarget = requestedRedirect?.startsWith("/") && !requestedRedirect.startsWith("//")
+    ? requestedRedirect
+    : "/dashboard";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -29,7 +32,7 @@ export default function LoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
         if (data.errors) {
@@ -44,7 +47,10 @@ export default function LoginPage() {
         return;
       }
 
-      router.push(redirectTarget);
+      const destination = requestedRedirect
+        ? redirectTarget
+        : data.data?.role === "admin" ? "/admin" : "/dashboard";
+      router.push(destination);
       router.refresh();
     } catch {
       setFormError("Network error. Please check your connection.");
@@ -105,11 +111,6 @@ export default function LoginPage() {
         <Link href="/forgot-password" className="hover:text-fg">Forgot password?</Link>
       </p>
 
-      <div className="mt-8 rounded-md border border-dashed border-border p-4 text-xs text-text-subtle">
-        <p className="font-semibold text-text-muted">Demo accounts</p>
-        <p className="mt-1">User: sofian@culturebridge.test / password123</p>
-        <p>Admin: admin@culturebridge.test / password123</p>
-      </div>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -28,7 +28,7 @@ export interface GuestScenarioProps {
  * via the parent page; this is the fallback for guests.
  */
 export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioProps) {
-  const situations = scenario.situations ?? [];
+  const situations = useMemo(() => scenario.situations ?? [], [scenario.situations]);
   const entry = situations.find((s) => s.isEntry) ?? situations[0] ?? null;
 
   const [phase, setPhase] = useState<Phase>("intro");

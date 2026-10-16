@@ -9,7 +9,7 @@ const links = [
   { label: "Jelajah", href: "/#cultures" },
   { label: "Cara Kerja", href: "/#how-it-works" },
   { label: "Perjalanan", href: "/#journey" },
-  { label: "Culture Passport", href: "/passport" },
+  { label: "Jejak Budaya", href: "/cultural-progress" },
 ];
 
 export function LandingNavbar() {
