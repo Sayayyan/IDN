@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/layout/logo";
+import { Reveal } from "@/components/reveal";
 import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
 import type { Country, Journey } from "@/types";
@@ -108,7 +109,7 @@ function CountryItem({ country, isId }: { country: Country; isId: boolean }) {
   return (
     <Link
       href={`/explore/${country.slug}`}
-      className="group border-t border-border pt-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="group block h-full border-t border-border pt-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
       <div className="mb-5 flex items-center justify-between">
         <span className="text-2xl" aria-hidden="true">{country.flagEmoji}</span>
@@ -251,14 +252,16 @@ export default async function LandingPage() {
 
       <section id="cultures" className="py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="mb-10 flex items-end justify-between gap-6">
+          <Reveal>
+            <div className="mb-10 flex items-end justify-between gap-6">
             <div>
               <h2 className="text-2xl font-semibold tracking-[-0.035em] text-foreground sm:text-3xl">{isId ? "Budaya mana yang ingin kamu pahami?" : "Which culture do you want to understand?"}</h2>
             </div>
             <Link href="/#cultures" className="hidden items-center gap-2 text-xs font-semibold text-foreground hover:text-primary sm:inline-flex">
               {isId ? "Lihat semua budaya" : "View all cultures"} <ArrowIcon />
             </Link>
-          </div>
+            </div>
+          </Reveal>
 
           {loadError ? (
             <div role="alert" className="border-y border-border py-8 text-sm text-muted">
@@ -268,7 +271,11 @@ export default async function LandingPage() {
             <div className="border-y border-border py-8 text-sm text-muted">{isId ? "Belum ada budaya yang dipublikasikan." : "No cultures have been published yet."}</div>
           ) : (
             <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-              {countries.slice(0, 4).map((country) => <CountryItem key={country.id} country={country} isId={isId} />)}
+              {countries.slice(0, 4).map((country, i) => (
+                <Reveal key={country.id} delay={(i % 4) * 70}>
+                  <CountryItem country={country} isId={isId} />
+                </Reveal>
+              ))}
             </div>
           )}
         </div>
@@ -276,68 +283,77 @@ export default async function LandingPage() {
 
       <section id="how-it-works" className="border-t border-border py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <h2 className="max-w-2xl text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
-            {isId ? "Satu alur yang berulang di setiap situasi" : "One learning loop in every situation"}
-          </h2>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-            {isId ? "Belajar bergerak dari konteks menuju keputusan, lalu kembali sebagai pemahaman yang bisa digunakan." : "Learning moves from context to decisions, then returns as understanding you can use."}
-          </p>
+          <Reveal>
+            <h2 className="max-w-2xl text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
+              {isId ? "Satu alur yang berulang di setiap situasi" : "One learning loop in every situation"}
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+              {isId ? "Belajar bergerak dari konteks menuju keputusan, lalu kembali sebagai pemahaman yang bisa digunakan." : "Learning moves from context to decisions, then returns as understanding you can use."}
+            </p>
+          </Reveal>
 
-          <ol className="mt-12 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
-            {steps.map((step) => (
-              <li key={step.number} className="border-t border-border pt-4">
+          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {steps.map((step, i) => (
+              <Reveal as="li" key={step.number} delay={(i % 3) * 80} className="flex flex-col rounded-xl border border-border bg-surface p-5 shadow-sm">
                 <span className="text-[10px] font-semibold text-primary">{step.number}</span>
-                <h3 className="mt-5 text-sm font-semibold text-foreground">{step.title}</h3>
+                <h3 className="mt-3 text-sm font-semibold text-foreground">{step.title}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-muted">{step.body}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
 
-          <div className="mt-16 grid border-y border-border md:grid-cols-2">
-            <div className="py-8 md:border-r md:pr-10">
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <Reveal delay={0} className="rounded-xl border border-border bg-surface p-6 shadow-sm sm:p-8">
               <div className="mb-5 flex h-8 w-8 items-center justify-center rounded-full border border-border text-primary"><SparkIcon /></div>
               <h3 className="text-lg font-semibold text-foreground">{isId ? "Bukan benar atau salah" : "Not simply right or wrong"}</h3>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
                 {isId ? <>Respons dinilai sebagai <em>great</em>, <em>good</em>, atau <em>could be better</em>, karena komunikasi budaya jarang sesederhana pilihan biner.</> : <>Responses are described as <em>great</em>, <em>good</em>, or <em>could be better</em>, because cultural communication is rarely binary.</>}
               </p>
-            </div>
-            <div className="border-t border-border py-8 md:border-t-0 md:pl-10">
+            </Reveal>
+            <Reveal delay={120} className="rounded-xl border border-border bg-surface p-6 shadow-sm sm:p-8">
               <div className="mb-5 flex h-8 w-8 items-center justify-center rounded-full border border-border text-primary"><SparkIcon /></div>
               <h3 className="text-lg font-semibold text-foreground">{isId ? "Konteks selalu menyertai" : "Context always matters"}</h3>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
                 {isId ? "Setiap wawasan membahas pola umum, bukan stereotip. Individu, hubungan, dan situasi tetap menentukan cara terbaik untuk merespons." : "Every insight discusses common patterns, not stereotypes. People, relationships, and situations still shape the best response."}
               </p>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <FeaturedJourney journey={featuredJourney} isId={isId} />
+      <Reveal>
+        <FeaturedJourney journey={featuredJourney} isId={isId} />
+      </Reveal>
 
       <section id="impact" className="border-t border-border py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <h2 className="max-w-2xl text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
-            {isId ? "Kemajuan Anda terlihat, bukan hanya tersimpan" : "Your progress is visible, not merely stored"}
-          </h2>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-            {isId ? "Jejak Budaya merangkum budaya yang dijelajahi, perjalanan yang selesai, XP, pencapaian, dan perkembangan awareness Anda." : "Cultural Progress brings together cultures explored, completed journeys, XP, achievements, and your growing awareness."}
-          </p>
+          <Reveal>
+            <h2 className="max-w-2xl text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
+              {isId ? "Kemajuan Anda terlihat, bukan hanya tersimpan" : "Your progress is visible, not merely stored"}
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+              {isId ? "Jejak Budaya merangkum budaya yang dijelajahi, perjalanan yang selesai, XP, pencapaian, dan perkembangan awareness Anda." : "Cultural Progress brings together cultures explored, completed journeys, XP, achievements, and your growing awareness."}
+            </p>
+          </Reveal>
 
-          <dl className="mt-12 grid gap-8 sm:grid-cols-3">
-            {statItems.map((item) => (
-              <div key={item.label} className="border-t border-border pt-5">
-                <dd className="text-3xl font-semibold tracking-[-0.04em] text-foreground">{item.value}</dd>
-                <dt className="mt-3 text-xs font-semibold text-foreground">{item.label}</dt>
-                <p className="mt-2 text-xs leading-relaxed text-muted">{item.body}</p>
-              </div>
-            ))}
-          </dl>
+          <Reveal delay={100}>
+            <dl className="mt-12 grid gap-8 sm:grid-cols-3">
+              {statItems.map((item) => (
+                <div key={item.label} className="border-t border-border pt-5">
+                  <dd className="text-3xl font-semibold tracking-[-0.04em] text-foreground">{item.value}</dd>
+                  <dt className="mt-3 text-xs font-semibold text-foreground">{item.label}</dt>
+                  <p className="mt-2 text-xs leading-relaxed text-muted">{item.body}</p>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </div>
       </section>
 
       <section aria-labelledby="start-today-title" className="border-t border-border bg-surface py-12 sm:py-14">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+          <Reveal>
+            <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
             <div>
               <h2 id="start-today-title" className="text-2xl font-semibold tracking-[-0.035em] text-fg sm:text-3xl">{isId ? "Mulai dengan satu situasi hari ini" : "Start with one situation today"}</h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-muted">
@@ -348,7 +364,8 @@ export default async function LandingPage() {
               <Link href="/scenarios/1" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-white hover:bg-primary-dark">{isId ? "Coba gratis" : "Try for free"}</Link>
               <Link href="/register" className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-5 py-2.5 text-xs font-semibold text-fg hover:bg-surface-elevated">{isId ? "Buat akun gratis" : "Create free account"}</Link>
             </div>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
