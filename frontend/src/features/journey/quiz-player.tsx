@@ -126,7 +126,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
 
       {phase === "intro" && (
         <section className="flex flex-col items-center gap-4 py-8 text-center">
-          <Badge variant="primary">
+          <Badge variant="gold">
             {quiz.xpReward} XP · {isId ? "Lulus" : "Pass"} {quiz.passThreshold}%
           </Badge>
           <h2 className="font-heading text-2xl font-semibold text-fg">
@@ -229,7 +229,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
       {phase === "result" && result && (
         <section aria-labelledby="quiz-result-title" className="flex flex-col gap-6">
           <div className="flex flex-col items-center gap-3 py-4 text-center">
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+            <p className="text-xs font-semibold uppercase tracking-wide text-accent">
               {isId ? "Kuis Selesai" : "Quiz Complete"}
             </p>
             <h2
@@ -265,7 +265,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
             {result.unlockedAchievements.length > 0 && (
               <div className="flex flex-wrap justify-center gap-2">
                 {result.unlockedAchievements.map((a) => (
-                  <Badge key={a.id} variant="primary">
+                  <Badge key={a.id} variant="gold">
                     {isId ? "Lencana" : "Badge"}: {a.name}
                   </Badge>
                 ))}
@@ -287,7 +287,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
                       aria-hidden="true"
                       className={cn(
                         "mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white",
-                        item?.isCorrect ? "bg-primary" : "bg-text-subtle"
+                        item?.isCorrect ? "bg-success" : "bg-text-subtle"
                       )}
                     >
                       {item?.isCorrect ? "✓" : "!"}

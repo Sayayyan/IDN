@@ -75,7 +75,7 @@ export default async function AchievementsPage() {
                 className={cn(
                   "flex flex-col gap-2 rounded-md border p-5",
                   isUnlocked
-                    ? "border-primary/40 bg-primary/5"
+                    ? "border-accent/40 bg-accent/5"
                     : "border-border bg-surface opacity-80"
                 )}
               >
@@ -85,13 +85,13 @@ export default async function AchievementsPage() {
                     className={cn(
                       "inline-flex h-10 w-10 items-center justify-center rounded-full text-lg",
                       isUnlocked
-                        ? "bg-primary/10 text-primary"
+                        ? "bg-accent/15 text-accent"
                         : "bg-surface-elevated text-text-subtle"
                     )}
                   >
                     {isUnlocked ? "★" : "☆"}
                   </span>
-                  <Badge variant={isUnlocked ? "primary" : "outline"}>
+                  <Badge variant={isUnlocked ? "gold" : "outline"}>
                     {isUnlocked
                       ? isId
                         ? "Terbuka"

@@ -143,7 +143,7 @@ export default async function AdminPage() {
       label: isId ? "Total XP" : "Total XP",
       value: d?.gamification.totalXp ?? 0,
       icon: <ZapIcon className="h-5 w-5" />,
-      tone: "slate",
+      tone: "amber",
     },
     {
       label: isId ? "Negara" : "Countries",
@@ -349,7 +349,7 @@ export default async function AdminPage() {
                     </div>
                   </div>
                   <span className="flex items-center gap-1.5 text-sm text-text-muted">
-                    <AwardIcon className="h-4 w-4 text-primary" />
+                    <AwardIcon className="h-4 w-4 text-accent" />
                     {a.unlockCount}
                   </span>
                 </li>

@@ -12,8 +12,14 @@ interface ContinueJourneyProps {
   isId: boolean;
 }
 
-/** Stage dots use one accent only: filled once reached or current. */
-const DONE_DOT = "bg-primary";
+/** Stage accent colors — fixed brand shares per learning stage. */
+const stageAccents: Record<string, string> = {
+  language: "bg-primary",
+  practice: "bg-lavender",
+  culture: "bg-coral",
+  scenario: "bg-sky",
+  challenge: "bg-accent",
+};
 const TODO_DOT = "bg-border-strong";
 
 /**
@@ -52,13 +58,14 @@ export function ContinueJourney({ journey, progress, isId }: ContinueJourneyProp
             aria-label={isId ? "Tahap perjalanan" : "Journey stages"}
           >
             {JOURNEY_STAGES.map((stage, i) => {
+              const dot = stageAccents[stage.key];
               const isDone = i < stagesDone;
               const isCurrent = i === stagesDone && progress.status === "in_progress";
               return (
                 <li key={stage.key} className="flex items-center gap-1.5">
                   <span
                     aria-hidden="true"
-                    className={cn("h-2 w-2 rounded-full", isDone || isCurrent ? DONE_DOT : TODO_DOT)}
+                    className={cn("h-2 w-2 rounded-full", isDone || isCurrent ? dot : TODO_DOT)}
                   />
                   <span
                     className={cn(

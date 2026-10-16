@@ -94,7 +94,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
             </span>
           )}
           <Badge variant="outline">{labelDifficulty(journey.difficulty, locale)}</Badge>
-          <Badge variant="primary">{journey.xpReward} XP</Badge>
+          <Badge variant="gold">{journey.xpReward} XP</Badge>
           {isLoggedIn && journeyStatus === "completed" && (
             <Badge variant="success">{isId ? "Selesai" : "Completed"}</Badge>
           )}
@@ -197,10 +197,10 @@ export default async function JourneyDetailPage({ params }: PageProps) {
       {/* Final challenge — quiz */}
       {isLoggedIn && quiz && (
         <section aria-labelledby="quiz-title" className="mb-8">
-          <div className="rounded-2xl border border-primary/25 bg-primary/5 p-6">
+          <div className="rounded-2xl border border-accent/25 bg-accent/5 p-6">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <span aria-hidden="true" className="text-lg">🏁</span>
-              <Badge variant="primary">{isId ? "Tantangan Akhir" : "Final Challenge"}</Badge>
+              <Badge variant="gold">{isId ? "Tantangan Akhir" : "Final Challenge"}</Badge>
               <Badge variant="outline">
                 {quiz.questions?.length ?? quiz.questionCount ?? 0} {isId ? "pertanyaan" : "questions"}
               </Badge>

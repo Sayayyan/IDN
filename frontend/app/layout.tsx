@@ -42,9 +42,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  // Declares native dark support so browsers never force-recolor the page
+  // (forced darkening inverts brand blue into orange).
+  colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
+    { media: "(prefers-color-scheme: light)", color: "#f8f9fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#11131f" },
   ],
 };
 

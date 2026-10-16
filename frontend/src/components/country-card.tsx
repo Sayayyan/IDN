@@ -15,29 +15,29 @@ export interface CountryCardData {
 }
 
 /**
- * Single-accent chips — all countries share the brand accent so the
- * dashboard keeps one highlight color; flags carry the identity.
+ * Per-country accent in the brand's share (coral Japan, violet Korea,
+ * green Indonesia, sky UK). Cards stay visually consistent.
  */
 const countryAccent: Record<string, { chip: string; ring: string; text: string }> = {
   japan: {
-    chip: "bg-primary/10 text-primary",
-    ring: "hover:border-primary/40",
-    text: "text-primary",
+    chip: "bg-coral/10 text-coral",
+    ring: "hover:border-coral/40",
+    text: "text-coral",
   },
   "south-korea": {
-    chip: "bg-primary/10 text-primary",
-    ring: "hover:border-primary/40",
-    text: "text-primary",
+    chip: "bg-lavender/10 text-lavender",
+    ring: "hover:border-lavender/40",
+    text: "text-lavender",
   },
   indonesia: {
-    chip: "bg-primary/10 text-primary",
-    ring: "hover:border-primary/40",
-    text: "text-primary",
+    chip: "bg-success/10 text-success",
+    ring: "hover:border-success/40",
+    text: "text-success",
   },
   "united-kingdom": {
-    chip: "bg-primary/10 text-primary",
-    ring: "hover:border-primary/40",
-    text: "text-primary",
+    chip: "bg-sky/10 text-sky",
+    ring: "hover:border-sky/40",
+    text: "text-sky",
   },
 };
 

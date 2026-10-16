@@ -13,12 +13,12 @@ type Tone =
 
 const toneClasses: Record<Tone, string> = {
   primary: "bg-primary/10 text-primary",
-  blue: "bg-surface-elevated text-text-muted",
-  emerald: "bg-surface-elevated text-text-muted",
-  amber: "bg-surface-elevated text-text-muted",
-  violet: "bg-surface-elevated text-text-muted",
-  cyan: "bg-surface-elevated text-text-muted",
-  rose: "bg-surface-elevated text-text-muted",
+  blue: "bg-primary/10 text-primary",
+  emerald: "bg-success/10 text-success",
+  amber: "bg-accent/10 text-accent",
+  violet: "bg-lavender/10 text-lavender",
+  cyan: "bg-sky/10 text-sky",
+  rose: "bg-coral/10 text-coral",
   slate: "bg-surface-elevated text-text-muted",
 };
 

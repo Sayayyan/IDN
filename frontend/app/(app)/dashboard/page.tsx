@@ -178,7 +178,7 @@ export default async function DashboardPage() {
             </div>
           ) : (
             <section className="mb-6 rounded-lg border border-border bg-surface p-6 shadow-sm">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-subtle">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-success">
                 {isId ? "Semua aktif selesai" : "All caught up"}
               </p>
               <h2 className="mt-2 font-heading text-lg font-semibold text-fg">
@@ -204,13 +204,13 @@ export default async function DashboardPage() {
             <StatCard
               label="XP"
               value={summary?.totalXp ?? user.xpTotal}
-              tone="primary"
+              tone="amber"
               icon={<ZapIcon className="h-5 w-5" />}
             />
             <StatCard
               label={isId ? "Perjalanan Selesai" : "Journeys done"}
               value={summary?.journeysCompleted ?? 0}
-              tone="slate"
+              tone="emerald"
               icon={<CheckCircleIcon className="h-5 w-5" />}
             />
             <StatCard
@@ -222,7 +222,7 @@ export default async function DashboardPage() {
             <StatCard
               label={isId ? "Pencapaian" : "Achievements"}
               value={unlockedAchievements.length}
-              tone="slate"
+              tone="amber"
               icon={<AwardIcon className="h-5 w-5" />}
             />
           </section>
@@ -326,7 +326,7 @@ export default async function DashboardPage() {
                   <div className="flex items-start gap-3">
                     <span
                       aria-hidden="true"
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-lg text-primary"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-lg text-accent"
                     >
                       ★
                     </span>
@@ -378,7 +378,7 @@ export default async function DashboardPage() {
               aria-labelledby="passport-preview-title"
               className="rounded-lg border border-border bg-surface p-6 shadow-sm"
             >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
                 {isId ? "Jejak Budaya" : "Culture Passport"}
               </p>
               <h2 id="passport-preview-title" className="mt-2 font-heading text-base font-semibold text-fg">
