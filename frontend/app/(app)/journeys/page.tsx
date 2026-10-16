@@ -4,11 +4,14 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { contentApi } from "@/services/content";
 import type { Journey } from "@/types";
+import { getLocale } from "@/services/locale";
 
 export const metadata = { title: "My Journeys" };
 export const dynamic = "force-dynamic";
 
 export default async function JourneysPage() {
+  const locale = await getLocale();
+  const isId = locale === "id";
   let journeys: Journey[] = [];
   let errored = false;
   try {
@@ -20,23 +23,23 @@ export default async function JourneysPage() {
   return (
     <div className="mx-auto max-w-5xl">
       <header className="mb-8">
-        <h1 className="font-heading text-2xl font-semibold text-fg sm:text-3xl">My Journeys</h1>
+        <h1 className="font-heading text-2xl font-semibold text-fg sm:text-3xl">{isId ? "Perjalanan Saya" : "My Journeys"}</h1>
         <p className="mt-1 text-sm text-text-muted">
-          All published journeys across cultures.
+          {isId ? "Semua perjalanan yang telah diterbitkan dari berbagai budaya." : "All published journeys across cultures."}
         </p>
       </header>
 
       {errored ? (
         <div className="rounded-md border border-border p-6 text-sm text-text-muted">
-          Could not load journeys. Please try again later.
+          {isId ? "Perjalanan tidak dapat dimuat. Silakan coba lagi nanti." : "Could not load journeys. Please try again later."}
         </div>
       ) : journeys.length === 0 ? (
         <EmptyState
-          title="No journeys yet"
-          description="Journeys will appear here once published."
+          title={isId ? "Belum ada perjalanan" : "No journeys yet"}
+          description={isId ? "Perjalanan akan muncul di sini setelah diterbitkan." : "Journeys will appear here once published."}
           action={
             <Link href="/explore">
-              <Button variant="outline" size="sm">Explore cultures</Button>
+              <Button variant="outline" size="sm">{isId ? "Jelajahi budaya" : "Explore cultures"}</Button>
             </Link>
           }
         />
@@ -64,7 +67,7 @@ export default async function JourneysPage() {
                     {journey.description}
                   </p>
                 </div>
-                <span className="text-sm font-medium text-primary sm:ml-4">Start →</span>
+                <span className="text-sm font-medium text-primary sm:ml-4">{isId ? "Mulai" : "Start"} →</span>
               </Link>
             </li>
           ))}

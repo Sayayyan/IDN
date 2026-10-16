@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { contentApi } from "@/services/content";
 import type { Country, Journey } from "@/types";
+import { getLocale } from "@/services/locale";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +27,8 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function CountryPage({ params }: PageProps) {
   const { country: slug } = await params;
+  const locale = await getLocale();
+  const isId = locale === "id";
 
   let country: Country;
   try {
@@ -41,7 +44,7 @@ export default async function CountryPage({ params }: PageProps) {
       <nav aria-label="Breadcrumb" className="mb-6">
         <ol className="flex items-center gap-2 text-sm text-text-muted">
           <li>
-            <Link href="/#cultures" className="hover:text-fg">Explore</Link>
+            <Link href="/#cultures" className="hover:text-fg">{isId ? "Jelajah" : "Explore"}</Link>
           </li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" className="text-fg">{country.name}</li>
@@ -60,7 +63,7 @@ export default async function CountryPage({ params }: PageProps) {
 
       <section aria-labelledby="topics-title" className="mb-10 border-y border-border py-6">
         <h2 id="topics-title" className="mb-3 text-xs font-semibold uppercase tracking-wide text-text-subtle">
-          Key cultural topics
+          {isId ? "Topik budaya utama" : "Key cultural topics"}
         </h2>
         <div className="flex flex-wrap gap-2">
           {(country.keyTopics ?? []).map((topic) => (
@@ -73,17 +76,17 @@ export default async function CountryPage({ params }: PageProps) {
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
             <h2 id="journeys-title" className="font-heading text-2xl font-semibold text-fg">
-              Journeys in {country.name}
+              {isId ? `Perjalanan di ${country.name}` : `Journeys in ${country.name}`}
             </h2>
             <p className="mt-1 text-sm text-text-muted">
-              {journeys.length} {journeys.length === 1 ? "journey" : "journeys"} available
+              {journeys.length} {isId ? "perjalanan tersedia" : `${journeys.length === 1 ? "journey" : "journeys"} available`}
             </p>
           </div>
         </div>
 
         {journeys.length === 0 ? (
           <div className="rounded-md border border-border p-8 text-center text-sm text-text-muted">
-            No journeys published yet for this culture.
+            {isId ? "Belum ada perjalanan yang diterbitkan untuk budaya ini." : "No journeys published yet for this culture."}
           </div>
         ) : (
           <ul className="flex flex-col divide-y divide-border rounded-md border border-border">
@@ -104,11 +107,11 @@ export default async function CountryPage({ params }: PageProps) {
                       {journey.description}
                     </p>
                     <p className="mt-2 text-xs text-text-subtle">
-                      {journey.lessonCount ?? 0} lessons · {journey.xpReward} XP
+                      {journey.lessonCount ?? 0} {isId ? "pelajaran" : "lessons"} · {journey.xpReward} XP
                     </p>
                   </div>
                   <span className="text-sm font-medium text-primary sm:ml-4">
-                    Start →
+                    {isId ? "Mulai" : "Start"} →
                   </span>
                 </Link>
               </li>
@@ -119,14 +122,14 @@ export default async function CountryPage({ params }: PageProps) {
 
       <div className="mt-12 rounded-md border border-dashed border-border p-6 text-center">
         <p className="text-sm text-text-muted">
-          Want to track your progress across {country.name}?
+          {isId ? `Ingin mencatat progres Anda di ${country.name}?` : `Want to track your progress across ${country.name}?`}
         </p>
         <div className="mt-3 flex justify-center gap-3">
           <Link href="/register">
-            <Button size="sm">Create free account</Button>
+            <Button size="sm">{isId ? "Buat akun gratis" : "Create free account"}</Button>
           </Link>
           <Link href="/login">
-            <Button variant="outline" size="sm">Login</Button>
+            <Button variant="outline" size="sm">{isId ? "Masuk" : "Login"}</Button>
           </Link>
         </div>
       </div>

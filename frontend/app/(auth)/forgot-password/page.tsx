@@ -5,8 +5,11 @@ import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
+import { useLocale } from "@/components/locale-provider";
 
 export default function ForgotPasswordPage() {
+  const { locale } = useLocale();
+  const isId = locale === "id";
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
@@ -22,7 +25,7 @@ export default function ForgotPasswordPage() {
       await new Promise((r) => setTimeout(r, 800));
       setSubmitted(true);
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError(isId ? "Terjadi kesalahan. Silakan coba lagi." : "Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -31,13 +34,14 @@ export default function ForgotPasswordPage() {
   if (submitted) {
     return (
       <div className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-4 py-12 sm:px-6">
-        <Alert variant="success" title="Check your email">
-          If an account exists for {email || "that email"}, you&apos;ll receive a password
-          reset link shortly.
+        <Alert variant="success" title={isId ? "Periksa email Anda" : "Check your email"}>
+          {isId
+            ? `Jika akun untuk ${email || "email tersebut"} tersedia, tautan pengaturan ulang akan segera dikirim.`
+            : `If an account exists for ${email || "that email"}, you'll receive a password reset link shortly.`}
         </Alert>
         <p className="mt-6 text-center text-sm text-text-muted">
           <Link href="/login" className="font-medium text-primary hover:underline">
-            ← Back to login
+            ← {isId ? "Kembali ke login" : "Back to login"}
           </Link>
         </p>
       </div>
@@ -47,9 +51,9 @@ export default function ForgotPasswordPage() {
   return (
     <div className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-4 py-12 sm:px-6">
       <div className="mb-8">
-        <h1 className="font-heading text-2xl font-semibold text-fg">Forgot password</h1>
+        <h1 className="font-heading text-2xl font-semibold text-fg">{isId ? "Lupa kata sandi" : "Forgot password"}</h1>
         <p className="mt-1 text-sm text-text-muted">
-          Enter your email and we&apos;ll send you a reset link.
+          {isId ? "Masukkan email dan kami akan mengirim tautan pengaturan ulang." : "Enter your email and we'll send you a reset link."}
         </p>
       </div>
 
@@ -68,13 +72,13 @@ export default function ForgotPasswordPage() {
           onChange={(e) => setEmail(e.target.value)}
         />
         <Button type="submit" isLoading={loading} className="mt-2">
-          Send reset link
+          {isId ? "Kirim tautan" : "Send reset link"}
         </Button>
       </form>
 
       <p className="mt-6 text-center text-sm text-text-muted">
         <Link href="/login" className="font-medium text-primary hover:underline">
-          ← Back to login
+          ← {isId ? "Kembali ke login" : "Back to login"}
         </Link>
       </p>
     </div>

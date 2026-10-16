@@ -5,12 +5,36 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { adminNav } from "@/config/site";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/components/locale-provider";
 
 export function AdminSidebar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { locale } = useLocale();
+  const isId = locale === "id";
+  const sectionLabels: Record<string, string> = {
+    Overview: isId ? "Ringkasan" : "Overview",
+    Content: isId ? "Konten" : "Content",
+    Gamification: isId ? "Gamifikasi" : "Gamification",
+    Management: isId ? "Manajemen" : "Management",
+  };
+  const itemLabels: Record<string, string> = {
+    Dashboard: "Dashboard",
+    Countries: isId ? "Negara" : "Countries",
+    Categories: isId ? "Kategori" : "Categories",
+    Journeys: isId ? "Perjalanan" : "Journeys",
+    Lessons: isId ? "Pelajaran" : "Lessons",
+    Expressions: isId ? "Ekspresi" : "Expressions",
+    Scenarios: isId ? "Skenario" : "Scenarios",
+    Quizzes: isId ? "Kuis" : "Quizzes",
+    Achievements: isId ? "Pencapaian" : "Achievements",
+    "XP Rules": isId ? "Aturan XP" : "XP Rules",
+    Users: isId ? "Pengguna" : "Users",
+    Analytics: isId ? "Analitik" : "Analytics",
+  };
 
   const isActive = (href: string) =>
     href === "/admin" ? pathname === "/admin" : pathname.startsWith(href + "/") || pathname === href;
@@ -20,7 +44,7 @@ export function AdminSidebar() {
       <button
         type="button"
         onClick={() => setMobileOpen(true)}
-        aria-label="Open admin sidebar"
+        aria-label={isId ? "Buka sidebar admin" : "Open admin sidebar"}
         className="fixed left-4 top-20 z-30 inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-surface text-fg hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -49,11 +73,11 @@ export function AdminSidebar() {
           <span className="rounded-md bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">Admin</span>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Admin navigation">
+        <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label={isId ? "Navigasi admin" : "Admin navigation"}>
           {adminNav.map((section) => (
             <div key={section.section} className="mb-5">
               <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-text-subtle">
-                {section.section}
+                {sectionLabels[section.section] ?? section.section}
               </p>
               <ul className="flex flex-col gap-1">
                 {section.items.map((item) => (
@@ -69,7 +93,7 @@ export function AdminSidebar() {
                           : "text-text-muted hover:bg-surface-elevated hover:text-fg"
                       )}
                     >
-                      {item.label}
+                      {itemLabels[item.label] ?? item.label}
                     </Link>
                   </li>
                 ))}
@@ -78,11 +102,14 @@ export function AdminSidebar() {
           ))}
         </nav>
 
-        <div className="flex items-center justify-between border-t border-border px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-3">
           <Link href="/dashboard" className="text-sm text-text-muted hover:text-fg">
-            ← Exit admin
+            ← {isId ? "Keluar dari admin" : "Exit admin"}
           </Link>
-          <ThemeToggle />
+          <div className="flex items-center gap-1">
+            <LanguageSwitcher />
+            <ThemeToggle />
+          </div>
         </div>
       </aside>
     </>

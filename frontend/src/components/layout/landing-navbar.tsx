@@ -4,21 +4,24 @@ import { useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-
-const links = [
-  { label: "Jelajah", href: "/#cultures" },
-  { label: "Cara Kerja", href: "/#how-it-works" },
-  { label: "Perjalanan", href: "/#journey" },
-  { label: "Jejak Budaya", href: "/cultural-progress" },
-];
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { useLocale } from "@/components/locale-provider";
 
 export function LandingNavbar() {
   const [open, setOpen] = useState(false);
+  const { locale } = useLocale();
+  const isId = locale === "id";
+  const links = [
+    { label: isId ? "Jelajah" : "Explore", href: "/#cultures" },
+    { label: isId ? "Cara Kerja" : "How It Works", href: "/#how-it-works" },
+    { label: isId ? "Perjalanan" : "Journey", href: "/#journey" },
+    { label: isId ? "Jejak Budaya" : "Cultural Progress", href: "/cultural-progress" },
+  ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-white/95 backdrop-blur-md dark:bg-[#0c1220]/95">
       <nav
-        aria-label="Navigasi utama"
+        aria-label={isId ? "Navigasi utama" : "Main navigation"}
         className="mx-auto flex min-h-14 max-w-6xl items-center justify-between px-5 sm:px-8"
       >
         <Link href="/" className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
@@ -38,21 +41,22 @@ export function LandingNavbar() {
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
+          <LanguageSwitcher />
           <ThemeToggle className="h-8 w-8" />
           <Link href="/login" className="text-xs font-semibold text-foreground hover:text-primary">
-            Masuk
+            {isId ? "Masuk" : "Login"}
           </Link>
           <Link
             href="/register"
             className="rounded-full bg-[#111827] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary dark:bg-white dark:text-[#111827]"
           >
-            Mulai
+            {isId ? "Mulai" : "Get Started"}
           </Link>
         </div>
 
         <button
           type="button"
-          aria-label="Buka menu"
+          aria-label={isId ? "Buka menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
           className="rounded-md p-2 text-foreground md:hidden"
@@ -77,9 +81,10 @@ export function LandingNavbar() {
               </Link>
             ))}
             <div className="mt-3 flex items-center gap-3 border-t border-border pt-4">
+              <LanguageSwitcher />
               <ThemeToggle />
-              <Link href="/login" className="px-3 text-sm font-semibold text-foreground">Masuk</Link>
-              <Link href="/register" className="ml-auto rounded-full bg-[#111827] px-5 py-2 text-sm font-semibold text-white">Mulai</Link>
+              <Link href="/login" className="px-3 text-sm font-semibold text-foreground">{isId ? "Masuk" : "Login"}</Link>
+              <Link href="/register" className="ml-auto rounded-full bg-[#111827] px-5 py-2 text-sm font-semibold text-white">{isId ? "Mulai" : "Get Started"}</Link>
             </div>
           </div>
         </div>

@@ -7,11 +7,12 @@ import { Progress } from "@/components/ui/progress";
 import { Alert } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
 import type { ScenarioChoice, ScenarioSituation } from "@/types";
+import { useLocale } from "@/components/locale-provider";
 
 const feedbackStyles = {
-  great: { badge: "success" as const, alert: "success" as const, label: "Great Choice", icon: "✓" },
-  good: { badge: "primary" as const, alert: "info" as const, label: "Good Approach", icon: "○" },
-  could_be_better: { badge: "warning" as const, alert: "warning" as const, label: "Could Be Better", icon: "!" },
+  great: { badge: "success" as const, alert: "success" as const, icon: "✓" },
+  good: { badge: "primary" as const, alert: "info" as const, icon: "○" },
+  could_be_better: { badge: "warning" as const, alert: "warning" as const, icon: "!" },
 };
 
 type Phase = "intro" | "story" | "feedback" | "complete";
@@ -31,6 +32,8 @@ export function ScenarioPlayer({
   submitChoice: (choiceId: number) => Promise<ChoiceFeedback>;
   totalSituations: number;
 }) {
+  const { locale } = useLocale();
+  const isId = locale === "id";
   const [phase, setPhase] = useState<Phase>("intro");
   const [situation, setSituation] = useState<ScenarioSituation | null>(null);
   const [pendingNext, setPendingNext] = useState<ScenarioSituation | null>(null);
@@ -50,11 +53,11 @@ export function ScenarioPlayer({
       setVisitedCount(1);
       setPhase("story");
     } catch {
-      setError("Failed to start scenario. Please try again.");
+      setError(isId ? "Gagal memulai skenario. Silakan coba lagi." : "Failed to start scenario. Please try again.");
     } finally {
       setLoading(false);
     }
-  }, [startAttempt]);
+  }, [startAttempt, isId]);
 
   const choose = useCallback(async (choiceId: number) => {
     if (!situation) return;
@@ -73,12 +76,12 @@ export function ScenarioPlayer({
       }));
       setPhase("feedback");
     } catch {
-      setError("Failed to submit your choice.");
+      setError(isId ? "Gagal mengirim pilihan Anda." : "Failed to submit your choice.");
       setSelectedChoiceId(null);
     } finally {
       setLoading(false);
     }
-  }, [situation, submitChoice]);
+  }, [situation, submitChoice, isId]);
 
   const next = useCallback(() => {
     if (!feedback) return;
@@ -100,13 +103,12 @@ export function ScenarioPlayer({
 
       {phase === "intro" && (
         <div className="flex flex-col items-center gap-4 py-8 text-center">
-          <h2 className="font-heading text-2xl font-semibold text-fg">Ready to begin?</h2>
+          <h2 className="font-heading text-2xl font-semibold text-fg">{isId ? "Siap memulai?" : "Ready to begin?"}</h2>
           <p className="max-w-md text-sm text-text-muted">
-            You&apos;ll walk through {totalSituations} situations. There are no wrong answers —
-            only choices that teach you more about the culture.
+            {isId ? `Anda akan melalui ${totalSituations} situasi. Tidak ada jawaban yang sepenuhnya salah—setiap pilihan membantu Anda memahami budaya lebih jauh.` : `You'll walk through ${totalSituations} situations. There are no wrong answers — only choices that teach you more about the culture.`}
           </p>
           <Button size="lg" onClick={begin} isLoading={loading}>
-            Start scenario
+            {isId ? "Mulai skenario" : "Start scenario"}
           </Button>
         </div>
       )}
@@ -117,7 +119,7 @@ export function ScenarioPlayer({
             <Progress
               value={visitedCount}
               max={totalSituations}
-              label={`Situation ${visitedCount} of ${totalSituations}`}
+              label={isId ? `Situasi ${visitedCount} dari ${totalSituations}` : `Situation ${visitedCount} of ${totalSituations}`}
             />
           </div>
 
@@ -133,11 +135,11 @@ export function ScenarioPlayer({
             </div>
           )}
 
-          <h2 id="situation-title" className="sr-only">Situation {visitedCount}</h2>
+          <h2 id="situation-title" className="sr-only">{isId ? "Situasi" : "Situation"} {visitedCount}</h2>
           <p className="mb-6 text-lg leading-relaxed text-fg">{situation.storyText}</p>
 
           <fieldset>
-            <legend className="mb-3 text-sm font-semibold text-fg">What would you do?</legend>
+            <legend className="mb-3 text-sm font-semibold text-fg">{isId ? "Apa yang akan Anda lakukan?" : "What would you do?"}</legend>
             <ul className="flex flex-col gap-2">
               {(situation.choices ?? []).map((choice, i) => {
                 const letter = String.fromCharCode(65 + i);
@@ -175,18 +177,18 @@ export function ScenarioPlayer({
 
       {phase === "feedback" && feedback && (
         <section aria-labelledby="feedback-title">
-          <FeedbackCard feedback={feedback} />
+          <FeedbackCard feedback={feedback} isId={isId} />
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <ScoreChip label="Communication" value={scores.communication} />
-            <ScoreChip label="Respect" value={scores.respect} />
-            <ScoreChip label="Adaptability" value={scores.adaptability} />
-            <ScoreChip label="Cultural Knowledge" value={scores.culturalKnowledge} />
+            <ScoreChip label={isId ? "Komunikasi" : "Communication"} value={scores.communication} />
+            <ScoreChip label={isId ? "Rasa Hormat" : "Respect"} value={scores.respect} />
+            <ScoreChip label={isId ? "Adaptabilitas" : "Adaptability"} value={scores.adaptability} />
+            <ScoreChip label={isId ? "Pengetahuan Budaya" : "Cultural Knowledge"} value={scores.culturalKnowledge} />
           </div>
 
           <div className="mt-6 flex justify-end">
             <Button onClick={next} disabled={loading}>
-              {feedback.isLast ? "See results" : "Continue"}
+              {feedback.isLast ? (isId ? "Lihat hasil" : "See results") : (isId ? "Lanjut" : "Continue")}
             </Button>
           </div>
         </section>
@@ -194,19 +196,18 @@ export function ScenarioPlayer({
 
       {phase === "complete" && (
         <section aria-labelledby="result-title" className="flex flex-col items-center gap-4 py-8 text-center">
-          <p className="text-xs font-semibold uppercase tracking-wide text-accent">Scenario Complete</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-accent">{isId ? "Skenario Selesai" : "Scenario Complete"}</p>
           <h2 id="result-title" className="font-heading text-2xl font-semibold text-fg">
-            Your Cultural Awareness Score
+            {isId ? "Skor Kesadaran Budaya Anda" : "Your Cultural Awareness Score"}
           </h2>
           <p className="max-w-md text-sm text-text-muted">
-            These scores reflect your decisions in this scenario. They are not a psychological
-            measurement — they are a learning tool to show where your awareness is strongest.
+            {isId ? "Skor ini mencerminkan keputusan Anda dalam skenario ini. Ini bukan pengukuran psikologis, melainkan alat belajar untuk menunjukkan kekuatan awareness Anda." : "These scores reflect your decisions in this scenario. They are not a psychological measurement — they are a learning tool to show where your awareness is strongest."}
           </p>
           <div className="mt-4 grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
-            <ScoreChip label="Communication" value={scores.communication} large />
-            <ScoreChip label="Respect" value={scores.respect} large />
-            <ScoreChip label="Adaptability" value={scores.adaptability} large />
-            <ScoreChip label="Cultural Knowledge" value={scores.culturalKnowledge} large />
+            <ScoreChip label={isId ? "Komunikasi" : "Communication"} value={scores.communication} large />
+            <ScoreChip label={isId ? "Rasa Hormat" : "Respect"} value={scores.respect} large />
+            <ScoreChip label={isId ? "Adaptabilitas" : "Adaptability"} value={scores.adaptability} large />
+            <ScoreChip label={isId ? "Pengetahuan Budaya" : "Cultural Knowledge"} value={scores.culturalKnowledge} large />
           </div>
         </section>
       )}
@@ -214,13 +215,16 @@ export function ScenarioPlayer({
   );
 }
 
-function FeedbackCard({ feedback }: { feedback: ChoiceFeedback }) {
+function FeedbackCard({ feedback, isId }: { feedback: ChoiceFeedback; isId: boolean }) {
   const style = feedbackStyles[feedback.choice.feedbackCategory] ?? feedbackStyles.could_be_better;
+  const labels = isId
+    ? { great: "Pilihan Sangat Baik", good: "Pendekatan Baik", could_be_better: "Dapat Ditingkatkan" }
+    : { great: "Great Choice", good: "Good Approach", could_be_better: "Could Be Better" };
   return (
     <Alert variant={style.alert} title={feedback.choice.feedbackTitle}>
       <div className="flex items-center gap-2">
         <span aria-hidden="true" className="font-semibold">{style.icon}</span>
-        <Badge variant={style.badge}>{style.label}</Badge>
+        <Badge variant={style.badge}>{labels[feedback.choice.feedbackCategory] ?? labels.could_be_better}</Badge>
       </div>
       <p className="mt-2">{feedback.choice.feedbackBody}</p>
     </Alert>

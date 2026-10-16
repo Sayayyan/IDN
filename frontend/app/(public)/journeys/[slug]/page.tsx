@@ -6,6 +6,7 @@ import { contentApi } from "@/services/content";
 import { getAuthToken } from "@/services/server";
 import type { Scenario } from "@/types";
 import { serverFetch } from "@/services/server";
+import { getLocale } from "@/services/locale";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +26,8 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function JourneyDetailPage({ params }: PageProps) {
   const { slug } = await params;
+  const locale = await getLocale();
+  const isId = locale === "id";
   const token = await getAuthToken();
   const isLoggedIn = !!token;
 
@@ -59,7 +62,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:py-16">
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-text-muted">
         <Link href="/#cultures" className="hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
-          Explore
+          {isId ? "Jelajah" : "Explore"}
         </Link>
         <span className="mx-2" aria-hidden="true">/</span>
         <span className="text-fg">{journey.title}</span>
@@ -86,10 +89,13 @@ export default async function JourneyDetailPage({ params }: PageProps) {
       {/* Journey stage overview */}
       <section className="mb-8 rounded-2xl border border-border bg-surface p-5">
         <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-text-subtle">
-          Journey stages
+          {isId ? "Tahapan perjalanan" : "Journey stages"}
         </p>
         <ol className="flex flex-wrap items-center gap-2 text-sm">
-          {["Language", "Practice", "Culture Insight", "Scenario", "Final Challenge"].map((stage, i, arr) => (
+          {(isId
+            ? ["Bahasa", "Latihan", "Wawasan Budaya", "Skenario", "Tantangan Akhir"]
+            : ["Language", "Practice", "Culture Insight", "Scenario", "Final Challenge"]
+          ).map((stage, i, arr) => (
             <li key={stage} className="flex items-center gap-2">
               <span className="font-medium text-fg">{stage}</span>
               {i < arr.length - 1 && (
@@ -104,13 +110,13 @@ export default async function JourneyDetailPage({ params }: PageProps) {
       <section aria-labelledby="lessons-title" className="mb-8">
         <div className="mb-4 flex items-center justify-between">
           <h2 id="lessons-title" className="font-heading text-lg font-semibold text-fg">
-            Lessons in this journey
+            {isId ? "Pelajaran dalam perjalanan ini" : "Lessons in this journey"}
           </h2>
-          <Badge variant="outline">{lessons.length} lessons</Badge>
+          <Badge variant="outline">{lessons.length} {isId ? "pelajaran" : "lessons"}</Badge>
         </div>
 
         {lessons.length === 0 ? (
-          <p className="text-sm text-text-muted">No lessons published yet.</p>
+          <p className="text-sm text-text-muted">{isId ? "Belum ada pelajaran yang diterbitkan." : "No lessons published yet."}</p>
         ) : (
           <ol className="flex flex-col divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
             {lessons.map((lesson, i) => (
@@ -132,12 +138,12 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                   ) : (
                     <p className="font-medium text-fg">{lesson.title}</p>
                   )}
-                  <p className="text-xs text-text-subtle">Lesson {lesson.order}</p>
+                  <p className="text-xs text-text-subtle">{isId ? "Pelajaran" : "Lesson"} {lesson.order}</p>
                 </div>
                 {isLoggedIn ? (
-                  <Badge variant="outline">Not started</Badge>
+                  <Badge variant="outline">{isId ? "Belum dimulai" : "Not started"}</Badge>
                 ) : (
-                  <span className="text-xs text-text-subtle">Login to access</span>
+                  <span className="text-xs text-text-subtle">{isId ? "Masuk untuk mengakses" : "Login to access"}</span>
                 )}
               </li>
             ))}
@@ -151,8 +157,8 @@ export default async function JourneyDetailPage({ params }: PageProps) {
           <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6">
             <div className="mb-3 flex items-center gap-2">
               <span aria-hidden="true" className="text-lg">🎮</span>
-              <Badge variant="primary">Interactive Scenario</Badge>
-              {!isLoggedIn && <Badge variant="success">Free demo</Badge>}
+              <Badge variant="primary">{isId ? "Skenario Interaktif" : "Interactive Scenario"}</Badge>
+              {!isLoggedIn && <Badge variant="success">{isId ? "Demo gratis" : "Free demo"}</Badge>}
             </div>
             <h2 id="scenario-title" className="font-heading text-xl font-semibold text-fg">
               {demoScenario.title}
@@ -161,13 +167,12 @@ export default async function JourneyDetailPage({ params }: PageProps) {
 
             <div className="mt-4">
               <Link href={`/scenarios/${demoScenario.id}`}>
-                <Button>{isLoggedIn ? "Play scenario" : "Try the demo (no login needed)"}</Button>
+                <Button>{isLoggedIn ? (isId ? "Mainkan skenario" : "Play scenario") : (isId ? "Coba demo (tanpa login)" : "Try the demo (no login needed)")}</Button>
               </Link>
             </div>
             {!isLoggedIn && (
               <p className="mt-3 text-xs text-text-subtle">
-                This is CultureBridge&apos;s flagship feature. Try it free, then create an
-                account to track your progress and unlock more.
+                {isId ? "Ini adalah fitur utama CultureBridge. Coba gratis, lalu buat akun untuk mencatat progres dan membuka lebih banyak skenario." : "This is CultureBridge's flagship feature. Try it free, then create an account to track your progress and unlock more."}
               </p>
             )}
           </div>
@@ -179,24 +184,24 @@ export default async function JourneyDetailPage({ params }: PageProps) {
         <div>
           {isLoggedIn ? (
             <p className="text-sm text-text-muted">
-              Ready to begin? Start with the first lesson.
+              {isId ? "Siap memulai? Mulailah dengan pelajaran pertama." : "Ready to begin? Start with the first lesson."}
             </p>
           ) : (
             <p className="text-sm text-text-muted">
-              Create a free account to track progress, earn XP, and review your cultural progress.
+              {isId ? "Buat akun gratis untuk mencatat progres, mendapatkan XP, dan meninjau Jejak Budaya Anda." : "Create a free account to track progress, earn XP, and review your cultural progress."}
             </p>
           )}
         </div>
         <div className="flex flex-wrap gap-2">
           {isLoggedIn ? (
-            <Button disabled={lessons.length === 0}>Begin journey</Button>
+            <Button disabled={lessons.length === 0}>{isId ? "Mulai perjalanan" : "Begin journey"}</Button>
           ) : (
             <>
               <Link href="/register">
-                <Button>Get Started Free</Button>
+                <Button>{isId ? "Mulai Gratis" : "Get Started Free"}</Button>
               </Link>
               <Link href="/login">
-                <Button variant="outline">Login</Button>
+                <Button variant="outline">{isId ? "Masuk" : "Login"}</Button>
               </Link>
             </>
           )}

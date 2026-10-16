@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Expression } from "@/types";
+import { useLocale } from "@/components/locale-provider";
 
 const formalityVariant: Record<string, "primary" | "success" | "warning" | "outline"> = {
   formal: "primary",
@@ -25,6 +26,8 @@ export function ExpressionList({ expressions }: { expressions: Expression[] }) {
 }
 
 function ExpressionCard({ expression, index }: { expression: Expression; index: number }) {
+  const { locale } = useLocale();
+  const isId = locale === "id";
   const [audioError, setAudioError] = useState(false);
   const [playing, setPlaying] = useState(false);
 
@@ -72,7 +75,7 @@ function ExpressionCard({ expression, index }: { expression: Expression; index: 
 
       {expression.exampleSituation && (
         <p className="border-l-2 border-primary/30 pl-3 text-sm text-text-muted">
-          <span className="font-medium text-fg">Example: </span>
+          <span className="font-medium text-fg">{isId ? "Contoh: " : "Example: "}</span>
           {expression.exampleSituation}
         </p>
       )}
@@ -86,7 +89,11 @@ function ExpressionCard({ expression, index }: { expression: Expression; index: 
             disabled={audioError}
             isLoading={playing}
           >
-            {playing ? "Playing..." : audioError ? "Audio unavailable" : "Play pronunciation"}
+            {playing
+              ? (isId ? "Memutar..." : "Playing...")
+              : audioError
+                ? (isId ? "Audio tidak tersedia" : "Audio unavailable")
+                : (isId ? "Putar pelafalan" : "Play pronunciation")}
           </Button>
         </div>
       )}

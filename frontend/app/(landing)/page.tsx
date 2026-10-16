@@ -1,24 +1,43 @@
 import Link from "next/link";
 import { Logo } from "@/components/layout/logo";
 import { contentApi } from "@/services/content";
+import { getLocale } from "@/services/locale";
 import type { Country, Journey } from "@/types";
 
 export const dynamic = "force-dynamic";
 
-const steps = [
-  { number: "01", title: "Pilih budaya", body: "Mulai dari negara dan situasi yang ingin kamu pahami." },
-  { number: "02", title: "Pelajari konteks", body: "Kenali ekspresi, tingkat formalitas, dan alasan di baliknya." },
-  { number: "03", title: "Masuk ke situasi", body: "Hadapi percakapan interaktif yang dekat dengan kehidupan nyata." },
-  { number: "04", title: "Ambil keputusan", body: "Pilih responsmu dan lihat bagaimana alur cerita berkembang." },
-  { number: "05", title: "Pahami dampaknya", body: "Dapatkan umpan balik yang menjelaskan nuansa setiap pilihan." },
-  { number: "06", title: "Lihat perkembangan", body: "Simpan progres, kumpulkan XP, dan buka pencapaian budaya." },
-];
-
-const statItems = [
-  { value: "1.240+", label: "Konteks dipelajari", body: "Ekspresi dan wawasan yang ditempatkan di dalam situasi nyata." },
-  { value: "4", label: "Budaya tersedia", body: "Empat pintu awal untuk membangun pemahaman lintas budaya." },
-  { value: "68", label: "Skor awareness", body: "Empat dimensi membantu melihat perkembanganmu secara utuh." },
-];
+const landingCopy = {
+  id: {
+    steps: [
+      ["Pilih budaya", "Mulai dari negara dan situasi yang ingin kamu pahami."],
+      ["Pelajari konteks", "Kenali ekspresi, tingkat formalitas, dan alasan di baliknya."],
+      ["Masuk ke situasi", "Hadapi percakapan interaktif yang dekat dengan kehidupan nyata."],
+      ["Ambil keputusan", "Pilih responsmu dan lihat bagaimana alur cerita berkembang."],
+      ["Pahami dampaknya", "Dapatkan umpan balik yang menjelaskan nuansa setiap pilihan."],
+      ["Lihat perkembangan", "Simpan progres, kumpulkan XP, dan buka pencapaian budaya."],
+    ],
+    stats: [
+      ["1.240+", "Konteks dipelajari", "Ekspresi dan wawasan yang ditempatkan di dalam situasi nyata."],
+      ["4", "Budaya tersedia", "Empat pintu awal untuk membangun pemahaman lintas budaya."],
+      ["68", "Skor awareness", "Empat dimensi membantu melihat perkembanganmu secara utuh."],
+    ],
+  },
+  en: {
+    steps: [
+      ["Choose a culture", "Start with a country and situation you want to understand."],
+      ["Learn the context", "Discover expressions, formality, and the reasons behind them."],
+      ["Enter the situation", "Practice through interactive conversations inspired by real life."],
+      ["Make a decision", "Choose your response and see how the story develops."],
+      ["Understand the impact", "Receive feedback that explains the nuance of each choice."],
+      ["Review your progress", "Save progress, collect XP, and unlock cultural achievements."],
+    ],
+    stats: [
+      ["1,240+", "Contexts learned", "Expressions and insights placed within real situations."],
+      ["4", "Cultures available", "Four starting points for building cross-cultural understanding."],
+      ["68", "Awareness score", "Four dimensions show your development as a whole."],
+    ],
+  },
+} as const;
 
 function ArrowIcon({ className = "" }: { className?: string }) {
   return (
@@ -37,43 +56,43 @@ function SparkIcon() {
   );
 }
 
-function HeroPreview() {
+function HeroPreview({ isId }: { isId: boolean }) {
   return (
     <div className="relative mx-auto w-full max-w-md lg:mr-0">
       <div className="absolute -left-8 top-10 h-32 w-px bg-primary/30" aria-hidden="true" />
       <div className="border border-slate-200 bg-white p-5 shadow-[0_18px_50px_rgba(15,23,42,0.10)] dark:border-slate-700 dark:bg-[#111827]">
         <div className="mb-7 flex items-center justify-between border-b border-border pb-3">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">Situasi hari ini</span>
+          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">{isId ? "Situasi hari ini" : "Today's situation"}</span>
           <span className="text-[10px] text-muted">01 / 03</span>
         </div>
 
         <div className="mb-5 flex items-start gap-3">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">H</div>
           <div>
-            <p className="mb-1 text-[10px] font-medium text-muted">Haruto · teman sekelas</p>
+            <p className="mb-1 text-[10px] font-medium text-muted">Haruto · {isId ? "teman sekelas" : "classmate"}</p>
             <p className="text-lg font-semibold tracking-tight text-foreground">はじめまして。</p>
-            <p className="mt-1 text-xs text-muted">Hajimemashite — Senang bertemu denganmu.</p>
+            <p className="mt-1 text-xs text-muted">Hajimemashite — {isId ? "Senang bertemu denganmu." : "Nice to meet you."}</p>
           </div>
         </div>
 
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Apa responsmu?</p>
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">{isId ? "Apa responsmu?" : "How would you respond?"}</p>
         <div className="space-y-2">
           <div className="flex items-center gap-3 border border-primary bg-primary/[0.04] px-3 py-3 text-xs text-foreground">
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-white">A</span>
-            Membungkuk ringan dan memperkenalkan diri dengan sopan.
+            {isId ? "Membungkuk ringan dan memperkenalkan diri dengan sopan." : "Bow slightly and introduce yourself politely."}
           </div>
           <div className="flex items-center gap-3 border border-border px-3 py-3 text-xs text-muted">
             <span className="flex h-5 w-5 items-center justify-center rounded-full border border-border text-[9px] font-bold">B</span>
-            Tersenyum dan langsung menggunakan sapaan santai.
+            {isId ? "Tersenyum dan langsung menggunakan sapaan santai." : "Smile and immediately use a casual greeting."}
           </div>
         </div>
 
         <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
           <p className="max-w-[15rem] text-[10px] leading-relaxed text-muted">
-            Pilihanmu dinilai lewat rasa hormat, komunikasi, adaptasi, dan pengetahuan budaya.
+            {isId ? "Pilihanmu dinilai lewat rasa hormat, komunikasi, adaptasi, dan pengetahuan budaya." : "Your choice is reviewed through respect, communication, adaptability, and cultural knowledge."}
           </p>
           <Link href="/scenarios/1" className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
-            Coba demo <ArrowIcon className="h-3 w-3" />
+            {isId ? "Coba demo" : "Try demo"} <ArrowIcon className="h-3 w-3" />
           </Link>
         </div>
       </div>
@@ -81,7 +100,7 @@ function HeroPreview() {
   );
 }
 
-function CountryItem({ country }: { country: Country }) {
+function CountryItem({ country, isId }: { country: Country; isId: boolean }) {
   const description = country.introduction.length > 128
     ? `${country.introduction.slice(0, 128).trim()}…`
     : country.introduction;
@@ -98,22 +117,24 @@ function CountryItem({ country }: { country: Country }) {
       <h3 className="text-sm font-semibold text-foreground">{country.name}</h3>
       <p className="mt-2 min-h-14 text-xs leading-relaxed text-muted">{description}</p>
       <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
-        {country.journeyCount ?? 0} perjalanan
+        {country.journeyCount ?? 0} {isId ? "perjalanan" : "journeys"}
       </p>
     </Link>
   );
 }
 
-function FeaturedJourney({ journey }: { journey: Journey | null }) {
+function FeaturedJourney({ journey, isId }: { journey: Journey | null; isId: boolean }) {
   const title = journey?.title ?? "Meeting New People";
   const slug = journey?.slug ?? "meeting-new-people-japan";
   const description = journey?.description
-    ?? "Pelajari sapaan, perkenalan diri, dan cara membaca tingkat formalitas saat bertemu seseorang di Jepang.";
+    ?? (isId
+      ? "Pelajari sapaan, perkenalan diri, dan cara membaca tingkat formalitas saat bertemu seseorang di Jepang."
+      : "Learn greetings, self-introductions, and how to read formality when meeting someone in Japan.");
 
   return (
     <section id="journey" className="border-t border-border py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">Perjalanan pilihan</p>
+        <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">{isId ? "Perjalanan pilihan" : "Featured journey"}</p>
         <div className="mb-9 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
             <h2 className="text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
@@ -122,7 +143,7 @@ function FeaturedJourney({ journey }: { journey: Journey | null }) {
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{description}</p>
           </div>
           <Link href={`/journeys/${slug}`} className="inline-flex items-center gap-2 text-xs font-semibold text-foreground hover:text-primary">
-            Lihat perjalanan <ArrowIcon />
+            {isId ? "Lihat perjalanan" : "View journey"} <ArrowIcon />
           </Link>
         </div>
 
@@ -133,9 +154,12 @@ function FeaturedJourney({ journey }: { journey: Journey | null }) {
                 <span className="text-3xl" aria-hidden="true">🇯🇵</span>
                 <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">Beginner · 320 XP</span>
               </div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">Yang akan kamu pelajari</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">{isId ? "Yang akan kamu pelajari" : "What you will learn"}</p>
               <ul className="mt-5 space-y-4">
-                {["Sapaan dan perkenalan diri", "Formalitas dalam hubungan baru", "Bahasa tubuh dan gestur hormat", "Respons dalam skenario sekolah"].map((item, index) => (
+                {(isId
+                  ? ["Sapaan dan perkenalan diri", "Formalitas dalam hubungan baru", "Bahasa tubuh dan gestur hormat", "Respons dalam skenario sekolah"]
+                  : ["Greetings and self-introductions", "Formality in new relationships", "Body language and respectful gestures", "Responses in a school scenario"]
+                ).map((item, index) => (
                   <li key={item} className="flex items-start gap-4 text-sm text-foreground">
                     <span className="text-[10px] font-semibold text-muted">0{index + 1}</span>
                     <span>{item}</span>
@@ -144,7 +168,7 @@ function FeaturedJourney({ journey }: { journey: Journey | null }) {
               </ul>
             </div>
             <Link href={`/journeys/${slug}`} className="mt-10 inline-flex w-fit items-center gap-2 border-b border-foreground pb-1 text-xs font-semibold text-foreground">
-              Mulai preview <ArrowIcon />
+              {isId ? "Mulai preview" : "Start preview"} <ArrowIcon />
             </Link>
           </div>
 
@@ -152,25 +176,25 @@ function FeaturedJourney({ journey }: { journey: Journey | null }) {
             <div className="mx-auto w-full max-w-lg border border-border bg-white p-5 dark:bg-[#111827] sm:p-7">
               <div className="mb-6 flex items-center justify-between">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">Situasi 01</p>
-                  <p className="mt-1 text-sm font-semibold text-foreground">Hari pertama di sekolah</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">{isId ? "Situasi" : "Situation"} 01</p>
+                  <p className="mt-1 text-sm font-semibold text-foreground">{isId ? "Hari pertama di sekolah" : "First day at school"}</p>
                 </div>
-                <span className="rounded-full border border-border px-3 py-1 text-[10px] text-muted">40% selesai</span>
+                <span className="rounded-full border border-border px-3 py-1 text-[10px] text-muted">40% {isId ? "selesai" : "complete"}</span>
               </div>
               <div className="mb-6 h-1 bg-slate-100 dark:bg-slate-800">
                 <div className="h-full w-2/5 bg-primary" />
               </div>
               <p className="text-base leading-relaxed text-foreground">
-                Seorang teman sekelas menghampirimu. Bagaimana kamu membuka percakapan tanpa terdengar terlalu santai?
+                {isId ? "Seorang teman sekelas menghampirimu. Bagaimana kamu membuka percakapan tanpa terdengar terlalu santai?" : "A classmate approaches you. How do you open the conversation without sounding too casual?"}
               </p>
               <div className="mt-6 grid gap-2 sm:grid-cols-2">
-                <div className="border border-primary bg-primary/[0.04] p-3 text-xs font-medium text-foreground">Gunakan sapaan formal</div>
-                <div className="border border-border p-3 text-xs text-muted">Langsung panggil nama depan</div>
+                <div className="border border-primary bg-primary/[0.04] p-3 text-xs font-medium text-foreground">{isId ? "Gunakan sapaan formal" : "Use a formal greeting"}</div>
+                <div className="border border-border p-3 text-xs text-muted">{isId ? "Langsung panggil nama depan" : "Immediately use their first name"}</div>
               </div>
               <div className="mt-6 flex items-start gap-3 border-t border-border pt-5">
                 <span className="mt-0.5 text-primary"><SparkIcon /></span>
                 <p className="text-xs leading-relaxed text-muted">
-                  <strong className="text-foreground">Wawasan budaya:</strong> saat hubungan belum dekat, bentuk yang lebih formal umumnya menjadi pilihan yang aman.
+                  <strong className="text-foreground">{isId ? "Wawasan budaya:" : "Cultural insight:"}</strong> {isId ? "saat hubungan belum dekat, bentuk yang lebih formal umumnya menjadi pilihan yang aman." : "when a relationship is not yet close, a more formal form is generally the safer choice."}
                 </p>
               </div>
             </div>
@@ -182,6 +206,11 @@ function FeaturedJourney({ journey }: { journey: Journey | null }) {
 }
 
 export default async function LandingPage() {
+  const locale = await getLocale();
+  const isId = locale === "id";
+  const copy = landingCopy[locale];
+  const steps = copy.steps.map(([title, body], index) => ({ number: `0${index + 1}`, title, body }));
+  const statItems = copy.stats.map(([value, label, body]) => ({ value, label, body }));
   let countries: Country[] = [];
   let journeys: Journey[] = [];
   let loadError = false;
@@ -204,25 +233,25 @@ export default async function LandingPage() {
           <div>
             <p className="mb-6 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
               <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-              Belajar bahasa lewat konteks budaya
+              {isId ? "Belajar bahasa lewat konteks budaya" : "Learn language through cultural context"}
             </p>
             <h1 className="max-w-xl text-[2.65rem] font-semibold leading-[0.98] tracking-[-0.055em] text-foreground sm:text-6xl lg:text-[4.35rem]">
-              Tahu bahasanya belum berarti tahu cara <span className="text-primary">berkomunikasinya.</span>
+              {isId ? "Tahu bahasanya belum berarti tahu cara " : "Knowing the language does not mean knowing how to "}<span className="text-primary">{isId ? "berkomunikasinya." : "communicate."}</span>
             </h1>
             <p className="mt-7 max-w-xl text-sm leading-7 text-muted sm:text-base">
-              CultureBridge mengajarkan bahasa di dalam situasi nyata—agar kamu memahami bukan hanya arti kata, tetapi juga kapan, mengapa, dan bagaimana menggunakannya.
+              {isId ? "CultureBridge mengajarkan bahasa di dalam situasi nyata—agar kamu memahami bukan hanya arti kata, tetapi juga kapan, mengapa, dan bagaimana menggunakannya." : "CultureBridge teaches language through real situations—so you understand not only what words mean, but when, why, and how to use them."}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <Link href="/#cultures" className="inline-flex items-center gap-3 rounded-full bg-[#111827] px-6 py-3 text-xs font-semibold text-white hover:bg-primary dark:bg-white dark:text-[#111827]">
-                Mulai menjelajah <ArrowIcon />
+                {isId ? "Mulai menjelajah" : "Start exploring"} <ArrowIcon />
               </Link>
               <Link href="/scenarios/1" className="inline-flex items-center gap-2 text-xs font-semibold text-foreground hover:text-primary">
-                Coba skenario gratis <ArrowIcon />
+                {isId ? "Coba skenario gratis" : "Try a free scenario"} <ArrowIcon />
               </Link>
             </div>
-            <p className="mt-6 text-[10px] text-muted">Gratis untuk mulai · Tidak perlu kartu kredit · Demo tanpa login</p>
+            <p className="mt-6 text-[10px] text-muted">{isId ? "Gratis untuk mulai · Tidak perlu kartu kredit · Demo tanpa login" : "Free to start · No credit card required · Demo without login"}</p>
           </div>
-          <HeroPreview />
+          <HeroPreview isId={isId} />
         </div>
       </section>
 
@@ -230,23 +259,23 @@ export default async function LandingPage() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="mb-10 flex items-end justify-between gap-6">
             <div>
-              <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">Mulai dari sebuah tempat</p>
-              <h2 className="text-2xl font-semibold tracking-[-0.035em] text-foreground sm:text-3xl">Budaya mana yang ingin kamu pahami?</h2>
+              <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">{isId ? "Mulai dari sebuah tempat" : "Start with a place"}</p>
+              <h2 className="text-2xl font-semibold tracking-[-0.035em] text-foreground sm:text-3xl">{isId ? "Budaya mana yang ingin kamu pahami?" : "Which culture do you want to understand?"}</h2>
             </div>
             <Link href="/#cultures" className="hidden items-center gap-2 text-xs font-semibold text-foreground hover:text-primary sm:inline-flex">
-              Lihat semua budaya <ArrowIcon />
+              {isId ? "Lihat semua budaya" : "View all cultures"} <ArrowIcon />
             </Link>
           </div>
 
           {loadError ? (
             <div role="alert" className="border-y border-border py-8 text-sm text-muted">
-              Budaya belum dapat dimuat. Pastikan layanan backend aktif, lalu muat ulang halaman ini.
+              {isId ? "Budaya belum dapat dimuat. Pastikan layanan backend aktif, lalu muat ulang halaman ini." : "Cultures could not be loaded. Make sure the backend service is running, then refresh this page."}
             </div>
           ) : countries.length === 0 ? (
-            <div className="border-y border-border py-8 text-sm text-muted">Belum ada budaya yang dipublikasikan.</div>
+            <div className="border-y border-border py-8 text-sm text-muted">{isId ? "Belum ada budaya yang dipublikasikan." : "No cultures have been published yet."}</div>
           ) : (
             <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-              {countries.slice(0, 4).map((country) => <CountryItem key={country.id} country={country} />)}
+              {countries.slice(0, 4).map((country) => <CountryItem key={country.id} country={country} isId={isId} />)}
             </div>
           )}
         </div>
@@ -254,12 +283,12 @@ export default async function LandingPage() {
 
       <section id="how-it-works" className="border-t border-border py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">Cara kami mengajar</p>
+          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">{isId ? "Cara kami mengajar" : "How we teach"}</p>
           <h2 className="max-w-2xl text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
-            Satu alur yang berulang di setiap situasi
+            {isId ? "Satu alur yang berulang di setiap situasi" : "One learning loop in every situation"}
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-            Belajar bergerak dari konteks menuju keputusan, lalu kembali sebagai pemahaman yang bisa digunakan.
+            {isId ? "Belajar bergerak dari konteks menuju keputusan, lalu kembali sebagai pemahaman yang bisa digunakan." : "Learning moves from context to decisions, then returns as understanding you can use."}
           </p>
 
           <ol className="mt-12 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
@@ -275,32 +304,32 @@ export default async function LandingPage() {
           <div className="mt-16 grid border-y border-border md:grid-cols-2">
             <div className="py-8 md:border-r md:pr-10">
               <div className="mb-5 flex h-8 w-8 items-center justify-center rounded-full border border-border text-primary"><SparkIcon /></div>
-              <h3 className="text-lg font-semibold text-foreground">Bukan benar atau salah</h3>
+              <h3 className="text-lg font-semibold text-foreground">{isId ? "Bukan benar atau salah" : "Not simply right or wrong"}</h3>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-                Respons dinilai sebagai <em>great</em>, <em>good</em>, atau <em>could be better</em>—karena komunikasi budaya jarang sesederhana pilihan biner.
+                {isId ? <>Respons dinilai sebagai <em>great</em>, <em>good</em>, atau <em>could be better</em>—karena komunikasi budaya jarang sesederhana pilihan biner.</> : <>Responses are described as <em>great</em>, <em>good</em>, or <em>could be better</em>—because cultural communication is rarely binary.</>}
               </p>
             </div>
             <div className="border-t border-border py-8 md:border-t-0 md:pl-10">
               <div className="mb-5 flex h-8 w-8 items-center justify-center rounded-full border border-border text-primary"><SparkIcon /></div>
-              <h3 className="text-lg font-semibold text-foreground">Konteks selalu menyertai</h3>
+              <h3 className="text-lg font-semibold text-foreground">{isId ? "Konteks selalu menyertai" : "Context always matters"}</h3>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-                Setiap wawasan membahas pola umum, bukan stereotip. Individu, hubungan, dan situasi tetap menentukan cara terbaik untuk merespons.
+                {isId ? "Setiap wawasan membahas pola umum, bukan stereotip. Individu, hubungan, dan situasi tetap menentukan cara terbaik untuk merespons." : "Every insight discusses common patterns, not stereotypes. People, relationships, and situations still shape the best response."}
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <FeaturedJourney journey={featuredJourney} />
+      <FeaturedJourney journey={featuredJourney} isId={isId} />
 
       <section id="impact" className="border-t border-border py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">Progres yang bermakna</p>
+          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">{isId ? "Progres yang bermakna" : "Meaningful progress"}</p>
           <h2 className="max-w-2xl text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
-            Kemajuan Anda terlihat, bukan hanya tersimpan
+            {isId ? "Kemajuan Anda terlihat, bukan hanya tersimpan" : "Your progress is visible, not merely stored"}
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-            Jejak Budaya merangkum budaya yang dijelajahi, perjalanan yang selesai, XP, pencapaian, dan perkembangan awareness Anda.
+            {isId ? "Jejak Budaya merangkum budaya yang dijelajahi, perjalanan yang selesai, XP, pencapaian, dan perkembangan awareness Anda." : "Cultural Progress brings together cultures explored, completed journeys, XP, achievements, and your growing awareness."}
           </p>
 
           <dl className="mt-12 grid gap-8 sm:grid-cols-3">
@@ -319,14 +348,14 @@ export default async function LandingPage() {
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-14">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
             <div>
-              <h2 className="text-2xl font-semibold tracking-[-0.035em]">Mulai dengan satu situasi hari ini</h2>
+              <h2 className="text-2xl font-semibold tracking-[-0.035em]">{isId ? "Mulai dengan satu situasi hari ini" : "Start with one situation today"}</h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400">
-                Pilih sebuah budaya, coba skenario interaktif, dan mulai memahami cara manusia terhubung di balik kata-kata.
+                {isId ? "Pilih sebuah budaya, coba skenario interaktif, dan mulai memahami cara manusia terhubung di balik kata-kata." : "Choose a culture, try an interactive scenario, and begin understanding how people connect beyond words."}
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/scenarios/1" className="rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black hover:bg-slate-200">Coba gratis</Link>
-              <Link href="/register" className="rounded-full border border-slate-700 px-5 py-2.5 text-xs font-semibold text-white hover:border-slate-400">Buat akun gratis</Link>
+              <Link href="/scenarios/1" className="rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black hover:bg-slate-200">{isId ? "Coba gratis" : "Try for free"}</Link>
+              <Link href="/register" className="rounded-full border border-slate-700 px-5 py-2.5 text-xs font-semibold text-white hover:border-slate-400">{isId ? "Buat akun gratis" : "Create free account"}</Link>
             </div>
           </div>
 
@@ -334,34 +363,34 @@ export default async function LandingPage() {
             <div>
               <Logo className="[&_rect]:fill-white [&_path]:fill-black [&_span]:text-white" />
               <p className="mt-5 max-w-xs text-sm leading-6 text-slate-400">
-                Platform pembelajaran bahasa dan budaya untuk membantu generasi muda berkomunikasi lintas budaya dengan lebih percaya diri.
+                {isId ? "Platform pembelajaran bahasa dan budaya untuk membantu generasi muda berkomunikasi lintas budaya dengan lebih percaya diri." : "A language and culture learning platform helping young people communicate across cultures with confidence."}
               </p>
             </div>
 
             <div>
-              <h3 className="text-sm font-semibold text-white">Fitur</h3>
+              <h3 className="text-sm font-semibold text-white">{isId ? "Fitur" : "Features"}</h3>
               <ul className="mt-5 space-y-3 text-sm text-slate-400">
-                <li><Link href="/#cultures" className="transition-colors hover:text-white">Jelajah Budaya</Link></li>
-                <li><Link href="/#journey" className="transition-colors hover:text-white">Perjalanan Belajar</Link></li>
-                <li><Link href="/scenarios/1" className="transition-colors hover:text-white">Skenario Interaktif</Link></li>
-                <li><Link href="/cultural-progress" className="transition-colors hover:text-white">Jejak Budaya</Link></li>
+                <li><Link href="/#cultures" className="transition-colors hover:text-white">{isId ? "Jelajah Budaya" : "Explore Cultures"}</Link></li>
+                <li><Link href="/#journey" className="transition-colors hover:text-white">{isId ? "Perjalanan Belajar" : "Learning Journeys"}</Link></li>
+                <li><Link href="/scenarios/1" className="transition-colors hover:text-white">{isId ? "Skenario Interaktif" : "Interactive Scenarios"}</Link></li>
+                <li><Link href="/cultural-progress" className="transition-colors hover:text-white">{isId ? "Jejak Budaya" : "Cultural Progress"}</Link></li>
               </ul>
             </div>
 
             <div>
-              <h3 className="text-sm font-semibold text-white">Tentang</h3>
+              <h3 className="text-sm font-semibold text-white">{isId ? "Tentang" : "About"}</h3>
               <ul className="mt-5 space-y-3 text-sm text-slate-400">
-                <li><Link href="/#how-it-works" className="transition-colors hover:text-white">Cara Kerja</Link></li>
-                <li><Link href="/#impact" className="transition-colors hover:text-white">Dampak</Link></li>
-                <li><Link href="/journeys/meeting-new-people-japan" className="transition-colors hover:text-white">Perjalanan Pilihan</Link></li>
-                <li><Link href="/privacy" className="transition-colors hover:text-white">Privasi</Link></li>
+                <li><Link href="/#how-it-works" className="transition-colors hover:text-white">{isId ? "Cara Kerja" : "How It Works"}</Link></li>
+                <li><Link href="/#impact" className="transition-colors hover:text-white">{isId ? "Dampak" : "Impact"}</Link></li>
+                <li><Link href="/journeys/meeting-new-people-japan" className="transition-colors hover:text-white">{isId ? "Perjalanan Pilihan" : "Featured Journey"}</Link></li>
+                <li><Link href="/privacy" className="transition-colors hover:text-white">{isId ? "Privasi" : "Privacy"}</Link></li>
               </ul>
             </div>
 
             <div>
-              <h3 className="text-sm font-semibold text-white">Kontak</h3>
+              <h3 className="text-sm font-semibold text-white">{isId ? "Kontak" : "Contact"}</h3>
               <ul className="mt-5 space-y-3 text-sm text-slate-400">
-                <li><a href="mailto:hello@culturebridge.id" className="transition-colors hover:text-white">Hubungi Kami</a></li>
+                <li><a href="mailto:hello@culturebridge.id" className="transition-colors hover:text-white">{isId ? "Hubungi Kami" : "Contact Us"}</a></li>
                 <li><a href="mailto:hello@culturebridge.id" className="break-all transition-colors hover:text-white">hello@culturebridge.id</a></li>
                 <li>Jakarta, Indonesia</li>
               </ul>
@@ -369,10 +398,10 @@ export default async function LandingPage() {
           </div>
 
           <div className="mt-10 flex flex-col justify-between gap-4 border-t border-slate-800 pt-6 text-[10px] text-slate-500 sm:flex-row sm:items-center">
-            <span>© {new Date().getFullYear()} CultureBridge. Seluruh hak dilindungi.</span>
+            <span>© {new Date().getFullYear()} CultureBridge. {isId ? "Seluruh hak dilindungi." : "All rights reserved."}</span>
             <div className="flex items-center gap-5">
-              <Link href="/privacy" className="transition-colors hover:text-white">Privasi</Link>
-              <Link href="/terms" className="transition-colors hover:text-white">Ketentuan</Link>
+              <Link href="/privacy" className="transition-colors hover:text-white">{isId ? "Privasi" : "Privacy"}</Link>
+              <Link href="/terms" className="transition-colors hover:text-white">{isId ? "Ketentuan" : "Terms"}</Link>
             </div>
           </div>
         </div>

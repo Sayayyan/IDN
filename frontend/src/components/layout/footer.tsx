@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/layout/logo";
 import { siteConfig } from "@/config/site";
+import { getLocale } from "@/services/locale";
 
 const footerSections = [
   {
@@ -54,7 +55,30 @@ const socialLinks = [
   },
 ];
 
-export function Footer() {
+export async function Footer() {
+  const locale = await getLocale();
+  const isId = locale === "id";
+  const headings: Record<string, string> = {
+    Explore: isId ? "Jelajah" : "Explore",
+    Learn: isId ? "Belajar" : "Learn",
+    Account: isId ? "Akun" : "Account",
+    About: isId ? "Tentang" : "About",
+  };
+  const labels: Record<string, string> = {
+    Cultures: isId ? "Budaya" : "Cultures",
+    "How It Works": isId ? "Cara Kerja" : "How It Works",
+    "Scenario Demo": isId ? "Demo Skenario" : "Scenario Demo",
+    "Featured Journey": isId ? "Perjalanan Pilihan" : "Featured Journey",
+    Login: isId ? "Masuk" : "Login",
+    "Get Started": isId ? "Mulai" : "Get Started",
+    Dashboard: "Dashboard",
+    "Cultural Progress": isId ? "Jejak Budaya" : "Cultural Progress",
+    "Our Mission": isId ? "Misi Kami" : "Our Mission",
+    Features: isId ? "Fitur" : "Features",
+    Privacy: isId ? "Privasi" : "Privacy",
+    Terms: isId ? "Ketentuan" : "Terms",
+  };
+
   return (
     <footer className="border-t border-border bg-card">
       {/* Main footer content */}
@@ -65,9 +89,9 @@ export function Footer() {
             <div className="mb-4">
               <Logo />
             </div>
-            <p className="text-sm text-muted">{siteConfig.description}</p>
+            <p className="text-sm text-muted">{isId ? "Pelajari bahasa, pahami budaya, dan terhubung dengan dunia." : siteConfig.description}</p>
             <p className="mt-3 text-xs text-text-subtle">
-              Built for cross-cultural understanding.
+              {isId ? "Dibangun untuk pemahaman lintas budaya." : "Built for cross-cultural understanding."}
             </p>
             {/* Social icons */}
             <div className="mt-4 flex gap-3">
@@ -89,7 +113,7 @@ export function Footer() {
           {/* Link columns */}
           {footerSections.map((section) => (
             <div key={section.title}>
-              <h4 className="mb-3 font-semibold text-foreground">{section.title}</h4>
+              <h4 className="mb-3 font-semibold text-foreground">{headings[section.title] ?? section.title}</h4>
               <ul className="space-y-2 text-sm text-muted">
                 {section.links.map((link) => (
                   <li key={link.href}>
@@ -97,7 +121,7 @@ export function Footer() {
                       href={link.href}
                       className="transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm"
                     >
-                      {link.label}
+                      {labels[link.label] ?? link.label}
                     </Link>
                   </li>
                 ))}
@@ -107,8 +131,8 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-border pt-6 text-xs text-text-subtle sm:flex-row">
-          <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
-          <p>Made for learners, by learners.</p>
+          <p>© {new Date().getFullYear()} {siteConfig.name}. {isId ? "Seluruh hak dilindungi." : "All rights reserved."}</p>
+          <p>{isId ? "Dibuat untuk pelajar, oleh pelajar." : "Made for learners, by learners."}</p>
         </div>
       </div>
     </footer>

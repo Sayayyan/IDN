@@ -7,6 +7,7 @@ import { CultureInsightList } from "@/features/journey/culture-insight-list";
 import { WordBuilder } from "@/features/journey/word-builder";
 import { contentApi } from "@/services/content";
 import { getAuthToken } from "@/services/server";
+import { getLocale } from "@/services/locale";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +27,8 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function LessonPage({ params }: PageProps) {
   const { slug, lessonId } = await params;
+  const locale = await getLocale();
+  const isId = locale === "id";
   const token = await getAuthToken();
   if (!token) {
     redirect(`/login?redirect=${encodeURIComponent(`/journeys/${slug}/lessons/${lessonId}`)}`);
@@ -45,12 +48,12 @@ export default async function LessonPage({ params }: PageProps) {
           href={`/journeys/${slug}`}
           className="hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
         >
-          ← Back to journey
+          ← {isId ? "Kembali ke perjalanan" : "Back to journey"}
         </Link>
       </nav>
 
       <header className="mb-8">
-        <Badge variant="outline">Lesson {lesson.order}</Badge>
+        <Badge variant="outline">{isId ? "Pelajaran" : "Lesson"} {lesson.order}</Badge>
         <h1 className="mt-2 font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
           {lesson.title}
         </h1>
@@ -62,23 +65,22 @@ export default async function LessonPage({ params }: PageProps) {
       {lesson.expressions && lesson.expressions.length > 0 && (
         <section aria-labelledby="expressions-title" className="mb-10">
           <h2 id="expressions-title" className="mb-4 font-heading text-lg font-semibold text-fg">
-            Expressions
+            {isId ? "Ekspresi" : "Expressions"}
           </h2>
           <ExpressionList expressions={lesson.expressions} />
         </section>
       )}
 
       {lesson.cultureInsights && lesson.cultureInsights.length > 0 && (
-        <CultureInsightList insights={lesson.cultureInsights} />
+        <CultureInsightList insights={lesson.cultureInsights} isId={isId} />
       )}
 
       <section aria-labelledby="practice-title" className="mt-10 border-t border-border pt-8">
         <h2 id="practice-title" className="mb-4 font-heading text-lg font-semibold text-fg">
-          Practice: Word Builder
+          {isId ? "Latihan: Penyusun Kata" : "Practice: Word Builder"}
         </h2>
         <p className="mb-4 text-sm text-text-muted">
-          Arrange the words to form a correct self-introduction in Japanese.
-          Use keyboard controls if you prefer — select a word, then use the Add button.
+          {isId ? "Susun kata untuk membentuk perkenalan diri yang tepat dalam bahasa Jepang. Gunakan kontrol keyboard jika diinginkan—pilih kata, lalu gunakan tombol Tambah." : "Arrange the words to form a correct self-introduction in Japanese. Use keyboard controls if you prefer — select a word, then use the Add button."}
         </p>
         <WordBuilder
           prompt="Arrange: Watashi wa [name] desu (I am [name])"
@@ -90,9 +92,9 @@ export default async function LessonPage({ params }: PageProps) {
 
       <div className="mt-10 flex justify-between border-t border-border pt-6">
         <Link href={`/journeys/${slug}`}>
-          <Button variant="ghost">← Back to journey</Button>
+          <Button variant="ghost">← {isId ? "Kembali ke perjalanan" : "Back to journey"}</Button>
         </Link>
-        <Button disabled>Mark complete (Phase 3)</Button>
+        <Button disabled>{isId ? "Tandai selesai (Fase 3)" : "Mark complete (Phase 3)"}</Button>
       </div>
     </div>
   );

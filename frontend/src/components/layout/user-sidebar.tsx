@@ -5,12 +5,25 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { userNav, userFooterNav } from "@/config/site";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/components/locale-provider";
 
 export function UserSidebar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { locale } = useLocale();
+  const isId = locale === "id";
+  const labels: Record<string, string> = {
+    Dashboard: "Dashboard",
+    Explore: isId ? "Jelajah" : "Explore",
+    "My Journey": isId ? "Perjalanan Saya" : "My Journey",
+    "Cultural Progress": isId ? "Jejak Budaya" : "Cultural Progress",
+    Achievements: isId ? "Pencapaian" : "Achievements",
+    Profile: isId ? "Profil" : "Profile",
+    Settings: isId ? "Pengaturan" : "Settings",
+  };
 
   const isActive = (href: string) =>
     href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(href);
@@ -20,7 +33,7 @@ export function UserSidebar() {
       <button
         type="button"
         onClick={() => setMobileOpen(true)}
-        aria-label="Open sidebar"
+        aria-label={isId ? "Buka sidebar" : "Open sidebar"}
         className="fixed left-4 top-20 z-30 inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-surface text-fg hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -49,7 +62,7 @@ export function UserSidebar() {
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            aria-label="Close sidebar"
+            aria-label={isId ? "Tutup sidebar" : "Close sidebar"}
             className="inline-flex h-9 w-9 items-center justify-center rounded-md text-fg hover:bg-surface-elevated lg:hidden"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -58,7 +71,7 @@ export function UserSidebar() {
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="User navigation">
+        <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label={isId ? "Navigasi pengguna" : "User navigation"}>
           <ul className="flex flex-col gap-1">
             {userNav.map((item) => (
               <li key={item.href}>
@@ -73,14 +86,14 @@ export function UserSidebar() {
                       : "text-text-muted hover:bg-surface-elevated hover:text-fg"
                   )}
                 >
-                  {item.label}
+                  {labels[item.label] ?? item.label}
                 </Link>
               </li>
             ))}
           </ul>
 
           <div className="mt-6 border-t border-border pt-4">
-            <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-text-subtle">Account</p>
+            <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-text-subtle">{isId ? "Akun" : "Account"}</p>
             <ul className="flex flex-col gap-1">
               {userFooterNav.map((item) => (
                 <li key={item.href}>
@@ -94,7 +107,7 @@ export function UserSidebar() {
                         : "text-text-muted hover:bg-surface-elevated hover:text-fg"
                     )}
                   >
-                    {item.label}
+                      {labels[item.label] ?? item.label}
                   </Link>
                 </li>
               ))}
@@ -102,11 +115,14 @@ export function UserSidebar() {
           </div>
         </nav>
 
-        <div className="flex items-center justify-between border-t border-border px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-3">
           <Link href="/" className="text-sm text-text-muted hover:text-fg">
-            ← Back to site
+            ← {isId ? "Kembali ke situs" : "Back to site"}
           </Link>
-          <ThemeToggle />
+          <div className="flex items-center gap-1">
+            <LanguageSwitcher />
+            <ThemeToggle />
+          </div>
         </div>
       </aside>
     </>

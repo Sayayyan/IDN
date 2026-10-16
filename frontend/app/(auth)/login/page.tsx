@@ -6,9 +6,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
+import { useLocale } from "@/components/locale-provider";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { locale } = useLocale();
+  const isId = locale === "id";
   const searchParams = useSearchParams();
   const requestedRedirect = searchParams.get("redirect");
   const redirectTarget = requestedRedirect?.startsWith("/") && !requestedRedirect.startsWith("//")
@@ -42,7 +45,7 @@ export default function LoginPage() {
           });
           setErrors(fieldErrors);
         } else {
-          setFormError(data.message ?? "Login failed. Please try again.");
+          setFormError(data.message ?? (isId ? "Login gagal. Silakan coba lagi." : "Login failed. Please try again."));
         }
         return;
       }
@@ -53,7 +56,7 @@ export default function LoginPage() {
       router.push(destination);
       router.refresh();
     } catch {
-      setFormError("Network error. Please check your connection.");
+      setFormError(isId ? "Terjadi masalah jaringan. Periksa koneksi Anda." : "Network error. Please check your connection.");
     } finally {
       setLoading(false);
     }
@@ -63,10 +66,10 @@ export default function LoginPage() {
     <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
       <div className="rounded-2xl border border-border bg-card p-6 shadow-lg sm:p-8">
         <div className="mb-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Welcome back</p>
-          <h1 className="font-heading text-2xl font-semibold text-fg">Login to CultureBridge</h1>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">{isId ? "Selamat datang kembali" : "Welcome back"}</p>
+          <h1 className="font-heading text-2xl font-semibold text-fg">{isId ? "Masuk ke CultureBridge" : "Login to CultureBridge"}</h1>
           <p className="mt-2 text-sm leading-relaxed text-text-muted">
-            Continue your cross-cultural learning journey.
+            {isId ? "Lanjutkan perjalanan belajar lintas budaya Anda." : "Continue your cross-cultural learning journey."}
           </p>
         </div>
 
@@ -78,7 +81,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
           <Input
-            label="Email"
+            label={isId ? "Email" : "Email"}
             type="email"
             name="email"
             autoComplete="email"
@@ -88,7 +91,7 @@ export default function LoginPage() {
             error={errors.email}
           />
           <Input
-            label="Password"
+            label={isId ? "Kata sandi" : "Password"}
             type="password"
             name="password"
             autoComplete="current-password"
@@ -99,18 +102,18 @@ export default function LoginPage() {
           />
           <div className="flex justify-end">
             <Link href="/forgot-password" className="text-xs font-medium text-primary hover:underline">
-              Forgot password?
+              {isId ? "Lupa kata sandi?" : "Forgot password?"}
             </Link>
           </div>
           <Button type="submit" isLoading={loading} className="mt-1 w-full">
-            Login
+            {isId ? "Masuk" : "Login"}
           </Button>
         </form>
 
         <p className="mt-6 border-t border-border pt-5 text-center text-sm text-text-muted">
-          Don&apos;t have an account?{" "}
+          {isId ? "Belum memiliki akun?" : "Don't have an account?"}{" "}
           <Link href="/register" className="font-medium text-primary hover:underline">
-            Create one
+            {isId ? "Daftar sekarang" : "Create one"}
           </Link>
         </p>
       </div>

@@ -5,13 +5,22 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { Button } from "@/components/ui/button";
 import { publicNav } from "@/config/site";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/components/locale-provider";
 
 export function PublicNavbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const { locale } = useLocale();
+  const isId = locale === "id";
+  const navLabel: Record<string, string> = {
+    Explore: isId ? "Jelajah" : "Explore",
+    "How It Works": isId ? "Cara Kerja" : "How It Works",
+    "Scenario Demo": isId ? "Demo Skenario" : "Scenario Demo",
+  };
 
   return (
     <nav className="sticky top-0 z-50 border-b border-border bg-white/80 backdrop-blur-md dark:bg-background/80">
@@ -40,7 +49,7 @@ export function PublicNavbar() {
                       : "text-muted hover:text-foreground"
                   )}
                 >
-                  {item.label}
+                  {navLabel[item.label] ?? item.label}
                 </Link>
               );
             })}
@@ -48,14 +57,15 @@ export function PublicNavbar() {
 
           {/* Desktop actions */}
           <div className="hidden items-center gap-3 md:flex">
+            <LanguageSwitcher />
             <ThemeToggle />
             <Link href="/login">
               <Button variant="outline" size="sm">
-                Login
+                {isId ? "Masuk" : "Login"}
               </Button>
             </Link>
             <Link href="/register">
-              <Button size="sm">Get Started</Button>
+              <Button size="sm">{isId ? "Mulai" : "Get Started"}</Button>
             </Link>
           </div>
 
@@ -63,7 +73,7 @@ export function PublicNavbar() {
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
+            aria-label={isId ? "Buka atau tutup menu" : "Toggle menu"}
             aria-expanded={isOpen}
             aria-controls="mobile-nav"
             className="rounded-lg p-2 text-foreground hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:hidden"
@@ -94,23 +104,23 @@ export function PublicNavbar() {
                 onClick={() => setIsOpen(false)}
                 className="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-surface-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                {item.label}
+                {navLabel[item.label] ?? item.label}
               </Link>
             ))}
             <div className="my-2 border-t border-border" />
             <div className="flex items-center justify-between px-3 py-1">
-              <span className="text-sm font-medium text-muted">Theme</span>
+              <LanguageSwitcher />
               <ThemeToggle />
             </div>
             <div className="mt-2 flex flex-col gap-2">
               <Link href="/login" onClick={() => setIsOpen(false)}>
                 <Button variant="outline" size="md" className="w-full">
-                  Login
+                  {isId ? "Masuk" : "Login"}
                 </Button>
               </Link>
               <Link href="/register" onClick={() => setIsOpen(false)}>
                 <Button size="md" className="w-full">
-                  Get Started
+                  {isId ? "Mulai" : "Get Started"}
                 </Button>
               </Link>
             </div>

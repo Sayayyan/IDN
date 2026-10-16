@@ -6,9 +6,12 @@ import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
+import { useLocale } from "@/components/locale-provider";
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { locale } = useLocale();
+  const isId = locale === "id";
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -29,7 +32,7 @@ export default function RegisterPage() {
     setFormError("");
 
     if (form.password !== form.passwordConfirmation) {
-      setErrors({ passwordConfirmation: "Passwords do not match." });
+      setErrors({ passwordConfirmation: isId ? "Konfirmasi kata sandi tidak cocok." : "Passwords do not match." });
       return;
     }
 
@@ -56,7 +59,7 @@ export default function RegisterPage() {
           });
           setErrors(fieldErrors);
         } else {
-          setFormError(data.message ?? "Registration failed.");
+          setFormError(data.message ?? (isId ? "Pendaftaran gagal." : "Registration failed."));
         }
         return;
       }
@@ -64,7 +67,7 @@ export default function RegisterPage() {
       router.push("/onboarding");
       router.refresh();
     } catch {
-      setFormError("Network error. Please try again.");
+      setFormError(isId ? "Terjadi masalah jaringan. Silakan coba lagi." : "Network error. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -74,10 +77,10 @@ export default function RegisterPage() {
     <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
       <div className="rounded-2xl border border-border bg-card p-6 shadow-lg sm:p-8">
         <div className="mb-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Start learning</p>
-          <h1 className="font-heading text-2xl font-semibold text-fg">Create your account</h1>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">{isId ? "Mulai belajar" : "Start learning"}</p>
+          <h1 className="font-heading text-2xl font-semibold text-fg">{isId ? "Buat akun Anda" : "Create your account"}</h1>
           <p className="mt-2 text-sm leading-relaxed text-text-muted">
-            Start exploring languages and cultures today. It&apos;s free.
+            {isId ? "Mulai jelajahi bahasa dan budaya hari ini. Gratis." : "Start exploring languages and cultures today. It's free."}
           </p>
         </div>
 
@@ -87,7 +90,7 @@ export default function RegisterPage() {
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
           <Input
-            label="Name"
+            label={isId ? "Nama" : "Name"}
             name="name"
             autoComplete="name"
             required
@@ -106,18 +109,18 @@ export default function RegisterPage() {
             error={errors.email}
           />
           <Input
-            label="Password"
+            label={isId ? "Kata sandi" : "Password"}
             type="password"
             name="password"
             autoComplete="new-password"
             required
-            hint="At least 8 characters."
+            hint={isId ? "Minimal 8 karakter." : "At least 8 characters."}
             value={form.password}
             onChange={(e) => update("password", e.target.value)}
             error={errors.password}
           />
           <Input
-            label="Confirm password"
+            label={isId ? "Konfirmasi kata sandi" : "Confirm password"}
             type="password"
             name="passwordConfirmation"
             autoComplete="new-password"
@@ -127,14 +130,14 @@ export default function RegisterPage() {
             error={errors.passwordConfirmation}
           />
           <Button type="submit" isLoading={loading} className="mt-2 w-full">
-            Create account
+            {isId ? "Buat akun" : "Create account"}
           </Button>
         </form>
 
         <p className="mt-6 border-t border-border pt-5 text-center text-sm text-text-muted">
-          Already have an account?{" "}
+          {isId ? "Sudah memiliki akun?" : "Already have an account?"}{" "}
           <Link href="/login" className="font-medium text-primary hover:underline">
-            Login
+            {isId ? "Masuk" : "Login"}
           </Link>
         </p>
       </div>

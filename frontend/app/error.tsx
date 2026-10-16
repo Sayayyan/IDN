@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { useLocale } from "@/components/locale-provider";
 
 export default function Error({
   error,
@@ -11,20 +12,23 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const { locale } = useLocale();
+  const isId = locale === "id";
+
   useEffect(() => {
     console.error(error);
   }, [error]);
 
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center">
-      <h1 className="font-heading text-2xl font-semibold text-fg">Something went wrong</h1>
+      <h1 className="font-heading text-2xl font-semibold text-fg">{isId ? "Terjadi kesalahan" : "Something went wrong"}</h1>
       <p className="max-w-md text-text-muted">
-        An unexpected error occurred. You can try again, or return to the home page.
+        {isId ? "Terjadi kesalahan yang tidak terduga. Anda dapat mencoba lagi atau kembali ke beranda." : "An unexpected error occurred. You can try again, or return to the home page."}
       </p>
       <div className="mt-2 flex gap-3">
-        <Button onClick={reset}>Try again</Button>
+        <Button onClick={reset}>{isId ? "Coba lagi" : "Try again"}</Button>
         <Link href="/">
-          <Button variant="outline">Back home</Button>
+          <Button variant="outline">{isId ? "Kembali ke beranda" : "Back home"}</Button>
         </Link>
       </div>
     </div>

@@ -4,6 +4,7 @@ import { useState, useCallback, useReducer } from "react";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/components/locale-provider";
 
 interface WordBuilderProps {
   prompt: string;
@@ -65,6 +66,8 @@ function reducer(state: State, action: Action): State {
 }
 
 export function WordBuilder({ prompt, tokens, correctOrder, hint }: WordBuilderProps) {
+  const { locale } = useLocale();
+  const isId = locale === "id";
   const [state, dispatch] = useReducer(reducer, undefined, () => ({
     available: tokens.map((_, i) => i),
     arranged: [] as number[],
@@ -95,11 +98,11 @@ export function WordBuilder({ prompt, tokens, correctOrder, hint }: WordBuilderP
       {/* Arranged area (target) */}
       <div
         role="list"
-        aria-label="Your arranged sentence"
+        aria-label={isId ? "Kalimat yang Anda susun" : "Your arranged sentence"}
         className="flex min-h-[60px] flex-wrap items-center gap-2 rounded-md border border-border bg-surface p-3"
       >
         {state.arranged.length === 0 ? (
-          <span className="text-sm text-text-subtle">Select words from below to build your sentence.</span>
+          <span className="text-sm text-text-subtle">{isId ? "Pilih kata di bawah untuk menyusun kalimat Anda." : "Select words from below to build your sentence."}</span>
         ) : (
           state.arranged.map((tokenIdx, pos) => (
             <WordChip
@@ -114,8 +117,8 @@ export function WordBuilder({ prompt, tokens, correctOrder, hint }: WordBuilderP
       </div>
 
       {/* Keyboard controls */}
-      <div className="flex flex-wrap items-center gap-2" aria-label="Keyboard controls">
-        <span className="text-xs text-text-subtle">Keyboard:</span>
+      <div className="flex flex-wrap items-center gap-2" aria-label={isId ? "Kontrol keyboard" : "Keyboard controls"}>
+        <span className="text-xs text-text-subtle">{isId ? "Keyboard:" : "Keyboard:"}</span>
         <Button
           size="sm"
           variant="outline"
@@ -126,7 +129,7 @@ export function WordBuilder({ prompt, tokens, correctOrder, hint }: WordBuilderP
           }}
           disabled={state.selectedAvailable === null}
         >
-          Add selected →
+          {isId ? "Tambah pilihan" : "Add selected"} →
         </Button>
         <Button
           size="sm"
@@ -138,18 +141,18 @@ export function WordBuilder({ prompt, tokens, correctOrder, hint }: WordBuilderP
           }}
           disabled={state.selectedArranged === null}
         >
-          ← Remove selected
+          ← {isId ? "Hapus pilihan" : "Remove selected"}
         </Button>
       </div>
 
       {/* Available tokens */}
       <div
         role="list"
-        aria-label="Available words"
+        aria-label={isId ? "Kata tersedia" : "Available words"}
         className="flex min-h-[60px] flex-wrap items-center gap-2 rounded-md border border-dashed border-border p-3"
       >
         {state.available.length === 0 ? (
-          <span className="text-sm text-text-subtle">All words used.</span>
+          <span className="text-sm text-text-subtle">{isId ? "Semua kata telah digunakan." : "All words used."}</span>
         ) : (
           state.available.map((tokenIdx) => (
             <WordChip
@@ -166,22 +169,22 @@ export function WordBuilder({ prompt, tokens, correctOrder, hint }: WordBuilderP
       </div>
 
       {status === "correct" && (
-        <Alert variant="success" title="Correct">
-          That&apos;s the right order. Well done.
+        <Alert variant="success" title={isId ? "Benar" : "Correct"}>
+          {isId ? "Urutannya tepat. Bagus sekali." : "That's the right order. Well done."}
         </Alert>
       )}
       {status === "incorrect" && (
-        <Alert variant="warning" title="Not quite">
-          Try again — the order matters. Use the remove button to rearrange.
+        <Alert variant="warning" title={isId ? "Belum tepat" : "Not quite"}>
+          {isId ? "Coba lagi—urutan kata sangat penting. Gunakan tombol hapus untuk menyusun ulang." : "Try again — the order matters. Use the remove button to rearrange."}
         </Alert>
       )}
 
       <div className="flex gap-2">
         <Button onClick={checkAnswer} disabled={state.arranged.length === 0}>
-          Check answer
+          {isId ? "Periksa jawaban" : "Check answer"}
         </Button>
         <Button variant="ghost" onClick={reset}>
-          Reset
+          {isId ? "Atur ulang" : "Reset"}
         </Button>
       </div>
     </div>
@@ -201,6 +204,8 @@ function WordChip({
   onRemove?: () => void;
   onAdd?: () => void;
 }) {
+  const { locale } = useLocale();
+  const isId = locale === "id";
   return (
     <span
       className={cn(
@@ -221,7 +226,7 @@ function WordChip({
         <button
           type="button"
           onClick={onAdd}
-          aria-label={`Add ${label} to sentence`}
+            aria-label={`${isId ? "Tambahkan" : "Add"} ${label} ${isId ? "ke kalimat" : "to sentence"}`}
           className="text-text-subtle hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           +
@@ -231,7 +236,7 @@ function WordChip({
         <button
           type="button"
           onClick={onRemove}
-          aria-label={`Remove ${label} from sentence`}
+            aria-label={`${isId ? "Hapus" : "Remove"} ${label} ${isId ? "dari kalimat" : "from sentence"}`}
           className="text-text-subtle hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           ×

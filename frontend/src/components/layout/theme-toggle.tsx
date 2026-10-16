@@ -2,15 +2,20 @@
 
 import { useTheme } from "@/hooks/use-theme";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/components/locale-provider";
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { resolved, toggle, mounted } = useTheme();
+  const { locale } = useLocale();
+  const isId = locale === "id";
 
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label={resolved === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={resolved === "dark"
+        ? (isId ? "Gunakan mode terang" : "Switch to light mode")
+        : (isId ? "Gunakan mode gelap" : "Switch to dark mode")}
       className={cn(
         "inline-flex h-10 w-10 items-center justify-center rounded-md text-fg",
         "hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg",

@@ -5,6 +5,7 @@ import { ScenarioClient } from "@/features/journey/scenario-client";
 import { GuestScenarioPlayer } from "@/features/journey/guest-scenario-player";
 import { serverFetch, getAuthToken } from "@/services/server";
 import type { Scenario } from "@/types";
+import { getLocale } from "@/services/locale";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,8 @@ const DEMO_SCENARIO_ID = 1; // Japan "First Day at School"
 
 export default async function ScenarioPage({ params }: PageProps) {
   const { id } = await params;
+  const locale = await getLocale();
+  const isId = locale === "id";
   const scenarioId = Number(id);
   const token = await getAuthToken();
   const isLoggedIn = !!token;
@@ -24,20 +27,19 @@ export default async function ScenarioPage({ params }: PageProps) {
   if (!isLoggedIn && scenarioId !== DEMO_SCENARIO_ID) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center sm:px-6">
-        <Badge variant="warning" className="mb-4">Login required</Badge>
+        <Badge variant="warning" className="mb-4">{isId ? "Harus masuk" : "Login required"}</Badge>
         <h1 className="font-heading text-2xl font-semibold text-fg">
-          This scenario is for registered learners
+          {isId ? "Skenario ini khusus untuk pelajar terdaftar" : "This scenario is for registered learners"}
         </h1>
         <p className="mt-3 text-text-muted">
-          You can try our demo scenario for free, or create an account to unlock all
-          cultural scenarios.
+          {isId ? "Anda dapat mencoba skenario demo secara gratis atau membuat akun untuk membuka seluruh skenario budaya." : "You can try our demo scenario for free, or create an account to unlock all cultural scenarios."}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link href={`/scenarios/${DEMO_SCENARIO_ID}`} className="inline-block">
-            <Badge variant="primary">Try the free demo →</Badge>
+            <Badge variant="primary">{isId ? "Coba demo gratis" : "Try the free demo"} →</Badge>
           </Link>
           <Link href="/register" className="inline-block">
-            <Badge variant="outline">Create free account →</Badge>
+            <Badge variant="outline">{isId ? "Buat akun gratis" : "Create free account"} →</Badge>
           </Link>
         </div>
       </div>
@@ -63,16 +65,16 @@ export default async function ScenarioPage({ params }: PageProps) {
           href="/journeys/meeting-new-people-japan"
           className="hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
         >
-          ← Back to journey
+          ← {isId ? "Kembali ke perjalanan" : "Back to journey"}
         </Link>
       </nav>
 
       <header className="mb-8">
         <div className="mb-2 flex items-center gap-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-secondary">
-            Interactive Cultural Scenario
+            {isId ? "Skenario Budaya Interaktif" : "Interactive Cultural Scenario"}
           </p>
-          {isDemo && !isLoggedIn && <Badge variant="success">Free demo</Badge>}
+          {isDemo && !isLoggedIn && <Badge variant="success">{isId ? "Demo gratis" : "Free demo"}</Badge>}
         </div>
         <h1 className="font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
           {scenario.title}

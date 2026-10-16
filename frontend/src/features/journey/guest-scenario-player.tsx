@@ -7,11 +7,12 @@ import { Progress } from "@/components/ui/progress";
 import { Alert } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
 import type { Scenario, ScenarioChoice, ScenarioFeedback, ScenarioSituation } from "@/types";
+import { useLocale } from "@/components/locale-provider";
 
 const feedbackStyles = {
-  great: { badge: "success" as const, alert: "success" as const, label: "Great Choice", icon: "✓" },
-  good: { badge: "primary" as const, alert: "info" as const, label: "Good Approach", icon: "○" },
-  could_be_better: { badge: "warning" as const, alert: "warning" as const, label: "Could Be Better", icon: "!" },
+  great: { badge: "success" as const, alert: "success" as const, icon: "✓" },
+  good: { badge: "primary" as const, alert: "info" as const, icon: "○" },
+  could_be_better: { badge: "warning" as const, alert: "warning" as const, icon: "!" },
 };
 
 type Phase = "intro" | "story" | "feedback" | "complete";
@@ -28,6 +29,8 @@ export interface GuestScenarioProps {
  * via the parent page; this is the fallback for guests.
  */
 export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioProps) {
+  const { locale } = useLocale();
+  const isId = locale === "id";
   const situations = useMemo(() => scenario.situations ?? [], [scenario.situations]);
   const entry = situations.find((s) => s.isEntry) ?? situations[0] ?? null;
 
@@ -40,20 +43,20 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
 
   const begin = useCallback(() => {
     if (!entry) {
-      setError("This scenario has no starting situation.");
+      setError(isId ? "Skenario ini belum memiliki situasi awal." : "This scenario has no starting situation.");
       return;
     }
     setCurrent(entry);
     setVisitedCount(1);
     setPhase("story");
-  }, [entry]);
+  }, [entry, isId]);
 
   const choose = useCallback(
     (choiceId: number) => {
       if (!current) return;
       const choice = current.choices?.find((c) => c.id === choiceId);
       if (!choice) {
-        setError("Invalid choice.");
+        setError(isId ? "Pilihan tidak valid." : "Invalid choice.");
         return;
       }
 
@@ -80,7 +83,7 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
       }));
       setPhase("feedback");
     },
-    [current]
+    [current, isId]
   );
 
   const next = useCallback(() => {
@@ -104,7 +107,7 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
   if (!entry) {
     return (
       <div className="mx-auto max-w-2xl py-12 text-center">
-        <Alert variant="warning">This scenario is not ready yet.</Alert>
+        <Alert variant="warning">{isId ? "Skenario ini belum siap." : "This scenario is not ready yet."}</Alert>
       </div>
     );
   }
@@ -115,20 +118,18 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
 
       {isDemo && phase === "intro" && (
         <Alert variant="info" className="mb-4">
-          <strong>Demo mode:</strong> Your choices won&apos;t be saved. Create an account to
-          track progress, earn XP, and unlock more scenarios.
+          <strong>{isId ? "Mode demo:" : "Demo mode:"}</strong> {isId ? "Pilihan Anda tidak akan disimpan. Buat akun untuk mencatat progres, mendapatkan XP, dan membuka lebih banyak skenario." : "Your choices won't be saved. Create an account to track progress, earn XP, and unlock more scenarios."}
         </Alert>
       )}
 
       {phase === "intro" && (
         <div className="flex flex-col items-center gap-4 py-8 text-center">
-          <h2 className="font-heading text-2xl font-semibold text-fg">Ready to begin?</h2>
+          <h2 className="font-heading text-2xl font-semibold text-fg">{isId ? "Siap memulai?" : "Ready to begin?"}</h2>
           <p className="max-w-md text-sm text-text-muted">
-            You&apos;ll walk through {situations.length} situations. There are no wrong
-            answers — only choices that teach you more about the culture.
+            {isId ? `Anda akan melalui ${situations.length} situasi. Tidak ada jawaban yang sepenuhnya salah—setiap pilihan membantu Anda memahami budaya lebih jauh.` : `You'll walk through ${situations.length} situations. There are no wrong answers — only choices that teach you more about the culture.`}
           </p>
           <Button size="lg" onClick={begin}>
-            {isDemo ? "Try the demo" : "Start scenario"}
+            {isDemo ? (isId ? "Coba demo" : "Try the demo") : (isId ? "Mulai skenario" : "Start scenario")}
           </Button>
         </div>
       )}
@@ -139,7 +140,7 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
             <Progress
               value={visitedCount}
               max={situations.length}
-              label={`Situation ${visitedCount} of ${situations.length}`}
+              label={isId ? `Situasi ${visitedCount} dari ${situations.length}` : `Situation ${visitedCount} of ${situations.length}`}
             />
           </div>
 
@@ -155,11 +156,11 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
             </div>
           )}
 
-          <h2 id="situation-title" className="sr-only">Situation {visitedCount}</h2>
+          <h2 id="situation-title" className="sr-only">{isId ? "Situasi" : "Situation"} {visitedCount}</h2>
           <p className="mb-6 text-lg leading-relaxed text-fg">{current.storyText}</p>
 
           <fieldset>
-            <legend className="mb-3 text-sm font-semibold text-fg">What would you do?</legend>
+            <legend className="mb-3 text-sm font-semibold text-fg">{isId ? "Apa yang akan Anda lakukan?" : "What would you do?"}</legend>
             <ul className="flex flex-col gap-2">
               {(current.choices ?? []).map((choice, i) => {
                 const letter = String.fromCharCode(65 + i);
@@ -195,20 +196,20 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
 
       {phase === "feedback" && selectedChoice && (
         <section aria-labelledby="feedback-title">
-          <FeedbackCard choice={selectedChoice} />
+          <FeedbackCard choice={selectedChoice} isId={isId} />
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <ScoreChip label="Communication" value={scores.communication} />
-            <ScoreChip label="Respect" value={scores.respect} />
-            <ScoreChip label="Adaptability" value={scores.adaptability} />
-            <ScoreChip label="Cultural Knowledge" value={scores.culturalKnowledge} />
+            <ScoreChip label={isId ? "Komunikasi" : "Communication"} value={scores.communication} />
+            <ScoreChip label={isId ? "Rasa Hormat" : "Respect"} value={scores.respect} />
+            <ScoreChip label={isId ? "Adaptabilitas" : "Adaptability"} value={scores.adaptability} />
+            <ScoreChip label={isId ? "Pengetahuan Budaya" : "Cultural Knowledge"} value={scores.culturalKnowledge} />
           </div>
 
           <div className="mt-6 flex justify-end">
             <Button onClick={next}>
               {(selectedChoice as ScenarioChoice & { nextSituationId?: number | null }).nextSituationId === null
-                ? "See results"
-                : "Continue"}
+                ? (isId ? "Lihat hasil" : "See results")
+                : (isId ? "Lanjut" : "Continue")}
             </Button>
           </div>
         </section>
@@ -216,31 +217,30 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
 
       {phase === "complete" && (
         <section aria-labelledby="result-title" className="flex flex-col items-center gap-4 py-8 text-center">
-          <p className="text-xs font-semibold uppercase tracking-wide text-accent">Scenario Complete</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-accent">{isId ? "Skenario Selesai" : "Scenario Complete"}</p>
           <h2 id="result-title" className="font-heading text-2xl font-semibold text-fg">
-            Your Cultural Awareness Score
+            {isId ? "Skor Kesadaran Budaya Anda" : "Your Cultural Awareness Score"}
           </h2>
           <p className="max-w-md text-sm text-text-muted">
-            These scores reflect your decisions in this scenario. They are not a psychological
-            measurement — they are a learning tool to show where your awareness is strongest.
+            {isId ? "Skor ini mencerminkan keputusan Anda dalam skenario ini. Ini bukan pengukuran psikologis, melainkan alat belajar untuk menunjukkan kekuatan awareness Anda." : "These scores reflect your decisions in this scenario. They are not a psychological measurement — they are a learning tool to show where your awareness is strongest."}
           </p>
           <div className="mt-4 grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
-            <ScoreChip label="Communication" value={scores.communication} large />
-            <ScoreChip label="Respect" value={scores.respect} large />
-            <ScoreChip label="Adaptability" value={scores.adaptability} large />
-            <ScoreChip label="Cultural Knowledge" value={scores.culturalKnowledge} large />
+            <ScoreChip label={isId ? "Komunikasi" : "Communication"} value={scores.communication} large />
+            <ScoreChip label={isId ? "Rasa Hormat" : "Respect"} value={scores.respect} large />
+            <ScoreChip label={isId ? "Adaptabilitas" : "Adaptability"} value={scores.adaptability} large />
+            <ScoreChip label={isId ? "Pengetahuan Budaya" : "Cultural Knowledge"} value={scores.culturalKnowledge} large />
           </div>
 
           {isDemo && (
             <div className="mt-8 max-w-md rounded-2xl border border-border bg-surface p-5">
               <p className="font-heading text-sm font-semibold text-fg">
-                Want to save your progress?
+                {isId ? "Ingin menyimpan progres Anda?" : "Want to save your progress?"}
               </p>
               <p className="mt-1 text-xs text-text-muted">
-                Create a free account to track scores, earn XP, and unlock more cultural scenarios.
+                {isId ? "Buat akun gratis untuk mencatat skor, mendapatkan XP, dan membuka lebih banyak skenario budaya." : "Create a free account to track scores, earn XP, and unlock more cultural scenarios."}
               </p>
               <div className="mt-3 flex justify-center gap-2">
-                <a href="/register"><Button size="sm">Get Started Free</Button></a>
+                <a href="/register"><Button size="sm">{isId ? "Mulai Gratis" : "Get Started Free"}</Button></a>
               </div>
             </div>
           )}
@@ -250,7 +250,7 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
   );
 }
 
-function FeedbackCard({ choice }: { choice: ScenarioChoice }) {
+function FeedbackCard({ choice, isId }: { choice: ScenarioChoice; isId: boolean }) {
   const fb = choice as ScenarioChoice & {
     feedbackCategory?: ScenarioFeedback;
     feedbackTitle?: string;
@@ -258,13 +258,16 @@ function FeedbackCard({ choice }: { choice: ScenarioChoice }) {
   };
   const category = fb.feedbackCategory ?? "could_be_better";
   const style = feedbackStyles[category] ?? feedbackStyles.could_be_better;
+  const labels = isId
+    ? { great: "Pilihan Sangat Baik", good: "Pendekatan Baik", could_be_better: "Dapat Ditingkatkan" }
+    : { great: "Great Choice", good: "Good Approach", could_be_better: "Could Be Better" };
   return (
-    <Alert variant={style.alert} title={fb.feedbackTitle ?? "Feedback"}>
+    <Alert variant={style.alert} title={fb.feedbackTitle ?? (isId ? "Umpan balik" : "Feedback")}>
       <div className="flex items-center gap-2">
         <span aria-hidden="true" className="font-semibold">{style.icon}</span>
-        <Badge variant={style.badge}>{style.label}</Badge>
+        <Badge variant={style.badge}>{labels[category]}</Badge>
       </div>
-      <p className="mt-2">{fb.feedbackBody ?? "No feedback available."}</p>
+      <p className="mt-2">{fb.feedbackBody ?? (isId ? "Umpan balik belum tersedia." : "No feedback available.")}</p>
     </Alert>
   );
 }
