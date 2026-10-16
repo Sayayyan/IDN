@@ -15,7 +15,7 @@ const variantClasses: Record<Variant, string> = {
     "bg-transparent text-fg hover:bg-surface-elevated focus-visible:bg-surface-elevated",
   danger:
     "bg-danger text-white hover:bg-red-700 focus-visible:bg-red-700 shadow-sm",
-  gold: "bg-accent text-white hover:bg-amber-600 focus-visible:bg-amber-600 shadow-sm",
+  gold: "bg-accent text-white hover:opacity-90 focus-visible:opacity-90 shadow-sm",
   subtle: "bg-surface-elevated text-fg border border-border hover:border-primary/40 hover:text-primary",
 };
 

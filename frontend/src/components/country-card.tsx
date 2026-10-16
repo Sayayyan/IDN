@@ -15,29 +15,29 @@ export interface CountryCardData {
 }
 
 /**
- * Subtle per-country accent — each culture gets its own hue for the
- * icon chip and hover ring, but cards stay visually consistent.
+ * Single-accent chips — all countries share the brand accent so the
+ * dashboard keeps one highlight color; flags carry the identity.
  */
 const countryAccent: Record<string, { chip: string; ring: string; text: string }> = {
   japan: {
-    chip: "bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300",
-    ring: "hover:border-rose-300 dark:hover:border-rose-800",
-    text: "text-rose-600 dark:text-rose-400",
+    chip: "bg-primary/10 text-primary",
+    ring: "hover:border-primary/40",
+    text: "text-primary",
   },
   "south-korea": {
-    chip: "bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300",
-    ring: "hover:border-sky-300 dark:hover:border-sky-800",
-    text: "text-sky-600 dark:text-sky-400",
+    chip: "bg-primary/10 text-primary",
+    ring: "hover:border-primary/40",
+    text: "text-primary",
   },
   indonesia: {
-    chip: "bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300",
-    ring: "hover:border-amber-300 dark:hover:border-amber-800",
-    text: "text-amber-600 dark:text-amber-400",
+    chip: "bg-primary/10 text-primary",
+    ring: "hover:border-primary/40",
+    text: "text-primary",
   },
   "united-kingdom": {
-    chip: "bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300",
-    ring: "hover:border-indigo-300 dark:hover:border-indigo-800",
-    text: "text-indigo-600 dark:text-indigo-400",
+    chip: "bg-primary/10 text-primary",
+    ring: "hover:border-primary/40",
+    text: "text-primary",
   },
 };
 

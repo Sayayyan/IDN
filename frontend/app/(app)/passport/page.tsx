@@ -87,7 +87,7 @@ export default async function PassportPage() {
           <p className="text-xs uppercase text-text-subtle">{isId ? "Pelajaran" : "Lessons"}</p>
           <p className="font-heading text-2xl font-semibold text-fg">{summary.lessonsCompleted}</p>
         </div>
-        <div className="border-l-2 border-coral pl-4">
+        <div className="border-l-2 border-primary/40 pl-4">
           <p className="text-xs uppercase text-text-subtle">Total XP</p>
           <p className="font-heading text-2xl font-semibold text-fg">{summary.totalXp}</p>
         </div>
