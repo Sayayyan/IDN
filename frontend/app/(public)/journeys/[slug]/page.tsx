@@ -8,6 +8,7 @@ import type { Scenario } from "@/types";
 import { serverFetch } from "@/services/server";
 import { getLocale } from "@/services/locale";
 import { labelDifficulty } from "@/lib/labels";
+import type { LearnerProgress } from "@/types";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +47,22 @@ export default async function JourneyDetailPage({ params }: PageProps) {
     lessons = [];
   }
 
+  // Server-authoritative progress + quiz availability.
+  const [progress, quiz] = await Promise.all([
+    isLoggedIn
+      ? serverFetch<{ data: LearnerProgress }>(`/me/progress`).catch(() => null)
+      : Promise.resolve(null),
+    contentApi.journeyQuiz(slug).catch(() => null),
+  ]);
+
+  const completedLessonIds = progress?.data.completedLessonIds ?? [];
+  const completedSet = new Set(completedLessonIds);
+  const completedCount = lessons.filter((l) => completedSet.has(l.id)).length;
+  const journeyProgress = progress?.data.journeys.find(
+    (p) => p.journeyId === journey.id
+  );
+  const journeyStatus = journeyProgress?.status ?? "not_started";
+
   // Cari scenario pertama untuk journey ini (guest demo)
   // Karena scenario API pakai ID, kita hardcode demo scenario untuk Japan journey
   // (scenario_id 1 = First Day at School, journey_id 1 = Meeting New People)
@@ -78,6 +95,12 @@ export default async function JourneyDetailPage({ params }: PageProps) {
           )}
           <Badge variant="outline">{labelDifficulty(journey.difficulty, locale)}</Badge>
           <Badge variant="gold">{journey.xpReward} XP</Badge>
+          {isLoggedIn && journeyStatus === "completed" && (
+            <Badge variant="success">{isId ? "Selesai" : "Completed"}</Badge>
+          )}
+          {isLoggedIn && journeyStatus === "in_progress" && (
+            <Badge variant="primary">{isId ? "Sedang berjalan" : "In progress"}</Badge>
+          )}
         </div>
         <h1 className="font-heading text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
           {journey.title}
@@ -113,44 +136,94 @@ export default async function JourneyDetailPage({ params }: PageProps) {
           <h2 id="lessons-title" className="font-heading text-lg font-semibold text-fg">
             {isId ? "Pelajaran dalam perjalanan ini" : "Lessons in this journey"}
           </h2>
-          <Badge variant="outline">{lessons.length} {isId ? "pelajaran" : "lessons"}</Badge>
+          <Badge variant="outline">
+            {isLoggedIn
+              ? `${completedCount}/${lessons.length} ${isId ? "selesai" : "complete"}`
+              : `${lessons.length} ${isId ? "pelajaran" : "lessons"}`}
+          </Badge>
         </div>
 
         {lessons.length === 0 ? (
           <p className="text-sm text-text-muted">{isId ? "Belum ada pelajaran yang diterbitkan." : "No lessons published yet."}</p>
         ) : (
           <ol className="flex flex-col divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
-            {lessons.map((lesson, i) => (
-              <li key={lesson.id} className="flex items-center gap-4 p-4">
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border text-sm font-medium text-text-muted"
-                >
-                  {i + 1}
-                </span>
-                <div className="flex-1">
+            {lessons.map((lesson, i) => {
+              const isDone = completedSet.has(lesson.id);
+              return (
+                <li key={lesson.id} className="flex items-center gap-4 p-4">
+                  <span
+                    aria-hidden="true"
+                    className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${
+                      isDone
+                        ? "border-primary bg-primary/10 text-primary"
+                        : "border-border text-text-muted"
+                    }`}
+                  >
+                    {isDone ? "✓" : i + 1}
+                  </span>
+                  <div className="flex-1">
+                    {isLoggedIn ? (
+                      <Link
+                        href={`/journeys/${journey.slug}/lessons/${lesson.id}`}
+                        className="font-medium text-fg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                      >
+                        {lesson.title}
+                      </Link>
+                    ) : (
+                      <p className="font-medium text-fg">{lesson.title}</p>
+                    )}
+                    <p className="text-xs text-text-subtle">{isId ? "Pelajaran" : "Lesson"} {lesson.order}</p>
+                  </div>
                   {isLoggedIn ? (
-                    <Link
-                      href={`/journeys/${journey.slug}/lessons/${lesson.id}`}
-                      className="font-medium text-fg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
-                    >
-                      {lesson.title}
-                    </Link>
+                    <Badge variant={isDone ? "success" : "outline"}>
+                      {isDone
+                        ? isId
+                          ? "Selesai"
+                          : "Complete"
+                        : isId
+                          ? "Belum dimulai"
+                          : "Not started"}
+                    </Badge>
                   ) : (
-                    <p className="font-medium text-fg">{lesson.title}</p>
+                    <span className="text-xs text-text-subtle">{isId ? "Masuk untuk mengakses" : "Login to access"}</span>
                   )}
-                  <p className="text-xs text-text-subtle">{isId ? "Pelajaran" : "Lesson"} {lesson.order}</p>
-                </div>
-                {isLoggedIn ? (
-                  <Badge variant="outline">{isId ? "Belum dimulai" : "Not started"}</Badge>
-                ) : (
-                  <span className="text-xs text-text-subtle">{isId ? "Masuk untuk mengakses" : "Login to access"}</span>
-                )}
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ol>
         )}
       </section>
+
+      {/* Final challenge — quiz */}
+      {isLoggedIn && quiz && (
+        <section aria-labelledby="quiz-title" className="mb-8">
+          <div className="rounded-2xl border border-accent/25 bg-accent/5 p-6">
+            <div className="mb-3 flex flex-wrap items-center gap-2">
+              <span aria-hidden="true" className="text-lg">🏁</span>
+              <Badge variant="gold">{isId ? "Tantangan Akhir" : "Final Challenge"}</Badge>
+              <Badge variant="outline">
+                {quiz.questions?.length ?? quiz.questionCount ?? 0} {isId ? "pertanyaan" : "questions"}
+              </Badge>
+            </div>
+            <h2 id="quiz-title" className="font-heading text-xl font-semibold text-fg">
+              {quiz.title}
+            </h2>
+            {quiz.description && (
+              <p className="mt-2 text-sm text-text-muted">{quiz.description}</p>
+            )}
+            <p className="mt-2 text-xs text-text-subtle">
+              {isId
+                ? `Lulus dengan ${quiz.passThreshold}% untuk mendapatkan ${quiz.xpReward} XP. XP hanya diberikan sekali.`
+                : `Pass with ${quiz.passThreshold}% to earn ${quiz.xpReward} XP. XP is awarded once.`}
+            </p>
+            <div className="mt-4">
+              <Link href={`/journeys/${slug}/quiz`}>
+                <Button>{isId ? "Kerjakan kuis" : "Take the quiz"}</Button>
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Demo scenario — guest accessible */}
       {isDemoJourney && demoScenario && (

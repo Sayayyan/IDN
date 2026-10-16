@@ -28,4 +28,9 @@ class Lesson extends Model
     {
         return $this->hasMany(CultureInsight::class)->orderBy('sort_order');
     }
+
+    public function userProgress(): HasMany
+    {
+        return $this->hasMany(UserLessonProgress::class);
+    }
 }

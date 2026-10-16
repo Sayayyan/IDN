@@ -57,6 +57,21 @@ class User extends Authenticatable
         return $this->belongsToMany(Achievement::class, 'user_achievements')->withPivot('unlocked_at');
     }
 
+    public function lessonProgress(): HasMany
+    {
+        return $this->hasMany(UserLessonProgress::class);
+    }
+
+    public function quizAttempts(): HasMany
+    {
+        return $this->hasMany(QuizAttempt::class);
+    }
+
+    public function xpTransactions(): HasMany
+    {
+        return $this->hasMany(XpTransaction::class);
+    }
+
     #[Scope]
     protected function admins(Builder $query): void
     {

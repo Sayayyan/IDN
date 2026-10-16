@@ -1,0 +1,93 @@
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
+import { QuizPlayer } from "@/features/journey/quiz-player";
+import { contentApi } from "@/services/content";
+import { getAuthToken } from "@/services/server";
+import { getLocale } from "@/services/locale";
+
+export const dynamic = "force-dynamic";
+
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps) {
+  const { slug } = await params;
+  try {
+    const journey = await contentApi.journey(slug);
+    return { title: `${journey.title} — Quiz` };
+  } catch {
+    return { title: "Quiz not found" };
+  }
+}
+
+export default async function JourneyQuizPage({ params }: PageProps) {
+  const { slug } = await params;
+  const locale = await getLocale();
+  const isId = locale === "id";
+
+  const token = await getAuthToken();
+  if (!token) {
+    redirect(`/login?redirect=${encodeURIComponent(`/journeys/${slug}/quiz`)}`);
+  }
+
+  let journey;
+  try {
+    journey = await contentApi.journey(slug);
+  } catch {
+    notFound();
+  }
+
+  const quiz = await contentApi.journeyQuiz(slug).catch(() => null);
+
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
+      <nav
+        aria-label={isId ? "Navigasi remah" : "Breadcrumb"}
+        className="mb-6 text-sm text-text-muted"
+      >
+        <Link
+          href={`/journeys/${slug}`}
+          className="rounded-sm hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          ← {isId ? "Kembali ke perjalanan" : "Back to journey"}
+        </Link>
+      </nav>
+
+      <header className="mb-8">
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          <p className="text-xs font-semibold uppercase tracking-wide text-secondary">
+            {isId ? "Tantangan Akhir" : "Final Challenge"}
+          </p>
+          {journey.country && (
+            <span className="text-sm text-text-muted">
+              {journey.country.flagEmoji} {journey.country.name}
+            </span>
+          )}
+        </div>
+        <h1 className="font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+          {quiz?.title ?? (isId ? "Kuis perjalanan" : "Journey quiz")}
+        </h1>
+        {quiz?.description && (
+          <p className="mt-3 text-text-muted">{quiz.description}</p>
+        )}
+      </header>
+
+      {quiz ? (
+        <QuizPlayer quiz={quiz} journeySlug={slug} journeyTitle={journey.title} />
+      ) : (
+        <div className="rounded-2xl border border-border bg-surface p-6">
+          <Badge variant="outline" className="mb-3">
+            {isId ? "Belum tersedia" : "Not available yet"}
+          </Badge>
+          <p className="text-sm text-text-muted">
+            {isId
+              ? "Kuis untuk perjalanan ini belum diterbitkan. Selesaikan pelajaran terlebih dahulu, lalu kembali lagi."
+              : "The quiz for this journey hasn't been published yet. Finish the lessons first, then check back."}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}

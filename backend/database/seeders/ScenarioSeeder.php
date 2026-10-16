@@ -4,8 +4,8 @@ namespace Database\Seeders;
 
 use App\Models\Journey;
 use App\Models\Scenario;
-use App\Models\ScenarioSituation;
 use App\Models\ScenarioChoice;
+use App\Models\ScenarioSituation;
 use Illuminate\Database\Seeder;
 
 class ScenarioSeeder extends Seeder
@@ -13,7 +13,9 @@ class ScenarioSeeder extends Seeder
     public function run(): void
     {
         $journey = Journey::where('slug', 'meeting-new-people-japan')->first();
-        if (!$journey) return;
+        if (! $journey) {
+            return;
+        }
 
         $scenario = Scenario::create([
             'journey_id' => $journey->id,
@@ -36,7 +38,7 @@ class ScenarioSeeder extends Seeder
         $s2 = ScenarioSituation::create([
             'scenario_id' => $scenario->id,
             'order' => 2,
-            'story_text' => "Haruto nods and gestures toward an empty seat. He seems to want to know more about you.",
+            'story_text' => 'Haruto nods and gestures toward an empty seat. He seems to want to know more about you.',
             'character_name' => 'Haruto',
             'character_avatar' => null,
             'illustration_url' => null,
@@ -46,7 +48,7 @@ class ScenarioSeeder extends Seeder
         $s3 = ScenarioSituation::create([
             'scenario_id' => $scenario->id,
             'order' => 3,
-            'story_text' => "The bell rings. Haruto waves and heads back to his seat.",
+            'story_text' => 'The bell rings. Haruto waves and heads back to his seat.',
             'character_name' => 'Haruto',
             'character_avatar' => null,
             'illustration_url' => null,

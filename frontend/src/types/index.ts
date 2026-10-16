@@ -138,7 +138,11 @@ export interface Quiz {
   id: number;
   journeyId: number;
   title: string;
+  description: string | null;
+  xpReward: number;
+  passThreshold: number;
   isPublished: boolean;
+  questionCount?: number;
   questions?: QuizQuestion[];
 }
 
@@ -156,8 +160,62 @@ export interface QuizOption {
   id: number;
   questionId: number;
   optionText: string;
+  sortOrder: number;
+  /** Only present after submitting an attempt (server-side review). */
+  isCorrect?: boolean;
+  explanation?: string;
+}
+
+export interface QuizReviewItem {
+  questionId: number;
   isCorrect: boolean;
-  explanation: string;
+  correctOptionId: number;
+  explanation: string | null;
+}
+
+export interface QuizAttemptResult {
+  attempt: {
+    id: number;
+    quizId: number;
+    score: number;
+    total: number;
+    isPassed: boolean;
+    startedAt: string | null;
+    completedAt: string | null;
+  };
+  correct: number;
+  total: number;
+  percent: number;
+  passed: boolean;
+  xpAwarded: number;
+  review: QuizReviewItem[];
+  xpTotal: number;
+  level: number;
+  levelProgress: LevelProgress;
+  unlockedAchievements: Achievement[];
+}
+
+export interface LevelProgress {
+  level: number;
+  current: number;
+  required: number;
+  percent: number;
+}
+
+export interface ProgressSummary {
+  culturesExplored: number;
+  journeysCompleted: number;
+  journeysInProgress: number;
+  lessonsCompleted: number;
+  totalXp: number;
+  level: number;
+}
+
+export interface LearnerProgress {
+  summary: ProgressSummary;
+  levelProgress: LevelProgress;
+  journeys: JourneyProgress[];
+  completedLessonIds: number[];
 }
 
 export interface JourneyProgress {
@@ -169,7 +227,9 @@ export interface JourneyProgress {
   communicationScore: number;
   startedAt: string | null;
   completedAt: string | null;
+  journey?: Journey;
 }
+
 
 export interface CulturalScore {
   communication: number;

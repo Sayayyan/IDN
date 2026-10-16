@@ -2,11 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
 use App\Models\Country;
+use App\Models\CultureInsight;
+use App\Models\Expression;
 use App\Models\Journey;
 use App\Models\Lesson;
-use App\Models\Expression;
-use App\Models\CultureInsight;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -106,14 +107,14 @@ class JourneySeeder extends Seeder
             ],
         ];
 
-        $categories = \App\Models\Category::pluck('id', 'slug');
+        $categories = Category::pluck('id', 'slug');
 
         foreach ($journeys as $j) {
             $journey = Journey::create([
                 'country_id' => $countryBySlug[$j['country_slug']],
                 'category_id' => $categories[$j['category_slug']],
                 'title' => $j['title'],
-                'slug' => Str::slug($j['title']) . '-' . $j['country_slug'],
+                'slug' => Str::slug($j['title']).'-'.$j['country_slug'],
                 'description' => $j['description'],
                 'difficulty' => $j['difficulty'],
                 'sort_order' => $j['sort_order'],

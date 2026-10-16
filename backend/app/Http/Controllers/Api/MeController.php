@@ -31,7 +31,7 @@ class MeController extends Controller
             'onboarding_completed' => true,
         ]);
 
-        if (!empty($data['cultureInterestIds'])) {
+        if (! empty($data['cultureInterestIds'])) {
             $user->cultureInterests()->sync($data['cultureInterestIds']);
         }
 

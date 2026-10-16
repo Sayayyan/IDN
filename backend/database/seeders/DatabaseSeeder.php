@@ -13,6 +13,8 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             JourneySeeder::class,
             ScenarioSeeder::class,
+            QuizSeeder::class,
+            AchievementSeeder::class,
             AdminUserSeeder::class,
         ]);
     }

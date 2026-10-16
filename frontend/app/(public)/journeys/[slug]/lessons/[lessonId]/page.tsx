@@ -5,9 +5,11 @@ import { Badge } from "@/components/ui/badge";
 import { ExpressionList } from "@/features/journey/expression-list";
 import { CultureInsightList } from "@/features/journey/culture-insight-list";
 import { WordBuilder } from "@/features/journey/word-builder";
+import { CompleteLessonButton } from "@/features/journey/complete-lesson-button";
 import { contentApi } from "@/services/content";
-import { getAuthToken } from "@/services/server";
+import { getAuthToken, serverFetch } from "@/services/server";
 import { getLocale } from "@/services/locale";
+import type { LearnerProgress } from "@/types";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +42,23 @@ export default async function LessonPage({ params }: PageProps) {
   } catch {
     notFound();
   }
+
+  // Server-authoritative progress + sibling lessons for navigation.
+  const [progress, lessons, quiz] = await Promise.all([
+    serverFetch<{ data: LearnerProgress }>(`/me/progress`).catch(() => null),
+    contentApi.journeyLessons(slug).catch(() => []),
+    contentApi.journeyQuiz(slug).catch(() => null),
+  ]);
+
+  const completedLessonIds = progress?.data.completedLessonIds ?? [];
+  const isCompleted = completedLessonIds.includes(lesson.id);
+
+  const orderedIds = lessons.map((l) => l.id);
+  const currentIndex = orderedIds.indexOf(lesson.id);
+  const nextLessonId =
+    currentIndex >= 0 && currentIndex < orderedIds.length - 1
+      ? orderedIds[currentIndex + 1]
+      : null;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
@@ -90,11 +109,17 @@ export default async function LessonPage({ params }: PageProps) {
         />
       </section>
 
-      <div className="mt-10 flex justify-between border-t border-border pt-6">
+      <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-start sm:justify-between">
         <Link href={`/journeys/${slug}`}>
           <Button variant="ghost">← {isId ? "Kembali ke perjalanan" : "Back to journey"}</Button>
         </Link>
-        <Button disabled>{isId ? "Tandai selesai (Fase 3)" : "Mark complete (Phase 3)"}</Button>
+        <CompleteLessonButton
+          lessonId={lesson.id}
+          journeySlug={slug}
+          initiallyCompleted={isCompleted}
+          nextLessonId={nextLessonId}
+          hasQuiz={!!quiz}
+        />
       </div>
     </div>
   );

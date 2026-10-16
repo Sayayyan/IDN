@@ -14,7 +14,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ScenarioChoice extends Model
 {
     public const CATEGORY_GREAT = 'great';
+
     public const CATEGORY_GOOD = 'good';
+
     public const CATEGORY_COULD_BE_BETTER = 'could_be_better';
 
     protected $casts = [

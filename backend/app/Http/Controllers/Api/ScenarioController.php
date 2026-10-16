@@ -3,20 +3,30 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\Scenario\ChoiceRequest;
+use App\Http\Resources\AchievementResource;
 use App\Http\Resources\ScenarioChoiceResource;
 use App\Http\Resources\ScenarioResource;
 use App\Http\Resources\ScenarioSituationResource;
 use App\Models\Scenario;
 use App\Models\ScenarioChoice;
-use App\Models\ScenarioSituation;
 use App\Models\UserScenarioAttempt;
 use App\Models\UserScenarioChoice;
+use App\Services\AchievementService;
+use App\Services\XpService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
 class ScenarioController extends Controller
 {
+    /** XP granted the first time a scenario is completed. */
+    private const SCENARIO_XP = 80;
+
+    public function __construct(
+        private readonly XpService $xp,
+        private readonly AchievementService $achievements,
+    ) {}
+
     public function show(Request $request, Scenario $scenario): JsonResponse
     {
         abort_unless($scenario->is_published, 404);
@@ -39,7 +49,7 @@ class ScenarioController extends Controller
 
         $entry = $scenario->entrySituationOrNull();
 
-        if (!$entry) {
+        if (! $entry) {
             return response()->json([
                 'message' => 'This scenario has no entry situation configured.',
             ], 422);
@@ -100,8 +110,10 @@ class ScenarioController extends Controller
             'isLast' => $isLast,
         ];
 
-        if (!$isLast) {
+        if (! $isLast) {
             $response['nextSituation'] = (new ScenarioSituationResource($choice->nextSituation))->toArray($request);
+        } else {
+            $response = array_merge($response, $this->completionPayload($request, $attempt));
         }
 
         return response()->json(['data' => $response]);
@@ -113,7 +125,7 @@ class ScenarioController extends Controller
             abort(403);
         }
 
-        if (!$attempt->is_completed) {
+        if (! $attempt->is_completed) {
             $attempt->update([
                 'is_completed' => true,
                 'completed_at' => now(),
@@ -121,26 +133,56 @@ class ScenarioController extends Controller
         }
 
         return response()->json([
-            'data' => [
+            'data' => array_merge([
                 'communication' => $attempt->communication_score,
                 'respect' => $attempt->respect_score,
                 'adaptability' => $attempt->adaptability_score,
                 'culturalKnowledge' => $attempt->cultural_knowledge_score,
                 'completedAt' => $attempt->completed_at,
-            ],
+            ], $this->completionPayload($request, $attempt)),
         ]);
+    }
+
+    /**
+     * Server-authoritative completion rewards: XP is granted once per scenario,
+     * and achievements are re-evaluated from real activity.
+     *
+     * @return array<string, mixed>
+     */
+    private function completionPayload(Request $request, UserScenarioAttempt $attempt): array
+    {
+        $user = $request->user();
+
+        $this->xp->award(
+            $user,
+            self::SCENARIO_XP,
+            XpService::REASON_SCENARIO_COMPLETED,
+            'scenario',
+            $attempt->scenario_id,
+        );
+
+        $unlocked = $this->achievements->evaluate($user);
+        $user->refresh();
+
+        return [
+            'xpTotal' => $user->xp_total,
+            'level' => $user->level,
+            'levelProgress' => $this->xp->levelProgress($user->xp_total),
+            'unlockedAchievements' => AchievementResource::collection($unlocked),
+        ];
     }
 
     private function currentSituationId(UserScenarioAttempt $attempt): ?int
     {
         $lastChoice = $attempt->choices()->latest('selected_at')->first();
-        if (!$lastChoice) {
+        if (! $lastChoice) {
             $entry = $attempt->scenario->situations()->where('is_entry', true)->first();
+
             return $entry?->id;
         }
 
         $choice = ScenarioChoice::find($lastChoice->choice_id);
-        if (!$choice || is_null($choice->next_situation_id)) {
+        if (! $choice || is_null($choice->next_situation_id)) {
             return null;
         }
 
