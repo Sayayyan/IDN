@@ -120,7 +120,6 @@ export default async function DashboardPage() {
   return (
     <div className="w-full">
       <DashboardHeader
-        eyebrow={isId ? "Selamat datang kembali" : "Welcome back"}
         title={user.name}
         subtitle={
           isId
@@ -199,10 +198,7 @@ export default async function DashboardPage() {
             </div>
           ) : (
             <section className="mb-6 rounded-lg border border-border bg-surface p-6 shadow-sm">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-success">
-                {isId ? "Semua aktif selesai" : "All caught up"}
-              </p>
-              <h2 className="mt-2 font-heading text-lg font-semibold text-fg">
+              <h2 className="font-heading text-lg font-semibold text-fg">
                 {isId
                   ? "Tidak ada perjalanan yang sedang berjalan."
                   : "No journeys in progress."}
@@ -399,10 +395,7 @@ export default async function DashboardPage() {
               aria-labelledby="passport-preview-title"
               className="rounded-lg border border-border bg-surface p-6 shadow-sm"
             >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
-                {isId ? "Jejak Budaya" : "Culture Passport"}
-              </p>
-              <h2 id="passport-preview-title" className="mt-2 font-heading text-base font-semibold text-fg">
+              <h2 id="passport-preview-title" className="font-heading text-base font-semibold text-fg">
                 {isId ? "Stempel budayamu" : "Your culture stamps"}
               </h2>
               <p className="mt-1 text-sm text-text-muted">

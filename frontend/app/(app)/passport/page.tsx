@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -32,7 +32,6 @@ export default async function PassportPage() {
     return (
       <div className="w-full">
         <DashboardHeader
-          eyebrow={isId ? "Jejak Budaya" : "Cultural Passport"}
           title={isId ? "Perjalanan Budaya Anda" : "Your Cultural Journey"}
         />
         <div
@@ -41,8 +40,8 @@ export default async function PassportPage() {
         >
           <p className="text-sm text-text-muted">
             {isId
-              ? "Progres belum dapat dimuat. Data Anda aman — silakan muat ulang halaman ini."
-              : "Progress couldn't be loaded. Your data is safe — please reload this page."}
+              ? "Progres belum dapat dimuat. Data Anda aman â€” silakan muat ulang halaman ini."
+              : "Progress couldn't be loaded. Your data is safe â€” please reload this page."}
           </p>
           <div className="mt-4">
             <Link href="/passport">
@@ -93,7 +92,6 @@ export default async function PassportPage() {
   return (
     <div className="w-full">
       <DashboardHeader
-        eyebrow={isId ? "Jejak Budaya" : "Cultural Passport"}
         title={isId ? "Perjalanan Budaya Anda" : "Your Cultural Journey"}
         subtitle={
           isId
@@ -150,7 +148,7 @@ export default async function PassportPage() {
                     {country.flagEmoji} {country.name}
                   </span>
                   <span className="text-xs text-text-muted">
-                    {completed}/{total} {isId ? "perjalanan" : "journeys"} · {percent}%
+                    {completed}/{total} {isId ? "perjalanan" : "journeys"} Â· {percent}%
                   </span>
                 </div>
                 <Progress value={percent} max={100} />

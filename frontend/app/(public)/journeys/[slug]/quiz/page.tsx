@@ -57,9 +57,6 @@ export default async function JourneyQuizPage({ params }: PageProps) {
 
       <header className="mb-8">
         <div className="mb-2 flex flex-wrap items-center gap-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-secondary">
-            {isId ? "Tantangan Akhir" : "Final Challenge"}
-          </p>
           {journey.country && (
             <span className="text-sm text-text-muted">
               {journey.country.flagEmoji} {journey.country.name}

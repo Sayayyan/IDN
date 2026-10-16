@@ -74,9 +74,6 @@ export default async function ScenarioPage({ params }: PageProps) {
 
       <header className="mb-8">
         <div className="mb-2 flex items-center gap-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-secondary">
-            {isId ? "Skenario Budaya Interaktif" : "Interactive Cultural Scenario"}
-          </p>
           {isDemo && !isLoggedIn && <Badge variant="success">{isId ? "Demo gratis" : "Free demo"}</Badge>}
         </div>
         <h1 className="font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl">

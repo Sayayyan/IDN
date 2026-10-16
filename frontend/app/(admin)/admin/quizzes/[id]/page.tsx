@@ -45,7 +45,6 @@ export default async function AdminQuizDetailPage({
   return (
     <div className="flex w-full flex-col">
       <AdminPageHeader
-        eyebrow="CultureBridge CMS"
         title={quiz.data.title}
         description={
           isId

@@ -46,7 +46,6 @@ export default async function AdminLessonDetailPage({
   return (
     <div className="flex w-full flex-col">
       <AdminPageHeader
-        eyebrow="CultureBridge CMS"
         title={lesson.data.title}
         description={
           isId

@@ -1,4 +1,4 @@
-import { getLocale } from "@/services/locale";
+﻿import { getLocale } from "@/services/locale";
 import { serverFetch } from "@/services/server";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { CountryManager } from "@/features/admin/country-manager";
@@ -18,7 +18,6 @@ export default async function AdminCountriesPage() {
   return (
     <div className="flex w-full flex-col">
       <AdminPageHeader
-        eyebrow="CultureBridge CMS"
         title={isId ? "Negara" : "Countries"}
         description={
           isId

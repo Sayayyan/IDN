@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
 import { Badge } from "@/components/ui/badge";
 import { getAuthToken, serverFetch } from "@/services/server";
@@ -30,7 +30,6 @@ export default async function ProfilePage() {
     return (
       <div className="w-full">
         <DashboardHeader
-          eyebrow={isId ? "Akun" : "Account"}
           title={isId ? "Profil" : "Profile"}
         />
         <div
@@ -60,7 +59,6 @@ export default async function ProfilePage() {
   return (
     <div className="w-full">
       <DashboardHeader
-        eyebrow={isId ? "Akun" : "Account"}
         title={isId ? "Profil" : "Profile"}
         subtitle={
           isId
@@ -130,7 +128,7 @@ export default async function ProfilePage() {
             <div className="flex items-center justify-between py-3">
               <dt className="text-sm text-text-muted">{isId ? "Level" : "Level"}</dt>
               <dd className="text-sm font-medium text-fg">
-                {user.level} · {user.xpTotal} XP
+                {user.level} Â· {user.xpTotal} XP
               </dd>
             </div>
           </dl>

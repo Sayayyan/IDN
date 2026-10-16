@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { redirect } from "next/navigation";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
 import { Progress } from "@/components/ui/progress";
@@ -75,7 +75,6 @@ export default async function ExplorePage({
   return (
     <div className="w-full">
       <DashboardHeader
-        eyebrow={isId ? "Jelajah" : "Explore"}
         title={isId ? "Jelajahi Budaya" : "Explore Cultures"}
         subtitle={
           isId
@@ -97,7 +96,7 @@ export default async function ExplorePage({
               name="q"
               type="search"
               defaultValue={q}
-              placeholder={isId ? "Cari budaya…" : "Search cultures…"}
+              placeholder={isId ? "Cari budayaâ€¦" : "Search culturesâ€¦"}
               className="h-10 w-full rounded-md border border-border bg-surface px-3 text-sm text-fg placeholder:text-text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             />
             <button
@@ -179,7 +178,7 @@ export default async function ExplorePage({
               percent > 0 ? "in_progress" : started > 0 ? "in_progress" : "not_started";
             const description =
               country.introduction.length > 120
-                ? `${country.introduction.slice(0, 120).trim()}…`
+                ? `${country.introduction.slice(0, 120).trim()}â€¦`
                 : country.introduction;
 
             return (
@@ -195,7 +194,7 @@ export default async function ExplorePage({
                   <span className="text-3xl">{country.flagEmoji}</span>
                   <span className="text-xs font-medium text-text-subtle">
                     {total} {isId ? "perjalanan" : total === 1 ? "Journey" : "Journeys"}
-                    {completed > 0 && ` · ${completed} ${isId ? "selesai" : "done"}`}
+                    {completed > 0 && ` Â· ${completed} ${isId ? "selesai" : "done"}`}
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-5">
@@ -246,7 +245,7 @@ export default async function ExplorePage({
 
       <p className="mt-8 text-center text-xs text-text-subtle">
         <Link href="/passport" className="hover:text-primary">
-          {isId ? "Lihat semua progres di Jejak Budaya →" : "See all progress in Culture Passport →"}
+          {isId ? "Lihat semua progres di Jejak Budaya â†’" : "See all progress in Culture Passport â†’"}
         </Link>
       </p>
     </div>

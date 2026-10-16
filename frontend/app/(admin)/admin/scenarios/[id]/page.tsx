@@ -34,7 +34,6 @@ export default async function AdminScenarioDetailPage({ params }: PageProps) {
   return (
     <div className="flex w-full flex-col">
       <AdminPageHeader
-        eyebrow="CultureBridge CMS"
         title={scenario.data.title}
         description={
           isId

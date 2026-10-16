@@ -1,4 +1,4 @@
-import { getLocale } from "@/services/locale";
+﻿import { getLocale } from "@/services/locale";
 import { serverFetch } from "@/services/server";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { JourneyManager } from "@/features/admin/journey-manager";
@@ -23,7 +23,6 @@ export default async function AdminJourneysPage() {
   return (
     <div className="flex w-full flex-col">
       <AdminPageHeader
-        eyebrow="CultureBridge CMS"
         title={isId ? "Perjalanan" : "Journeys"}
         description={
           isId

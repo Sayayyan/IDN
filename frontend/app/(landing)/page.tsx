@@ -134,7 +134,6 @@ function FeaturedJourney({ journey, isId }: { journey: Journey | null; isId: boo
   return (
     <section id="journey" className="border-t border-border py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">{isId ? "Perjalanan pilihan" : "Featured journey"}</p>
         <div className="mb-9 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
             <h2 className="text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
@@ -154,7 +153,6 @@ function FeaturedJourney({ journey, isId }: { journey: Journey | null; isId: boo
                 <span className="text-3xl" aria-hidden="true">🇯🇵</span>
                 <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">Beginner · 320 XP</span>
               </div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">{isId ? "Yang akan kamu pelajari" : "What you will learn"}</p>
               <ul className="mt-5 space-y-4">
                 {(isId
                   ? ["Sapaan dan perkenalan diri", "Formalitas dalam hubungan baru", "Bahasa tubuh dan gestur hormat", "Respons dalam skenario sekolah"]
@@ -231,10 +229,6 @@ export default async function LandingPage() {
       <section className="border-b border-border py-10 sm:py-14 lg:py-16">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-20">
           <div>
-            <p className="mb-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-              {isId ? "Belajar bahasa lewat konteks budaya" : "Learn language through cultural context"}
-            </p>
             <h1 className="max-w-xl text-[2.65rem] font-semibold leading-[0.98] tracking-[-0.055em] text-foreground sm:text-6xl lg:text-[4.35rem]">
               {isId ? "Tahu bahasanya belum berarti tahu cara " : "Knowing the language does not mean knowing how to "}<span className="text-primary">{isId ? "berkomunikasinya." : "communicate."}</span>
             </h1>
@@ -259,7 +253,6 @@ export default async function LandingPage() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="mb-10 flex items-end justify-between gap-6">
             <div>
-              <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">{isId ? "Mulai dari sebuah tempat" : "Start with a place"}</p>
               <h2 className="text-2xl font-semibold tracking-[-0.035em] text-foreground sm:text-3xl">{isId ? "Budaya mana yang ingin kamu pahami?" : "Which culture do you want to understand?"}</h2>
             </div>
             <Link href="/#cultures" className="hidden items-center gap-2 text-xs font-semibold text-foreground hover:text-primary sm:inline-flex">
@@ -283,7 +276,6 @@ export default async function LandingPage() {
 
       <section id="how-it-works" className="border-t border-border py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">{isId ? "Cara kami mengajar" : "How we teach"}</p>
           <h2 className="max-w-2xl text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
             {isId ? "Satu alur yang berulang di setiap situasi" : "One learning loop in every situation"}
           </h2>
@@ -324,7 +316,6 @@ export default async function LandingPage() {
 
       <section id="impact" className="border-t border-border py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">{isId ? "Progres yang bermakna" : "Meaningful progress"}</p>
           <h2 className="max-w-2xl text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
             {isId ? "Kemajuan Anda terlihat, bukan hanya tersimpan" : "Your progress is visible, not merely stored"}
           </h2>

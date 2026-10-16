@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { getLocale } from "@/services/locale";
 import { getCurrentUser, serverFetch } from "@/services/server";
 import { contentApi } from "@/services/content";
@@ -168,7 +168,6 @@ export default async function AdminPage() {
   return (
     <div className="w-full">
       <DashboardHeader
-        eyebrow="CultureBridge CMS"
         title={isId ? `Selamat datang, ${user?.name ?? "Admin"}` : `Welcome, ${user?.name ?? "Admin"}`}
         subtitle={
           isId
@@ -309,7 +308,7 @@ export default async function AdminPage() {
                     </div>
                     <p className="text-xs text-text-muted">{u.email}</p>
                     <p className="mt-1 text-xs text-text-subtle">
-                      {isId ? "Level" : "Level"} {u.level} · {u.xpTotal} XP
+                      {isId ? "Level" : "Level"} {u.level} Â· {u.xpTotal} XP
                     </p>
                   </div>
                 ))}

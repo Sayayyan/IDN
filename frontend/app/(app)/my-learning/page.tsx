@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,6 @@ export default async function MyLearningPage() {
     return (
       <div className="w-full">
         <DashboardHeader
-          eyebrow={isId ? "Belajar" : "Learning"}
           title={isId ? "Perjalanan Saya" : "My Learning"}
         />
         <div
@@ -40,8 +39,8 @@ export default async function MyLearningPage() {
         >
           <p className="text-sm text-text-muted">
             {isId
-              ? "Progres belum dapat dimuat. Data Anda aman — silakan muat ulang halaman ini."
-              : "Progress couldn't be loaded. Your data is safe — please reload this page."}
+              ? "Progres belum dapat dimuat. Data Anda aman â€” silakan muat ulang halaman ini."
+              : "Progress couldn't be loaded. Your data is safe â€” please reload this page."}
           </p>
           <div className="mt-4">
             <Link href="/my-learning">
@@ -75,7 +74,6 @@ export default async function MyLearningPage() {
   return (
     <div className="w-full">
       <DashboardHeader
-        eyebrow={isId ? "Belajar" : "Learning"}
         title={isId ? "Perjalanan Saya" : "My Learning"}
         subtitle={
           isId
@@ -131,8 +129,8 @@ export default async function MyLearningPage() {
                     max={100}
                     label={
                       isId
-                        ? `${journeyPercent(p)}% pelajaran selesai · ${labelDifficulty(journey.difficulty, locale)}`
-                        : `${journeyPercent(p)}% lessons complete · ${labelDifficulty(journey.difficulty, locale)}`
+                        ? `${journeyPercent(p)}% pelajaran selesai Â· ${labelDifficulty(journey.difficulty, locale)}`
+                        : `${journeyPercent(p)}% lessons complete Â· ${labelDifficulty(journey.difficulty, locale)}`
                     }
                   />
                 </div>
@@ -144,7 +142,7 @@ export default async function MyLearningPage() {
                     href={`/journeys/${journey.slug}`}
                     className="text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
-                    {isId ? "Lanjutkan →" : "Continue →"}
+                    {isId ? "Lanjutkan â†’" : "Continue â†’"}
                   </Link>
                 </div>
               </li>
@@ -195,7 +193,7 @@ export default async function MyLearningPage() {
                     href={`/journeys/${journey.slug}`}
                     className="text-sm font-medium text-text-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
-                    {isId ? "Ulangi" : "Review"} →
+                    {isId ? "Ulangi" : "Review"} â†’
                   </Link>
                 </div>
               </li>

@@ -39,10 +39,7 @@ export function ContinueJourney({ journey, progress, isId }: ContinueJourneyProp
     >
       <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-subtle">
-            {isId ? "Lanjutkan Belajar" : "Continue Learning"}
-          </p>
-          <h2 id="continue-learning-title" className="mt-2 font-heading text-xl font-semibold text-fg">
+          <h2 id="continue-learning-title" className="font-heading text-xl font-semibold text-fg">
             {journey.country && (
               <span aria-hidden="true" className="mr-2">{journey.country.flagEmoji}</span>
             )}

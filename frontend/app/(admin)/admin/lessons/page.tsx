@@ -1,4 +1,4 @@
-import { getLocale } from "@/services/locale";
+﻿import { getLocale } from "@/services/locale";
 import { serverFetch } from "@/services/server";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { LessonManager } from "@/features/admin/lesson-manager";
@@ -25,7 +25,6 @@ export default async function AdminLessonsPage() {
   return (
     <div className="flex w-full flex-col">
       <AdminPageHeader
-        eyebrow="CultureBridge CMS"
         title={isId ? "Pelajaran" : "Lessons"}
         description={
           isId

@@ -1,4 +1,4 @@
-import { getLocale } from "@/services/locale";
+﻿import { getLocale } from "@/services/locale";
 import { serverFetch } from "@/services/server";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { AdminTable, type AdminTableColumn } from "@/components/admin/admin-table";
@@ -54,7 +54,7 @@ export default async function AdminAchievementsPage() {
       hideOnMobile: true,
       cell: (a) => (
         <span className="text-text-muted">
-          {requirementLabel(a.requirementType)} ≥ {a.requirementValue}
+          {requirementLabel(a.requirementType)} â‰¥ {a.requirementValue}
         </span>
       ),
     },
@@ -77,7 +77,6 @@ export default async function AdminAchievementsPage() {
   return (
     <div className="flex w-full flex-col">
       <AdminPageHeader
-        eyebrow="CultureBridge CMS"
         title={isId ? "Pencapaian" : "Achievements"}
         description={
           isId

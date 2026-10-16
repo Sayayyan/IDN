@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
-  eyebrow?: string;
   title: ReactNode;
   description?: ReactNode;
   align?: "left" | "center";
@@ -10,7 +9,6 @@ interface SectionHeadingProps {
 }
 
 export function SectionHeading({
-  eyebrow,
   title,
   description,
   align = "left",
@@ -24,11 +22,6 @@ export function SectionHeading({
         className
       )}
     >
-      {eyebrow && (
-        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-primary">
-          {eyebrow}
-        </p>
-      )}
       <h2
         className={cn(
           "font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl",

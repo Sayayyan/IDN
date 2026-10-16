@@ -1,4 +1,4 @@
-import { getLocale } from "@/services/locale";
+﻿import { getLocale } from "@/services/locale";
 import { serverFetch } from "@/services/server";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { AdminTable, type AdminTableColumn } from "@/components/admin/admin-table";
@@ -17,7 +17,6 @@ export default async function AdminXpRulesPage() {
     return (
       <div className="flex w-full flex-col">
         <AdminPageHeader
-          eyebrow="CultureBridge CMS"
           title={isId ? "Aturan XP" : "XP Rules"}
         />
         <EmptyState
@@ -80,7 +79,6 @@ export default async function AdminXpRulesPage() {
   return (
     <div className="flex w-full flex-col">
       <AdminPageHeader
-        eyebrow="CultureBridge CMS"
         title={isId ? "Aturan XP" : "XP Rules"}
         description={
           isId

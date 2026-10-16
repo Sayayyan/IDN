@@ -79,7 +79,6 @@ export default function LoginPage() {
     <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
       <div className="rounded-2xl border border-border bg-card p-6 shadow-lg sm:p-8">
         <div className="mb-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">{isId ? "Selamat datang kembali" : "Welcome back"}</p>
           <h1 className="font-heading text-2xl font-semibold text-fg">{isId ? "Masuk ke CultureBridge" : "Login to CultureBridge"}</h1>
           <p className="mt-2 text-sm leading-relaxed text-text-muted">
             {isId ? "Lanjutkan perjalanan belajar lintas budaya Anda." : "Continue your cross-cultural learning journey."}

@@ -1,4 +1,4 @@
-import { getLocale } from "@/services/locale";
+﻿import { getLocale } from "@/services/locale";
 import { serverFetch } from "@/services/server";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { QuizManager } from "@/features/admin/quiz-manager";
@@ -21,7 +21,6 @@ export default async function AdminQuizzesPage() {
   return (
     <div className="flex w-full flex-col">
       <AdminPageHeader
-        eyebrow="CultureBridge CMS"
         title={isId ? "Kuis" : "Quizzes"}
         description={
           isId

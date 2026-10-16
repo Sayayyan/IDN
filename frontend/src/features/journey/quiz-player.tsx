@@ -229,9 +229,6 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
       {phase === "result" && result && (
         <section aria-labelledby="quiz-result-title" className="flex flex-col gap-6">
           <div className="flex flex-col items-center gap-3 py-4 text-center">
-            <p className="text-xs font-semibold uppercase tracking-wide text-accent">
-              {isId ? "Kuis Selesai" : "Quiz Complete"}
-            </p>
             <h2
               id="quiz-result-title"
               className="font-heading text-3xl font-semibold text-fg"

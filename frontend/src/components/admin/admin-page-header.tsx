@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 
 export interface AdminPageHeaderProps {
-  eyebrow?: string;
   title: string;
   description?: string;
   actions?: ReactNode;
@@ -9,7 +8,6 @@ export interface AdminPageHeaderProps {
 
 /** Consistent header for every admin CRUD page. */
 export function AdminPageHeader({
-  eyebrow,
   title,
   description,
   actions,
@@ -17,12 +15,7 @@ export function AdminPageHeader({
   return (
     <header className="mb-6 flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        {eyebrow && (
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-            {eyebrow}
-          </p>
-        )}
-        <h1 className="mt-1 font-heading text-2xl font-semibold text-fg">
+        <h1 className="font-heading text-2xl font-semibold text-fg">
           {title}
         </h1>
         {description && (
