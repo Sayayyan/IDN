@@ -29,6 +29,7 @@ class JourneyController extends Controller
     public function show(string $slug): JsonResponse
     {
         $journey = Journey::where('slug', $slug)->published()->with(['country', 'category'])->firstOrFail();
+        $journey->load(['scenarios' => fn ($query) => $query->where('is_published', true)->orderBy('id')]);
 
         return response()->json([
             'data' => (new JourneyResource($journey))->toArray(request()),

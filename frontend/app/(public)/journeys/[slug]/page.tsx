@@ -4,7 +4,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { contentApi } from "@/services/content";
 import { getAuthToken } from "@/services/server";
-import type { Scenario } from "@/types";
 import { serverFetch } from "@/services/server";
 import { getLocale } from "@/services/locale";
 import { labelDifficulty } from "@/lib/labels";
@@ -63,23 +62,18 @@ export default async function JourneyDetailPage({ params }: PageProps) {
   );
   const journeyStatus = journeyProgress?.status ?? "not_started";
 
-  // Cari scenario pertama untuk journey ini (guest demo)
-  // Karena scenario API pakai ID, kita hardcode demo scenario untuk Japan journey
-  // (scenario_id 1 = First Day at School, journey_id 1 = Meeting New People)
-  let demoScenario: Scenario | null = null;
-  try {
-    const res = await serverFetch<{ data: Scenario }>(`/scenarios/1`);
-    demoScenario = res?.data ?? null;
-  } catch {
-    demoScenario = null;
-  }
-
-  const isDemoJourney = journey.slug === "meeting-new-people-japan";
+  // Scenarios belonging to this journey (published). Guests may open the
+  // demo scenario; signed-in learners get the journey's first scenario.
+  const journeyScenarios = journey.scenarios ?? [];
+  const demoScenario =
+    journeyScenarios.find((s) => !isLoggedIn && s.id === 1) ??
+    (isLoggedIn ? journeyScenarios[0] ?? null : null);
+  const nextLesson = lessons.find((l) => !completedSet.has(l.id)) ?? null;
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:py-16">
       <nav aria-label={isId ? "Navigasi remah" : "Breadcrumb"} className="mb-6 text-sm text-text-muted">
-        <Link href="/#cultures" className="hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+        <Link href={isLoggedIn ? "/explore" : "/#cultures"} className="hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
           {isId ? "Jelajah" : "Explore"}
         </Link>
         <span className="mx-2" aria-hidden="true">/</span>
@@ -226,7 +220,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
       )}
 
       {/* Demo scenario — guest accessible */}
-      {isDemoJourney && demoScenario && (
+      {demoScenario && (
         <section aria-labelledby="scenario-title" className="mb-8">
           <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6">
             <div className="mb-3 flex items-center gap-2">
@@ -269,13 +263,17 @@ export default async function JourneyDetailPage({ params }: PageProps) {
         <div className="flex flex-wrap gap-2">
           {isLoggedIn ? (
             <>
-              {lessons[0] && (
-                <Link href={`/journeys/${journey.slug}/lessons/${lessons[0].id}`}>
+              {nextLesson ? (
+                <Link href={`/journeys/${journey.slug}/lessons/${nextLesson.id}`}>
                   <Button>
                     {journeyStatus === "in_progress"
                       ? (isId ? "Lanjutkan perjalanan" : "Continue journey")
                       : (isId ? "Mulai perjalanan" : "Begin journey")}
                   </Button>
+                </Link>
+              ) : (
+                <Link href="/my-learning">
+                  <Button>{isId ? "Lihat progres saya" : "View my progress"}</Button>
                 </Link>
               )}
               <Link href="/my-learning">
@@ -285,7 +283,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
           ) : (
             <>
               <Link href="/register">
-                <Button>{isId ? "Mulai Gratis" : "Get Started Free"}</Button>
+                <Button>{isId ? "Daftar gratis" : "Sign up free"}</Button>
               </Link>
               <Link href="/login">
                 <Button variant="outline">{isId ? "Masuk" : "Login"}</Button>

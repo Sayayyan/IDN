@@ -31,7 +31,7 @@ class ScenarioController extends Controller
     {
         abort_unless($scenario->is_published, 404);
 
-        $scenario->load(['situations.choices']);
+        $scenario->load(['situations.choices', 'journey:id,slug']);
 
         return response()->json([
             'data' => (new ScenarioResource($scenario))->toArray($request),

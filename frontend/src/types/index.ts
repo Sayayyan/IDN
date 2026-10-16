@@ -66,6 +66,7 @@ export interface Journey {
   category?: Category;
   progress?: JourneyProgress;
   lessonCount?: number;
+  scenarios?: Array<{ id: number; title: string; description: string }>;
 }
 
 export interface Lesson {
@@ -102,6 +103,7 @@ export interface CultureInsight {
 export interface Scenario {
   id: number;
   journeyId: number;
+  journeySlug?: string;
   title: string;
   description: string;
   coverImage: string | null;

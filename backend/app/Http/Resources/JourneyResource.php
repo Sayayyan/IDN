@@ -28,6 +28,9 @@ class JourneyResource extends JsonResource
             ]),
             'lessonCount' => $this->whenCounted('lessons'),
             'lessons' => $this->whenLoaded('lessons', fn () => LessonResource::collection($this->lessons)),
+            'scenarios' => $this->whenLoaded('scenarios', fn () => $this->scenarios->map(
+                fn ($scenario) => ['id' => $scenario->id, 'title' => $scenario->title, 'description' => $scenario->description]
+            )),
         ];
     }
 }

@@ -47,7 +47,7 @@ export default async function CountryPage({ params }: PageProps) {
       <nav aria-label={isId ? "Navigasi remah" : "Breadcrumb"} className="mb-6">
         <ol className="flex items-center gap-2 text-sm text-text-muted">
           <li>
-            <Link href="/#cultures" className="hover:text-fg">{isId ? "Jelajah" : "Explore"}</Link>
+            <Link href={isLoggedIn ? "/explore" : "/#cultures"} className="hover:text-fg">{isId ? "Jelajah" : "Explore"}</Link>
           </li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" className="text-fg">{country.name}</li>

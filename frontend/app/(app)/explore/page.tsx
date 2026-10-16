@@ -13,11 +13,17 @@ export const dynamic = "force-dynamic";
 
 export const metadata = { title: "Jelajah Budaya" };
 
-export default async function ExplorePage() {
+export default async function ExplorePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; status?: string }>;
+}) {
   const locale = await getLocale();
   const isId = locale === "id";
   const token = await getAuthToken();
   if (!token) redirect("/login");
+  const { q = "", status = "all" } = await searchParams;
+  const query = q.trim().toLowerCase();
 
   let countries: Country[] = [];
   let journeys: Journey[] = [];
@@ -44,6 +50,28 @@ export default async function ExplorePage() {
       .map((p) => p.journeyId)
   );
 
+  const countryState = (country: Country): "completed" | "in_progress" | "not_started" => {
+    const list = journeys.filter((j) => j.countryId === country.id);
+    if (list.length > 0 && list.every((j) => completedIds.has(j.id))) return "completed";
+    if (list.some((j) => completedIds.has(j.id) || startedIds.has(j.id))) return "in_progress";
+    return "not_started";
+  };
+
+  const visibleCountries = countries.filter((country) => {
+    if (query && !`${country.name} ${country.introduction}`.toLowerCase().includes(query)) {
+      return false;
+    }
+    if (status !== "all" && countryState(country) !== status) return false;
+    return true;
+  });
+
+  const statusTabs = [
+    { key: "all", id: "Semua", en: "All" },
+    { key: "in_progress", id: "Diproses", en: "In progress" },
+    { key: "not_started", id: "Belum dimulai", en: "Not started" },
+    { key: "completed", id: "Selesai", en: "Completed" },
+  ];
+
   return (
     <div className="w-full">
       <DashboardHeader
@@ -51,10 +79,59 @@ export default async function ExplorePage() {
         title={isId ? "Jelajahi Budaya" : "Explore Cultures"}
         subtitle={
           isId
-            ? "Temukan budaya dan Journey yang ingin kamu pelajari."
+            ? "Temukan budaya dan perjalanan yang ingin kamu pelajari."
             : "Find the cultures and journeys you want to learn."
         }
       />
+
+      {/* Search + status filter (server-rendered via query params). */}
+      {!loadError && countries.length > 0 && (
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <form action="/explore" method="get" role="search" className="flex flex-1 gap-2">
+            <input type="hidden" name="status" value={status} />
+            <label htmlFor="explore-q" className="sr-only">
+              {isId ? "Cari budaya" : "Search cultures"}
+            </label>
+            <input
+              id="explore-q"
+              name="q"
+              type="search"
+              defaultValue={q}
+              placeholder={isId ? "Cari budaya…" : "Search cultures…"}
+              className="h-10 w-full rounded-md border border-border bg-surface px-3 text-sm text-fg placeholder:text-text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            />
+            <button
+              type="submit"
+              className="h-10 shrink-0 rounded-md bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              {isId ? "Cari" : "Search"}
+            </button>
+          </form>
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label={isId ? "Filter status" : "Status filter"}>
+            {statusTabs.map((tab) => {
+              const active = status === tab.key;
+              const href = `/explore?${new URLSearchParams({
+                ...(query ? { q: query } : {}),
+                ...(tab.key !== "all" ? { status: tab.key } : {}),
+              }).toString()}`;
+              return (
+                <Link
+                  key={tab.key}
+                  href={href}
+                  aria-current={active ? "true" : undefined}
+                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                    active
+                      ? "bg-primary text-white"
+                      : "border border-border bg-surface text-text-muted hover:text-fg"
+                  }`}
+                >
+                  {isId ? tab.id : tab.en}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {loadError ? (
         <div
@@ -65,18 +142,34 @@ export default async function ExplorePage() {
             ? "Budaya belum dapat dimuat. Pastikan layanan backend aktif, lalu muat ulang halaman ini."
             : "Cultures could not be loaded. Make sure the backend is running, then refresh."}
         </div>
-      ) : countries.length === 0 ? (
-        <EmptyState
-          title={isId ? "Belum ada budaya" : "No cultures yet"}
-          description={
-            isId
-              ? "Budaya yang dipublikasikan akan muncul di sini."
-              : "Published cultures will appear here."
-          }
-        />
+      ) : visibleCountries.length === 0 ? (
+        query || status !== "all" ? (
+          <EmptyState
+            title={isId ? "Tidak ada hasil" : "No results"}
+            description={
+              isId
+                ? "Coba kata kunci atau filter status yang berbeda."
+                : "Try a different keyword or status filter."
+            }
+            action={
+              <Link href="/explore" className="text-sm font-medium text-primary hover:text-primary-dark">
+                {isId ? "Atur ulang filter" : "Reset filters"}
+              </Link>
+            }
+          />
+        ) : (
+          <EmptyState
+            title={isId ? "Belum ada budaya" : "No cultures yet"}
+            description={
+              isId
+                ? "Budaya yang dipublikasikan akan muncul di sini."
+                : "Published cultures will appear here."
+            }
+          />
+        )
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2">
-          {countries.map((country) => {
+          {visibleCountries.map((country) => {
             const countryJourneys = journeys.filter((j) => j.countryId === country.id);
             const total = countryJourneys.length;
             const completed = countryJourneys.filter((j) => completedIds.has(j.id)).length;
@@ -120,10 +213,9 @@ export default async function ExplorePage() {
                         max={100}
                         label={
                           isId
-                            ? `Progress ${percent}%`
+                            ? `Progres ${percent}%`
                             : `${percent}% complete`
                         }
-                        indicatorClassName="bg-lavender"
                       />
                     </div>
                   ) : (

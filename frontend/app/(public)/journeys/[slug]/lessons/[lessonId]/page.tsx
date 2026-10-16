@@ -60,6 +60,31 @@ export default async function LessonPage({ params }: PageProps) {
       ? orderedIds[currentIndex + 1]
       : null;
 
+  // Word Builder practice derived from this lesson's own expressions:
+  // arrange the translation of the first multi-word expression.
+  // Deterministic shuffle so SSR and client agree.
+  const wordPractice = (() => {
+    const source = (lesson.expressions ?? []).find(
+      (e) => e.translation.trim().split(/\s+/).length >= 3
+    );
+    if (!source) return null;
+    const words = source.translation.trim().split(/\s+/).slice(0, 6);
+    const hash = (s: string) =>
+      [...s].reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    const shuffled = words
+      .map((w, i) => ({ w, i }))
+      .sort((a, b) => hash(a.w) + a.i * 7 - (hash(b.w) + b.i * 7))
+      .map((x) => x.i);
+    return {
+      prompt: isId
+        ? `Susun terjemahan dari "${source.originalText}"`
+        : `Arrange the translation of "${source.originalText}"`,
+      tokens: shuffled.map((i) => words[i]),
+      correctOrder: words.map((_, i) => shuffled.indexOf(i)),
+      hint: source.usageExplanation || undefined,
+    };
+  })();
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
       <nav aria-label={isId ? "Navigasi remah" : "Breadcrumb"} className="mb-6 text-sm text-text-muted">
@@ -94,20 +119,19 @@ export default async function LessonPage({ params }: PageProps) {
         <CultureInsightList insights={lesson.cultureInsights} isId={isId} />
       )}
 
-      <section aria-labelledby="practice-title" className="mt-10 border-t border-border pt-8">
-        <h2 id="practice-title" className="mb-4 font-heading text-lg font-semibold text-fg">
-          {isId ? "Latihan: Penyusun Kata" : "Practice: Word Builder"}
-        </h2>
-        <p className="mb-4 text-sm text-text-muted">
-          {isId ? "Susun kata untuk membentuk perkenalan diri yang tepat dalam bahasa Jepang. Gunakan kontrol keyboard jika diinginkan—pilih kata, lalu gunakan tombol Tambah." : "Arrange the words to form a correct self-introduction in Japanese. Use keyboard controls if you prefer — select a word, then use the Add button."}
-        </p>
-        <WordBuilder
-          prompt={isId ? "Susun: Watashi wa [nama] desu (Saya [nama])" : "Arrange: Watashi wa [name] desu (I am [name])"}
-          tokens={["desu", "Sofian", "watashi", "wa"]}
-          correctOrder={[2, 3, 1, 0]}
-          hint={isId ? "Subjek → partikel topik → nama → kopula (adalah)" : "Subject → topic marker → name → copula (am/is)"}
-        />
-      </section>
+      {wordPractice && (
+        <section aria-labelledby="practice-title" className="mt-10 border-t border-border pt-8">
+          <h2 id="practice-title" className="mb-4 font-heading text-lg font-semibold text-fg">
+            {isId ? "Latihan: Penyusun Kata" : "Practice: Word Builder"}
+          </h2>
+          <WordBuilder
+            prompt={wordPractice.prompt}
+            tokens={wordPractice.tokens}
+            correctOrder={wordPractice.correctOrder}
+            hint={wordPractice.hint}
+          />
+        </section>
+      )}
 
       <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-start sm:justify-between">
         <Link href={`/journeys/${slug}`}>

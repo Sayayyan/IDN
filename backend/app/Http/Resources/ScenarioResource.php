@@ -15,6 +15,7 @@ class ScenarioResource extends JsonResource
             'title' => $this->title,
             'description' => $this->description,
             'coverImage' => $this->cover_image,
+            'journeySlug' => $this->whenLoaded('journey', fn () => $this->journey->slug),
             'situations' => $this->whenLoaded('situations', fn () => ScenarioSituationResource::collection($this->situations)),
         ];
     }
