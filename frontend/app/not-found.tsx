@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { getLocale } from "@/services/locale";
+import { getCurrentUser } from "@/services/server";
 
 export default async function NotFound() {
   const locale = await getLocale();
   const isId = locale === "id";
+  // "Home" for a signed-in user is the dashboard, not the landing page.
+  const user = await getCurrentUser();
+  const homeHref = user ? "/dashboard" : "/";
 
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center">
@@ -14,11 +18,11 @@ export default async function NotFound() {
         {isId ? "Halaman yang Anda cari tidak tersedia atau mungkin telah dipindahkan." : "The page you're looking for doesn't exist or may have been moved."}
       </p>
       <div className="mt-2 flex gap-3">
-        <Link href="/">
+        <Link href={homeHref}>
           <Button>{isId ? "Kembali ke beranda" : "Back home"}</Button>
         </Link>
-        <Link href="/explore">
-          <Button variant="outline">{isId ? "Jelajahi budaya" : "Explore cultures"}</Button>
+        <Link href={user ? "/my-learning" : "/explore"}>
+          <Button variant="outline">{user ? (isId ? "Perjalanan Saya" : "My Learning") : isId ? "Jelajahi budaya" : "Explore cultures"}</Button>
         </Link>
       </div>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useLocale } from "@/components/locale-provider";
@@ -14,6 +14,16 @@ export default function Error({
 }) {
   const { locale } = useLocale();
   const isId = locale === "id";
+  // "Home" for a signed-in user is the dashboard, not the landing page.
+  const [homeHref, setHomeHref] = useState("/");
+  useEffect(() => {
+    fetch("/api/auth/me", { method: "GET" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (json?.data) setHomeHref("/dashboard");
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     console.error(error);
@@ -27,7 +37,7 @@ export default function Error({
       </p>
       <div className="mt-2 flex gap-3">
         <Button onClick={reset}>{isId ? "Coba lagi" : "Try again"}</Button>
-        <Link href="/">
+        <Link href={homeHref}>
           <Button variant="outline">{isId ? "Kembali ke beranda" : "Back home"}</Button>
         </Link>
       </div>

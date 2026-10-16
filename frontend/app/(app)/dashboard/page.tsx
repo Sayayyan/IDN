@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { redirect } from "next/navigation";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
 import { StatCard } from "@/components/ui/stat-card";
@@ -135,14 +135,14 @@ export default async function DashboardPage() {
         /* ---------- Empty state: new user ---------- */
         <>
           <section className="mb-8 rounded-xl border border-border bg-surface p-8 text-center sm:p-12">
-            <span className="text-4xl" aria-hidden="true">🧭</span>
+            <span className="text-4xl" aria-hidden="true">ðŸ§­</span>
             <h2 className="mt-4 font-heading text-xl font-semibold text-fg sm:text-2xl">
               {isId ? "Perjalananmu dimulai di sini." : "Your journey starts here."}
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-text-muted">
               {isId
-                ? "Jelajahi budaya pertamamu dan mulai Culture Journey — pelajari bahasanya, pahami konteksnya, hadapi skenarionya."
-                : "Explore your first culture and start a Culture Journey — learn the language, understand the context, face the scenario."}
+                ? "Jelajahi budaya pertamamu dan mulai perjalanan budaya â€” pelajari bahasanya, pahami konteksnya, hadapi skenarionya."
+                : "Explore your first culture and start a Culture Journey â€” learn the language, understand the context, face the scenario."}
             </p>
             <div className="mt-6">
               <Link href="/explore">
@@ -191,7 +191,7 @@ export default async function DashboardPage() {
             </section>
           )}
 
-          {/* 2. Progress summary — compact, not giant KPI cards. */}
+          {/* 2. Progress summary â€” compact, not giant KPI cards. */}
           <section
             aria-label={isId ? "Ringkasan progres" : "Progress summary"}
             className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4"
@@ -203,7 +203,7 @@ export default async function DashboardPage() {
               icon={<ZapIcon className="h-5 w-5" />}
             />
             <StatCard
-              label={isId ? "Journey Selesai" : "Journeys done"}
+              label={isId ? "Perjalanan Selesai" : "Journeys done"}
               value={summary?.journeysCompleted ?? 0}
               tone="emerald"
               icon={<CheckCircleIcon className="h-5 w-5" />}
@@ -236,7 +236,7 @@ export default async function DashboardPage() {
                   href="/passport"
                   className="text-xs font-medium text-primary hover:text-primary-dark"
                 >
-                  {isId ? "Jejak Budaya" : "Passport"} →
+                  {isId ? "Jejak Budaya" : "Passport"} â†’
                 </Link>
               </div>
               <ul className="mt-4 flex flex-col gap-4">
@@ -251,11 +251,11 @@ export default async function DashboardPage() {
                           href={`/explore/${country.slug}`}
                           className="text-xs font-medium text-primary hover:text-primary-dark"
                         >
-                          {isId ? "Belum dijelajahi · Mulai →" : "Not explored · Start →"}
+                          {isId ? "Belum dijelajahi Â· Mulai â†’" : "Not explored Â· Start â†’"}
                         </Link>
                       ) : (
                         <span className="text-xs text-text-muted tabular-nums">
-                          {completed}/{total} · {percent}%
+                          {completed}/{total} Â· {percent}%
                         </span>
                       )}
                     </div>
@@ -273,7 +273,7 @@ export default async function DashboardPage() {
                 {isId ? "Aktivitas Belajar" : "Learning activity"}
               </h2>
               <p className="mt-0.5 text-xs text-text-muted">
-                {isId ? "XP per hari · 7 hari terakhir" : "XP per day · last 7 days"}
+                {isId ? "XP per hari Â· 7 hari terakhir" : "XP per day Â· last 7 days"}
               </p>
               <div className="mt-4">
                 {activityRes ? (
@@ -323,7 +323,7 @@ export default async function DashboardPage() {
                       aria-hidden="true"
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/15 text-lg"
                     >
-                      ★
+                      â˜…
                     </span>
                     <div className="min-w-0">
                       <p className="font-medium text-fg">{recentAchievement.name}</p>
@@ -336,7 +336,7 @@ export default async function DashboardPage() {
                           isId ? "id-ID" : "en-US",
                           { day: "numeric", month: "short", year: "numeric" }
                         )}{" "}
-                        · +{recentAchievement.xpReward} XP
+                        Â· +{recentAchievement.xpReward} XP
                       </p>
                     </div>
                   </div>
@@ -355,14 +355,14 @@ export default async function DashboardPage() {
                   </p>
                   <p className="mt-1 text-xs text-text-subtle">
                     {isId
-                      ? "Journey pertamamu bisa menjadi awal."
+                      ? "Perjalanan pertamamu bisa menjadi awal."
                       : "Your first journey could be the start."}
                   </p>
                   <Link
                     href="/explore"
                     className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-dark"
                   >
-                    {isId ? "Mulai Journey" : "Start a journey"}
+                    {isId ? "Mulai Perjalanan" : "Start a journey"}
                     <ArrowRightIcon className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -381,8 +381,8 @@ export default async function DashboardPage() {
               </h2>
               <p className="mt-1 text-sm text-text-muted">
                 {isId
-                  ? `${summary?.culturesExplored ?? 0} budaya dijelajahi · ${summary?.journeysCompleted ?? 0} perjalanan selesai`
-                  : `${summary?.culturesExplored ?? 0} cultures explored · ${summary?.journeysCompleted ?? 0} journeys completed`}
+                  ? `${summary?.culturesExplored ?? 0} budaya dijelajahi Â· ${summary?.journeysCompleted ?? 0} perjalanan selesai`
+                  : `${summary?.culturesExplored ?? 0} cultures explored Â· ${summary?.journeysCompleted ?? 0} journeys completed`}
               </p>
               {cultureProgress.filter((c) => c.percent > 0).length > 0 ? (
                 <ul className="mt-4 flex flex-wrap gap-2" aria-label={isId ? "Budaya terbaru" : "Recent cultures"}>
@@ -392,7 +392,7 @@ export default async function DashboardPage() {
                     .map(({ country, percent }) => (
                       <li key={country.id}>
                         <Badge variant="default">
-                          {country.flagEmoji} {country.name} · {percent}%
+                          {country.flagEmoji} {country.name} Â· {percent}%
                         </Badge>
                       </li>
                     ))}
@@ -437,7 +437,7 @@ function JourneyCards({ journeys, isId }: { journeys: Journey[]; isId: boolean }
             {j.title}
           </h3>
           <p className="mt-1 text-xs text-text-subtle">
-            {j.category?.name ? `${j.category.name} · ` : ""}
+            {j.category?.name ? `${j.category.name} Â· ` : ""}
             {j.lessonCount ?? 0} {isId ? "pelajaran" : "lessons"}
           </p>
           <p className="mt-2 line-clamp-2 flex-1 text-sm text-text-muted">
@@ -447,16 +447,16 @@ function JourneyCards({ journeys, isId }: { journeys: Journey[]; isId: boolean }
             <span className="flex items-center gap-1">
               <BookOpenIcon className="h-3 w-3" /> {isId ? "Bahasa" : "Language"}
             </span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true">Â·</span>
             <span>{isId ? "Budaya" : "Culture"}</span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true">Â·</span>
             <span>{isId ? "Skenario" : "Scenario"}</span>
           </div>
           <Link
             href={`/journeys/${j.slug}`}
             className="mt-4 inline-flex items-center gap-1.5 self-start rounded-md bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            {isId ? "Mulai Journey" : "Start Journey"}
+            {isId ? "Mulai Perjalanan" : "Start Journey"}
             <ArrowRightIcon className="h-3.5 w-3.5" />
           </Link>
         </li>

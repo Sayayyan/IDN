@@ -72,3 +72,30 @@ export async function DELETE() {
   response.cookies.delete(TOKEN_COOKIE);
   return setCorsHeaders(response);
 }
+
+/** GET /api/auth/me — resolve the signed-in user from the session cookie. */
+export async function GET(request: NextRequest) {
+  const token = request.cookies.get(TOKEN_COOKIE)?.value;
+  if (!token) {
+    return NextResponse.json({ data: null }, { status: 401 });
+  }
+
+  try {
+    const apiRes = await fetch(`${apiConfig.baseUrl}/auth/me`, {
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      cache: "no-store",
+      signal: AbortSignal.timeout(8_000),
+    });
+    if (!apiRes.ok) {
+      return NextResponse.json({ data: null }, { status: apiRes.status });
+    }
+    const json = await apiRes.json();
+    return setCorsHeaders(NextResponse.json({ data: json.data ?? null }));
+  } catch {
+    return NextResponse.json({ data: null }, { status: 503 });
+  }
+}

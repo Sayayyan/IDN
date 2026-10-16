@@ -101,7 +101,7 @@ export default async function ExplorePage() {
                 >
                   <span className="text-3xl">{country.flagEmoji}</span>
                   <span className="text-xs font-medium text-text-subtle">
-                    {total} {isId ? "Journey" : total === 1 ? "Journey" : "Journeys"}
+                    {total} {isId ? "perjalanan" : total === 1 ? "Journey" : "Journeys"}
                     {completed > 0 && ` · ${completed} ${isId ? "selesai" : "done"}`}
                   </span>
                 </div>

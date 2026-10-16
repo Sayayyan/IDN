@@ -268,7 +268,20 @@ export default async function JourneyDetailPage({ params }: PageProps) {
         </div>
         <div className="flex flex-wrap gap-2">
           {isLoggedIn ? (
-            <Button disabled={lessons.length === 0}>{isId ? "Mulai perjalanan" : "Begin journey"}</Button>
+            <>
+              {lessons[0] && (
+                <Link href={`/journeys/${journey.slug}/lessons/${lessons[0].id}`}>
+                  <Button>
+                    {journeyStatus === "in_progress"
+                      ? (isId ? "Lanjutkan perjalanan" : "Continue journey")
+                      : (isId ? "Mulai perjalanan" : "Begin journey")}
+                  </Button>
+                </Link>
+              )}
+              <Link href="/my-learning">
+                <Button variant="outline">{isId ? "Perjalanan Saya" : "My Learning"}</Button>
+              </Link>
+            </>
           ) : (
             <>
               <Link href="/register">

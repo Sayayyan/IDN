@@ -104,7 +104,7 @@ export function ContinueJourney({ journey, progress, isId }: ContinueJourneyProp
             className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             <PlayCircleIcon className="h-4 w-4" />
-            {isId ? "Lanjutkan Journey" : "Continue Journey"}
+            {isId ? "Lanjutkan Perjalanan" : "Continue Journey"}
             <ArrowRightIcon className="h-4 w-4" />
           </Link>
         </div>
