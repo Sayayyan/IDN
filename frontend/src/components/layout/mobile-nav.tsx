@@ -31,7 +31,7 @@ const bottomNav: Array<{ href: string; icon: IconComponent }> = [
  * plus a "More" sheet exposing account actions (Profile / Settings /
  * Achievements / Logout). Desktop (lg+) hides it entirely.
  */
-export function MobileNav() {
+export function MobileNav({ locked = false }: { locked?: boolean }) {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
   const { locale } = useLocale();
@@ -63,6 +63,10 @@ export function MobileNav() {
     ...userFooterNav,
   ];
 
+  const lockLabel = isId
+    ? "Selesaikan onboarding untuk membuka navigasi."
+    : "Complete onboarding to unlock navigation.";
+
   return (
     <>
       {/* "More" sheet. */}
@@ -77,34 +81,38 @@ export function MobileNav() {
             ref={moreRef}
             className="absolute inset-x-3 bottom-20 rounded-xl border border-border bg-surface p-3 shadow-lg"
           >
-            <ul className="flex flex-col">
-              {moreItems.map((item) => {
-                const Icon = item.href === "/achievements"
-                  ? AwardIcon
-                  : item.href === "/profile"
-                    ? UserIcon
-                    : SettingsIcon;
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className={cn(
-                        "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
-                        isActive(item.href)
-                          ? "bg-primary/10 text-primary"
-                          : "text-text-muted hover:bg-surface-elevated hover:text-fg"
-                      )}
-                    >
-                      <Icon className="h-[18px] w-[18px]" />
-                      {labels[item.label] ?? item.label}
-                    </Link>
-                  </li>
-                );
-              })}
-              <li className="border-t border-border pt-1">
-                <LogoutButton isId={isId} />
-              </li>
-            </ul>
+            {locked ? (
+              <p className="px-3 py-4 text-sm text-text-muted">{lockLabel}</p>
+            ) : (
+              <ul className="flex flex-col">
+                {moreItems.map((item) => {
+                  const Icon = item.href === "/achievements"
+                    ? AwardIcon
+                    : item.href === "/profile"
+                      ? UserIcon
+                      : SettingsIcon;
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className={cn(
+                          "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
+                          isActive(item.href)
+                            ? "bg-primary/10 text-primary"
+                            : "text-text-muted hover:bg-surface-elevated hover:text-fg"
+                        )}
+                      >
+                        <Icon className="h-[18px] w-[18px]" />
+                        {labels[item.label] ?? item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+                <li className="border-t border-border pt-1">
+                  <LogoutButton isId={isId} />
+                </li>
+              </ul>
+            )}
           </div>
         </div>
       )}
@@ -118,6 +126,20 @@ export function MobileNav() {
           {bottomNav.map(({ href, icon: Icon }) => {
             const active = isActive(href);
             const label = labels[userNav.find((n) => n.href === href)?.label ?? ""] ?? href;
+            if (locked) {
+              return (
+                <li key={href}>
+                  <span
+                    aria-disabled="true"
+                    className="flex min-h-[3.5rem] flex-col items-center justify-center gap-0.5 px-1 py-2 text-[11px] font-medium text-text-subtle/60"
+                  >
+                    <Icon className="h-5 w-5" />
+                    {label}
+                    <span aria-hidden="true" className="h-0.5 w-4 rounded-full bg-transparent" />
+                  </span>
+                </li>
+              );
+            }
             return (
               <li key={href}>
                 <Link

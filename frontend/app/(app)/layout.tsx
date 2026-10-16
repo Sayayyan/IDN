@@ -1,11 +1,16 @@
 import type { ReactNode } from "react";
 import { UserSidebar } from "@/components/layout/user-sidebar";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { getCurrentUser } from "@/services/server";
 
-export default function AppLayout({ children }: { children: ReactNode }) {
+export default async function AppLayout({ children }: { children: ReactNode }) {
+  const user = await getCurrentUser();
+  const onboardingIncomplete =
+    !!user && user.role === "user" && !user.profile?.onboardingCompleted;
+
   return (
     <div className="min-h-screen bg-bg">
-      <UserSidebar />
+      <UserSidebar locked={onboardingIncomplete} />
       <div className="min-h-screen lg:pl-64">
         <main
           id="main-content"
@@ -14,7 +19,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
       </div>
-      <MobileNav />
+      <MobileNav locked={onboardingIncomplete} />
     </div>
   );
 }

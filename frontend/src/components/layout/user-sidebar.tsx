@@ -32,7 +32,12 @@ const navIcons: Record<string, IconComponent> = {
   "/settings": SettingsIcon,
 };
 
-export function UserSidebar() {
+interface UserSidebarProps {
+  /** When true, navigation is locked (e.g. onboarding not completed yet). */
+  locked?: boolean;
+}
+
+export function UserSidebar({ locked = false }: UserSidebarProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { locale } = useLocale();
@@ -54,6 +59,17 @@ export function UserSidebar() {
   const renderItem = (href: string, label: string, onNavigate?: () => void) => {
     const Icon = navIcons[href];
     const active = isActive(href);
+    if (locked) {
+      return (
+        <span
+          aria-disabled="true"
+          className="flex w-full cursor-not-allowed items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-text-subtle/60"
+        >
+          {Icon && <Icon className="h-[18px] w-[18px] shrink-0" />}
+          {label}
+        </span>
+      );
+    }
     return (
       <Link
         href={href}
@@ -146,6 +162,17 @@ export function UserSidebar() {
               </li>
             ))}
           </ul>
+
+          {locked && (
+            <p
+              role="status"
+              className="mt-auto rounded-md border border-border bg-surface-alt px-3 py-2.5 text-xs leading-relaxed text-text-muted"
+            >
+              {isId
+                ? "Selesaikan onboarding untuk membuka navigasi."
+                : "Complete onboarding to unlock navigation."}
+            </p>
+          )}
         </nav>
 
         <div className="border-t border-border px-3 py-3">
@@ -158,13 +185,17 @@ export function UserSidebar() {
               ))}
             </ul>
           </nav>
-          <div className="mt-3 flex items-center justify-end gap-1 px-1">
-            <LanguageSwitcher />
-            <ThemeToggle />
-          </div>
-          <div className="mt-2 border-t border-border pt-2">
-            <LogoutButton isId={isId} />
-          </div>
+          {!locked && (
+            <>
+              <div className="mt-3 flex items-center justify-end gap-1 px-1">
+                <LanguageSwitcher />
+                <ThemeToggle />
+              </div>
+              <div className="mt-2 border-t border-border pt-2">
+                <LogoutButton isId={isId} />
+              </div>
+            </>
+          )}
         </div>
       </aside>
     </>

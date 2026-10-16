@@ -72,7 +72,7 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
   const steps = isId ? ["Asal", "Minat", "Tujuan"] : ["Origin", "Interests", "Goal"];
 
   return (
-    <div className="w-full max-w-xl">
+    <div className="w-full max-w-3xl">
       <nav aria-label={isId ? "Progres" : "Progress"} className="mb-10">
         <ol className="flex items-center justify-center gap-0">
           {steps.map((label, i) => (
@@ -95,7 +95,7 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
               {i < steps.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className={`mx-3 mb-5 h-px w-10 sm:w-16 ${i < step ? "bg-primary" : "bg-border"}`}
+                  className={`mx-3 mb-5 h-px w-16 sm:w-28 ${i < step ? "bg-primary" : "bg-border"}`}
                 />
               )}
             </li>
@@ -115,18 +115,18 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
               {isId ? "Ini membantu mempersonalisasi pengalaman Anda. Bagian ini dapat dilewati." : "This helps personalize your experience. You can skip this."}
             </p>
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-3">
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {countries.map((c) => (
               <button
                 key={c.id}
                 type="button"
                 onClick={() => setOriginId(c.id)}
                 aria-pressed={originId === c.id}
-                className={`flex flex-col items-center gap-2 rounded-lg border p-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                className={`flex flex-col items-center gap-2 rounded-lg border p-6 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   originId === c.id ? "border-primary bg-primary/5" : "border-border bg-surface hover:bg-surface-elevated"
                 }`}
               >
-                <span className="text-3xl" aria-hidden="true">{c.flagEmoji}</span>
+                <span className="text-4xl" aria-hidden="true">{c.flagEmoji}</span>
                 <span className="text-sm font-medium text-fg">{c.name}</span>
               </button>
             ))}
@@ -150,18 +150,18 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
               {isId ? "Pilih sebanyak yang Anda inginkan. Kami akan merekomendasikan perjalanan berdasarkan pilihan ini." : "Pick any number. We'll recommend journeys based on these."}
             </p>
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-3">
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {countries.map((c) => (
               <button
                 key={c.id}
                 type="button"
                 onClick={() => toggleInterest(c.id)}
                 aria-pressed={interestIds.includes(c.id)}
-                className={`flex flex-col items-center gap-2 rounded-lg border p-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                className={`flex flex-col items-center gap-2 rounded-lg border p-6 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   interestIds.includes(c.id) ? "border-primary bg-primary/5" : "border-border bg-surface hover:bg-surface-elevated"
                 }`}
               >
-                <span className="text-3xl" aria-hidden="true">{c.flagEmoji}</span>
+                <span className="text-4xl" aria-hidden="true">{c.flagEmoji}</span>
                 <span className="text-sm font-medium text-fg">{c.name}</span>
                 {interestIds.includes(c.id) && (
                   <Badge variant="primary">{isId ? "Dipilih" : "Selected"}</Badge>
