@@ -64,7 +64,7 @@ export function JourneyTable({ rows, countries, isId }: JourneyTableProps) {
         const country = resolveCountry(j);
         return (
           <span className="text-text-muted">
-            {country ? country.name : isId ? "—" : "—"}
+            {country ? country.name : "-"}
           </span>
         );
       },

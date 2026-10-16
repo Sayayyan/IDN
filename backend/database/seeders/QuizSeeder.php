@@ -19,7 +19,7 @@ class QuizSeeder extends Seeder
 
         $quiz = Quiz::create([
             'journey_id' => $journey->id,
-            'title' => 'Meeting New People — Checkpoint',
+            'title' => 'Meeting New People, Checkpoint',
             'description' => 'Check your understanding of greetings, self-introductions, and formality in Japanese.',
             'xp_reward' => 120,
             'pass_threshold' => 70,
@@ -88,12 +88,12 @@ class QuizSeeder extends Seeder
             }
         }
 
-        // Second quiz: Indonesia — Meeting New People.
+        // Second quiz: Indonesia, Meeting New People.
         $indonesiaJourney = Journey::where('slug', 'meeting-new-people-indonesia')->first();
         if ($indonesiaJourney) {
             $idQuiz = Quiz::create([
                 'journey_id' => $indonesiaJourney->id,
-                'title' => 'Meeting New People — Indonesian Checkpoint',
+                'title' => 'Meeting New People, Indonesian Checkpoint',
                 'description' => 'Check your understanding of Indonesian greetings, respect, and the meaning of a smile.',
                 'xp_reward' => 120,
                 'pass_threshold' => 70,
@@ -115,7 +115,7 @@ class QuizSeeder extends Seeder
                     'question_text' => 'A smile in Indonesia can signal which of the following?',
                     'order' => 2,
                     'options' => [
-                        ['option_text' => 'Welcome, empathy, apology, or shyness — context matters', 'is_correct' => true, 'explanation' => 'A smile carries multiple meanings and must be read in context.'],
+                        ['option_text' => 'Welcome, empathy, apology, or shyness, context matters', 'is_correct' => true, 'explanation' => 'A smile carries multiple meanings and must be read in context.'],
                         ['option_text' => 'Only happiness', 'is_correct' => false, 'explanation' => 'Smiles are not limited to happiness.'],
                         ['option_text' => 'Disrespect', 'is_correct' => false, 'explanation' => 'A smile is not generally a sign of disrespect.'],
                         ['option_text' => 'Anger', 'is_correct' => false, 'explanation' => 'Anger is rarely shown through smiling.'],

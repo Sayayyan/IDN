@@ -39,7 +39,7 @@ class JourneySeeder extends Seeder
                             ['original_text' => 'すみません', 'transliteration' => 'Sumimasen', 'translation' => 'Excuse me / Sorry', 'usage_explanation' => 'Incredibly versatile: apology, attention-getter, or soft thank-you.', 'formality' => 'neutral', 'example_situation' => 'Approaching a stranger to ask for directions.', 'sort_order' => 5],
                         ],
                         'insights' => [
-                            ['title' => 'Formality shapes everything', 'body' => 'In many situations, the relationship between speakers (age, status, closeness) determines which form of a word to use. When unsure, the more formal option is commonly the safer choice. This is not about being cold — it is about showing respect until closeness is established.', 'sort_order' => 1],
+                            ['title' => 'Formality shapes everything', 'body' => 'In many situations, the relationship between speakers (age, status, closeness) determines which form of a word to use. When unsure, the more formal option is commonly the safer choice. This is not about being cold, it is about showing respect until closeness is established.', 'sort_order' => 1],
                             ['title' => 'Yoroshiku onegaishimasu has no equivalent', 'body' => 'This phrase acknowledges that a relationship is beginning and asks for goodwill. Depending on context, it can mean "please take care of me," "let us work well together," or simply "pleased to meet you." It is one of the most culturally loaded phrases in Japanese.', 'sort_order' => 2],
                         ],
                     ],
@@ -49,7 +49,7 @@ class JourneySeeder extends Seeder
                 'country_slug' => 'japan',
                 'category_slug' => 'school-life',
                 'title' => 'School Life',
-                'description' => 'Navigate everyday interactions in a Japanese school — from morning greetings to speaking with senpai.',
+                'description' => 'Navigate everyday interactions in a Japanese school, from morning greetings to speaking with senpai.',
                 'difficulty' => 'beginner',
                 'sort_order' => 2,
                 'xp_reward' => 280,
@@ -77,7 +77,7 @@ class JourneySeeder extends Seeder
                     [
                         'title' => 'Greetings & Introductions',
                         'order' => 1,
-                        'content' => 'Greetings in Indonesia are warm and often informal, yet respect for elders and status remains central. A smile is the default — it can mean welcome, agreement, or even gentle disagreement.',
+                        'content' => 'Greetings in Indonesia are warm and often informal, yet respect for elders and status remains central. A smile is the default, it can mean welcome, agreement, or even gentle disagreement.',
                         'expressions' => [
                             ['original_text' => 'Halo', 'transliteration' => null, 'translation' => 'Hello', 'usage_explanation' => 'A general, friendly greeting borrowed from Indonesian. Casual but widely understood.', 'formality' => 'neutral', 'example_situation' => 'Greeting a peer or someone your own age.', 'sort_order' => 1],
                             ['original_text' => 'Selamat pagi', 'transliteration' => null, 'translation' => 'Good morning', 'usage_explanation' => 'Time-based greeting. Adjust by time of day: siang (midday), sore (late afternoon), malam (evening).', 'formality' => 'neutral', 'example_situation' => 'Arriving at school or work in the morning.', 'sort_order' => 2],
@@ -86,21 +86,21 @@ class JourneySeeder extends Seeder
                             ['original_text' => 'Terima kasih', 'transliteration' => null, 'translation' => 'Thank you', 'usage_explanation' => 'The cornerstone of politeness. Adding "banyak" ("Terima kasih banyak") means "thank you very much".', 'formality' => 'neutral', 'example_situation' => 'Receiving a gift, help, or a meal.', 'sort_order' => 5],
                         ],
                         'insights' => [
-                            ['title' => 'The smile has many meanings', 'body' => 'In Indonesia a smile is not only happiness — it can signal empathy, apology, shyness, or soften a difficult moment. Reading the context matters more than reading the smile itself.', 'sort_order' => 1],
+                            ['title' => 'The smile has many meanings', 'body' => 'In Indonesia a smile is not only happiness, it can signal empathy, apology, shyness, or soften a difficult moment. Reading the context matters more than reading the smile itself.', 'sort_order' => 1],
                             ['title' => 'Addressing elders respectfully', 'body' => 'When greeting someone older, it is common to use "Pak" (Bapak, for men) or "Bu" (Ibu, for women) before their name. This small gesture signals respect for seniority, which is deeply valued across the archipelago.', 'sort_order' => 2],
                         ],
                     ],
                     [
                         'title' => 'Showing Respect',
                         'order' => 2,
-                        'content' => 'Respect is shown not just in words but in body language — a slight bow of the head, a softer voice, or offering a seat to an elder.',
+                        'content' => 'Respect is shown not just in words but in body language, a slight bow of the head, a softer voice, or offering a seat to an elder.',
                         'expressions' => [
                             ['original_text' => 'Permisi', 'transliteration' => null, 'translation' => 'Excuse me', 'usage_explanation' => 'Used to get attention politely or to pass through a group of people.', 'formality' => 'neutral', 'example_situation' => 'Entering a room or walking past someone.', 'sort_order' => 1],
                             ['original_text' => 'Maaf', 'transliteration' => null, 'translation' => 'Sorry / excuse me', 'usage_explanation' => 'A versatile apology and attention-getter, similar to sumimasen in Japanese.', 'formality' => 'neutral', 'example_situation' => 'Bumping into someone or needing to interrupt.', 'sort_order' => 2],
                             ['original_text' => 'Sama-sama', 'transliteration' => null, 'translation' => 'You\'re welcome', 'usage_explanation' => 'The standard response to "terima kasih".', 'formality' => 'neutral', 'example_situation' => 'After someone thanks you.', 'sort_order' => 3],
                         ],
                         'insights' => [
-                            ['title' => 'Gotong royong: mutual help', 'body' => 'The idea of gotong royong — communal mutual assistance — shapes how people offer and accept help. Refusing help can sometimes read as cold; accepting it gracefully is part of building trust.', 'sort_order' => 1],
+                            ['title' => 'Gotong royong: mutual help', 'body' => 'The idea of gotong royong, communal mutual assistance, shapes how people offer and accept help. Refusing help can sometimes read as cold; accepting it gracefully is part of building trust.', 'sort_order' => 1],
                         ],
                     ],
                 ],
@@ -127,7 +127,7 @@ class JourneySeeder extends Seeder
                     [
                         'title' => 'Greetings & Honorifics',
                         'order' => 1,
-                        'content' => 'Korean social hierarchy is reflected in language itself. The verbs and titles you use change based on the listener\'s age and status — this is the honorific system.',
+                        'content' => 'Korean social hierarchy is reflected in language itself. The verbs and titles you use change based on the listener\'s age and status, this is the honorific system.',
                         'expressions' => [
                             ['original_text' => '안녕하세요', 'transliteration' => 'Annyeonghaseyo', 'translation' => 'Hello (polite)', 'usage_explanation' => 'The standard polite greeting. Used with strangers, elders, and in most situations.', 'formality' => 'formal', 'example_situation' => 'Greeting a teacher or someone older.', 'sort_order' => 1],
                             ['original_text' => '안녕', 'transliteration' => 'Annyeong', 'translation' => 'Hi (casual)', 'usage_explanation' => 'Only for close friends of similar age. Using it with an elder is rude.', 'formality' => 'casual', 'example_situation' => 'Greeting a same-age friend.', 'sort_order' => 2],
@@ -135,8 +135,8 @@ class JourneySeeder extends Seeder
                             ['original_text' => '감사합니다', 'transliteration' => 'Gamsahamnida', 'translation' => 'Thank you (formal)', 'usage_explanation' => 'The standard formal thank-you. Casual form is "고마워" (gomawo).', 'formality' => 'formal', 'example_situation' => 'Receiving a gift or help from an elder.', 'sort_order' => 4],
                         ],
                         'insights' => [
-                            ['title' => 'Age shapes the language', 'body' => 'In Korea, asking someone\'s age early in a relationship is not impolite — it is how people figure out which speech level and titles to use. Hierarchy by age is woven into everyday speech.', 'sort_order' => 1],
-                            ['title' => 'Sunbae and hoobae', 'body' => 'A sunbae (senior) is someone who started before you — at school, work, or a club. A hoobae (junior) came after. The sunbae-hoobae relationship carries expectations of guidance and respect that last for years.', 'sort_order' => 2],
+                            ['title' => 'Age shapes the language', 'body' => 'In Korea, asking someone\'s age early in a relationship is not impolite, it is how people figure out which speech level and titles to use. Hierarchy by age is woven into everyday speech.', 'sort_order' => 1],
+                            ['title' => 'Sunbae and hoobae', 'body' => 'A sunbae (senior) is someone who started before you, at school, work, or a club. A hoobae (junior) came after. The sunbae-hoobae relationship carries expectations of guidance and respect that last for years.', 'sort_order' => 2],
                         ],
                     ],
                 ],
@@ -156,8 +156,8 @@ class JourneySeeder extends Seeder
                         'content' => 'British conversation leans heavily on understatement, indirectness, and the weather. "Not bad" can mean "excellent"; "a bit of a problem" can mean "a serious problem".',
                         'expressions' => [
                             ['original_text' => 'How do you do?', 'transliteration' => null, 'translation' => 'A formal first-meeting greeting (not a real question)', 'usage_explanation' => 'Traditionally replied to with the same phrase, not with an actual report on how you are.', 'formality' => 'formal', 'example_situation' => 'Being introduced at a formal event.', 'sort_order' => 1],
-                            ['original_text' => 'You alright?', 'transliteration' => null, 'translation' => 'Hello / How are you? (casual)', 'usage_explanation' => 'A very common informal greeting. It is not a question about your health — just say "Yeah, you?"', 'formality' => 'casual', 'example_situation' => 'Meeting a friend on the street.', 'sort_order' => 2],
-                            ['original_text' => 'Lovely weather we\'re having', 'transliteration' => null, 'translation' => 'A common ice-breaker about the weather', 'usage_explanation' => 'Talking about the weather is a safe, friendly opener — the meaning matters less than the gesture of connection.', 'formality' => 'neutral', 'example_situation' => 'Starting a conversation with a neighbour or shopkeeper.', 'sort_order' => 3],
+                            ['original_text' => 'You alright?', 'transliteration' => null, 'translation' => 'Hello / How are you? (casual)', 'usage_explanation' => 'A very common informal greeting. It is not a question about your health, just say "Yeah, you?"', 'formality' => 'casual', 'example_situation' => 'Meeting a friend on the street.', 'sort_order' => 2],
+                            ['original_text' => 'Lovely weather we\'re having', 'transliteration' => null, 'translation' => 'A common ice-breaker about the weather', 'usage_explanation' => 'Talking about the weather is a safe, friendly opener, the meaning matters less than the gesture of connection.', 'formality' => 'neutral', 'example_situation' => 'Starting a conversation with a neighbour or shopkeeper.', 'sort_order' => 3],
                             ['original_text' => 'Cheers', 'transliteration' => null, 'translation' => 'Thank you / goodbye / cheers', 'usage_explanation' => 'Remarkably versatile: thanks, bye, or a toast. Context tells you which.', 'formality' => 'casual', 'example_situation' => 'When someone holds a door or hands you something.', 'sort_order' => 4],
                             ['original_text' => 'Sorry', 'transliteration' => null, 'translation' => 'Apology / excuse me / what did you say?', 'usage_explanation' => 'Used to apologize, to get attention, or to ask someone to repeat themselves. Britain apologizes frequently as a social lubricant.', 'formality' => 'neutral', 'example_situation' => 'Bumping into someone or not hearing what was said.', 'sort_order' => 5],
                         ],

@@ -248,8 +248,8 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
             <p className="max-w-md text-sm text-text-muted">
               {result.passed
                 ? isId
-                  ? "Kerja bagus. Setiap pertanyaan di bawah menunjukkan alasan jawabannya—gunakan untuk memperkuat pemahaman Anda."
-                  : "Nice work. Each question below explains its reasoning — use it to reinforce your understanding."
+                  ? "Kerja bagus. Setiap pertanyaan di bawah menunjukkan alasan jawabannya, gunakan untuk memperkuat pemahaman Anda."
+                  : "Nice work. Each question below explains its reasoning, use it to reinforce your understanding."
                 : isId
                   ? `Anda perlu ${quiz.passThreshold}% untuk lulus. Tinjau penjelasan di bawah dan coba lagi kapan saja.`
                   : `You need ${quiz.passThreshold}% to pass. Review the explanations below and try again whenever you like.`}

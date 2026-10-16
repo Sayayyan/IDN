@@ -9,7 +9,7 @@ export function CultureInsightList({ insights, isId = false }: { insights: Cultu
         {isId ? "Wawasan Budaya" : "Culture Insights"}
       </h2>
       <p className="mb-4 text-sm text-text-muted">
-        {isId ? "Konteks itu penting. Catatan ini menggambarkan pola umum, bukan aturan mutlak, dan pengalaman setiap individu dapat berbeda." : "Context matters. These notes describe common patterns — they are not absolute rules and individual experiences may vary."}
+        {isId ? "Konteks itu penting. Catatan ini menggambarkan pola umum, bukan aturan mutlak, dan pengalaman setiap individu dapat berbeda." : "Context matters. These notes describe common patterns, they are not absolute rules and individual experiences may vary."}
       </p>
       <ul className="flex flex-col gap-4">
         {insights.map((insight, i) => (

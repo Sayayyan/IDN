@@ -175,7 +175,7 @@ export function WordBuilder({ prompt, tokens, correctOrder, hint }: WordBuilderP
       )}
       {status === "incorrect" && (
         <Alert variant="warning" title={isId ? "Belum tepat" : "Not quite"}>
-          {isId ? "Coba lagi—urutan kata sangat penting. Gunakan tombol hapus untuk menyusun ulang." : "Try again — the order matters. Use the remove button to rearrange."}
+          {isId ? "Coba lagi, urutan kata sangat penting. Gunakan tombol hapus untuk menyusun ulang." : "Try again, the order matters. Use the remove button to rearrange."}
         </Alert>
       )}
 

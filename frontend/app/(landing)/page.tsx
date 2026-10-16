@@ -71,7 +71,7 @@ function HeroPreview({ isId }: { isId: boolean }) {
           <div>
             <p className="mb-1 text-[10px] font-medium text-muted">Haruto · {isId ? "teman sekelas" : "classmate"}</p>
             <p className="text-lg font-semibold tracking-tight text-foreground">はじめまして。</p>
-            <p className="mt-1 text-xs text-muted">Hajimemashite — {isId ? "Senang bertemu denganmu." : "Nice to meet you."}</p>
+            <p className="mt-1 text-xs text-muted">Hajimemashite: {isId ? "Senang bertemu denganmu." : "Nice to meet you."}</p>
           </div>
         </div>
 
@@ -233,7 +233,7 @@ export default async function LandingPage() {
               {isId ? "Tahu bahasanya belum berarti tahu cara " : "Knowing the language does not mean knowing how to "}<span className="text-primary">{isId ? "berkomunikasinya." : "communicate."}</span>
             </h1>
             <p className="mt-7 max-w-xl text-sm leading-7 text-muted sm:text-base">
-              {isId ? "CultureBridge mengajarkan bahasa di dalam situasi nyata—agar kamu memahami bukan hanya arti kata, tetapi juga kapan, mengapa, dan bagaimana menggunakannya." : "CultureBridge teaches language through real situations—so you understand not only what words mean, but when, why, and how to use them."}
+              {isId ? "CultureBridge mengajarkan bahasa di dalam situasi nyata, agar kamu memahami bukan hanya arti kata, tetapi juga kapan, mengapa, dan bagaimana menggunakannya." : "CultureBridge teaches language through real situations, so you understand not only what words mean, but when, why, and how to use them."}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <Link href="/#cultures" className="inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3 text-xs font-semibold text-white hover:bg-primary-dark">
@@ -298,7 +298,7 @@ export default async function LandingPage() {
               <div className="mb-5 flex h-8 w-8 items-center justify-center rounded-full border border-border text-primary"><SparkIcon /></div>
               <h3 className="text-lg font-semibold text-foreground">{isId ? "Bukan benar atau salah" : "Not simply right or wrong"}</h3>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-                {isId ? <>Respons dinilai sebagai <em>great</em>, <em>good</em>, atau <em>could be better</em>—karena komunikasi budaya jarang sesederhana pilihan biner.</> : <>Responses are described as <em>great</em>, <em>good</em>, or <em>could be better</em>—because cultural communication is rarely binary.</>}
+                {isId ? <>Respons dinilai sebagai <em>great</em>, <em>good</em>, atau <em>could be better</em>, karena komunikasi budaya jarang sesederhana pilihan biner.</> : <>Responses are described as <em>great</em>, <em>good</em>, or <em>could be better</em>, because cultural communication is rarely binary.</>}
               </p>
             </div>
             <div className="border-t border-border py-8 md:border-t-0 md:pl-10">

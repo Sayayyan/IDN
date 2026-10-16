@@ -166,8 +166,8 @@ export default async function DashboardPage() {
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-text-muted">
               {isId
-                ? "Jelajahi budaya pertamamu dan mulai perjalanan budaya — pelajari bahasanya, pahami konteksnya, hadapi skenarionya."
-                : "Explore your first culture and start a Culture Journey — learn the language, understand the context, face the scenario."}
+                ? "Jelajahi budaya pertamamu dan mulai perjalanan budaya, pelajari bahasanya, pahami konteksnya, hadapi skenarionya."
+                : "Explore your first culture and start a Culture Journey, learn the language, understand the context, face the scenario."}
             </p>
             <div className="mt-6">
               <Link href="/explore">

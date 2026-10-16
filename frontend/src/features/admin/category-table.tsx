@@ -55,7 +55,7 @@ export function CategoryTable({ rows, isId }: CategoryTableProps) {
       hideOnMobile: true,
       cell: (c) => (
         <span className="text-text-muted line-clamp-1">
-          {c.description || "—"}
+          {c.description || "-"}
         </span>
       ),
     },

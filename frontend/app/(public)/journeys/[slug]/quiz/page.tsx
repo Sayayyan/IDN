@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
   try {
     const journey = await contentApi.journey(slug);
-    return { title: `${journey.title} — Quiz` };
+    return { title: `${journey.title} · Quiz` };
   } catch {
     return { title: "Quiz not found" };
   }

@@ -23,7 +23,7 @@ class CountrySeeder extends Seeder
                 'name' => 'Japan',
                 'slug' => 'japan',
                 'flag_emoji' => '🇯🇵',
-                'introduction' => 'Japan blends deep tradition with modern precision. Communication is shaped by formality, hierarchy, and reading between the lines — what is left unsaid often matters as much as what is spoken.',
+                'introduction' => 'Japan blends deep tradition with modern precision. Communication is shaped by formality, hierarchy, and reading between the lines, what is left unsaid often matters as much as what is spoken.',
                 'key_topics' => ['Formality', 'Hierarchy', 'Indirectness', 'Group harmony'],
                 'sort_order' => 2,
                 'is_published' => true,

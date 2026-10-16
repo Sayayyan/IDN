@@ -18,7 +18,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "CultureBridge — Explore Beyond Borders",
+    default: "CultureBridge | Explore Beyond Borders",
     template: "%s · CultureBridge",
   },
   description:
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "CultureBridge" }],
   openGraph: {
-    title: "CultureBridge — Explore Beyond Borders",
+    title: "CultureBridge | Explore Beyond Borders",
     description:
       "Learn the language. Understand the culture. Connect with the world.",
     type: "website",

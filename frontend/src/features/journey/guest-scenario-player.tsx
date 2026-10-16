@@ -126,7 +126,7 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
         <div className="flex flex-col items-center gap-4 py-8 text-center">
           <h2 className="font-heading text-2xl font-semibold text-fg">{isId ? "Siap memulai?" : "Ready to begin?"}</h2>
           <p className="max-w-md text-sm text-text-muted">
-            {isId ? `Anda akan melalui ${situations.length} situasi. Tidak ada jawaban yang sepenuhnya salah—setiap pilihan membantu Anda memahami budaya lebih jauh.` : `You'll walk through ${situations.length} situations. There are no wrong answers — only choices that teach you more about the culture.`}
+            {isId ? `Anda akan melalui ${situations.length} situasi. Tidak ada jawaban yang sepenuhnya salah, setiap pilihan membantu Anda memahami budaya lebih jauh.` : `You'll walk through ${situations.length} situations. There are no wrong answers, only choices that teach you more about the culture.`}
           </p>
           <Button size="lg" onClick={begin}>
             {isDemo ? (isId ? "Coba demo" : "Try the demo") : (isId ? "Mulai skenario" : "Start scenario")}
@@ -221,7 +221,7 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
             {isId ? "Skor Kesadaran Budaya Anda" : "Your Cultural Awareness Score"}
           </h2>
           <p className="max-w-md text-sm text-text-muted">
-            {isId ? "Skor ini mencerminkan keputusan Anda dalam skenario ini. Ini bukan pengukuran psikologis, melainkan alat belajar untuk menunjukkan kekuatan awareness Anda." : "These scores reflect your decisions in this scenario. They are not a psychological measurement — they are a learning tool to show where your awareness is strongest."}
+            {isId ? "Skor ini mencerminkan keputusan Anda dalam skenario ini. Ini bukan pengukuran psikologis, melainkan alat belajar untuk menunjukkan kekuatan awareness Anda." : "These scores reflect your decisions in this scenario. They are not a psychological measurement, they are a learning tool to show where your awareness is strongest."}
           </p>
           <div className="mt-4 grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
             <ScoreChip label={isId ? "Komunikasi" : "Communication"} value={scores.communication} large />

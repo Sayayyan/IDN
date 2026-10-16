@@ -100,7 +100,7 @@ class ScenarioSeeder extends Seeder
             'situation_id' => $s2->id,
             'choice_text' => 'Say "Yoroshiku onegaishimasu" and ask about the class.',
             'feedback_title' => 'Great approach',
-            'feedback_body' => 'Using "yoroshiku onegaishimasu" here shows cultural awareness. It signals you understand the relationship is beginning and you ask for goodwill — a phrase with no real English equivalent.',
+            'feedback_body' => 'Using "yoroshiku onegaishimasu" here shows cultural awareness. It signals you understand the relationship is beginning and you ask for goodwill, a phrase with no real English equivalent.',
             'feedback_category' => 'great',
             'communication_impact' => 9,
             'respect_impact' => 9,
