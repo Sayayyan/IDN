@@ -54,7 +54,8 @@ export function CountryCard({ country, className }: { country: CountryCardData; 
   const accent = countryAccent[country.slug] ?? defaultAccent;
   const blurb = (() => {
     const intro = tx(country.introduction, locale) || (isId ? "Jelajahi perjalanan budaya" : "Explore cultural journeys");
-    return intro.length > 100 ? `${intro.slice(0, 100).trim()}…` : intro;
+    // Full text; wrapping is handled by CSS (min-h keeps card heights even).
+    return intro;
   })();
 
   return (
@@ -81,7 +82,7 @@ export function CountryCard({ country, className }: { country: CountryCardData; 
 
       <h3 className="font-heading text-lg font-semibold text-foreground">{tx(country.name, locale)}</h3>
 
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{blurb}</p>
+      <p className="mt-2 min-h-14 flex-1 text-sm leading-relaxed text-muted">{blurb}</p>
 
       {/* Footer row */}
       <div className="mt-4 flex items-center justify-between border-t border-border pt-3">

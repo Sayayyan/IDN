@@ -106,9 +106,7 @@ function HeroPreview({ isId }: { isId: boolean }) {
 function CountryItem({ country, isId }: { country: Country; isId: boolean }) {
   const locale = isId ? "id" : "en";
   const intro = tx(country.introduction ?? "", locale);
-  const description = intro.length > 128
-    ? `${intro.slice(0, 128).trim()}…`
-    : intro;
+  const description = intro;
 
   return (
     <Link

@@ -462,7 +462,7 @@ function JourneyCards({ journeys, isId, locale }: { journeys: Journey[]; isId: b
             {j.category?.name ? `${txCat(j.category.name, locale)} · ` : ""}
             {j.lessonCount ?? 0} {isId ? "pelajaran" : "lessons"}
           </p>
-          <p className="mt-2 line-clamp-2 flex-1 text-sm text-text-muted">
+          <p className="mt-2 flex-1 text-sm text-text-muted">
             {tx(j.description, locale)}
           </p>
           <div className="mt-3 flex items-center gap-1.5 text-[11px] text-text-subtle">

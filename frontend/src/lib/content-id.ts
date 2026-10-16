@@ -13,13 +13,13 @@ const id: Record<string, string> = {
   "South Korea": "Korea Selatan",
   "United Kingdom": "Britania Raya",
   "An archipelago of over 17,000 islands, Indonesia is home to hundreds of ethnic groups. Communication here often emphasizes harmony, respect for elders, and indirectness in sensitive situations.":
-    "Indonesia adalah kepulauan dengan lebih dari 17.000 pulau dan ratusan kelompok etnis. Komunikasi di sini sering menekankan keharmonisan, hormat kepada yang lebih tua, dan ketidaklangsungan dalam situasi sensitif.",
+    "Indonesia adalah negara kepulauan dengan lebih dari 17.000 pulau dan ratusan kelompok etnis. Komunikasi di sini sering menekankan keharmonisan, hormat kepada yang lebih tua, dan penyampaian yang tidak langsung dalam situasi sensitif.",
   "Japan blends deep tradition with modern precision. Communication is shaped by formality, hierarchy, and reading between the lines, what is left unsaid often matters as much as what is spoken.":
-    "Jepang memadukan tradisi yang dalam dengan ketepatan modern. Komunikasi dibentuk oleh formalitas, hierarki, dan membaca yang tersirat, hal yang tidak diucapkan sering sama pentingnya dengan yang diucapkan.",
+    "Jepang memadukan tradisi yang kental dengan ketepatan khas masa kini. Komunikasinya dibentuk oleh formalitas, hierarki, dan kemampuan membaca maksud tersirat; hal yang tidak diucapkan sering sama pentingnya dengan yang diucapkan.",
   "South Korean communication is shaped by age, status, and relationship. Honorifics and titles carry real meaning, and the line between formal and informal speech marks social distance.":
-    "Komunikasi Korea Selatan dibentuk oleh usia, status, dan hubungan. Sebutan hormat dan gelar memiliki makna nyata, dan batas antara tuturan formal dan informal menandai jarak sosial.",
+    "Komunikasi Korea Selatan dibentuk oleh usia, status, dan hubungan. Sebutan hormat dan gelar memiliki makna yang nyata, dan batas antara tuturan formal dan informal menandai jarak sosial.",
   "British communication favors politeness, understatement, and humor. Directness is often softened, and what sounds like a small remark may carry strong feeling.":
-    "Komunikasi Inggris mengutamakan kesopanan, merendah, dan humor. Kelangsungan sering dilembutkan, dan apa yang terdengar seperti komentar kecil bisa membawa perasaan yang kuat.",
+    "Komunikasi masyarakat Inggris mengutamakan kesopanan, sikap merendah, dan humor. Hal yang langsung sering disampaikan dengan lembut, dan komentar kecil bisa menyimpan perasaan yang kuat.",
   Hospitality: "Keramahan",
   "Respect for elders": "Hormat kepada yang lebih tua",
   "Indirect communication": "Komunikasi tidak langsung",

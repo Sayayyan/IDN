@@ -109,7 +109,7 @@ export default async function CountryPage({ params }: PageProps) {
                       </h3>
                       <Badge variant="outline">{labelDifficulty(journey.difficulty, locale)}</Badge>
                     </div>
-                    <p className="mt-1 line-clamp-2 text-sm text-text-muted">
+                    <p className="mt-1 text-sm text-text-muted">
                       {tx(journey.description, locale)}
                     </p>
                     <p className="mt-2 text-xs text-text-subtle">
