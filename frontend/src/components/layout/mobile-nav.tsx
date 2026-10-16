@@ -13,7 +13,6 @@ import {
   MapIcon,
   AwardIcon,
   UserIcon,
-  SettingsIcon,
   MenuIcon,
   XIcon,
   type IconComponent,
@@ -28,8 +27,8 @@ const bottomNav: Array<{ href: string; icon: IconComponent }> = [
 
 /**
  * Mobile bottom navigation. Fixed bar with the four primary destinations
- * plus a "More" sheet exposing account actions (Profile / Settings /
- * Achievements / Logout). Desktop (lg+) hides it entirely.
+ * plus a "More" sheet exposing account actions (Achievements / Profile /
+ * Logout). Desktop (lg+) hides it entirely.
  */
 export function MobileNav({ locked = false }: { locked?: boolean }) {
   const pathname = usePathname();
@@ -45,7 +44,6 @@ export function MobileNav({ locked = false }: { locked?: boolean }) {
     "Cultural Progress": isId ? "Jejak" : "Passport",
     Achievements: isId ? "Pencapaian" : "Achievements",
     Profile: isId ? "Profil" : "Profile",
-    Settings: isId ? "Pengaturan" : "Settings",
   };
 
   const isActive = (href: string) => pathname.startsWith(href);
@@ -86,11 +84,7 @@ export function MobileNav({ locked = false }: { locked?: boolean }) {
             ) : (
               <ul className="flex flex-col">
                 {moreItems.map((item) => {
-                  const Icon = item.href === "/achievements"
-                    ? AwardIcon
-                    : item.href === "/profile"
-                      ? UserIcon
-                      : SettingsIcon;
+                  const Icon = item.href === "/achievements" ? AwardIcon : UserIcon;
                   return (
                     <li key={item.href}>
                       <Link

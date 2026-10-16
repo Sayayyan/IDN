@@ -14,7 +14,6 @@ import {
   MapIcon,
   AwardIcon,
   UserIcon,
-  SettingsIcon,
   MenuIcon,
   XIcon,
   type IconComponent,
@@ -27,7 +26,6 @@ const navIcons: Record<string, IconComponent> = {
   "/passport": AwardIcon,
   "/achievements": AwardIcon,
   "/profile": UserIcon,
-  "/settings": SettingsIcon,
 };
 
 interface UserSidebarProps {
@@ -47,7 +45,6 @@ export function UserSidebar({ locked = false }: UserSidebarProps) {
     "Cultural Progress": isId ? "Jejak Budaya" : "Culture Passport",
     Achievements: isId ? "Pencapaian" : "Achievements",
     Profile: isId ? "Profil" : "Profile",
-    Settings: isId ? "Pengaturan" : "Settings",
   };
 
   const sections = [

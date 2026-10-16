@@ -28,7 +28,6 @@ export const userNav = [
 /** Secondary authenticated navigation (bottom of the sidebar / "More" menu). */
 export const userFooterNav = [
   { label: "Profile", href: "/profile" },
-  { label: "Settings", href: "/settings" },
 ] as const;
 
 /**

@@ -11,7 +11,7 @@ interface LogoutButtonProps {
 
 /**
  * Clears the httpOnly session cookie via the BFF DELETE /api/auth,
- * then redirects to the login page. Renders as a full-width button.
+ * then redirects to the landing page. Renders as a full-width button.
  */
 export function LogoutButton({ isId, className }: LogoutButtonProps) {
   const router = useRouter();
@@ -22,7 +22,7 @@ export function LogoutButton({ isId, className }: LogoutButtonProps) {
     try {
       await fetch("/api/auth", { method: "DELETE" });
     } finally {
-      router.push("/login");
+      router.push("/");
       router.refresh();
     }
   };

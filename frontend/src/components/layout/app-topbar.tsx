@@ -27,7 +27,7 @@ function initials(name: string): string {
 
 /**
  * Fixed top-right bar: language + theme toggles and a circular profile
- * button with a dropdown (Profile / Settings / Logout).
+ * button with a dropdown (Profile only; Logout stays in the sidebar).
  */
 export function AppTopbar({ name, email, locked = false }: AppTopbarProps) {
   const [open, setOpen] = useState(false);
