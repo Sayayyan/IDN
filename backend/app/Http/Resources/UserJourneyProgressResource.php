@@ -18,6 +18,11 @@ class UserJourneyProgressResource extends JsonResource
             'communicationScore' => $this->communication_score,
             'startedAt' => $this->started_at,
             'completedAt' => $this->completed_at,
+            'lastActivityAt' => $this->updated_at,
+            'totalLessons' => $this->total_lessons ?? 0,
+            'completedLessons' => $this->completed_lessons ?? 0,
+            'scenarioCompleted' => (bool) ($this->scenario_completed ?? false),
+            'quizPassed' => (bool) ($this->quiz_passed ?? false),
         ];
     }
 }

@@ -9,6 +9,7 @@ import { serverFetch, getAuthToken } from "@/services/server";
 import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
 import { labelDifficulty } from "@/lib/labels";
+import { journeyPercent } from "@/features/dashboard/journey-stages";
 import type { Journey, LearnerProgress } from "@/types";
 
 export const dynamic = "force-dynamic";
@@ -100,12 +101,12 @@ export default async function MyLearningPage() {
                 </Link>
                 <div className="mt-3">
                   <Progress
-                    value={p.languageScore}
+                    value={journeyPercent(p)}
                     max={100}
                     label={
                       isId
-                        ? `${p.languageScore}% · ${labelDifficulty(journey.difficulty, locale)}`
-                        : `${p.languageScore}% · ${labelDifficulty(journey.difficulty, locale)}`
+                        ? `${journeyPercent(p)}% pelajaran selesai · ${labelDifficulty(journey.difficulty, locale)}`
+                        : `${journeyPercent(p)}% lessons complete · ${labelDifficulty(journey.difficulty, locale)}`
                     }
                   />
                 </div>

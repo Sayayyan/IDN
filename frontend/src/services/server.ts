@@ -38,7 +38,7 @@ export async function getCurrentUser(): Promise<User | null> {
 
 /**
  * Require an authenticated admin for a server component / route.
- * Redirects non-admins to the home page.
+ * Redirects non-admins to their dashboard.
  */
 export async function requireAdmin(): Promise<User> {
   const user = await getCurrentUser();
@@ -46,7 +46,7 @@ export async function requireAdmin(): Promise<User> {
     redirect("/login?redirect=/admin");
   }
   if (user.role !== "admin") {
-    redirect("/");
+    redirect("/dashboard");
   }
   return user;
 }

@@ -16,6 +16,7 @@ export interface User {
   xpTotal: number;
   level: number;
   profile?: UserProfile;
+  cultureInterestIds?: number[];
 }
 
 export interface UserProfile {
@@ -227,6 +228,11 @@ export interface JourneyProgress {
   communicationScore: number;
   startedAt: string | null;
   completedAt: string | null;
+  lastActivityAt?: string | null;
+  totalLessons?: number;
+  completedLessons?: number;
+  scenarioCompleted?: boolean;
+  quizPassed?: boolean;
   journey?: Journey;
 }
 

@@ -29,7 +29,7 @@ const TODO_DOT = "bg-border-strong";
  */
 export function ContinueJourney({ journey, progress, isId }: ContinueJourneyProps) {
   const percent = journeyPercent(progress);
-  const currentStage = currentStageIndex(progress, journey.lessonCount ?? 0);
+  const currentStage = currentStageIndex(progress);
   const stagesDone = progress.status === "completed" ? JOURNEY_STAGES.length : currentStage;
 
   return (

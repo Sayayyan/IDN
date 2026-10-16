@@ -67,7 +67,11 @@ export default async function DashboardPage() {
   const activeRows = journeyProgress
     .filter((p) => p.status === "in_progress")
     .map((p) => ({ p, journey: journeys.find((j) => j.id === p.journeyId) }))
-    .filter((r): r is { p: (typeof journeyProgress)[number]; journey: Journey } => !!r.journey);
+    .filter((r): r is { p: (typeof journeyProgress)[number]; journey: Journey } => !!r.journey)
+    .sort((a, b) =>
+      new Date(b.p.lastActivityAt ?? b.p.startedAt ?? 0).getTime() -
+      new Date(a.p.lastActivityAt ?? a.p.startedAt ?? 0).getTime()
+    );
   const primary = activeRows[0]?.journey ?? null;
   const primaryProgress = activeRows[0]?.p ?? null;
 
@@ -76,20 +80,14 @@ export default async function DashboardPage() {
     journeyProgress.filter((p) => p.status === "completed").map((p) => p.journeyId)
   );
   const inProgressIds = new Set(activeRows.map((r) => r.journey.id));
-  const interestIds = new Set(user.profile.originCountryId ? [] : []);
-  void interestIds;
+  const interestIds = new Set(user.cultureInterestIds ?? []);
   const candidateJourneys = journeys.filter(
     (j) => !completedIds.has(j.id) && !inProgressIds.has(j.id)
   );
-  // Prefer journeys from cultures the user hasn't completed anything in yet.
-  const culturesWithCompletion = new Set(
-    journeys
-      .filter((j) => completedIds.has(j.id))
-      .map((j) => j.countryId)
-  );
+  // Deterministic: saved culture interests first, then the rest.
   const recommendations = [
-    ...candidateJourneys.filter((j) => !culturesWithCompletion.has(j.countryId)),
-    ...candidateJourneys.filter((j) => culturesWithCompletion.has(j.countryId)),
+    ...candidateJourneys.filter((j) => interestIds.has(j.countryId)),
+    ...candidateJourneys.filter((j) => !interestIds.has(j.countryId)),
   ].slice(0, 3);
 
   // --- Culture progress. ---

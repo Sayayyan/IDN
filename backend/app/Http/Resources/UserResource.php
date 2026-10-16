@@ -17,6 +17,7 @@ class UserResource extends JsonResource
             'xpTotal' => $this->xp_total,
             'level' => $this->level,
             'profile' => new UserProfileResource($this->whenLoaded('profile')),
+            'cultureInterestIds' => $this->whenLoaded('cultureInterests', fn () => $this->cultureInterests->pluck('id')->all()),
         ];
     }
 }

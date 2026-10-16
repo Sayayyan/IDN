@@ -1,9 +1,9 @@
 import type { JourneyProgress } from "@/types";
 
 /**
- * Journey learning stages, in order. Display-only: the backend remains
- * authoritative for completion; this derives a coarse current stage from
- * progress signals available on the client.
+ * Journey learning stages, in order. Completion is backend-authoritative;
+ * this module only maps the server-reported completion signals
+ * (lesson counts, scenario completion, quiz pass) onto the display.
  */
 export const JOURNEY_STAGES = [
   { key: "language", id: "Bahasa", en: "Language" },
@@ -15,31 +15,33 @@ export const JOURNEY_STAGES = [
 
 export type JourneyStageKey = (typeof JOURNEY_STAGES)[number]["key"];
 
+function lessonRatio(progress: JourneyProgress): number {
+  const total = progress.totalLessons ?? 0;
+  if (total <= 0) return 0;
+  return Math.min(1, (progress.completedLessons ?? 0) / total);
+}
+
 /**
- * Derive the current stage index from journey progress.
- * Uses lesson completion ratio + quiz/scenario signals when available.
+ * Index of the current stage. Lessons cover the first three stages
+ * (by thirds of completion); scenario and challenge use their real
+ * server-reported completion flags.
  */
-export function currentStageIndex(
-  progress: JourneyProgress,
-  lessonCount: number
-): number {
+export function currentStageIndex(progress: JourneyProgress): number {
   if (progress.status === "completed") return JOURNEY_STAGES.length - 1;
   if (progress.status !== "in_progress") return 0;
 
-  const lessonRatio = lessonCount > 0 ? Math.min(1, progress.languageScore / 100) : 0;
-  if (lessonRatio <= 0) return 0;
-  if (lessonRatio < 0.5) return 1;
-  if (lessonRatio < 0.9) return 2;
-  if (lessonRatio < 1) return 3;
+  const ratio = lessonRatio(progress);
+  if (ratio < 1 / 3) return 0;
+  if (ratio < 2 / 3) return 1;
+  if (ratio < 1) return 2;
+  if (!progress.scenarioCompleted) return 3;
+  if (!progress.quizPassed) return 4;
   return 4;
 }
 
-/** Overall journey progress percent (display-only approximation). */
+/** Share of lessons completed — labeled as lessons, never as a score. */
 export function journeyPercent(progress: JourneyProgress): number {
   if (progress.status === "completed") return 100;
   if (progress.status !== "in_progress") return 0;
-  // Average of the three server-reported score dimensions.
-  return Math.round(
-    (progress.languageScore + progress.cultureScore + progress.communicationScore) / 3
-  );
+  return Math.round(lessonRatio(progress) * 100);
 }

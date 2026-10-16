@@ -13,7 +13,7 @@ class MeController extends Controller
     public function profile(Request $request): JsonResponse
     {
         return response()->json([
-            'data' => (new UserResource($request->user()->load('profile')))->toArray($request),
+            'data' => (new UserResource($request->user()->load(['profile', 'cultureInterests'])))->toArray($request),
         ]);
     }
 
