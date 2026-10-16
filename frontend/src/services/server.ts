@@ -13,27 +13,37 @@ export async function getAuthToken(): Promise<string | null> {
 /**
  * Resolve the currently authenticated user (or null) from the session cookie.
  * Used by server components and route guards.
+ * Returns null when there is no token or it is rejected (401);
+ * throws on backend/network failures so error boundaries render
+ * instead of misredirecting to login.
  */
 export async function getCurrentUser(): Promise<User | null> {
   const token = await getAuthToken();
   if (!token) return null;
 
-  try {
-    const res = await fetch(`${apiConfig.baseUrl}/auth/me`, {
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      cache: "no-store",
-      signal: AbortSignal.timeout(8_000),
-    });
-    if (!res.ok) return null;
-    const json = (await res.json()) as ApiResponse<User>;
-    return json.data ?? null;
-  } catch {
-    return null;
-  }
+  const res = await fetch(`${apiConfig.baseUrl}/auth/me`, {
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    cache: "no-store",
+    signal: AbortSignal.timeout(8_000),
+  });
+  if (res.status === 401) return null;
+  if (!res.ok) throw new Error(`Authentication service error ${res.status}`);
+  const json = (await res.json()) as ApiResponse<User>;
+  return json.data ?? null;
+}
+
+/**
+ * Require a signed-in user: redirects to login only when the session
+ * is missing or rejected. Backend failures throw to the error boundary.
+ */
+export async function requireUser(redirectTo = "/login"): Promise<User> {
+  const user = await getCurrentUser();
+  if (!user) redirect(redirectTo);
+  return user;
 }
 
 /**

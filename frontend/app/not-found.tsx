@@ -7,7 +7,8 @@ export default async function NotFound() {
   const locale = await getLocale();
   const isId = locale === "id";
   // "Home" for a signed-in user is the dashboard, not the landing page.
-  const user = await getCurrentUser();
+  // Backend failure here must never break the 404 page itself.
+  const user = await getCurrentUser().catch(() => null);
   const homeHref = user ? "/dashboard" : "/";
 
   return (

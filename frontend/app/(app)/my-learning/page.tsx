@@ -10,7 +10,7 @@ import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
 import { labelDifficulty } from "@/lib/labels";
 import { journeyPercent } from "@/features/dashboard/journey-stages";
-import type { Journey, LearnerProgress } from "@/types";
+import type { Journey, LearnerProgress, User } from "@/types";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +25,33 @@ export default async function MyLearningPage() {
   const progress = await serverFetch<{ data: LearnerProgress }>(`/me/progress`).catch(
     () => null
   );
-  if (!progress) redirect("/login");
+  if (!progress) {
+    const me = await serverFetch<{ data: User }>(`/auth/me`).catch(() => null);
+    if (!me) redirect("/login");
+    return (
+      <div className="w-full">
+        <DashboardHeader
+          eyebrow={isId ? "Belajar" : "Learning"}
+          title={isId ? "Perjalanan Saya" : "My Learning"}
+        />
+        <div
+          role="alert"
+          className="rounded-lg border border-border bg-surface p-8 text-center shadow-sm"
+        >
+          <p className="text-sm text-text-muted">
+            {isId
+              ? "Progres belum dapat dimuat. Data Anda aman — silakan muat ulang halaman ini."
+              : "Progress couldn't be loaded. Your data is safe — please reload this page."}
+          </p>
+          <div className="mt-4">
+            <Link href="/my-learning">
+              <Button size="sm">{isId ? "Muat ulang" : "Reload"}</Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   let catalog: Journey[] = [];
   try {

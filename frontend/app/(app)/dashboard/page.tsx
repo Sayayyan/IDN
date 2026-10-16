@@ -40,7 +40,7 @@ export default async function DashboardPage() {
   const token = await getAuthToken();
   if (!token) redirect("/login");
 
-  const me = await serverFetch<{ data: User }>(`/auth/me`).catch(() => null);
+  const me = await serverFetch<{ data: User }>(`/auth/me`);
   if (!me) redirect("/login");
   const user = me.data;
   if (!user.profile?.onboardingCompleted) redirect("/onboarding");
@@ -129,7 +129,30 @@ export default async function DashboardPage() {
         }
       />
 
-      {!hasAnyProgress ? (
+      {!progress ? (
+        /* ---------- Progress service unreachable (user session is valid) ---------- */
+        <section
+          role="alert"
+          className="rounded-lg border border-border bg-surface p-8 text-center shadow-sm"
+        >
+          <h2 className="font-heading text-xl font-semibold text-fg">
+            {isId ? "Progres belum dapat dimuat" : "Progress couldn't be loaded"}
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-text-muted">
+            {isId
+              ? "Data belajarmu aman. Periksa koneksi backend, lalu muat ulang halaman ini."
+              : "Your learning data is safe. Check the backend connection, then reload this page."}
+          </p>
+          <div className="mt-6">
+            <Link href="/dashboard">
+              <Button size="md">
+                {isId ? "Muat ulang" : "Reload"}
+                <ArrowRightIcon className="h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+        </section>
+      ) : !hasAnyProgress ? (
         /* ---------- Empty state: new user ---------- */
         <>
           <section className="mb-8 rounded-lg border border-border bg-surface p-8 text-center shadow-sm sm:p-12">

@@ -27,7 +27,36 @@ export default async function AchievementsPage() {
     () => null
   );
 
-  const achievements = res?.data ?? [];
+  if (!res) {
+    const me = await serverFetch<{ data: { id: number } }>(`/auth/me`).catch(() => null);
+    if (!me) redirect("/login");
+    return (
+      <div className="flex min-h-[calc(100vh-8rem)] w-full flex-col">
+        <header className="mb-8">
+          <h1 className="font-heading text-2xl font-semibold text-fg">
+            {isId ? "Pencapaian" : "Achievements"}
+          </h1>
+        </header>
+        <div
+          role="alert"
+          className="rounded-md border border-border bg-surface p-8 text-center"
+        >
+          <p className="text-sm text-text-muted">
+            {isId
+              ? "Pencapaian belum dapat dimuat. Silakan muat ulang halaman ini."
+              : "Achievements couldn't be loaded. Please reload this page."}
+          </p>
+          <div className="mt-4">
+            <Link href="/achievements">
+              <Button size="sm">{isId ? "Muat ulang" : "Reload"}</Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const achievements = res.data ?? [];
   const unlocked = achievements.filter((a) => a.unlockedAt);
 
   return (

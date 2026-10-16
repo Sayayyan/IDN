@@ -8,7 +8,7 @@ import { DashboardHeader } from "@/components/layout/dashboard-header";
 import { serverFetch, getAuthToken } from "@/services/server";
 import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
-import type { LearnerProgress, Journey, Country } from "@/types";
+import type { LearnerProgress, Journey, Country, User } from "@/types";
 
 export const dynamic = "force-dynamic";
 
@@ -20,11 +20,39 @@ export default async function PassportPage() {
   const token = await getAuthToken();
   if (!token) redirect("/login");
 
+  // Session valid? A null user here means the token was rejected.
+  const me = await serverFetch<{ data: User }>(`/auth/me`);
+  if (!me) redirect("/login");
+
   const progress = await serverFetch<{ data: LearnerProgress }>(`/me/progress`).catch(
     () => null
   );
 
-  if (!progress) redirect("/login");
+  if (!progress) {
+    return (
+      <div className="w-full">
+        <DashboardHeader
+          eyebrow={isId ? "Jejak Budaya" : "Cultural Passport"}
+          title={isId ? "Perjalanan Budaya Anda" : "Your Cultural Journey"}
+        />
+        <div
+          role="alert"
+          className="rounded-lg border border-border bg-surface p-8 text-center shadow-sm"
+        >
+          <p className="text-sm text-text-muted">
+            {isId
+              ? "Progres belum dapat dimuat. Data Anda aman — silakan muat ulang halaman ini."
+              : "Progress couldn't be loaded. Your data is safe — please reload this page."}
+          </p>
+          <div className="mt-4">
+            <Link href="/passport">
+              <Button size="sm">{isId ? "Muat ulang" : "Reload"}</Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const { summary, levelProgress, journeys } = progress.data;
 
@@ -112,7 +140,7 @@ export default async function PassportPage() {
       {cultureProgress.length > 0 && (
         <section aria-labelledby="culture-progress-title" className="mb-10 rounded-xl border border-border bg-surface p-6">
           <h2 id="culture-progress-title" className="font-heading text-lg font-semibold text-fg">
-            {isId ? "Progress Budaya" : "Culture progress"}
+            {isId ? "Progres Budaya" : "Culture progress"}
           </h2>
           <ul className="mt-4 flex flex-col gap-4">
             {cultureProgress.map(({ country, completed, total, percent }) => (
@@ -125,7 +153,7 @@ export default async function PassportPage() {
                     {completed}/{total} {isId ? "perjalanan" : "journeys"} · {percent}%
                   </span>
                 </div>
-                <Progress value={percent} max={100} indicatorClassName="bg-lavender" />
+                <Progress value={percent} max={100} />
               </li>
             ))}
           </ul>
