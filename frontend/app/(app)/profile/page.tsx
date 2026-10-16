@@ -24,7 +24,28 @@ export default async function ProfilePage() {
   if (!token) redirect("/login");
 
   const res = await serverFetch<{ data: User }>(`/me/profile`).catch(() => null);
-  if (!res) redirect("/login");
+  if (!res) {
+    const me = await serverFetch<{ data: User }>(`/auth/me`).catch(() => null);
+    if (!me) redirect("/login");
+    return (
+      <div className="w-full">
+        <DashboardHeader
+          eyebrow={isId ? "Akun" : "Account"}
+          title={isId ? "Profil" : "Profile"}
+        />
+        <div
+          role="alert"
+          className="rounded-xl border border-border bg-surface p-8 text-center"
+        >
+          <p className="text-sm text-text-muted">
+            {isId
+              ? "Profil belum dapat dimuat. Silakan muat ulang halaman ini."
+              : "Profile couldn't be loaded. Please reload this page."}
+          </p>
+        </div>
+      </div>
+    );
+  }
   const user = res.data;
   const profile = user.profile;
 
@@ -70,7 +91,7 @@ export default async function ProfilePage() {
               <dt className="text-sm text-text-muted">{isId ? "Peran" : "Role"}</dt>
               <dd>
                 <Badge variant={user.role === "admin" ? "primary" : "default"}>
-                  {user.role}
+                  {user.role === "admin" ? "Admin" : isId ? "Pengguna" : "User"}
                 </Badge>
               </dd>
             </div>
