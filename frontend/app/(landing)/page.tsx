@@ -344,11 +344,11 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      <footer className="bg-black text-white">
-        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-14">
+      <section aria-labelledby="start-today-title" className="bg-black text-white">
+        <div className="mx-auto max-w-6xl px-5 pb-12 pt-12 sm:px-8 sm:pb-14 sm:pt-14">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
             <div>
-              <h2 className="text-2xl font-semibold tracking-[-0.035em]">{isId ? "Mulai dengan satu situasi hari ini" : "Start with one situation today"}</h2>
+              <h2 id="start-today-title" className="text-2xl font-semibold tracking-[-0.035em]">{isId ? "Mulai dengan satu situasi hari ini" : "Start with one situation today"}</h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400">
                 {isId ? "Pilih sebuah budaya, coba skenario interaktif, dan mulai memahami cara manusia terhubung di balik kata-kata." : "Choose a culture, try an interactive scenario, and begin understanding how people connect beyond words."}
               </p>
@@ -358,8 +358,12 @@ export default async function LandingPage() {
               <Link href="/register" className="rounded-full border border-slate-700 px-5 py-2.5 text-xs font-semibold text-white hover:border-slate-400">{isId ? "Buat akun gratis" : "Create free account"}</Link>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-12 border-t border-slate-800 pt-10">
+      <footer className="bg-black text-white">
+        <div className="mx-auto max-w-6xl px-5 pb-12 sm:px-8 sm:pb-14">
+          <div className="border-t border-slate-800 pt-10">
             <Logo className="[&_rect]:fill-white [&_path]:fill-black [&_span]:text-white" />
             <p className="mt-5 max-w-md text-sm leading-6 text-slate-400">
               {isId ? "Platform pembelajaran bahasa dan budaya untuk membantu generasi muda berkomunikasi lintas budaya dengan lebih percaya diri." : "A language and culture learning platform helping young people communicate across cultures with confidence."}
