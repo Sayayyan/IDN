@@ -126,7 +126,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
 
       {phase === "intro" && (
         <section className="flex flex-col items-center gap-4 py-8 text-center">
-          <Badge variant="gold">
+          <Badge variant="primary">
             {quiz.xpReward} XP · {isId ? "Lulus" : "Pass"} {quiz.passThreshold}%
           </Badge>
           <h2 className="font-heading text-2xl font-semibold text-fg">
@@ -229,7 +229,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
       {phase === "result" && result && (
         <section aria-labelledby="quiz-result-title" className="flex flex-col gap-6">
           <div className="flex flex-col items-center gap-3 py-4 text-center">
-            <p className="text-xs font-semibold uppercase tracking-wide text-accent">
+            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
               {isId ? "Kuis Selesai" : "Quiz Complete"}
             </p>
             <h2
@@ -265,7 +265,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
             {result.unlockedAchievements.length > 0 && (
               <div className="flex flex-wrap justify-center gap-2">
                 {result.unlockedAchievements.map((a) => (
-                  <Badge key={a.id} variant="gold">
+                  <Badge key={a.id} variant="primary">
                     {isId ? "Lencana" : "Badge"}: {a.name}
                   </Badge>
                 ))}
@@ -287,7 +287,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
                       aria-hidden="true"
                       className={cn(
                         "mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white",
-                        item?.isCorrect ? "bg-primary" : "bg-accent"
+                        item?.isCorrect ? "bg-primary" : "bg-text-subtle"
                       )}
                     >
                       {item?.isCorrect ? "✓" : "!"}
@@ -320,7 +320,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
                             isCorrectOption
                               ? "border-primary/40 bg-primary/5 text-fg"
                               : isChosen
-                                ? "border-accent/40 bg-accent/5 text-fg"
+                                ? "border-border bg-surface-elevated text-fg"
                                 : "border-transparent text-text-muted"
                           )}
                         >

@@ -196,7 +196,7 @@ export function ScenarioPlayer({
 
       {phase === "complete" && (
         <section aria-labelledby="result-title" className="flex flex-col items-center gap-4 py-8 text-center">
-          <p className="text-xs font-semibold uppercase tracking-wide text-accent">{isId ? "Skenario Selesai" : "Scenario Complete"}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-primary">{isId ? "Skenario Selesai" : "Scenario Complete"}</p>
           <h2 id="result-title" className="font-heading text-2xl font-semibold text-fg">
             {isId ? "Skor Kesadaran Budaya Anda" : "Your Cultural Awareness Score"}
           </h2>
