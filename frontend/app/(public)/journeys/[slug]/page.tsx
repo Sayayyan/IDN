@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 import { contentApi } from "@/services/content";
 import { getAuthToken } from "@/services/server";
 import { serverFetch } from "@/services/server";
@@ -70,9 +71,22 @@ export default async function JourneyDetailPage({ params }: PageProps) {
     (isLoggedIn ? journeyScenarios[0] ?? null : null);
   const nextLesson = lessons.find((l) => !completedSet.has(l.id)) ?? null;
 
+  const lessonsDone = lessons.length > 0 && completedCount >= lessons.length;
+  const scenarioDone = journeyProgress?.scenarioCompleted ?? false;
+  const quizDone = journeyProgress?.quizPassed ?? false;
+  const quizCount = quiz?.questions?.length ?? quiz?.questionCount ?? 0;
+
+  type NodeState = "done" | "current" | "todo" | "locked" | "soon";
+  const nodeDot = (state: NodeState) =>
+    state === "done"
+      ? "border-success bg-success/10 text-success"
+      : state === "current"
+        ? "border-primary bg-primary/10 text-primary"
+        : "border-border bg-surface text-text-subtle";
+
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:py-16">
-      <nav aria-label={isId ? "Navigasi remah" : "Breadcrumb"} className="mb-6 text-sm text-text-muted">
+    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-10">
+      <nav aria-label={isId ? "Navigasi remah" : "Breadcrumb"} className="mb-4 text-sm text-text-muted">
         <Link href={isLoggedIn ? "/explore" : "/#cultures"} className="hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
           {isId ? "Jelajah" : "Explore"}
         </Link>
@@ -80,8 +94,9 @@ export default async function JourneyDetailPage({ params }: PageProps) {
         <span className="text-fg">{journey.title}</span>
       </nav>
 
-      <header className="mb-8">
-        <div className="mb-3 flex flex-wrap items-center gap-2">
+      {/* Compact header: identity + progress + primary action in one place. */}
+      <header className="mb-6">
+        <div className="mb-2 flex flex-wrap items-center gap-2">
           {journey.country && (
             <span className="text-sm text-text-muted">
               {journey.country.flagEmoji} {journey.country.name}
@@ -96,39 +111,147 @@ export default async function JourneyDetailPage({ params }: PageProps) {
             <Badge variant="primary">{isId ? "Sedang berjalan" : "In progress"}</Badge>
           )}
         </div>
-        <h1 className="font-heading text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
-          {journey.title}
-        </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-text-muted">
-          {journey.description}
-        </p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="min-w-0 flex-1 basis-64">
+            <h1 className="font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+              {journey.title}
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">
+              {journey.description}
+            </p>
+          </div>
+          {isLoggedIn && nextLesson && (
+            <Link
+              href={`/journeys/${journey.slug}/lessons/${nextLesson.id}`}
+              className="shrink-0"
+            >
+              <Button>
+                {journeyStatus === "in_progress"
+                  ? (isId ? "Lanjutkan perjalanan" : "Continue journey")
+                  : (isId ? "Mulai perjalanan" : "Begin journey")}
+              </Button>
+            </Link>
+          )}
+        </div>
+        {isLoggedIn && lessons.length > 0 && (
+          <div className="mt-4 max-w-md">
+            <Progress
+              value={completedCount}
+              max={lessons.length}
+              label={
+                isId
+                  ? `${completedCount} dari ${lessons.length} pelajaran selesai`
+                  : `${completedCount} of ${lessons.length} lessons complete`
+              }
+            />
+          </div>
+        )}
       </header>
 
-      {/* Journey stage overview */}
-      <section className="mb-8 rounded-2xl border border-border bg-surface p-5">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-text-subtle">
-          {isId ? "Tahapan perjalanan" : "Journey stages"}
-        </p>
-        <ol className="flex flex-wrap items-center gap-2 text-sm">
-          {(isId
-            ? ["Bahasa", "Latihan", "Wawasan Budaya", "Skenario", "Tantangan Akhir"]
-            : ["Language", "Practice", "Culture Insight", "Scenario", "Final Challenge"]
-          ).map((stage, i, arr) => (
-            <li key={stage} className="flex items-center gap-2">
-              <span className="font-medium text-fg">{stage}</span>
-              {i < arr.length - 1 && (
-                <span aria-hidden="true" className="text-text-subtle">→</span>
-              )}
-            </li>
-          ))}
+      {/* Single learning-path timeline: lessons → scenario → challenge. */}
+      <section aria-labelledby="path-title" className="mb-6">
+        <h2 id="path-title" className="mb-3 font-heading text-lg font-semibold text-fg">
+          {isId ? "Alur belajar" : "Learning path"}
+        </h2>
+        <ol className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+          {/* Lessons node. */}
+          <li className="flex items-center gap-4 p-4">
+            <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDot(lessonsDone ? "done" : completedCount > 0 ? "current" : "todo")}`}>
+              {lessonsDone ? "✓" : "1"}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-medium text-fg">{isId ? "Bahasa, Latihan & Wawasan Budaya" : "Language, Practice & Culture Insight"}</p>
+              <p className="text-xs text-text-subtle">
+                {lessons.length === 0
+                  ? (isId ? "Segera hadir" : "Coming soon")
+                  : isLoggedIn
+                    ? `${completedCount}/${lessons.length} ${isId ? "pelajaran selesai" : "lessons done"}`
+                    : `${lessons.length} ${isId ? "pelajaran" : "lessons"}`}
+              </p>
+            </div>
+            {nextLesson ? (
+              <Link
+                href={isLoggedIn ? `/journeys/${journey.slug}/lessons/${nextLesson.id}` : "/register"}
+                className="shrink-0 text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+              >
+                {isLoggedIn
+                  ? (completedCount > 0 ? (isId ? "Lanjut →" : "Continue →") : (isId ? "Mulai →" : "Start →"))
+                  : (isId ? "Daftar →" : "Sign up →")}
+              </Link>
+            ) : (
+              lessons.length > 0 && (
+                <Badge variant="success">{isId ? "Selesai" : "Done"}</Badge>
+              )
+            )}
+          </li>
+
+          {/* Scenario node. */}
+          <li className="flex items-center gap-4 border-t border-border p-4">
+            <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDot(!demoScenario ? "soon" : scenarioDone ? "done" : "current")}`}>
+              {scenarioDone ? "✓" : "2"}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-medium text-fg">{isId ? "Skenario Interaktif" : "Interactive Scenario"}</p>
+              <p className="truncate text-xs text-text-subtle">
+                {!demoScenario
+                  ? (isId ? "Segera hadir" : "Coming soon")
+                  : scenarioDone
+                    ? (isId ? "Skenario selesai" : "Scenario complete")
+                    : demoScenario.title}
+              </p>
+            </div>
+            {demoScenario ? (
+              <Link
+                href={`/scenarios/${demoScenario.id}`}
+                className="shrink-0 text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+              >
+                {scenarioDone
+                  ? (isId ? "Ulangi →" : "Replay →")
+                  : !isLoggedIn
+                    ? (isId ? "Coba demo →" : "Try demo →")
+                    : (isId ? "Mainkan →" : "Play →")}
+              </Link>
+            ) : (
+              <Badge variant="outline">{isId ? "Segera hadir" : "Coming soon"}</Badge>
+            )}
+          </li>
+
+          {/* Final challenge node. */}
+          <li className="flex items-center gap-4 border-t border-border p-4">
+            <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDot(!quiz ? "soon" : quizDone ? "done" : "current")}`}>
+              {quizDone ? "✓" : "3"}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-medium text-fg">{isId ? "Tantangan Akhir" : "Final Challenge"}</p>
+              <p className="text-xs text-text-subtle">
+                {!quiz
+                  ? (isId ? "Segera hadir" : "Coming soon")
+                  : quizDone
+                    ? (isId ? "Kuis lulus" : "Quiz passed")
+                    : `${quizCount} ${isId ? "pertanyaan" : "questions"} · ${isId ? "lulus" : "pass"} ${quiz.passThreshold}% · +${quiz.xpReward} XP`}
+              </p>
+            </div>
+            {quiz && isLoggedIn ? (
+              <Link
+                href={`/journeys/${slug}/quiz`}
+                className="shrink-0 text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+              >
+                {quizDone ? (isId ? "Ulangi →" : "Retake →") : (isId ? "Kerjakan →" : "Take →")}
+              </Link>
+            ) : quiz && !isLoggedIn ? (
+              <Badge variant="outline">{isId ? "Masuk untuk membuka" : "Login to unlock"}</Badge>
+            ) : (
+              <Badge variant="outline">{isId ? "Segera hadir" : "Coming soon"}</Badge>
+            )}
+          </li>
         </ol>
       </section>
 
-      {/* Lessons preview */}
-      <section aria-labelledby="lessons-title" className="mb-8">
-        <div className="mb-4 flex items-center justify-between">
+      {/* Lessons list. */}
+      <section aria-labelledby="lessons-title" className="mb-6">
+        <div className="mb-3 flex items-center justify-between">
           <h2 id="lessons-title" className="font-heading text-lg font-semibold text-fg">
-            {isId ? "Pelajaran dalam perjalanan ini" : "Lessons in this journey"}
+            {isId ? "Pelajaran" : "Lessons"}
           </h2>
           <Badge variant="outline">
             {isLoggedIn
@@ -138,16 +261,18 @@ export default async function JourneyDetailPage({ params }: PageProps) {
         </div>
 
         {lessons.length === 0 ? (
-          <p className="text-sm text-text-muted">{isId ? "Belum ada pelajaran yang diterbitkan." : "No lessons published yet."}</p>
+          <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-text-muted">
+            {isId ? "Pelajaran untuk perjalanan ini segera hadir." : "Lessons for this journey are coming soon."}
+          </p>
         ) : (
-          <ol className="flex flex-col divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
+          <ol className="flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
             {lessons.map((lesson, i) => {
               const isDone = completedSet.has(lesson.id);
               return (
-                <li key={lesson.id} className="flex items-center gap-4 p-4">
+                <li key={lesson.id} className="flex items-center gap-3 p-3.5">
                   <span
                     aria-hidden="true"
-                    className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${
+                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-medium ${
                       isDone
                         ? "border-primary bg-primary/10 text-primary"
                         : "border-border text-text-muted"
@@ -155,18 +280,17 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                   >
                     {isDone ? "✓" : i + 1}
                   </span>
-                  <div className="flex-1">
+                  <div className="min-w-0 flex-1">
                     {isLoggedIn ? (
                       <Link
                         href={`/journeys/${journey.slug}/lessons/${lesson.id}`}
-                        className="font-medium text-fg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                        className="block truncate font-medium text-fg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
                       >
                         {lesson.title}
                       </Link>
                     ) : (
-                      <p className="font-medium text-fg">{lesson.title}</p>
+                      <p className="truncate font-medium text-fg">{lesson.title}</p>
                     )}
-                    <p className="text-xs text-text-subtle">{isId ? "Pelajaran" : "Lesson"} {lesson.order}</p>
                   </div>
                   {isLoggedIn ? (
                     <Badge variant={isDone ? "success" : "outline"}>
@@ -179,7 +303,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                           : "Not started"}
                     </Badge>
                   ) : (
-                    <span className="text-xs text-text-subtle">{isId ? "Masuk untuk mengakses" : "Login to access"}</span>
+                    <span className="shrink-0 text-xs text-text-subtle">{isId ? "Masuk untuk mengakses" : "Login to access"}</span>
                   )}
                 </li>
               );
@@ -188,110 +312,22 @@ export default async function JourneyDetailPage({ params }: PageProps) {
         )}
       </section>
 
-      {/* Final challenge — quiz */}
-      {isLoggedIn && quiz && (
-        <section aria-labelledby="quiz-title" className="mb-8">
-          <div className="rounded-2xl border border-accent/25 bg-accent/5 p-6">
-            <div className="mb-3 flex flex-wrap items-center gap-2">
-              <span aria-hidden="true" className="text-lg">🏁</span>
-              <Badge variant="gold">{isId ? "Tantangan Akhir" : "Final Challenge"}</Badge>
-              <Badge variant="outline">
-                {quiz.questions?.length ?? quiz.questionCount ?? 0} {isId ? "pertanyaan" : "questions"}
-              </Badge>
-            </div>
-            <h2 id="quiz-title" className="font-heading text-xl font-semibold text-fg">
-              {quiz.title}
-            </h2>
-            {quiz.description && (
-              <p className="mt-2 text-sm text-text-muted">{quiz.description}</p>
-            )}
-            <p className="mt-2 text-xs text-text-subtle">
-              {isId
-                ? `Lulus dengan ${quiz.passThreshold}% untuk mendapatkan ${quiz.xpReward} XP. XP hanya diberikan sekali.`
-                : `Pass with ${quiz.passThreshold}% to earn ${quiz.xpReward} XP. XP is awarded once.`}
-            </p>
-            <div className="mt-4">
-              <Link href={`/journeys/${slug}/quiz`}>
-                <Button>{isId ? "Kerjakan kuis" : "Take the quiz"}</Button>
-              </Link>
-            </div>
+      {/* Slim footer CTA. */}
+      {!isLoggedIn && (
+        <div className="flex flex-col gap-3 rounded-xl border border-dashed border-border p-5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+          <p className="text-sm text-text-muted">
+            {isId ? "Buat akun gratis untuk mencatat progres dan mendapatkan XP." : "Create a free account to track progress and earn XP."}
+          </p>
+          <div className="flex shrink-0 justify-center gap-2">
+            <Link href="/register">
+              <Button size="sm">{isId ? "Daftar gratis" : "Sign up free"}</Button>
+            </Link>
+            <Link href="/login">
+              <Button variant="outline" size="sm">{isId ? "Masuk" : "Login"}</Button>
+            </Link>
           </div>
-        </section>
-      )}
-
-      {/* Demo scenario — guest accessible */}
-      {demoScenario && (
-        <section aria-labelledby="scenario-title" className="mb-8">
-          <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6">
-            <div className="mb-3 flex items-center gap-2">
-              <span aria-hidden="true" className="text-lg">🎮</span>
-              <Badge variant="primary">{isId ? "Skenario Interaktif" : "Interactive Scenario"}</Badge>
-              {!isLoggedIn && <Badge variant="success">{isId ? "Demo gratis" : "Free demo"}</Badge>}
-            </div>
-            <h2 id="scenario-title" className="font-heading text-xl font-semibold text-fg">
-              {demoScenario.title}
-            </h2>
-            <p className="mt-2 text-sm text-text-muted">{demoScenario.description}</p>
-
-            <div className="mt-4">
-              <Link href={`/scenarios/${demoScenario.id}`}>
-                <Button>{isLoggedIn ? (isId ? "Mainkan skenario" : "Play scenario") : (isId ? "Coba demo (tanpa login)" : "Try the demo (no login needed)")}</Button>
-              </Link>
-            </div>
-            {!isLoggedIn && (
-              <p className="mt-3 text-xs text-text-subtle">
-                {isId ? "Ini adalah fitur utama CultureBridge. Coba gratis, lalu buat akun untuk mencatat progres dan membuka lebih banyak skenario." : "This is CultureBridge's flagship feature. Try it free, then create an account to track your progress and unlock more."}
-              </p>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* CTA */}
-      <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          {isLoggedIn ? (
-            <p className="text-sm text-text-muted">
-              {isId ? "Siap memulai? Mulailah dengan pelajaran pertama." : "Ready to begin? Start with the first lesson."}
-            </p>
-          ) : (
-            <p className="text-sm text-text-muted">
-              {isId ? "Buat akun gratis untuk mencatat progres, mendapatkan XP, dan meninjau Jejak Budaya Anda." : "Create a free account to track progress, earn XP, and review your cultural progress."}
-            </p>
-          )}
         </div>
-        <div className="flex flex-wrap gap-2">
-          {isLoggedIn ? (
-            <>
-              {nextLesson ? (
-                <Link href={`/journeys/${journey.slug}/lessons/${nextLesson.id}`}>
-                  <Button>
-                    {journeyStatus === "in_progress"
-                      ? (isId ? "Lanjutkan perjalanan" : "Continue journey")
-                      : (isId ? "Mulai perjalanan" : "Begin journey")}
-                  </Button>
-                </Link>
-              ) : (
-                <Link href="/my-learning">
-                  <Button>{isId ? "Lihat progres saya" : "View my progress"}</Button>
-                </Link>
-              )}
-              <Link href="/my-learning">
-                <Button variant="outline">{isId ? "Perjalanan Saya" : "My Learning"}</Button>
-              </Link>
-            </>
-          ) : (
-            <>
-              <Link href="/register">
-                <Button>{isId ? "Daftar gratis" : "Sign up free"}</Button>
-              </Link>
-              <Link href="/login">
-                <Button variant="outline">{isId ? "Masuk" : "Login"}</Button>
-              </Link>
-            </>
-          )}
-        </div>
-      </div>
+      )}
     </div>
   );
 }
