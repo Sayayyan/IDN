@@ -293,7 +293,7 @@ export default async function LandingPage() {
 
       <FeaturedJourney journey={featuredJourney} />
 
-      <section className="border-t border-border py-20 sm:py-24">
+      <section id="impact" className="border-t border-border py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">Progres yang bermakna</p>
           <h2 className="max-w-2xl text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
@@ -330,12 +330,49 @@ export default async function LandingPage() {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col justify-between gap-5 border-t border-slate-800 pt-6 text-[10px] text-slate-500 sm:flex-row sm:items-center">
-            <Logo className="[&_rect]:fill-white [&_path]:fill-black [&_span]:text-white" />
-            <div className="flex flex-wrap items-center gap-5">
-              <Link href="/privacy" className="hover:text-white">Privasi</Link>
-              <Link href="/terms" className="hover:text-white">Ketentuan</Link>
-              <span>© {new Date().getFullYear()} CultureBridge</span>
+          <div className="mt-12 grid gap-x-12 gap-y-10 border-t border-slate-800 pt-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr_1fr]">
+            <div>
+              <Logo className="[&_rect]:fill-white [&_path]:fill-black [&_span]:text-white" />
+              <p className="mt-5 max-w-xs text-sm leading-6 text-slate-400">
+                Platform pembelajaran bahasa dan budaya untuk membantu generasi muda berkomunikasi lintas budaya dengan lebih percaya diri.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-semibold text-white">Fitur</h3>
+              <ul className="mt-5 space-y-3 text-sm text-slate-400">
+                <li><Link href="/#cultures" className="transition-colors hover:text-white">Jelajah Budaya</Link></li>
+                <li><Link href="/#journey" className="transition-colors hover:text-white">Perjalanan Belajar</Link></li>
+                <li><Link href="/scenarios/1" className="transition-colors hover:text-white">Skenario Interaktif</Link></li>
+                <li><Link href="/cultural-progress" className="transition-colors hover:text-white">Jejak Budaya</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-semibold text-white">Tentang</h3>
+              <ul className="mt-5 space-y-3 text-sm text-slate-400">
+                <li><Link href="/#how-it-works" className="transition-colors hover:text-white">Cara Kerja</Link></li>
+                <li><Link href="/#impact" className="transition-colors hover:text-white">Dampak</Link></li>
+                <li><Link href="/journeys/meeting-new-people-japan" className="transition-colors hover:text-white">Perjalanan Pilihan</Link></li>
+                <li><Link href="/privacy" className="transition-colors hover:text-white">Privasi</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-semibold text-white">Kontak</h3>
+              <ul className="mt-5 space-y-3 text-sm text-slate-400">
+                <li><a href="mailto:hello@culturebridge.id" className="transition-colors hover:text-white">Hubungi Kami</a></li>
+                <li><a href="mailto:hello@culturebridge.id" className="break-all transition-colors hover:text-white">hello@culturebridge.id</a></li>
+                <li>Jakarta, Indonesia</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-col justify-between gap-4 border-t border-slate-800 pt-6 text-[10px] text-slate-500 sm:flex-row sm:items-center">
+            <span>© {new Date().getFullYear()} CultureBridge. Seluruh hak dilindungi.</span>
+            <div className="flex items-center gap-5">
+              <Link href="/privacy" className="transition-colors hover:text-white">Privasi</Link>
+              <Link href="/terms" className="transition-colors hover:text-white">Ketentuan</Link>
             </div>
           </div>
         </div>
