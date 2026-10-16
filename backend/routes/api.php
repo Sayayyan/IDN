@@ -1,6 +1,16 @@
 <?php
 
 use App\Http\Controllers\Api\AchievementController;
+use App\Http\Controllers\Api\Admin\AdminAchievementController;
+use App\Http\Controllers\Api\Admin\AdminAnalyticsController;
+use App\Http\Controllers\Api\Admin\AdminCategoryController;
+use App\Http\Controllers\Api\Admin\AdminCountryController;
+use App\Http\Controllers\Api\Admin\AdminJourneyController;
+use App\Http\Controllers\Api\Admin\AdminLessonController;
+use App\Http\Controllers\Api\Admin\AdminQuizController;
+use App\Http\Controllers\Api\Admin\AdminScenarioController;
+use App\Http\Controllers\Api\Admin\AdminUserController;
+use App\Http\Controllers\Api\Admin\AdminXpRulesController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CountryController;
 use App\Http\Controllers\Api\GoogleAuthController;
@@ -54,4 +64,50 @@ Route::middleware('auth:sanctum')->group(function () {
     // Achievements.
     Route::get('me/achievements', [AchievementController::class, 'index']);
     Route::get('me/achievements/unlocked', [AchievementController::class, 'unlocked']);
+});
+
+// Admin CMS — restricted to administrators.
+Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->name('admin.')->group(function () {
+    Route::get('analytics/overview', [AdminAnalyticsController::class, 'overview']);
+    Route::get('analytics/xp-trend', [AdminAnalyticsController::class, 'xpTrend']);
+    Route::get('analytics/top-journeys', [AdminAnalyticsController::class, 'topJourneys']);
+
+    Route::get('xp-rules', [AdminXpRulesController::class, 'index']);
+
+    Route::get('achievements', [AdminAchievementController::class, 'index']);
+
+    Route::apiResource('countries', AdminCountryController::class);
+    Route::apiResource('categories', AdminCategoryController::class)->except(['show']);
+    Route::apiResource('journeys', AdminJourneyController::class);
+    Route::apiResource('lessons', AdminLessonController::class);
+
+    // Lesson expressions and culture insights.
+    Route::post('lessons/{lesson}/expressions', [AdminLessonController::class, 'storeExpression']);
+    Route::put('lessons/{lesson}/expressions/{expression}', [AdminLessonController::class, 'updateExpression']);
+    Route::delete('lessons/{lesson}/expressions/{expression}', [AdminLessonController::class, 'destroyExpression']);
+    Route::post('lessons/{lesson}/insights', [AdminLessonController::class, 'storeInsight']);
+    Route::put('lessons/{lesson}/insights/{insight}', [AdminLessonController::class, 'updateInsight']);
+    Route::delete('lessons/{lesson}/insights/{insight}', [AdminLessonController::class, 'destroyInsight']);
+
+    // Scenarios with nested situations and choices.
+    Route::apiResource('scenarios', AdminScenarioController::class);
+    Route::post('scenarios/{scenario}/situations', [AdminScenarioController::class, 'storeSituation']);
+    Route::put('scenarios/{scenario}/situations/{situation}', [AdminScenarioController::class, 'updateSituation']);
+    Route::delete('scenarios/{scenario}/situations/{situation}', [AdminScenarioController::class, 'destroySituation']);
+    Route::post('scenarios/{scenario}/situations/{situation}/choices', [AdminScenarioController::class, 'storeChoice']);
+    Route::put('scenarios/{scenario}/situations/{situation}/choices/{choice}', [AdminScenarioController::class, 'updateChoice']);
+    Route::delete('scenarios/{scenario}/situations/{situation}/choices/{choice}', [AdminScenarioController::class, 'destroyChoice']);
+
+    // Quizzes with nested questions.
+    Route::apiResource('quizzes', AdminQuizController::class);
+    Route::post('quizzes/{quiz}/questions', [AdminQuizController::class, 'storeQuestion']);
+    Route::put('quizzes/{quiz}/questions/{question}', [AdminQuizController::class, 'updateQuestion']);
+    Route::delete('quizzes/{quiz}/questions/{question}', [AdminQuizController::class, 'destroyQuestion']);
+
+    // Users.
+    Route::get('users', [AdminUserController::class, 'index']);
+    Route::get('users/{user}', [AdminUserController::class, 'show']);
+    Route::patch('users/{user}', [AdminUserController::class, 'update']);
+    Route::delete('users/{user}', [AdminUserController::class, 'destroy']);
+    Route::post('users/{user}/recalculate-xp', [AdminUserController::class, 'recalculateXp']);
 });

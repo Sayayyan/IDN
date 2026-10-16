@@ -284,3 +284,154 @@ export interface ApiErrorResponse {
   message: string;
   errors?: Record<string, string[]>;
 }
+
+// ---------------------------------------------------------------------------
+// Admin CMS payloads
+// ---------------------------------------------------------------------------
+
+export interface AdminCountry extends Country {
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminJourney extends Journey {
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+  scenarioCount?: number;
+  lessons?: Lesson[];
+}
+
+export interface AdminLesson {
+  id: number;
+  journeyId: number;
+  title: string;
+  order: number;
+  content: string | null;
+  createdAt: string;
+  updatedAt: string;
+  expressionCount?: number;
+  cultureInsightCount?: number;
+  expressions?: Expression[];
+  cultureInsights?: CultureInsight[];
+}
+
+export interface AdminScenario extends Scenario {
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+  situationCount?: number;
+}
+
+export interface AdminScenarioSituation extends ScenarioSituation {
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface AdminScenarioChoice extends ScenarioChoice {
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface AdminQuiz extends Quiz {
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminQuizQuestion {
+  id: number;
+  quizId: number;
+  questionText: string;
+  type: string;
+  audioUrl: string | null;
+  order: number;
+  options?: AdminQuizOption[];
+}
+
+export interface AdminQuizOption {
+  id: number;
+  questionId: number;
+  optionText: string;
+  sortOrder: number;
+  isCorrect: boolean;
+  explanation: string | null;
+}
+
+export interface AdminUser {
+  id: number;
+  name: string;
+  email: string;
+  role: UserRole;
+  xpTotal: number;
+  level: number;
+  emailVerifiedAt: string | null;
+  createdAt: string;
+  lessonsCompleted: number;
+  journeysCompleted: number;
+  scenarioAttempts: number;
+  quizAttempts: number;
+}
+
+export interface AdminAnalyticsOverview {
+  users: {
+    total: number;
+    newThisWeek: number;
+    activeLearners: number;
+  };
+  content: {
+    countries: number;
+    journeys: number;
+    publishedJourneys: number;
+    achievements: number;
+  };
+  learning: {
+    journeysStarted: number;
+    journeysCompleted: number;
+    lessonsCompleted: number;
+    scenariosCompleted: number;
+    quizzesPassed: number;
+    quizPassRate: number;
+  };
+  gamification: {
+    totalXp: number;
+    achievementsUnlocked: number;
+  };
+}
+
+export interface AnalyticsXpPoint {
+  date: string;
+  total: number;
+}
+
+export interface AnalyticsTopJourney {
+  journeyId: number;
+  journeyTitle: string | null;
+  completions: number;
+}
+
+export interface AdminXpRules {
+  lessonXp: number;
+  scenarioXp: number;
+  dailyCap: number;
+  levelCurveFormula: string;
+  levels: Array<{ level: number; cumulativeXp: number }>;
+  sources: Array<{
+    key: string;
+    label: string;
+    value: number | string;
+    configurable: boolean;
+  }>;
+}
+
+export interface AdminAchievementWithUnlocks {
+  id: number;
+  slug: string;
+  name: string;
+  description: string;
+  icon: string;
+  xpReward: number;
+  requirementType: string;
+  requirementValue: number;
+  unlockCount: number;
+}

@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 import { AdminSidebar } from "@/components/layout/admin-sidebar";
+import { requireAdmin } from "@/services/server";
 
-export default function AdminLayout({ children }: { children: ReactNode }) {
+export default async function AdminLayout({ children }: { children: ReactNode }) {
+  await requireAdmin();
+
   return (
     <div className="min-h-screen bg-bg">
       <AdminSidebar />

@@ -87,5 +87,80 @@ class QuizSeeder extends Seeder
                 ]);
             }
         }
+
+        // Second quiz: Indonesia — Meeting New People.
+        $indonesiaJourney = Journey::where('slug', 'meeting-new-people-indonesia')->first();
+        if ($indonesiaJourney) {
+            $idQuiz = Quiz::create([
+                'journey_id' => $indonesiaJourney->id,
+                'title' => 'Meeting New People — Indonesian Checkpoint',
+                'description' => 'Check your understanding of Indonesian greetings, respect, and the meaning of a smile.',
+                'xp_reward' => 120,
+                'pass_threshold' => 70,
+                'is_published' => true,
+            ]);
+
+            $idQuestions = [
+                [
+                    'question_text' => 'What is the standard polite greeting in the morning?',
+                    'order' => 1,
+                    'options' => [
+                        ['option_text' => 'Selamat pagi', 'is_correct' => true, 'explanation' => 'Selamat pagi is the standard polite morning greeting.'],
+                        ['option_text' => 'Selamat malam', 'is_correct' => false, 'explanation' => 'Selamat malam means "good evening".'],
+                        ['option_text' => 'Terima kasih', 'is_correct' => false, 'explanation' => 'Terima kasih means "thank you", not a greeting.'],
+                        ['option_text' => 'Sama-sama', 'is_correct' => false, 'explanation' => 'Sama-sama means "you\'re welcome".'],
+                    ],
+                ],
+                [
+                    'question_text' => 'A smile in Indonesia can signal which of the following?',
+                    'order' => 2,
+                    'options' => [
+                        ['option_text' => 'Welcome, empathy, apology, or shyness — context matters', 'is_correct' => true, 'explanation' => 'A smile carries multiple meanings and must be read in context.'],
+                        ['option_text' => 'Only happiness', 'is_correct' => false, 'explanation' => 'Smiles are not limited to happiness.'],
+                        ['option_text' => 'Disrespect', 'is_correct' => false, 'explanation' => 'A smile is not generally a sign of disrespect.'],
+                        ['option_text' => 'Anger', 'is_correct' => false, 'explanation' => 'Anger is rarely shown through smiling.'],
+                    ],
+                ],
+                [
+                    'question_text' => 'How should you address an older man respectfully?',
+                    'order' => 3,
+                    'options' => [
+                        ['option_text' => 'Pak before his name', 'is_correct' => true, 'explanation' => 'Pak (Bapak) is the respectful term for an older man.'],
+                        ['option_text' => 'Only his first name', 'is_correct' => false, 'explanation' => 'Using only a first name with an elder can be impolite.'],
+                        ['option_text' => 'Bu before his name', 'is_correct' => false, 'explanation' => 'Bu (Ibu) is used for older women, not men.'],
+                        ['option_text' => 'Maaf before his name', 'is_correct' => false, 'explanation' => 'Maaf means "sorry", not a title.'],
+                    ],
+                ],
+                [
+                    'question_text' => 'What does "gotong royong" describe?',
+                    'order' => 4,
+                    'options' => [
+                        ['option_text' => 'Communal mutual assistance', 'is_correct' => true, 'explanation' => 'Gotong royong is the spirit of shared community help.'],
+                        ['option_text' => 'A formal greeting', 'is_correct' => false, 'explanation' => 'It is not a greeting but a cultural value.'],
+                        ['option_text' => 'A type of food', 'is_correct' => false, 'explanation' => 'It is unrelated to food.'],
+                        ['option_text' => 'A goodbye phrase', 'is_correct' => false, 'explanation' => 'It is not a parting phrase.'],
+                    ],
+                ],
+            ];
+
+            foreach ($idQuestions as $questionData) {
+                $question = QuizQuestion::create([
+                    'quiz_id' => $idQuiz->id,
+                    'question_text' => $questionData['question_text'],
+                    'type' => 'multiple_choice',
+                    'order' => $questionData['order'],
+                ]);
+
+                foreach ($questionData['options'] as $index => $option) {
+                    QuizOption::create([
+                        'question_id' => $question->id,
+                        'option_text' => $option['option_text'],
+                        'is_correct' => $option['is_correct'],
+                        'explanation' => $option['explanation'],
+                        'sort_order' => $index + 1,
+                    ]);
+                }
+            }
+        }
     }
 }
