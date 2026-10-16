@@ -228,10 +228,10 @@ export default async function LandingPage() {
 
   return (
     <div className="bg-white text-foreground dark:bg-[#0c1220]">
-      <section className="border-b border-border py-16 sm:py-24 lg:py-28">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-20">
+      <section className="border-b border-border py-10 sm:py-14 lg:py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-20">
           <div>
-            <p className="mb-6 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+            <p className="mb-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
               <span className="h-1.5 w-1.5 rounded-full bg-primary" />
               {isId ? "Belajar bahasa lewat konteks budaya" : "Learn language through cultural context"}
             </p>
@@ -344,75 +344,79 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      <section aria-labelledby="start-today-title" className="bg-black text-white">
-        <div className="mx-auto max-w-6xl px-5 pb-12 pt-12 sm:px-8 sm:pb-14 sm:pt-14">
+      <section aria-labelledby="start-today-title" className="border-t border-border bg-surface py-12 sm:py-14">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
             <div>
-              <h2 id="start-today-title" className="text-2xl font-semibold tracking-[-0.035em]">{isId ? "Mulai dengan satu situasi hari ini" : "Start with one situation today"}</h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400">
+              <h2 id="start-today-title" className="text-2xl font-semibold tracking-[-0.035em] text-fg sm:text-3xl">{isId ? "Mulai dengan satu situasi hari ini" : "Start with one situation today"}</h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-muted">
                 {isId ? "Pilih sebuah budaya, coba skenario interaktif, dan mulai memahami cara manusia terhubung di balik kata-kata." : "Choose a culture, try an interactive scenario, and begin understanding how people connect beyond words."}
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/scenarios/1" className="rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black hover:bg-slate-200">{isId ? "Coba gratis" : "Try for free"}</Link>
-              <Link href="/register" className="rounded-full border border-slate-700 px-5 py-2.5 text-xs font-semibold text-white hover:border-slate-400">{isId ? "Buat akun gratis" : "Create free account"}</Link>
+              <Link href="/scenarios/1" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-white hover:bg-primary-dark">{isId ? "Coba gratis" : "Try for free"}</Link>
+              <Link href="/register" className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-5 py-2.5 text-xs font-semibold text-fg hover:bg-surface-elevated">{isId ? "Buat akun gratis" : "Create free account"}</Link>
             </div>
           </div>
         </div>
       </section>
 
       <footer className="bg-black text-white">
-        <div className="mx-auto max-w-6xl px-5 pb-12 sm:px-8 sm:pb-14">
-          <div className="border-t border-slate-800 pt-10">
-            <Logo className="[&_rect]:fill-white [&_path]:fill-black [&_span]:text-white" />
-            <p className="mt-5 max-w-md text-sm leading-6 text-slate-400">
-              {isId ? "Platform pembelajaran bahasa dan budaya untuk membantu generasi muda berkomunikasi lintas budaya dengan lebih percaya diri." : "A language and culture learning platform helping young people communicate across cultures with confidence."}
-            </p>
-
-            <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 sm:gap-x-8">
-              <div className="min-w-0">
-                <h3 className="text-sm font-semibold text-white">{isId ? "Jelajah" : "Explore"}</h3>
-                <ul className="mt-5 space-y-3 text-[13px] text-slate-400">
-                  <li><Link href="/#cultures" className="transition-colors hover:text-white">{isId ? "Budaya" : "Cultures"}</Link></li>
-                  <li><Link href="/#how-it-works" className="transition-colors hover:text-white">{isId ? "Cara Kerja" : "How It Works"}</Link></li>
-                  <li><Link href="/scenarios/1" className="transition-colors hover:text-white">{isId ? "Demo Skenario" : "Scenario Demo"}</Link></li>
-                  <li><Link href="/journeys/meeting-new-people-japan" className="transition-colors hover:text-white">{isId ? "Perjalanan Pilihan" : "Featured Journey"}</Link></li>
-                </ul>
+        <div className="mx-auto max-w-6xl px-5 pb-8 pt-8 sm:px-8 sm:pb-10">
+          <div className="border-t border-slate-800 pt-8">
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+              <div className="max-w-sm">
+                <Logo className="[&_rect]:fill-white [&_path]:fill-black [&_span]:text-white" />
+                <p className="mt-4 text-sm leading-6 text-slate-400">
+                  {isId ? "Platform pembelajaran bahasa dan budaya untuk membantu generasi muda berkomunikasi lintas budaya dengan lebih percaya diri." : "A language and culture learning platform helping young people communicate across cultures with confidence."}
+                </p>
               </div>
 
-              <div className="min-w-0">
-                <h3 className="text-sm font-semibold text-white">{isId ? "Belajar" : "Learn"}</h3>
-                <ul className="mt-5 space-y-3 text-[13px] text-slate-400">
-                  <li><Link href="/explore/japan" className="transition-colors hover:text-white">Japan</Link></li>
-                  <li><Link href="/explore/south-korea" className="transition-colors hover:text-white">South Korea</Link></li>
-                  <li><Link href="/explore/indonesia" className="transition-colors hover:text-white">Indonesia</Link></li>
-                  <li><Link href="/explore/united-kingdom" className="transition-colors hover:text-white">United Kingdom</Link></li>
-                </ul>
-              </div>
+              <div className="grid flex-1 grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4 sm:gap-x-10">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-white">{isId ? "Jelajah" : "Explore"}</h3>
+                  <ul className="mt-3 space-y-2 text-[13px] text-slate-400">
+                    <li><Link href="/#cultures" className="transition-colors hover:text-white">{isId ? "Budaya" : "Cultures"}</Link></li>
+                    <li><Link href="/#how-it-works" className="transition-colors hover:text-white">{isId ? "Cara Kerja" : "How It Works"}</Link></li>
+                    <li><Link href="/scenarios/1" className="transition-colors hover:text-white">{isId ? "Demo Skenario" : "Scenario Demo"}</Link></li>
+                    <li><Link href="/journeys/meeting-new-people-japan" className="transition-colors hover:text-white">{isId ? "Perjalanan Pilihan" : "Featured Journey"}</Link></li>
+                  </ul>
+                </div>
 
-              <div className="min-w-0">
-                <h3 className="text-sm font-semibold text-white">{isId ? "Akun" : "Account"}</h3>
-                <ul className="mt-5 space-y-3 text-[13px] text-slate-400">
-                  <li><Link href="/login" className="transition-colors hover:text-white">{isId ? "Masuk" : "Login"}</Link></li>
-                  <li><Link href="/register" className="transition-colors hover:text-white">{isId ? "Mulai" : "Get Started"}</Link></li>
-                  <li><Link href="/dashboard" className="transition-colors hover:text-white">Dashboard</Link></li>
-                  <li><Link href="/cultural-progress" className="transition-colors hover:text-white">{isId ? "Jejak Budaya" : "Cultural Progress"}</Link></li>
-                </ul>
-              </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-white">{isId ? "Belajar" : "Learn"}</h3>
+                  <ul className="mt-3 space-y-2 text-[13px] text-slate-400">
+                    <li><Link href="/explore/japan" className="transition-colors hover:text-white">Japan</Link></li>
+                    <li><Link href="/explore/south-korea" className="transition-colors hover:text-white">South Korea</Link></li>
+                    <li><Link href="/explore/indonesia" className="transition-colors hover:text-white">Indonesia</Link></li>
+                    <li><Link href="/explore/united-kingdom" className="transition-colors hover:text-white">United Kingdom</Link></li>
+                  </ul>
+                </div>
 
-              <div className="min-w-0">
-                <h3 className="text-sm font-semibold text-white">{isId ? "Tentang" : "About"}</h3>
-                <ul className="mt-5 space-y-3 text-[13px] text-slate-400">
-                  <li><Link href="/#impact" className="transition-colors hover:text-white">{isId ? "Misi Kami" : "Our Mission"}</Link></li>
-                  <li><Link href="/#how-it-works" className="transition-colors hover:text-white">{isId ? "Fitur" : "Features"}</Link></li>
-                  <li><Link href="/privacy" className="transition-colors hover:text-white">{isId ? "Privasi" : "Privacy"}</Link></li>
-                  <li><Link href="/terms" className="transition-colors hover:text-white">{isId ? "Ketentuan" : "Terms"}</Link></li>
-                </ul>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-white">{isId ? "Akun" : "Account"}</h3>
+                  <ul className="mt-3 space-y-2 text-[13px] text-slate-400">
+                    <li><Link href="/login" className="transition-colors hover:text-white">{isId ? "Masuk" : "Login"}</Link></li>
+                    <li><Link href="/register" className="transition-colors hover:text-white">{isId ? "Mulai" : "Get Started"}</Link></li>
+                    <li><Link href="/dashboard" className="transition-colors hover:text-white">Dashboard</Link></li>
+                    <li><Link href="/cultural-progress" className="transition-colors hover:text-white">{isId ? "Jejak Budaya" : "Cultural Progress"}</Link></li>
+                  </ul>
+                </div>
+
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-white">{isId ? "Tentang" : "About"}</h3>
+                  <ul className="mt-3 space-y-2 text-[13px] text-slate-400">
+                    <li><Link href="/#impact" className="transition-colors hover:text-white">{isId ? "Misi Kami" : "Our Mission"}</Link></li>
+                    <li><Link href="/#how-it-works" className="transition-colors hover:text-white">{isId ? "Fitur" : "Features"}</Link></li>
+                    <li><Link href="/privacy" className="transition-colors hover:text-white">{isId ? "Privasi" : "Privacy"}</Link></li>
+                    <li><Link href="/terms" className="transition-colors hover:text-white">{isId ? "Ketentuan" : "Terms"}</Link></li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col justify-between gap-4 border-t border-slate-800 pt-6 text-[10px] text-slate-500 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col justify-between gap-4 border-t border-slate-800 pt-5 text-[10px] text-slate-500 sm:flex-row sm:items-center">
             <span>© {new Date().getFullYear()} CultureBridge. {isId ? "Seluruh hak dilindungi." : "All rights reserved."}</span>
             <div className="flex items-center gap-5">
               <Link href="/privacy" className="transition-colors hover:text-white">{isId ? "Privasi" : "Privacy"}</Link>

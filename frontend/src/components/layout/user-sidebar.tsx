@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { LogoutButton } from "./logout-button";
 import { userNav, userFooterNav } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/components/locale-provider";
@@ -71,7 +72,11 @@ export function UserSidebar() {
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label={isId ? "Navigasi pengguna" : "User navigation"}>
+        {/* Navigation — vertically centered, with hover background on each item. */}
+        <nav
+          className="flex flex-1 flex-col justify-center overflow-y-auto px-3 py-4"
+          aria-label={isId ? "Navigasi pengguna" : "User navigation"}
+        >
           <ul className="flex flex-col gap-1">
             {userNav.map((item) => (
               <li key={item.href}>
@@ -80,7 +85,30 @@ export function UserSidebar() {
                   onClick={() => setMobileOpen(false)}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "block rounded-md px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                    "flex items-center rounded-md px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                    isActive(item.href)
+                      ? "bg-primary/10 text-primary"
+                      : "text-text-muted hover:bg-surface-elevated hover:text-fg"
+                  )}
+                >
+                  {labels[item.label] ?? item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Bottom section: Profile & Settings, theme/language toggles, Logout. */}
+        <div className="border-t border-border px-3 py-3">
+          <ul className="flex flex-col gap-1">
+            {userFooterNav.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={cn(
+                    "flex items-center rounded-md px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                     isActive(item.href)
                       ? "bg-primary/10 text-primary"
                       : "text-text-muted hover:bg-surface-elevated hover:text-fg"
@@ -92,36 +120,13 @@ export function UserSidebar() {
             ))}
           </ul>
 
-          <div className="mt-6 border-t border-border pt-4">
-            <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-text-subtle">{isId ? "Akun" : "Account"}</p>
-            <ul className="flex flex-col gap-1">
-              {userFooterNav.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={cn(
-                      "block rounded-md px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                      isActive(item.href)
-                        ? "bg-primary/10 text-primary"
-                        : "text-text-muted hover:bg-surface-elevated hover:text-fg"
-                    )}
-                  >
-                      {labels[item.label] ?? item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </nav>
-
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-3">
-          <Link href="/" className="text-sm text-text-muted hover:text-fg">
-            ← {isId ? "Kembali ke situs" : "Back to site"}
-          </Link>
-          <div className="flex items-center gap-1">
+          <div className="mt-2 flex items-center justify-end gap-1 px-1">
             <LanguageSwitcher />
             <ThemeToggle />
+          </div>
+
+          <div className="mt-2 border-t border-border pt-2">
+            <LogoutButton isId={isId} />
           </div>
         </div>
       </aside>
