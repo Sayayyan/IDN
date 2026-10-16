@@ -1,44 +1,69 @@
 import Link from "next/link";
-import { contentApi } from "@/services/content";
-import { getLocale } from "@/services/locale";
+import { redirect } from "next/navigation";
+import { DashboardHeader } from "@/components/layout/dashboard-header";
+import { Progress } from "@/components/ui/progress";
 import { EmptyState } from "@/components/ui/empty-state";
-import type { Country } from "@/types";
+import { ArrowRightIcon } from "@/components/ui/icons";
+import { contentApi } from "@/services/content";
+import { serverFetch, getAuthToken } from "@/services/server";
+import { getLocale } from "@/services/locale";
+import type { Country, Journey, LearnerProgress } from "@/types";
 
 export const dynamic = "force-dynamic";
+
+export const metadata = { title: "Jelajah Budaya" };
 
 export default async function ExplorePage() {
   const locale = await getLocale();
   const isId = locale === "id";
+  const token = await getAuthToken();
+  if (!token) redirect("/login");
 
   let countries: Country[] = [];
+  let journeys: Journey[] = [];
   let loadError = false;
   try {
-    countries = await contentApi.countries(true);
+    [countries, journeys] = await Promise.all([
+      contentApi.countries(true),
+      contentApi.journeys(),
+    ]);
   } catch {
     loadError = true;
   }
 
+  const progress = await serverFetch<{ data: LearnerProgress }>(`/me/progress`).catch(
+    () => null
+  );
+  const journeyProgress = progress?.data.journeys ?? [];
+  const completedIds = new Set(
+    journeyProgress.filter((p) => p.status === "completed").map((p) => p.journeyId)
+  );
+  const startedIds = new Set(
+    journeyProgress
+      .filter((p) => p.status === "in_progress")
+      .map((p) => p.journeyId)
+  );
+
   return (
-    <div className="flex w-full flex-col">
-      <header className="mb-8 border-b border-border pb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-          {isId ? "Jelajah Budaya" : "Explore Cultures"}
-        </p>
-        <h1 className="mt-2 font-heading text-3xl font-semibold text-fg">
-          {isId ? "Budaya mana yang ingin kamu pahami?" : "Which culture do you want to understand?"}
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm text-text-muted">
-          {isId
-            ? "Pilih sebuah negara untuk mulai mempelajari bahasa dalam konteks budayanya."
-            : "Choose a country to start learning language within its cultural context."}
-        </p>
-      </header>
+    <div className="w-full">
+      <DashboardHeader
+        eyebrow={isId ? "Jelajah" : "Explore"}
+        title={isId ? "Jelajahi Budaya" : "Explore Cultures"}
+        subtitle={
+          isId
+            ? "Temukan budaya dan Journey yang ingin kamu pelajari."
+            : "Find the cultures and journeys you want to learn."
+        }
+      />
 
       {loadError ? (
-        <div role="alert" className="rounded-md border border-border bg-surface p-6 text-sm text-text-muted">
+        <div
+          role="alert"
+          className="rounded-xl border border-border bg-surface p-6 text-sm text-text-muted"
+        >
           {isId
             ? "Budaya belum dapat dimuat. Pastikan layanan backend aktif, lalu muat ulang halaman ini."
-            : "Cultures could not be loaded. Make sure the backend service is running, then refresh this page."}
+            : "Cultures could not be loaded. Make sure the backend is running, then refresh."}
         </div>
       ) : countries.length === 0 ? (
         <EmptyState
@@ -50,46 +75,88 @@ export default async function ExplorePage() {
           }
         />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {countries.map((country) => {
+            const countryJourneys = journeys.filter((j) => j.countryId === country.id);
+            const total = countryJourneys.length;
+            const completed = countryJourneys.filter((j) => completedIds.has(j.id)).length;
+            const started = countryJourneys.filter((j) => startedIds.has(j.id)).length;
+            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+            const state =
+              percent > 0 ? "in_progress" : started > 0 ? "in_progress" : "not_started";
             const description =
-              country.introduction.length > 140
-                ? `${country.introduction.slice(0, 140).trim()}…`
+              country.introduction.length > 120
+                ? `${country.introduction.slice(0, 120).trim()}…`
                 : country.introduction;
+
             return (
-              <Link
+              <li
                 key={country.id}
-                href={`/explore/${country.slug}`}
-                className="group flex flex-col rounded-md border border-border bg-surface p-6 transition-colors hover:border-primary/40 hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-primary/40"
               >
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="text-3xl" aria-hidden="true">
-                    {country.flagEmoji}
-                  </span>
+                {/* Small colored identity accent. */}
+                <div
+                  className="flex h-14 items-end justify-between bg-surface-alt px-5 pb-2"
+                  aria-hidden="true"
+                >
+                  <span className="text-3xl">{country.flagEmoji}</span>
                   <span className="text-xs font-medium text-text-subtle">
-                    {country.journeyCount ?? 0}{" "}
-                    {isId ? "perjalanan" : "journeys"}
+                    {total} {isId ? "Journey" : total === 1 ? "Journey" : "Journeys"}
+                    {completed > 0 && ` · ${completed} ${isId ? "selesai" : "done"}`}
                   </span>
                 </div>
-                <h2 className="font-heading text-lg font-semibold text-fg">
-                  {country.name}
-                </h2>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-text-muted">
-                  {description}
-                </p>
-                {(country.keyTopics ?? []).length > 0 && (
-                  <p className="mt-4 text-xs text-text-subtle">
-                    {(country.keyTopics ?? []).slice(0, 3).join(" · ")}
+                <div className="flex flex-1 flex-col p-5">
+                  <h2 className="font-heading text-lg font-semibold text-fg">
+                    {country.name}
+                  </h2>
+                  <p className="mt-1.5 flex-1 text-sm leading-relaxed text-text-muted">
+                    {description}
                   </p>
-                )}
-                <span className="mt-4 text-sm font-medium text-primary transition-transform group-hover:translate-x-1">
-                  {isId ? "Jelajah" : "Explore"} →
-                </span>
-              </Link>
+
+                  {percent > 0 ? (
+                    <div className="mt-4">
+                      <Progress
+                        value={percent}
+                        max={100}
+                        label={
+                          isId
+                            ? `Progress ${percent}%`
+                            : `${percent}% complete`
+                        }
+                        indicatorClassName="bg-lavender"
+                      />
+                    </div>
+                  ) : (
+                    <p className="mt-4 text-xs text-text-subtle">
+                      {state === "in_progress"
+                        ? isId
+                          ? "Sudah dimulai"
+                          : "Started"
+                        : isId
+                          ? "Belum dijelajahi"
+                          : "Not explored yet"}
+                    </p>
+                  )}
+
+                  <Link
+                    href={`/explore/${country.slug}`}
+                    className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-primary transition-transform hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    {isId ? `Jelajahi ${country.name}` : `Explore ${country.name}`}
+                    <ArrowRightIcon className="h-4 w-4" />
+                  </Link>
+                </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
       )}
+
+      <p className="mt-8 text-center text-xs text-text-subtle">
+        <Link href="/passport" className="hover:text-primary">
+          {isId ? "Lihat semua progres di Jejak Budaya →" : "See all progress in Culture Passport →"}
+        </Link>
+      </p>
     </div>
   );
 }

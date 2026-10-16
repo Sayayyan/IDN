@@ -399,7 +399,7 @@ export default async function LandingPage() {
                     <li><Link href="/login" className="transition-colors hover:text-white">{isId ? "Masuk" : "Login"}</Link></li>
                     <li><Link href="/register" className="transition-colors hover:text-white">{isId ? "Mulai" : "Get Started"}</Link></li>
                     <li><Link href="/dashboard" className="transition-colors hover:text-white">Dashboard</Link></li>
-                    <li><Link href="/cultural-progress" className="transition-colors hover:text-white">{isId ? "Jejak Budaya" : "Cultural Progress"}</Link></li>
+                    <li><Link href="/passport" className="transition-colors hover:text-white">{isId ? "Jejak Budaya" : "Cultural Passport"}</Link></li>
                   </ul>
                 </div>
 

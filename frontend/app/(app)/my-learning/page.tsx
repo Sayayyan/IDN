@@ -1,0 +1,181 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { EmptyState } from "@/components/ui/empty-state";
+import { DashboardHeader } from "@/components/layout/dashboard-header";
+import { serverFetch, getAuthToken } from "@/services/server";
+import { contentApi } from "@/services/content";
+import { getLocale } from "@/services/locale";
+import { labelDifficulty } from "@/lib/labels";
+import type { Journey, LearnerProgress } from "@/types";
+
+export const dynamic = "force-dynamic";
+
+export const metadata = { title: "Perjalanan Saya" };
+
+export default async function MyLearningPage() {
+  const locale = await getLocale();
+  const isId = locale === "id";
+  const token = await getAuthToken();
+  if (!token) redirect("/login");
+
+  const progress = await serverFetch<{ data: LearnerProgress }>(`/me/progress`).catch(
+    () => null
+  );
+  if (!progress) redirect("/login");
+
+  let catalog: Journey[] = [];
+  try {
+    catalog = await contentApi.journeys();
+  } catch {
+    catalog = [];
+  }
+
+  const journeyProgress = progress.data.journeys;
+  const inProgress = journeyProgress.filter((p) => p.status === "in_progress");
+  const completed = journeyProgress.filter((p) => p.status === "completed");
+
+  const rows = (list: typeof journeyProgress) =>
+    list
+      .map((p) => ({ p, journey: catalog.find((j) => j.id === p.journeyId) }))
+      .filter((r): r is { p: typeof journeyProgress[number]; journey: Journey } => !!r.journey);
+
+  const inProgressRows = rows(inProgress);
+  const completedRows = rows(completed);
+
+  return (
+    <div className="w-full">
+      <DashboardHeader
+        eyebrow={isId ? "Belajar" : "Learning"}
+        title={isId ? "Perjalanan Saya" : "My Learning"}
+        subtitle={
+          isId
+            ? "Semua perjalanan yang sedang dan sudah kamu ikuti."
+            : "Journeys you are currently taking and have completed."
+        }
+      />
+
+      {/* In progress. */}
+      <section aria-labelledby="in-progress-title" className="mb-10">
+        <h2 id="in-progress-title" className="mb-4 font-heading text-lg font-semibold text-fg">
+          {isId ? "Sedang Dipelajari" : "In progress"}
+          <span className="ml-2 text-sm font-normal text-text-muted">
+            ({inProgressRows.length})
+          </span>
+        </h2>
+        {inProgressRows.length === 0 ? (
+          <EmptyState
+            className="rounded-xl border border-border bg-surface"
+            title={isId ? "Belum ada perjalanan aktif" : "No active journeys"}
+            description={
+              isId
+                ? "Mulai salah satu perjalanan untuk melihat progresnya di sini."
+                : "Start a journey and its progress will appear here."
+            }
+            action={
+              <Link href="/explore">
+                <Button size="sm">{isId ? "Jelajahi budaya" : "Explore cultures"}</Button>
+              </Link>
+            }
+          />
+        ) : (
+          <ul className="grid gap-4 md:grid-cols-2">
+            {inProgressRows.map(({ p, journey }) => (
+              <li
+                key={p.journeyId}
+                className="flex flex-col rounded-xl border border-border bg-surface p-5"
+              >
+                {journey.country && (
+                  <p className="text-xs text-text-subtle">
+                    {journey.country.flagEmoji} {journey.country.name}
+                  </p>
+                )}
+                <Link
+                  href={`/journeys/${journey.slug}`}
+                  className="mt-1 font-heading text-base font-semibold text-fg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  {journey.title}
+                </Link>
+                <div className="mt-3">
+                  <Progress
+                    value={p.languageScore}
+                    max={100}
+                    label={
+                      isId
+                        ? `${p.languageScore}% · ${labelDifficulty(journey.difficulty, locale)}`
+                        : `${p.languageScore}% · ${labelDifficulty(journey.difficulty, locale)}`
+                    }
+                  />
+                </div>
+                <div className="mt-4 flex items-center justify-between">
+                  <Badge variant="primary">
+                    {isId ? "Sedang berjalan" : "In progress"}
+                  </Badge>
+                  <Link
+                    href={`/journeys/${journey.slug}`}
+                    className="text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    {isId ? "Lanjutkan →" : "Continue →"}
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {/* Completed. */}
+      <section aria-labelledby="completed-title">
+        <h2 id="completed-title" className="mb-4 font-heading text-lg font-semibold text-fg">
+          {isId ? "Selesai" : "Completed"}
+          <span className="ml-2 text-sm font-normal text-text-muted">
+            ({completedRows.length})
+          </span>
+        </h2>
+        {completedRows.length === 0 ? (
+          <EmptyState
+            className="rounded-xl border border-border bg-surface"
+            title={isId ? "Belum ada perjalanan selesai" : "Nothing completed yet"}
+            description={
+              isId
+                ? "Perjalanan yang kamu selesaikan akan muncul di sini."
+                : "Journeys you finish will appear here."
+            }
+          />
+        ) : (
+          <ul className="grid gap-4 md:grid-cols-2">
+            {completedRows.map(({ journey }) => (
+              <li
+                key={journey.id}
+                className="flex flex-col rounded-xl border border-lime/40 bg-surface p-5"
+              >
+                {journey.country && (
+                  <p className="text-xs text-text-subtle">
+                    {journey.country.flagEmoji} {journey.country.name}
+                  </p>
+                )}
+                <Link
+                  href={`/journeys/${journey.slug}`}
+                  className="mt-1 font-heading text-base font-semibold text-fg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  {journey.title}
+                </Link>
+                <div className="mt-4 flex items-center justify-between">
+                  <Badge variant="success">{isId ? "Selesai" : "Completed"}</Badge>
+                  <Link
+                    href={`/journeys/${journey.slug}`}
+                    className="text-sm font-medium text-text-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    {isId ? "Ulangi" : "Review"} →
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}

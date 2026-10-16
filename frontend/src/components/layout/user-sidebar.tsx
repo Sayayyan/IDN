@@ -10,6 +10,27 @@ import { LogoutButton } from "./logout-button";
 import { userNav, userFooterNav } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/components/locale-provider";
+import {
+  LayoutDashboardIcon,
+  GlobeIcon,
+  MapIcon,
+  AwardIcon,
+  UserIcon,
+  SettingsIcon,
+  MenuIcon,
+  XIcon,
+  type IconComponent,
+} from "./sidebar-icons";
+
+const navIcons: Record<string, IconComponent> = {
+  "/dashboard": LayoutDashboardIcon,
+  "/explore": GlobeIcon,
+  "/my-learning": MapIcon,
+  "/passport": AwardIcon,
+  "/achievements": AwardIcon,
+  "/profile": UserIcon,
+  "/settings": SettingsIcon,
+};
 
 export function UserSidebar() {
   const pathname = usePathname();
@@ -19,29 +40,65 @@ export function UserSidebar() {
   const labels: Record<string, string> = {
     Dashboard: "Dashboard",
     Explore: isId ? "Jelajah" : "Explore",
-    "My Journey": isId ? "Perjalanan Saya" : "My Journey",
-    "Cultural Progress": isId ? "Jejak Budaya" : "Cultural Progress",
+    "My Learning": isId ? "Perjalanan Saya" : "My Learning",
+    "Cultural Progress": isId ? "Jejak Budaya" : "Culture Passport",
     Achievements: isId ? "Pencapaian" : "Achievements",
     Profile: isId ? "Profil" : "Profile",
     Settings: isId ? "Pengaturan" : "Settings",
   };
 
+  // Prefix matching so nested routes (e.g. /explore/japan) keep the parent active.
   const isActive = (href: string) =>
     href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(href);
 
+  const renderItem = (href: string, label: string, onNavigate?: () => void) => {
+    const Icon = navIcons[href];
+    const active = isActive(href);
+    return (
+      <Link
+        href={href}
+        onClick={onNavigate}
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          "group relative flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+          active
+            ? "bg-primary/10 text-primary"
+            : "text-text-muted hover:bg-surface-elevated hover:text-fg"
+        )}
+      >
+        {/* Active indicator bar — works together with tint, not color alone. */}
+        <span
+          aria-hidden="true"
+          className={cn(
+            "absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-primary transition-opacity",
+            active ? "opacity-100" : "opacity-0"
+          )}
+        />
+        {Icon && (
+          <Icon
+            className={cn("h-[18px] w-[18px] shrink-0", active ? "text-primary" : "text-text-subtle group-hover:text-fg")}
+          />
+        )}
+        {label}
+      </Link>
+    );
+  };
+
   return (
     <>
+      {/* Mobile top bar trigger. */}
       <button
         type="button"
         onClick={() => setMobileOpen(true)}
-        aria-label={isId ? "Buka sidebar" : "Open sidebar"}
-        className="fixed left-4 top-20 z-30 inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-surface text-fg hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
+        aria-label={isId ? "Buka menu navigasi" : "Open navigation menu"}
+        aria-expanded={mobileOpen}
+        className="fixed left-4 top-4 z-30 inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-surface text-fg hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-          <path d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
+        <MenuIcon className="h-5 w-5" />
       </button>
 
+      {/* Mobile drawer. */}
       {mobileOpen && (
         <div
           aria-hidden="true"
@@ -52,9 +109,10 @@ export function UserSidebar() {
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-border bg-surface transition-transform lg:translate-x-0",
-          mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-border bg-surface transition-transform duration-200 lg:translate-x-0",
+          mobileOpen ? "translate-x-0" : "-translate-x-full"
         )}
+        aria-label={isId ? "Navigasi aplikasi" : "App navigation"}
       >
         <div className="flex h-16 items-center justify-between border-b border-border px-4">
           <Link href="/dashboard" onClick={() => setMobileOpen(false)}>
@@ -63,68 +121,47 @@ export function UserSidebar() {
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            aria-label={isId ? "Tutup sidebar" : "Close sidebar"}
+            aria-label={isId ? "Tutup menu" : "Close menu"}
             className="inline-flex h-9 w-9 items-center justify-center rounded-md text-fg hover:bg-surface-elevated lg:hidden"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <path d="M18 6 6 18M6 6l12 12" />
-            </svg>
+            <XIcon className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Navigation — vertically centered, with hover background on each item. */}
         <nav
-          className="flex flex-1 flex-col justify-center overflow-y-auto px-3 py-4"
-          aria-label={isId ? "Navigasi pengguna" : "User navigation"}
+          className="flex flex-1 flex-col gap-6 overflow-y-auto px-3 py-5"
+          aria-label={isId ? "Navigasi utama" : "Main navigation"}
         >
           <ul className="flex flex-col gap-1">
-            {userNav.map((item) => (
+            {userNav.slice(0, 3).map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                  className={cn(
-                    "flex items-center rounded-md px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                    isActive(item.href)
-                      ? "bg-primary/10 text-primary"
-                      : "text-text-muted hover:bg-surface-elevated hover:text-fg"
-                  )}
-                >
-                  {labels[item.label] ?? item.label}
-                </Link>
+                {renderItem(item.href, labels[item.label] ?? item.label, () => setMobileOpen(false))}
+              </li>
+            ))}
+          </ul>
+          <ul className="flex flex-col gap-1">
+            {userNav.slice(3).map((item) => (
+              <li key={item.href}>
+                {renderItem(item.href, labels[item.label] ?? item.label, () => setMobileOpen(false))}
               </li>
             ))}
           </ul>
         </nav>
 
-        {/* Bottom section: Profile & Settings, theme/language toggles, Logout. */}
         <div className="border-t border-border px-3 py-3">
-          <ul className="flex flex-col gap-1">
-            {userFooterNav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                  className={cn(
-                    "flex items-center rounded-md px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                    isActive(item.href)
-                      ? "bg-primary/10 text-primary"
-                      : "text-text-muted hover:bg-surface-elevated hover:text-fg"
-                  )}
-                >
-                  {labels[item.label] ?? item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-2 flex items-center justify-end gap-1 px-1">
+          <nav aria-label={isId ? "Navigasi akun" : "Account navigation"}>
+            <ul className="flex flex-col gap-1">
+              {userFooterNav.map((item) => (
+                <li key={item.href}>
+                  {renderItem(item.href, labels[item.label] ?? item.label, () => setMobileOpen(false))}
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="mt-3 flex items-center justify-end gap-1 px-1">
             <LanguageSwitcher />
             <ThemeToggle />
           </div>
-
           <div className="mt-2 border-t border-border pt-2">
             <LogoutButton isId={isId} />
           </div>

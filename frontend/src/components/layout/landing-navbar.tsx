@@ -15,7 +15,7 @@ export function LandingNavbar() {
     { label: isId ? "Jelajah" : "Explore", href: "/#cultures" },
     { label: isId ? "Cara Kerja" : "How It Works", href: "/#how-it-works" },
     { label: isId ? "Perjalanan" : "Journey", href: "/#journey" },
-    { label: isId ? "Jejak Budaya" : "Cultural Progress", href: "/cultural-progress" },
+    { label: isId ? "Jejak Budaya" : "Culture Passport", href: "/passport" },
   ];
 
   return (

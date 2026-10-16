@@ -1,0 +1,120 @@
+import { redirect } from "next/navigation";
+import { DashboardHeader } from "@/components/layout/dashboard-header";
+import { Badge } from "@/components/ui/badge";
+import { getAuthToken, serverFetch } from "@/services/server";
+import { contentApi } from "@/services/content";
+import { getLocale } from "@/services/locale";
+import type { User, Country } from "@/types";
+
+export const dynamic = "force-dynamic";
+
+export const metadata = { title: "Profil" };
+
+const goalLabels: Record<string, { id: string; en: string }> = {
+  study: { id: "Studi", en: "Study" },
+  travel: { id: "Perjalanan", en: "Travel" },
+  friends: { id: "Mencari Teman", en: "Making Friends" },
+  cultural_exploration: { id: "Eksplorasi Budaya", en: "Cultural Exploration" },
+};
+
+export default async function ProfilePage() {
+  const locale = await getLocale();
+  const isId = locale === "id";
+  const token = await getAuthToken();
+  if (!token) redirect("/login");
+
+  const res = await serverFetch<{ data: User }>(`/me/profile`).catch(() => null);
+  if (!res) redirect("/login");
+  const user = res.data;
+  const profile = user.profile;
+
+  let originCountry: Country | null = null;
+  if (profile?.originCountryId) {
+    const countries = await contentApi.countries().catch(() => [] as Country[]);
+    originCountry = countries.find((c) => c.id === profile.originCountryId) ?? null;
+  }
+
+  const goal = profile?.learningGoal ? goalLabels[profile.learningGoal] : null;
+
+  return (
+    <div className="w-full">
+      <DashboardHeader
+        eyebrow={isId ? "Akun" : "Account"}
+        title={isId ? "Profil" : "Profile"}
+        subtitle={
+          isId
+            ? "Informasi akun dan preferensi belajarmu."
+            : "Your account information and learning preferences."
+        }
+      />
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        {/* Account section. */}
+        <section
+          aria-labelledby="account-title"
+          className="rounded-xl border border-border bg-surface p-6"
+        >
+          <h2 id="account-title" className="font-heading text-base font-semibold text-fg">
+            {isId ? "Akun" : "Account"}
+          </h2>
+          <dl className="mt-4 flex flex-col divide-y divide-border">
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-sm text-text-muted">{isId ? "Nama" : "Name"}</dt>
+              <dd className="text-sm font-medium text-fg">{user.name}</dd>
+            </div>
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-sm text-text-muted">Email</dt>
+              <dd className="text-sm font-medium text-fg">{user.email}</dd>
+            </div>
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-sm text-text-muted">{isId ? "Peran" : "Role"}</dt>
+              <dd>
+                <Badge variant={user.role === "admin" ? "primary" : "default"}>
+                  {user.role}
+                </Badge>
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        {/* Learning preferences. */}
+        <section
+          aria-labelledby="prefs-title"
+          className="rounded-xl border border-border bg-surface p-6"
+        >
+          <h2 id="prefs-title" className="font-heading text-base font-semibold text-fg">
+            {isId ? "Preferensi Belajar" : "Learning preferences"}
+          </h2>
+          <dl className="mt-4 flex flex-col divide-y divide-border">
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-sm text-text-muted">
+                {isId ? "Negara asal" : "Origin country"}
+              </dt>
+              <dd className="text-sm font-medium text-fg">
+                {originCountry
+                  ? `${originCountry.flagEmoji} ${originCountry.name}`
+                  : isId
+                    ? "Belum diatur"
+                    : "Not set"}
+              </dd>
+            </div>
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-sm text-text-muted">
+                {isId ? "Tujuan belajar" : "Learning goal"}
+              </dt>
+              <dd className="text-sm font-medium text-fg">
+                {goal ? goal[locale] : isId ? "Belum diatur" : "Not set"}
+              </dd>
+            </div>
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-sm text-text-muted">{isId ? "Level" : "Level"}</dt>
+              <dd className="text-sm font-medium text-fg">
+                {user.level} · {user.xpTotal} XP
+              </dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  );
+}

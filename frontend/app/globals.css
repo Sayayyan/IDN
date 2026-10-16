@@ -3,62 +3,83 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --primary: #2563eb;
-  --primary-light: #3b82f6;
-  --primary-dark: #1d4ed8;
-  --secondary: #6366f1;
-  --accent: #f59e0b;
-  --success: #22c55e;
+  --background: #fafaf7;
+  --foreground: #172033;
+  --primary: #3157e1;
+  --primary-light: #5b76ea;
+  --primary-dark: #2746bd;
+  --secondary: #8b7cf6;
+  --accent: #ffe08a;
+  --success: #7cb342;
+  --lime: #b9e769;
+  --coral: #ff6b5e;
+  --lavender: #8b7cf6;
+  --yellow: #ffe08a;
+  --sky: #6ec3e8;
   --warning: #f59e0b;
-  --danger: #ef4444;
-  --muted: #64748b;
+  --danger: #e5484d;
+  --muted: #667085;
   --card: #ffffff;
-  --border: #e2e8f0;
-  --text-subtle: #94a3b8;
+  --surface-alt: #f4f3ff;
+  --surface-elevated-raw: #ffffff;
+  --border: #e7e8ec;
+  --border-strong: #d5d7e0;
+  --text-subtle: #98a2b3;
   --input-bg: #ffffff;
-  --scrollbar-track: #f1f5f9;
-  --scrollbar-thumb: #cbd5e1;
-  --scrollbar-thumb-hover: #94a3b8;
-  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--primary);
+  --scrollbar-track: #f2f2ee;
+  --scrollbar-thumb: #d9dadf;
+  --scrollbar-thumb-hover: #c2c4cc;
+  --focus-ring: 0 0 0 2px #fafaf7, 0 0 0 4px var(--primary);
 }
 
 .dark {
-  --background: #0f172a;
-  --foreground: #e2e8f0;
-  --primary: #3b82f6;
-  --primary-light: #60a5fa;
-  --primary-dark: #2563eb;
-  --secondary: #818cf8;
-  --accent: #fbbf24;
-  --success: #4ade80;
+  --background: #11131f;
+  --foreground: #f7f7f2;
+  --primary: #7c8cff;
+  --primary-light: #94a0ff;
+  --primary-dark: #5f6fe8;
+  --secondary: #a99bff;
+  --accent: #ffd66b;
+  --success: #a3d160;
+  --lime: #c2ea78;
+  --coral: #ff8075;
+  --lavender: #a99bff;
+  --yellow: #ffd66b;
+  --sky: #8fd0ef;
   --warning: #fbbf24;
-  --danger: #f87171;
-  --muted: #94a3b8;
-  --card: #1e293b;
-  --border: #334155;
-  --text-subtle: #64748b;
-  --input-bg: #1e293b;
-  --scrollbar-track: #1e293b;
-  --scrollbar-thumb: #475569;
-  --scrollbar-thumb-hover: #64748b;
-  --focus-ring: 0 0 0 2px #0f172a, 0 0 0 4px var(--primary);
+  --danger: #f2668b;
+  --muted: #a9adc1;
+  --card: #191c2b;
+  --surface-alt: #1d2030;
+  --surface-elevated-raw: #22263a;
+  --border: #303449;
+  --border-strong: #3d4259;
+  --text-subtle: #7d8299;
+  --input-bg: #191c2b;
+  --scrollbar-track: #191c2b;
+  --scrollbar-thumb: #303449;
+  --scrollbar-thumb-hover: #3d4259;
+  --focus-ring: 0 0 0 2px #11131f, 0 0 0 4px var(--primary);
 }
 
 @theme inline {
   --color-bg: var(--background);
   --color-fg: var(--foreground);
   --color-surface: var(--card);
-  --color-surface-elevated: var(--card);
+  --color-surface-elevated: var(--surface-elevated-raw);
+  --color-surface-alt: var(--surface-alt);
   --color-border: var(--border);
-  --color-border-strong: #cbd5e1;
+  --color-border-strong: var(--border-strong);
   --color-text-muted: var(--muted);
   --color-text-subtle: var(--text-subtle);
   --color-primary: var(--primary);
   --color-primary-light: var(--primary-light);
   --color-primary-dark: var(--primary-dark);
   --color-secondary: var(--secondary);
+  --color-lavender: var(--lavender);
+  --color-coral: var(--coral);
+  --color-lime: var(--lime);
+  --color-sky: var(--sky);
   --color-accent: var(--accent);
   --color-success: var(--success);
   --color-warning: var(--warning);
@@ -259,8 +280,8 @@
 .dark select:-webkit-autofill,
 .dark select:-webkit-autofill:hover,
 .dark select:-webkit-autofill:focus {
-  -webkit-text-fill-color: #e2e8f0;
-  -webkit-box-shadow: 0 0 0px 1000px #1e293b inset !important;
-  box-shadow: 0 0 0px 1000px #1e293b inset !important;
+  -webkit-text-fill-color: #f7f7f2;
+  -webkit-box-shadow: 0 0 0px 1000px #191c2b inset !important;
+  box-shadow: 0 0 0px 1000px #191c2b inset !important;
   transition: background-color 5000s ease-in-out 0s;
 }

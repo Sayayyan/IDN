@@ -49,6 +49,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('scenarios/attempts/{attempt}/complete', [ScenarioController::class, 'completeAttempt']);
 
     Route::get('me/profile', [MeController::class, 'profile']);
+    Route::get('me/activity', [MeController::class, 'activity']);
     Route::post('me/onboarding', [MeController::class, 'onboarding']);
 
     // Quiz attempts — scoring happens on the server.

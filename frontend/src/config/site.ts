@@ -16,18 +16,29 @@ export const publicNav = [
   { label: "Scenario Demo", href: "/scenarios/1" },
 ] as const;
 
+/** Primary authenticated navigation (order matches the app shell). */
 export const userNav = [
   { label: "Dashboard", href: "/dashboard" },
   { label: "Explore", href: "/explore" },
-  { label: "My Journey", href: "/journeys" },
-  { label: "Cultural Progress", href: "/cultural-progress" },
+  { label: "My Learning", href: "/my-learning" },
+  { label: "Cultural Progress", href: "/passport" },
   { label: "Achievements", href: "/achievements" },
 ] as const;
 
+/** Secondary authenticated navigation (bottom of the sidebar / "More" menu). */
 export const userFooterNav = [
   { label: "Profile", href: "/profile" },
   { label: "Settings", href: "/settings" },
 ] as const;
+
+/**
+ * Legacy paths kept as redirects so old links (e.g. from the landing footer)
+ * keep working after the /my-learning + /passport rename.
+ */
+export const legacyRoutes = {
+  journeys: "/journeys",
+  culturalProgress: "/cultural-progress",
+} as const;
 
 export const adminNav = [
   {

@@ -195,3 +195,10 @@ export const ClockIcon = (p: IconProps) => (
     <polyline points="12 6 12 12 16 14" />
   </svg>
 );
+
+export const UserIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+    <circle cx="12" cy="7" r="4" />
+  </svg>
+);

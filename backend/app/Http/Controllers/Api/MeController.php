@@ -17,6 +17,35 @@ class MeController extends Controller
         ]);
     }
 
+    public function activity(Request $request): JsonResponse
+    {
+        $days = min(30, max(1, (int) $request->query('days', '7')));
+
+        $rows = $request->user()
+            ->xpTransactions()
+            ->where('created_at', '>=', now()->subDays($days)->startOfDay())
+            ->get(['amount', 'created_at']);
+
+        // Bucket XP by calendar day (authoritative data from the XP ledger).
+        $buckets = [];
+        for ($i = $days - 1; $i >= 0; $i--) {
+            $buckets[now()->subDays($i)->startOfDay()->toDateString()] = 0;
+        }
+        foreach ($rows as $row) {
+            $key = $row->created_at->toDateString();
+            if (array_key_exists($key, $buckets)) {
+                $buckets[$key] += $row->amount;
+            }
+        }
+
+        return response()->json([
+            'data' => collect($buckets)->map(fn ($total, $date) => [
+                'date' => $date,
+                'total' => $total,
+            ])->values(),
+        ]);
+    }
+
     public function onboarding(OnboardingRequest $request): JsonResponse
     {
         $user = $request->user();

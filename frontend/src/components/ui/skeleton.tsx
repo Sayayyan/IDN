@@ -2,12 +2,14 @@ import { cn } from "@/lib/utils";
 
 export interface SkeletonProps {
   className?: string;
+  style?: React.CSSProperties;
 }
 
-export function Skeleton({ className }: SkeletonProps) {
+export function Skeleton({ className, style }: SkeletonProps) {
   return (
     <div
       aria-hidden="true"
+      style={style}
       className={cn("skeleton-shimmer rounded-md", className)}
     />
   );
