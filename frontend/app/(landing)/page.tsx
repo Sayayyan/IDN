@@ -242,7 +242,7 @@ export default async function LandingPage() {
               {isId ? "CultureBridge mengajarkan bahasa di dalam situasi nyata—agar kamu memahami bukan hanya arti kata, tetapi juga kapan, mengapa, dan bagaimana menggunakannya." : "CultureBridge teaches language through real situations—so you understand not only what words mean, but when, why, and how to use them."}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
-              <Link href="/#cultures" className="inline-flex items-center gap-3 rounded-full bg-[#111827] px-6 py-3 text-xs font-semibold text-white hover:bg-primary dark:bg-white dark:text-[#111827]">
+              <Link href="/#cultures" className="inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3 text-xs font-semibold text-white hover:bg-primary-dark">
                 {isId ? "Mulai menjelajah" : "Start exploring"} <ArrowIcon />
               </Link>
               <Link href="/scenarios/1" className="inline-flex items-center gap-2 text-xs font-semibold text-foreground hover:text-primary">

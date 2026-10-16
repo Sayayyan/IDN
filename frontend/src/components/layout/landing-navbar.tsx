@@ -19,7 +19,7 @@ export function LandingNavbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-white dark:bg-[#0c1220]">
+    <header className="sticky top-0 z-50 border-b border-border bg-surface">
       <nav
         aria-label={isId ? "Navigasi utama" : "Main navigation"}
         className="mx-auto flex min-h-14 max-w-6xl items-center justify-between px-5 sm:px-8"
@@ -48,9 +48,9 @@ export function LandingNavbar() {
           </Link>
           <Link
             href="/register"
-            className="rounded-full bg-[#111827] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary dark:bg-white dark:text-[#111827]"
+            className="rounded-full bg-primary px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-dark"
           >
-            {isId ? "Mulai" : "Get Started"}
+            {isId ? "Daftar" : "Sign up"}
           </Link>
         </div>
 
@@ -68,7 +68,7 @@ export function LandingNavbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-border bg-white px-5 py-4 dark:bg-[#0c1220] md:hidden">
+        <div className="border-t border-border bg-surface px-5 py-4 md:hidden">
           <div className="mx-auto flex max-w-6xl flex-col gap-1">
             {links.map((link) => (
               <Link
@@ -84,7 +84,7 @@ export function LandingNavbar() {
               <LanguageSwitcher />
               <ThemeToggle />
               <Link href="/login" className="px-3 text-sm font-semibold text-foreground">{isId ? "Masuk" : "Login"}</Link>
-              <Link href="/register" className="ml-auto rounded-full bg-[#111827] px-5 py-2 text-sm font-semibold text-white">{isId ? "Mulai" : "Get Started"}</Link>
+              <Link href="/register" className="ml-auto rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white">{isId ? "Daftar" : "Sign up"}</Link>
             </div>
           </div>
         </div>
