@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/components/locale-provider";
 
 export interface CountryCardData {
   id: number;
@@ -45,11 +48,13 @@ const defaultAccent = {
 };
 
 export function CountryCard({ country, className }: { country: CountryCardData; className?: string }) {
+  const { locale } = useLocale();
+  const isId = locale === "id";
   const accent = countryAccent[country.slug] ?? defaultAccent;
   const blurb =
     country.introduction && country.introduction.length > 100
       ? `${country.introduction.slice(0, 100).trim()}…`
-      : country.introduction ?? "Explore cultural journeys";
+      : country.introduction ?? (isId ? "Jelajahi perjalanan budaya" : "Explore cultural journeys");
 
   return (
     <Link
@@ -81,20 +86,20 @@ export function CountryCard({ country, className }: { country: CountryCardData; 
       <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
         {typeof country.journeyCount === "number" && country.journeyCount > 0 ? (
           <span className="text-xs font-medium text-muted">
-            {country.journeyCount} {country.journeyCount === 1 ? "journey" : "journeys"}
+            {country.journeyCount} {isId ? "perjalanan" : country.journeyCount === 1 ? "journey" : "journeys"}
           </span>
         ) : (
-          <span className="text-xs text-text-subtle">Coming soon</span>
+          <span className="text-xs text-text-subtle">{isId ? "Segera hadir" : "Coming soon"}</span>
         )}
         <span className={cn("text-sm font-medium transition-transform group-hover:translate-x-0.5", accent.text)}>
-          Explore →
+          {isId ? "Jelajahi" : "Explore"} →
         </span>
       </div>
 
       {typeof country.progress === "number" && country.progress > 0 && (
         <div className="mt-3">
           <div className="mb-1 flex justify-between text-xs text-text-subtle">
-            <span>Your progress</span>
+            <span>{isId ? "Progres Anda" : "Your progress"}</span>
             <span>{country.progress}%</span>
           </div>
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-border">

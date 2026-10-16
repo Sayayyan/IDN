@@ -19,7 +19,7 @@ export function LandingNavbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-white/95 backdrop-blur-md dark:bg-[#0c1220]/95">
+    <header className="sticky top-0 z-50 border-b border-border bg-white dark:bg-[#0c1220]">
       <nav
         aria-label={isId ? "Navigasi utama" : "Main navigation"}
         className="mx-auto flex min-h-14 max-w-6xl items-center justify-between px-5 sm:px-8"

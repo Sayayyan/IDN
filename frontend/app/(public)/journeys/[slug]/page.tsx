@@ -7,6 +7,7 @@ import { getAuthToken } from "@/services/server";
 import type { Scenario } from "@/types";
 import { serverFetch } from "@/services/server";
 import { getLocale } from "@/services/locale";
+import { labelDifficulty } from "@/lib/labels";
 
 export const dynamic = "force-dynamic";
 
@@ -60,7 +61,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:py-16">
-      <nav aria-label="Breadcrumb" className="mb-6 text-sm text-text-muted">
+      <nav aria-label={isId ? "Navigasi remah" : "Breadcrumb"} className="mb-6 text-sm text-text-muted">
         <Link href="/#cultures" className="hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
           {isId ? "Jelajah" : "Explore"}
         </Link>
@@ -75,7 +76,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
               {journey.country.flagEmoji} {journey.country.name}
             </span>
           )}
-          <Badge variant="outline">{journey.difficulty}</Badge>
+          <Badge variant="outline">{labelDifficulty(journey.difficulty, locale)}</Badge>
           <Badge variant="gold">{journey.xpReward} XP</Badge>
         </div>
         <h1 className="font-heading text-3xl font-semibold tracking-tight text-fg sm:text-4xl">

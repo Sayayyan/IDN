@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { contentApi } from "@/services/content";
 import type { Country, Journey } from "@/types";
 import { getLocale } from "@/services/locale";
+import { labelDifficulty } from "@/lib/labels";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +42,7 @@ export default async function CountryPage({ params }: PageProps) {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:py-16">
-      <nav aria-label="Breadcrumb" className="mb-6">
+      <nav aria-label={isId ? "Navigasi remah" : "Breadcrumb"} className="mb-6">
         <ol className="flex items-center gap-2 text-sm text-text-muted">
           <li>
             <Link href="/#cultures" className="hover:text-fg">{isId ? "Jelajah" : "Explore"}</Link>
@@ -101,7 +102,7 @@ export default async function CountryPage({ params }: PageProps) {
                       <h3 className="font-heading text-base font-semibold text-fg">
                         {journey.title}
                       </h3>
-                      <Badge variant="outline">{journey.difficulty}</Badge>
+                      <Badge variant="outline">{labelDifficulty(journey.difficulty, locale)}</Badge>
                     </div>
                     <p className="mt-1 line-clamp-2 text-sm text-text-muted">
                       {journey.description}

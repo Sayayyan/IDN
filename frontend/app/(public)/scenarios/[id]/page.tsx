@@ -60,7 +60,7 @@ export default async function ScenarioPage({ params }: PageProps) {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
-      <nav aria-label="Breadcrumb" className="mb-6 text-sm text-text-muted">
+      <nav aria-label={isId ? "Navigasi remah" : "Breadcrumb"} className="mb-6 text-sm text-text-muted">
         <Link
           href="/journeys/meeting-new-people-japan"
           className="hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"

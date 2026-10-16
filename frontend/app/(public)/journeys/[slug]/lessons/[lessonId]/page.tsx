@@ -43,7 +43,7 @@ export default async function LessonPage({ params }: PageProps) {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
-      <nav aria-label="Breadcrumb" className="mb-6 text-sm text-text-muted">
+      <nav aria-label={isId ? "Navigasi remah" : "Breadcrumb"} className="mb-6 text-sm text-text-muted">
         <Link
           href={`/journeys/${slug}`}
           className="hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
@@ -83,10 +83,10 @@ export default async function LessonPage({ params }: PageProps) {
           {isId ? "Susun kata untuk membentuk perkenalan diri yang tepat dalam bahasa Jepang. Gunakan kontrol keyboard jika diinginkan—pilih kata, lalu gunakan tombol Tambah." : "Arrange the words to form a correct self-introduction in Japanese. Use keyboard controls if you prefer — select a word, then use the Add button."}
         </p>
         <WordBuilder
-          prompt="Arrange: Watashi wa [name] desu (I am [name])"
+          prompt={isId ? "Susun: Watashi wa [nama] desu (Saya [nama])" : "Arrange: Watashi wa [name] desu (I am [name])"}
           tokens={["desu", "Sofian", "watashi", "wa"]}
           correctOrder={[2, 3, 1, 0]}
-          hint="Subject → topic marker → name → copula (am/is)"
+          hint={isId ? "Subjek → partikel topik → nama → kopula (adalah)" : "Subject → topic marker → name → copula (am/is)"}
         />
       </section>
 

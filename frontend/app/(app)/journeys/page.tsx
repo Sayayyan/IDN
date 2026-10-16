@@ -5,6 +5,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { contentApi } from "@/services/content";
 import type { Journey } from "@/types";
 import { getLocale } from "@/services/locale";
+import { labelDifficulty } from "@/lib/labels";
 
 export const metadata = { title: "My Journeys" };
 export const dynamic = "force-dynamic";
@@ -62,7 +63,7 @@ export default async function JourneysPage() {
                     <h2 className="font-heading text-base font-semibold text-fg">
                       {journey.title}
                     </h2>
-                    <Badge variant="outline">{journey.difficulty}</Badge>
+                    <Badge variant="outline">{labelDifficulty(journey.difficulty, locale)}</Badge>
                   </div>
                   <p className="mt-1 line-clamp-2 text-sm text-text-muted">
                     {journey.description}

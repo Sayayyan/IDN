@@ -31,7 +31,9 @@ export default function LoginPage() {
         ? (isId ? "Login Google dibatalkan." : "Google login was cancelled.")
         : googleError === "invalid_state"
           ? (isId ? "Sesi login Google tidak valid atau telah kedaluwarsa. Silakan coba lagi." : "The Google login session is invalid or expired. Please try again.")
-          : (isId ? "Login Google gagal. Silakan coba lagi." : "Google login failed. Please try again.")
+          : googleError === "unavailable"
+            ? (isId ? "Layanan Google sedang tidak dapat dihubungi. Silakan coba lagi sebentar lagi." : "The Google service could not be reached. Please try again shortly.")
+            : (isId ? "Login Google gagal. Silakan coba lagi." : "Google login failed. Please try again.")
     : "";
 
   async function handleSubmit(e: React.FormEvent) {
@@ -90,14 +92,6 @@ export default function LoginPage() {
           </Alert>
         )}
 
-        <GoogleAuthButton redirect={requestedRedirect} />
-
-        <div className="my-5 flex items-center gap-3" aria-hidden="true">
-          <span className="h-px flex-1 bg-border" />
-          <span className="text-xs text-text-subtle">{isId ? "atau gunakan email" : "or use email"}</span>
-          <span className="h-px flex-1 bg-border" />
-        </div>
-
         <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
           <Input
             label={isId ? "Email" : "Email"}
@@ -129,7 +123,14 @@ export default function LoginPage() {
           </Button>
         </form>
 
-        <p className="mt-6 border-t border-border pt-5 text-center text-sm text-text-muted">
+        <div className="mt-6 border-t border-border pt-5">
+          <p className="mb-3 text-center text-xs font-medium text-text-subtle">
+            {isId ? "Masuk dengan Google" : "Sign in with Google"}
+          </p>
+          <GoogleAuthButton redirect={requestedRedirect} />
+        </div>
+
+        <p className="mt-6 text-center text-sm text-text-muted">
           {isId ? "Belum memiliki akun?" : "Don't have an account?"}{" "}
           <Link href="/register" className="font-medium text-primary hover:underline">
             {isId ? "Daftar sekarang" : "Create one"}

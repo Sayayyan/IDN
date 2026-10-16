@@ -89,14 +89,6 @@ export default function RegisterPage() {
           <Alert variant="danger" className="mb-4">{formError}</Alert>
         )}
 
-        <GoogleAuthButton />
-
-        <div className="my-5 flex items-center gap-3" aria-hidden="true">
-          <span className="h-px flex-1 bg-border" />
-          <span className="text-xs text-text-subtle">{isId ? "atau daftar dengan email" : "or register with email"}</span>
-          <span className="h-px flex-1 bg-border" />
-        </div>
-
         <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
           <Input
             label={isId ? "Nama" : "Name"}
@@ -143,7 +135,14 @@ export default function RegisterPage() {
           </Button>
         </form>
 
-        <p className="mt-6 border-t border-border pt-5 text-center text-sm text-text-muted">
+        <div className="mt-6 border-t border-border pt-5">
+          <p className="mb-3 text-center text-xs font-medium text-text-subtle">
+            {isId ? "Daftar dengan Google" : "Sign up with Google"}
+          </p>
+          <GoogleAuthButton />
+        </div>
+
+        <p className="mt-6 text-center text-sm text-text-muted">
           {isId ? "Sudah memiliki akun?" : "Already have an account?"}{" "}
           <Link href="/login" className="font-medium text-primary hover:underline">
             {isId ? "Masuk" : "Login"}

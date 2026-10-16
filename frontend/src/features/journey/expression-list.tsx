@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Expression } from "@/types";
 import { useLocale } from "@/components/locale-provider";
+import { labelFormality } from "@/lib/labels";
 
 const formalityVariant: Record<string, "primary" | "success" | "warning" | "outline"> = {
   formal: "primary",
@@ -63,7 +64,7 @@ function ExpressionCard({ expression, index }: { expression: Expression; index: 
           </div>
         </div>
         <Badge variant={formalityVariant[expression.formality] ?? "outline"}>
-          {expression.formality}
+          {labelFormality(expression.formality, locale)}
         </Badge>
       </div>
 
