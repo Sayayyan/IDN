@@ -8,6 +8,7 @@ import type { Locale } from "./locale";
  */
 const id: Record<string, string> = {
   // -- Countries -----------------------------------------------------------
+  Indonesia: "Indonesia",
   Japan: "Jepang",
   "South Korea": "Korea Selatan",
   "United Kingdom": "Britania Raya",
@@ -365,6 +366,19 @@ export function txCat(value: string | null | undefined, locale: Locale): string 
   return catId[value] ?? value;
 }
 
+/**
+ * Normalize characters that drift between seeder versions (em-dash vs
+ * comma, curly vs straight quotes) so lookups still match old DB rows.
+ */
+function normalize(s: string): string {
+  return s
+    .replace(/\s*[—–]\s*/g, ", ")
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"');
+}
+
+const idNorm = new Map<string, string>(Object.entries(id).map(([k, v]) => [normalize(k), v]));
+
 /** Translate bundled content to Indonesian; anything else passes through. */
 export function tx(value: string | null | undefined, locale: Locale): string;
 export function tx(value: string[] | null | undefined, locale: Locale): string[];
@@ -374,6 +388,6 @@ export function tx(
 ): string | string[] {
   if (value == null) return "" as unknown as string;
   if (locale !== "id") return value as string | string[];
-  if (Array.isArray(value)) return value.map((v) => id[v] ?? v);
-  return id[value] ?? value;
+  if (Array.isArray(value)) return value.map((v) => id[v] ?? idNorm.get(normalize(v)) ?? v);
+  return id[value] ?? idNorm.get(normalize(value)) ?? value;
 }
