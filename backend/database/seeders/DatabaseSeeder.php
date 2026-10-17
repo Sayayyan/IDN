@@ -16,6 +16,9 @@ class DatabaseSeeder extends Seeder
             QuizSeeder::class,
             AchievementSeeder::class,
             AdminUserSeeder::class,
+            LearningMaterialSeeder::class,
         ]);
+
+        $this->call(LearningMaterialBackfillSeeder::class);
     }
 }

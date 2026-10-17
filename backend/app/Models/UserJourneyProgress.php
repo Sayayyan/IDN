@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'user_id', 'journey_id', 'status', 'language_score', 'culture_score',
-    'communication_score', 'started_at', 'completed_at',
+    'communication_score', 'practice_completed_at', 'started_at', 'completed_at',
 ])]
 class UserJourneyProgress extends Model
 {
@@ -23,6 +23,7 @@ class UserJourneyProgress extends Model
         'culture_score' => 'float',
         'communication_score' => 'float',
         'started_at' => 'datetime',
+        'practice_completed_at' => 'datetime',
         'completed_at' => 'datetime',
     ];
 

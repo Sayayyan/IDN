@@ -4,6 +4,7 @@ import { serverFetch } from "@/services/server";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { ExpressionManager } from "@/features/admin/expression-manager";
 import { InsightManager } from "@/features/admin/insight-manager";
+import { SectionBuilder } from "@/features/admin/section-builder";
 import { EmptyState } from "@/components/ui/empty-state";
 import type { AdminLesson, ApiResponse } from "@/types";
 
@@ -61,6 +62,10 @@ export default async function AdminLessonDetailPage({
           </Link>
         }
       />
+
+      <section className="mb-10">
+        <SectionBuilder lesson={lesson.data} isId={isId} />
+      </section>
 
       <section className="mb-10">
         <ExpressionManager lesson={lesson.data} isId={isId} />

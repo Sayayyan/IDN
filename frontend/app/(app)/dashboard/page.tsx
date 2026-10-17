@@ -197,7 +197,16 @@ export default async function DashboardPage() {
           {/* 1. Continue Learning (primary). */}
           {primary && primaryProgress ? (
             <div className="mb-6">
-              <ContinueJourney journey={primary} progress={primaryProgress} isId={isId} />
+              <ContinueJourney
+                journey={primary}
+                progress={primaryProgress}
+                isId={isId}
+                nextActionHref={
+                  progressData?.nextAction?.journeySlug === primary.slug
+                    ? progressData.nextAction.url
+                    : null
+                }
+              />
             </div>
           ) : (
             <section className="mb-6 rounded-lg border border-border bg-surface p-6 shadow-sm">

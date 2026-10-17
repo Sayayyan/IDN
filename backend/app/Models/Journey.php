@@ -12,12 +12,13 @@ use Illuminate\Support\Str;
 
 #[Fillable([
     'country_id', 'category_id', 'title', 'slug', 'description',
-    'cover_image', 'difficulty', 'sort_order', 'is_published', 'xp_reward',
+    'cover_image', 'difficulty', 'sort_order', 'is_published', 'is_required', 'xp_reward',
 ])]
 class Journey extends Model
 {
     protected $casts = [
         'is_published' => 'boolean',
+        'is_required' => 'boolean',
         'sort_order' => 'integer',
         'xp_reward' => 'integer',
     ];
@@ -52,6 +53,12 @@ class Journey extends Model
     public function quizzes(): HasMany
     {
         return $this->hasMany(Quiz::class);
+    }
+
+    #[Scope]
+    protected function ordered(Builder $query): void
+    {
+        $query->orderBy('sort_order')->orderBy('id');
     }
 
     #[Scope]

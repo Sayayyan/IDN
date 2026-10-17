@@ -12,6 +12,7 @@ use App\Models\ScenarioChoice;
 use App\Models\UserScenarioAttempt;
 use App\Models\UserScenarioChoice;
 use App\Services\AchievementService;
+use App\Services\ProgressionService;
 use App\Services\XpService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -25,6 +26,7 @@ class ScenarioController extends Controller
     public function __construct(
         private readonly XpService $xp,
         private readonly AchievementService $achievements,
+        private readonly ProgressionService $progression,
     ) {}
 
     public function show(Request $request, Scenario $scenario): JsonResponse
@@ -41,6 +43,11 @@ class ScenarioController extends Controller
     public function startAttempt(Request $request, Scenario $scenario): JsonResponse
     {
         abort_unless($scenario->is_published, 404);
+
+        // Server-side prerequisite gate: scenario requires materials + practice.
+        if ($scenario->journey) {
+            $this->progression->assertStageUnlocked($request->user(), $scenario->journey, 'scenario');
+        }
 
         $attempt = UserScenarioAttempt::create([
             'user_id' => $request->user()->id,
@@ -130,6 +137,13 @@ class ScenarioController extends Controller
                 'is_completed' => true,
                 'completed_at' => now(),
             ]);
+
+            // Scenario stage done: the progression engine may now complete
+            // the journey if all other stages are already satisfied.
+            $scenario = $attempt->scenario()->with('journey')->first();
+            if ($scenario?->journey) {
+                $this->progression->refreshJourneyCompletion($request->user(), $scenario->journey);
+            }
         }
 
         return response()->json([

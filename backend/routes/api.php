@@ -13,8 +13,10 @@ use App\Http\Controllers\Api\Admin\AdminUserController;
 use App\Http\Controllers\Api\Admin\AdminXpRulesController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CountryController;
+use App\Http\Controllers\Api\CulturePathController;
 use App\Http\Controllers\Api\GoogleAuthController;
 use App\Http\Controllers\Api\JourneyController;
+use App\Http\Controllers\Api\LearningMaterialController;
 use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\ProgressController;
 use App\Http\Controllers\Api\QuizController;
@@ -38,7 +40,6 @@ Route::get('journeys/{slug}', [JourneyController::class, 'show']);
 Route::get('journeys/{slug}/lessons', [JourneyController::class, 'lessons']);
 Route::get('journeys/{slug}/lessons/{lessonId}', [JourneyController::class, 'lesson']);
 Route::get('journeys/{slug}/quiz', [QuizController::class, 'forJourney']);
-
 Route::get('scenarios/{scenario}', [ScenarioController::class, 'show']);
 
 Route::get('quizzes/{quiz}', [QuizController::class, 'show']);
@@ -62,6 +63,19 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('lessons/{lesson}/complete', [ProgressController::class, 'completeLesson']);
     Route::get('me/quiz-attempts', [ProgressController::class, 'quizAttempts']);
 
+    // Learning materials (Bahan Belajar) — gated reading stage.
+    Route::get('journeys/{slug}/materials', [LearningMaterialController::class, 'index']);
+    Route::get('journeys/{slug}/materials/{material}', [LearningMaterialController::class, 'show']);
+    Route::post('materials/{lesson}/start', [LearningMaterialController::class, 'start']);
+    Route::post('materials/{lesson}/complete', [LearningMaterialController::class, 'complete']);
+
+    // Practice stage (Word Builder) — completion is a prerequisite for scenario.
+    Route::post('journeys/{journey}/practice/complete', [LearningMaterialController::class, 'completePractice']);
+
+    // Culture Path / Active Culture.
+    Route::get('me/culture-path', [CulturePathController::class, 'show']);
+    Route::post('cultures/{country}/start', [CulturePathController::class, 'start']);
+
     // Achievements.
     Route::get('me/achievements', [AchievementController::class, 'index']);
     Route::get('me/achievements/unlocked', [AchievementController::class, 'unlocked']);
@@ -81,6 +95,7 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->name('admin.')->g
     Route::apiResource('categories', AdminCategoryController::class)->except(['show']);
     Route::apiResource('journeys', AdminJourneyController::class);
     Route::apiResource('lessons', AdminLessonController::class);
+    Route::put('lessons/{lesson}/sections', [AdminLessonController::class, 'syncSections']);
 
     // Lesson expressions and culture insights.
     Route::post('lessons/{lesson}/expressions', [AdminLessonController::class, 'storeExpression']);

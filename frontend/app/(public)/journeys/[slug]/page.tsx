@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -65,17 +65,48 @@ export default async function JourneyDetailPage({ params }: PageProps) {
   );
   const journeyStatus = journeyProgress?.status ?? "not_started";
 
+  // Authoritative stage states from the progression engine (fallback:
+  // derive from legacy signals when the endpoint has no stage data yet).
+  let stageState: {
+    current: string;
+    stages: Record<string, { status: string; detail: string | null }>;
+  } | null = null;
+  if (isLoggedIn) {
+    const detail = await serverFetch<{
+      data: { stages?: { current: string; stages: Record<string, { status: string; detail: string | null }> } };
+    }>(`/me/progress/journeys/${journey.id}`).catch(() => null);
+    stageState = detail?.data.stages ?? null;
+  }
+
+  const stageStatus = (key: string, fallbackDone: boolean, fallbackUnlocked: boolean) =>
+    stageState
+      ? (stageState.stages[key]?.status ?? "locked")
+      : fallbackDone
+        ? "done"
+        : fallbackUnlocked
+          ? "current"
+          : "locked";
+
+  const sMaterials = stageStatus(
+    "materials",
+    lessons.length > 0 && completedCount >= lessons.length,
+    true
+  );
+  const practiceDone = journeyProgress?.practiceCompleted ?? false;
+  const scenarioDone = journeyProgress?.scenarioCompleted ?? false;
+  const quizDone = journeyProgress?.quizPassed ?? false;
+  const sPractice = stageStatus("practice", practiceDone, sMaterials === "done");
+  const sScenario = stageStatus("scenario", scenarioDone, practiceDone);
+  const sQuiz = stageStatus("quiz", quizDone, scenarioDone);
+
   // Scenarios belonging to this journey (published). Guests may open the
   // demo scenario; signed-in learners get the journey's first scenario.
   const journeyScenarios = journey.scenarios ?? [];
   const demoScenario =
     journeyScenarios.find((s) => !isLoggedIn && s.id === 1) ??
     (isLoggedIn ? journeyScenarios[0] ?? null : null);
-  const nextLesson = lessons.find((l) => !completedSet.has(l.id)) ?? null;
+  const nextMaterial = lessons.find((l) => !completedSet.has(l.id)) ?? null;
 
-  const lessonsDone = lessons.length > 0 && completedCount >= lessons.length;
-  const scenarioDone = journeyProgress?.scenarioCompleted ?? false;
-  const quizDone = journeyProgress?.quizPassed ?? false;
   const quizCount = quiz?.questions?.length ?? quiz?.questionCount ?? 0;
 
   type NodeState = "done" | "current" | "todo" | "locked" | "soon";
@@ -85,6 +116,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
       : state === "current"
         ? "border-primary bg-primary/10 text-primary"
         : "border-border bg-surface text-text-subtle";
+  const nodeDotSafe = (state: string) => nodeDot(state as NodeState);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-10">
@@ -122,9 +154,9 @@ export default async function JourneyDetailPage({ params }: PageProps) {
               {tx(journey.description, locale)}
             </p>
           </div>
-          {isLoggedIn && nextLesson && (
+          {isLoggedIn && nextMaterial && (
             <Link
-              href={`/journeys/${journey.slug}/lessons/${nextLesson.id}`}
+              href={`/journeys/${journey.slug}/materials/${nextMaterial.slug ?? nextMaterial.id}`}
               className="shrink-0"
             >
               <Button>
@@ -150,100 +182,140 @@ export default async function JourneyDetailPage({ params }: PageProps) {
         )}
       </header>
 
-      {/* Single learning-path timeline: lessons → scenario → challenge. */}
+      {/* Single learning-path timeline: Bahan Belajar â†’ Latihan â†’ Simulasi â†’ Kuis. */}
       <section aria-labelledby="path-title" className="mb-6">
         <h2 id="path-title" className="mb-3 font-heading text-lg font-semibold text-fg">
           {isId ? "Alur belajar" : "Learning path"}
         </h2>
         <ol className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
-          {/* Lessons node. */}
+          {/* Stage 1: Bahan Belajar. */}
           <li className="flex items-center gap-4 p-4">
-            <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDot(lessonsDone ? "done" : completedCount > 0 ? "current" : "todo")}`}>
-              {lessonsDone ? "✓" : "1"}
+            <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDotSafe(sMaterials)}`}>
+              {sMaterials === "done" ? "âœ“" : "01"}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-medium text-fg">{isId ? "Bahasa, Latihan & Wawasan Budaya" : "Language, Practice & Culture Insight"}</p>
+              <p className="font-medium text-fg">{isId ? "Bahan Belajar" : "Learning Materials"}</p>
               <p className="text-xs text-text-subtle">
                 {lessons.length === 0
                   ? (isId ? "Segera hadir" : "Coming soon")
                   : isLoggedIn
-                    ? `${completedCount}/${lessons.length} ${isId ? "pelajaran selesai" : "lessons done"}`
-                    : `${lessons.length} ${isId ? "pelajaran" : "lessons"}`}
+                    ? `${completedCount}/${lessons.length} ${isId ? "materi selesai" : "materials done"}`
+                    : `${lessons.length} ${isId ? "materi" : "materials"}`}
               </p>
             </div>
-            {nextLesson ? (
+            <Link
+              href={isLoggedIn ? `/journeys/${journey.slug}/materials` : "/register"}
+              className="shrink-0 text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+            >
+              {isLoggedIn
+                ? (completedCount > 0 ? (isId ? "Lanjut â†’" : "Continue â†’") : (isId ? "Mulai â†’" : "Start â†’"))
+                : (isId ? "Daftar â†’" : "Sign up â†’")}
+            </Link>
+          </li>
+
+          {/* Stage 2: Latihan (Word Builder). */}
+          <li className="flex items-center gap-4 border-t border-border p-4">
+            <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDotSafe(sPractice)}`}>
+              {sPractice === "done" ? "âœ“" : "02"}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-medium text-fg">{isId ? "Latihan" : "Practice"}</p>
+              <p className="text-xs text-text-subtle">
+                {sPractice === "locked"
+                  ? (isId ? "Selesaikan bahan belajar wajib untuk membuka" : "Complete required materials to unlock")
+                  : sPractice === "done"
+                    ? (isId ? "Latihan selesai" : "Practice complete")
+                    : (isId ? "Penyusun kata dari ekspresi" : "Word builder from expressions")}
+              </p>
+            </div>
+            {sPractice === "locked" && isLoggedIn ? (
               <Link
-                href={isLoggedIn ? `/journeys/${journey.slug}/lessons/${nextLesson.id}` : "/register"}
-                className="shrink-0 text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                href={`/journeys/${journey.slug}/materials`}
+                className="shrink-0 text-sm font-medium text-text-subtle hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
               >
-                {isLoggedIn
-                  ? (completedCount > 0 ? (isId ? "Lanjut →" : "Continue →") : (isId ? "Mulai →" : "Start →"))
-                  : (isId ? "Daftar →" : "Sign up →")}
+                {isId ? "Lanjutkan Bahan Belajar" : "Continue Materials"}
               </Link>
             ) : (
-              lessons.length > 0 && (
-                <Badge variant="success">{isId ? "Selesai" : "Done"}</Badge>
-              )
+              <Link
+                href={`/journeys/${journey.slug}/practice`}
+                className="shrink-0 text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+              >
+                {sPractice === "done"
+                  ? (isId ? "Ulangi â†’" : "Replay â†’")
+                  : (isId ? "Mulai â†’" : "Start â†’")}
+              </Link>
             )}
           </li>
 
-          {/* Scenario node. */}
+          {/* Stage 3: Simulasi (scenario). */}
           <li className="flex items-center gap-4 border-t border-border p-4">
-            <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDot(!demoScenario ? "soon" : scenarioDone ? "done" : "current")}`}>
-              {scenarioDone ? "✓" : "2"}
+            <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDotSafe(sScenario)}`}>
+              {sScenario === "done" ? "âœ“" : "03"}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-medium text-fg">{isId ? "Skenario Interaktif" : "Interactive Scenario"}</p>
+              <p className="font-medium text-fg">{isId ? "Simulasi" : "Simulation"}</p>
               <p className="truncate text-xs text-text-subtle">
-                {!demoScenario
-                  ? (isId ? "Segera hadir" : "Coming soon")
-                  : scenarioDone
-                    ? (isId ? "Skenario selesai" : "Scenario complete")
-                    : tx(demoScenario.title, locale)}
+                {sScenario === "locked"
+                  ? (isId ? "Selesaikan Latihan untuk membuka" : "Complete Practice to unlock")
+                  : !demoScenario
+                    ? (isId ? "Segera hadir" : "Coming soon")
+                    : sScenario === "done"
+                      ? (isId ? "Skenario selesai" : "Scenario complete")
+                      : tx(demoScenario.title, locale)}
               </p>
             </div>
-            {demoScenario ? (
+            {demoScenario && sScenario !== "locked" ? (
               <Link
                 href={`/scenarios/${demoScenario.id}`}
                 className="shrink-0 text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
               >
-                {scenarioDone
-                  ? (isId ? "Ulangi →" : "Replay →")
+                {sScenario === "done"
+                  ? (isId ? "Ulangi â†’" : "Replay â†’")
                   : !isLoggedIn
-                    ? (isId ? "Coba demo →" : "Try demo →")
-                    : (isId ? "Mainkan →" : "Play →")}
+                    ? (isId ? "Coba demo â†’" : "Try demo â†’")
+                    : (isId ? "Mainkan â†’" : "Play â†’")}
               </Link>
             ) : (
-              <Badge variant="outline">{isId ? "Segera hadir" : "Coming soon"}</Badge>
+              <Badge variant="outline">
+                {sScenario === "locked"
+                  ? (isId ? "ðŸ”’ Terkunci" : "ðŸ”’ Locked")
+                  : (isId ? "Segera hadir" : "Coming soon")}
+              </Badge>
             )}
           </li>
 
-          {/* Final challenge node. */}
+          {/* Stage 4: Kuis. */}
           <li className="flex items-center gap-4 border-t border-border p-4">
-            <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDot(!quiz ? "soon" : quizDone ? "done" : "current")}`}>
-              {quizDone ? "✓" : "3"}
+            <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDotSafe(sQuiz)}`}>
+              {sQuiz === "done" ? "âœ“" : "04"}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-medium text-fg">{isId ? "Tantangan Akhir" : "Final Challenge"}</p>
+              <p className="font-medium text-fg">{isId ? "Kuis" : "Quiz"}</p>
               <p className="text-xs text-text-subtle">
-                {!quiz
-                  ? (isId ? "Segera hadir" : "Coming soon")
-                  : quizDone
-                    ? (isId ? "Kuis lulus" : "Quiz passed")
-                    : `${quizCount} ${isId ? "pertanyaan" : "questions"} · ${isId ? "lulus" : "pass"} ${quiz.passThreshold}% · +${quiz.xpReward} XP`}
+                {sQuiz === "locked"
+                  ? (isId ? "Selesaikan Simulasi terlebih dahulu" : "Complete the Simulation first")
+                  : !quiz
+                    ? (isId ? "Segera hadir" : "Coming soon")
+                    : quizDone
+                      ? (isId ? "Kuis lulus" : "Quiz passed")
+                      : `${quizCount} ${isId ? "pertanyaan" : "questions"} Â· ${isId ? "lulus" : "pass"} ${quiz.passThreshold}% Â· +${quiz.xpReward} XP`}
               </p>
             </div>
-            {quiz && isLoggedIn ? (
+            {quiz && sQuiz !== "locked" && isLoggedIn ? (
               <Link
                 href={`/journeys/${slug}/quiz`}
                 className="shrink-0 text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
               >
-                {quizDone ? (isId ? "Ulangi →" : "Retake →") : (isId ? "Kerjakan →" : "Take →")}
+                {quizDone ? (isId ? "Ulangi â†’" : "Retake â†’") : (isId ? "Kerjakan â†’" : "Take â†’")}
               </Link>
             ) : quiz && !isLoggedIn ? (
               <Badge variant="outline">{isId ? "Masuk untuk membuka" : "Login to unlock"}</Badge>
             ) : (
-              <Badge variant="outline">{isId ? "Segera hadir" : "Coming soon"}</Badge>
+              <Badge variant="outline">
+                {sQuiz === "locked"
+                  ? (isId ? "ðŸ”’ Terkunci" : "ðŸ”’ Locked")
+                  : (isId ? "Segera hadir" : "Coming soon")}
+              </Badge>
             )}
           </li>
         </ol>
@@ -280,7 +352,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                         : "border-border text-text-muted"
                     }`}
                   >
-                    {isDone ? "✓" : i + 1}
+                    {isDone ? "âœ“" : i + 1}
                   </span>
                   <div className="min-w-0 flex-1">
                     {isLoggedIn ? (

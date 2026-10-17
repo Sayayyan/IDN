@@ -30,7 +30,7 @@ class ProgressService
         return DB::transaction(function () use ($user, $lesson): array {
             $record = UserLessonProgress::firstOrCreate(
                 ['user_id' => $user->id, 'lesson_id' => $lesson->id],
-                ['completed_at' => now()],
+                ['started_at' => now(), 'completed_at' => now()],
             );
 
             $alreadyCompleted = ! $record->wasRecentlyCreated;
@@ -99,20 +99,23 @@ class ProgressService
 
         $progress->started_at ??= now();
 
-        $allDone = $totalLessons > 0 && $completedLessons >= $totalLessons;
+        // Materials stage done when every published required lesson is complete.
+        // Journey completion itself is governed by the ProgressionService stage
+        // rules (materials + practice + scenario + quiz) and is recalculated
+        // there — not by lesson completion alone.
+        $required = $journey->lessons->where('is_published', true)->where('is_required', true);
+        $requiredTotal = $required->count();
+        $requiredDone = $requiredTotal > 0
+            && UserLessonProgress::where('user_id', $user->id)
+                ->whereIn('lesson_id', $required->pluck('id'))
+                ->whereNotNull('completed_at')
+                ->count() >= $requiredTotal;
 
-        if ($allDone) {
-            if ($progress->status !== UserJourneyProgress::STATUS_COMPLETED) {
-                $progress->status = UserJourneyProgress::STATUS_COMPLETED;
-                $progress->completed_at = now();
-
-                $this->xp->award(
-                    $user,
-                    (int) $journey->xp_reward,
-                    XpService::REASON_JOURNEY_COMPLETED,
-                    'journey',
-                    $journey->id,
-                );
+        if ($requiredDone) {
+            // Materials complete: keep the journey in progress; the stage
+            // engine owns the completed transition.
+            if ($progress->status === UserJourneyProgress::STATUS_NOT_STARTED) {
+                $progress->status = UserJourneyProgress::STATUS_IN_PROGRESS;
             }
         } elseif ($progress->status === UserJourneyProgress::STATUS_NOT_STARTED) {
             $progress->status = UserJourneyProgress::STATUS_IN_PROGRESS;

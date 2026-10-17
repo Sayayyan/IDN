@@ -15,12 +15,18 @@ class AdminLessonResource extends JsonResource
             'title' => $this->title,
             'order' => $this->order,
             'content' => $this->content,
+            'slug' => $this->slug,
+            'summary' => $this->summary,
+            'estimatedMinutes' => $this->estimated_minutes,
+            'isRequired' => (bool) $this->is_required,
+            'isPublished' => (bool) $this->is_published,
             'createdAt' => $this->created_at,
             'updatedAt' => $this->updated_at,
             'expressionCount' => $this->whenCounted('expressions'),
             'cultureInsightCount' => $this->whenCounted('cultureInsights'),
             'expressions' => $this->whenLoaded('expressions', fn () => ExpressionResource::collection($this->expressions)),
             'cultureInsights' => $this->whenLoaded('cultureInsights', fn () => CultureInsightResource::collection($this->cultureInsights)),
+            'sections' => $this->whenLoaded('sections', fn () => LessonSectionResource::collection($this->sections)),
         ];
     }
 }

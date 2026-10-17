@@ -136,6 +136,9 @@ export const adminApi = {
     ),
   deleteInsight: (lessonId: number, insightId: number) =>
     api.delete(path(`/lessons/${lessonId}/insights/${insightId}`)),
+  // --- Learning material sections (Bahan Belajar builder) -----------------
+  syncSections: (lessonId: number, sections: Array<Record<string, unknown>>) =>
+    unwrap(api.put<ApiResponse<unknown>>(path(`/lessons/${lessonId}/sections`), { sections })),
 
   // --- Scenarios --------------------------------------------------------
   scenarios: () =>

@@ -10,7 +10,11 @@ use App\Models\Quiz;
 use App\Models\QuizAttempt;
 use App\Models\QuizOption;
 use App\Models\QuizQuestion;
+use App\Models\Scenario;
 use App\Models\User;
+use App\Models\UserScenarioAttempt;
+use App\Services\ProgressionService;
+use App\Services\ProgressService;
 use App\Services\XpService;
 use Database\Seeders\AchievementSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -19,6 +23,10 @@ use Tests\TestCase;
 class QuizProgressTest extends TestCase
 {
     use RefreshDatabase;
+
+    private ?Journey $lastJourney = null;
+
+    private ?Lesson $lastMaterial = null;
 
     private function learner(): User
     {
@@ -61,6 +69,17 @@ class QuizProgressTest extends TestCase
     private function quiz(): Quiz
     {
         $journey = $this->journey();
+
+        // One required material so the quiz stage can be unlocked in tests
+        // (quiz requires materials + practice + scenario under the new rules).
+        $material = Lesson::create([
+            'journey_id' => $journey->id,
+            'title' => 'Bahan Belajar',
+            'order' => 1,
+            'is_published' => true,
+            'is_required' => true,
+        ]);
+
         $quiz = Quiz::create([
             'journey_id' => $journey->id,
             'title' => 'Checkpoint',
@@ -77,7 +96,31 @@ class QuizProgressTest extends TestCase
         QuizOption::create(['question_id' => $q2->id, 'option_text' => 'Right', 'is_correct' => true]);
         QuizOption::create(['question_id' => $q2->id, 'option_text' => 'Wrong', 'is_correct' => false]);
 
+        $this->lastJourney = $journey;
+        $this->lastMaterial = $material;
+
         return $quiz->load('questions.options');
+    }
+
+    /** Unlock quiz prerequisites: complete materials + practice + scenario. */
+    private function unlockQuizStages(User $user, Journey $journey, Lesson $material): void
+    {
+        $service = app(ProgressService::class);
+        $service->completeLesson($user, $material);
+        app(ProgressionService::class)->completePractice($user, $journey);
+
+        $scenario = Scenario::create([
+            'journey_id' => $journey->id,
+            'title' => 'Simulasi',
+            'is_published' => true,
+        ]);
+        UserScenarioAttempt::create([
+            'user_id' => $user->id,
+            'scenario_id' => $scenario->id,
+            'started_at' => now(),
+            'completed_at' => now(),
+            'is_completed' => true,
+        ]);
     }
 
     public function test_quiz_payload_never_exposes_correct_answers(): void
@@ -96,6 +139,12 @@ class QuizProgressTest extends TestCase
     {
         $user = $this->learner();
         $quiz = $this->quiz();
+        $this->unlockQuizStages($user, $this->lastJourney, $this->lastMaterial);
+
+        // Sanity: the gate now allows the attempt.
+        $this->actingAs($user)
+            ->postJson("/api/quizzes/{$quiz->id}/attempts")
+            ->assertCreated();
 
         $answers = $quiz->questions->map(fn ($q) => [
             'questionId' => $q->id,
@@ -112,21 +161,25 @@ class QuizProgressTest extends TestCase
             ->assertJsonPath('data.percent', 100)
             ->assertJsonPath('data.xpAwarded', 120);
 
+        // Unlock stages awarded lesson (20) + practice (30) XP, plus the
+        // journey completion reward (xp_reward = 100) from passing the quiz.
+        $expected = 120 + 20 + (int) config('gamification.practice_xp', 30) + 100;
         $user->refresh();
-        $this->assertSame(120, $user->xp_total);
+        $this->assertSame($expected, $user->xp_total);
 
         // Submitting the same attempt again must be rejected.
         $this->actingAs($user)
             ->postJson("/api/quizzes/attempts/{$attemptId}/submit", ['answers' => $answers])
             ->assertStatus(422);
 
-        $this->assertSame(120, $user->refresh()->xp_total);
+        $this->assertSame($expected, $user->refresh()->xp_total);
     }
 
     public function test_failing_a_quiz_awards_no_xp(): void
     {
         $user = $this->learner();
         $quiz = $this->quiz();
+        $this->unlockQuizStages($user, $this->lastJourney, $this->lastMaterial);
 
         $answers = $quiz->questions->map(fn ($q) => [
             'questionId' => $q->id,
@@ -143,7 +196,9 @@ class QuizProgressTest extends TestCase
             ->assertJsonPath('data.passed', false)
             ->assertJsonPath('data.xpAwarded', 0);
 
-        $this->assertSame(0, $user->refresh()->xp_total);
+        // Unlock stages awarded lesson + practice XP; failing quiz adds none.
+        $expected = 20 + (int) config('gamification.practice_xp', 30);
+        $this->assertSame($expected, $user->refresh()->xp_total);
     }
 
     public function test_a_user_cannot_submit_another_users_attempt(): void
@@ -174,22 +229,26 @@ class QuizProgressTest extends TestCase
             'title' => 'Greetings',
             'order' => 1,
             'content' => 'Content',
+            'is_published' => true,
+            'is_required' => true,
         ]);
 
         $first = $this->actingAs($user)->postJson("/api/lessons/{$lesson->id}/complete");
         $first->assertOk()
             ->assertJsonPath('data.alreadyCompleted', false)
-            ->assertJsonPath('data.journey.status', 'completed');
+            // Under the staged flow, finishing materials keeps the journey in
+            // progress: practice, scenario, and quiz stages still remain.
+            ->assertJsonPath('data.journey.status', 'in_progress');
 
-        // The journey has a single lesson, so completing it finishes the journey.
+        // Completing the only material awards lesson XP (journey XP now comes
+        // from completing ALL stages, not lessons alone).
         $user->refresh();
-        $this->assertSame(20 + 100, $user->xp_total);
-        $this->assertSame(2, $user->level);
+        $this->assertSame(20, $user->xp_total);
 
         $second = $this->actingAs($user)->postJson("/api/lessons/{$lesson->id}/complete");
         $second->assertOk()->assertJsonPath('data.alreadyCompleted', true);
 
-        $this->assertSame(120, $user->refresh()->xp_total);
+        $this->assertSame(20, $user->refresh()->xp_total);
     }
 
     public function test_xp_service_never_exceeds_the_daily_cap(): void

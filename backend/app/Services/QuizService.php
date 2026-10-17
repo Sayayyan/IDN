@@ -14,7 +14,10 @@ use Illuminate\Support\Facades\DB;
  */
 class QuizService
 {
-    public function __construct(private readonly XpService $xp) {}
+    public function __construct(
+        private readonly XpService $xp,
+        private readonly ProgressionService $progression,
+    ) {}
 
     public function startAttempt(User $user, Quiz $quiz): QuizAttempt
     {
@@ -98,6 +101,12 @@ class QuizService
                 if ($this->xp->award($user, $quiz->xp_reward, XpService::REASON_QUIZ_PASSED, 'quiz', $quiz->id)) {
                     $xpAwarded = $quiz->xp_reward;
                 }
+            }
+
+            // Quiz passed ⇒ every mandatory stage may now be complete;
+            // the progression engine owns the journey completion transition.
+            if ($passed && $quiz->journey) {
+                $this->progression->refreshJourneyCompletion($user, $quiz->journey);
             }
 
             return [

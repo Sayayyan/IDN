@@ -7,17 +7,20 @@ use App\Http\Resources\QuizAttemptResource;
 use App\Http\Resources\UserJourneyProgressResource;
 use App\Models\Journey;
 use App\Models\Lesson;
+use App\Models\Quiz;
 use App\Models\QuizAttempt;
 use App\Models\Scenario;
 use App\Models\UserJourneyProgress;
 use App\Models\UserLessonProgress;
 use App\Models\UserScenarioAttempt;
 use App\Services\AchievementService;
+use App\Services\ProgressionService;
 use App\Services\ProgressService;
 use App\Services\XpService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Collection;
 
 class ProgressController extends Controller
 {
@@ -25,6 +28,7 @@ class ProgressController extends Controller
         private readonly ProgressService $progress,
         private readonly AchievementService $achievements,
         private readonly XpService $xp,
+        private readonly ProgressionService $progression,
     ) {}
 
     /** Aggregated progress for the dashboard and Cultural Progress pages. */
@@ -45,14 +49,63 @@ class ProgressController extends Controller
 
         $this->enrichJourneyRows($user, $journeyProgress, $completedLessonIds);
 
+        // Authoritative Culture Path + semantic next action for the UI.
+        $activeCountry = $this->progression->activeCountry($user);
+        $culturePath = null;
+        $nextAction = null;
+
+        if ($activeCountry !== null) {
+            $cultureProgress = $this->progression->culturePathProgress($user, $activeCountry);
+            $culturePath = [
+                'id' => $activeCountry->id,
+                'name' => $activeCountry->name,
+                'slug' => $activeCountry->slug,
+                'flagEmoji' => $activeCountry->flag_emoji,
+                'journeysTotal' => $cultureProgress['journeysTotal'],
+                'journeysCompleted' => $cultureProgress['journeysCompleted'],
+                'percent' => $cultureProgress['percent'],
+                'completed' => $cultureProgress['completed'],
+            ];
+
+            $nextAction = $this->nextAction($user, $cultureProgress);
+        }
+
         return response()->json([
             'data' => [
                 'summary' => $this->progress->summary($user),
                 'levelProgress' => $this->xp->levelProgress($user->xp_total),
                 'journeys' => UserJourneyProgressResource::collection($journeyProgress),
                 'completedLessonIds' => $completedLessonIds,
+                'activeCulture' => $culturePath,
+                'nextAction' => $nextAction,
             ],
         ]);
+    }
+
+    /**
+     * Semantic next action derived from the stage engine: the first stage of
+     * the current journey that is not yet done. Lets the dashboard, My
+     * Learning, and journey pages share one authoritative "continue" target.
+     */
+    private function nextAction(User $user, array $cultureProgress): ?array
+    {
+        $journey = $cultureProgress['currentJourney'] ?? null;
+        if ($journey === null) {
+            return $cultureProgress['completed'] ? [
+                'type' => 'choose_next_culture',
+                'url' => '/explore',
+            ] : null;
+        }
+
+        $stages = $this->progression->journeyStages($user, $journey);
+
+        return match ($stages['current']) {
+            'materials' => ['type' => 'learning_material', 'journeySlug' => $journey->slug, 'url' => "/journeys/{$journey->slug}/materials"],
+            'practice' => ['type' => 'practice', 'journeySlug' => $journey->slug, 'url' => "/journeys/{$journey->slug}/practice"],
+            'scenario' => ['type' => 'scenario', 'journeySlug' => $journey->slug, 'url' => "/journeys/{$journey->slug}"],
+            'quiz' => ['type' => 'quiz', 'journeySlug' => $journey->slug, 'url' => "/journeys/{$journey->slug}/quiz"],
+            default => ['type' => 'choose_next_culture', 'url' => '/explore'],
+        };
     }
 
     /** Mark a lesson complete. Idempotent — repeating the call is safe. */
@@ -97,6 +150,8 @@ class ProgressController extends Controller
                 'status' => $progress?->status ?? UserJourneyProgress::STATUS_NOT_STARTED,
                 'progress' => $progress ? (new UserJourneyProgressResource($progress))->toArray($request) : null,
                 'completedLessonIds' => $completedLessonIds,
+                'stages' => $this->progression->journeyStages($user, $journey),
+                'practiceCompleted' => $this->progression->practiceCompleted($user, $journey),
             ],
         ]);
     }
@@ -120,7 +175,7 @@ class ProgressController extends Controller
      * never has to infer progress from score dimensions:
      * lesson counts, scenario completion, and quiz passes.
      *
-     * @param  \Illuminate\Support\Collection<int, UserJourneyProgress>  $rows
+     * @param  Collection<int, UserJourneyProgress>  $rows
      * @param  array<int>  $completedLessonIds
      */
     private function enrichJourneyRows($user, $rows, array $completedLessonIds): void
@@ -155,7 +210,7 @@ class ProgressController extends Controller
                 $quizJourneyById[$quiz->id] = $journey->id;
             }
         }
-        $publishedQuizById = \App\Models\Quiz::whereIn('id', array_keys($quizJourneyById))
+        $publishedQuizById = Quiz::whereIn('id', array_keys($quizJourneyById))
             ->where('is_published', true)
             ->pluck('id')
             ->all();

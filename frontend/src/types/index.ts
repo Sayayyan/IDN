@@ -75,8 +75,85 @@ export interface Lesson {
   title: string;
   order: number;
   content: string;
+  slug?: string | null;
+  summary?: string | null;
+  estimatedMinutes?: number;
+  isRequired?: boolean;
+  sections?: LessonSection[];
   expressions?: Expression[];
   cultureInsights?: CultureInsight[];
+}
+
+export type LessonSectionType =
+  | "text"
+  | "culture_note"
+  | "expression"
+  | "example"
+  | "tip"
+  | "warning"
+  | "key_takeaway";
+
+export interface LessonSection {
+  id: number;
+  lessonId: number;
+  type: LessonSectionType;
+  title: string | null;
+  content: string | null;
+  metadata: Record<string, unknown> | null;
+  sortOrder: number;
+}
+
+export interface JourneyMaterialsProgress {
+  requiredMaterialsTotal: number;
+  requiredMaterialsCompleted: number;
+  materialProgressPercent: number;
+  materialsCompleted: number;
+  materialsRemaining: number;
+  allRequiredMaterialsCompleted: boolean;
+}
+
+export interface JourneyMaterialsIndex {
+  journey: {
+    id: number;
+    slug: string;
+    title: string;
+    country: { name: string; slug: string; flagEmoji: string | null };
+  };
+  materials: Array<{
+    id: number;
+    slug: string | null;
+    title: string;
+    summary: string | null;
+    estimatedMinutes: number;
+    order: number;
+    isRequired: boolean;
+    status: "not_started" | "in_progress" | "completed";
+  }>;
+  progress: JourneyMaterialsProgress;
+}
+
+export interface CulturePathState {
+  activeCulture: {
+    id: number;
+    name: string;
+    slug: string;
+    flagEmoji: string | null;
+    progress: {
+      journeysTotal: number;
+      journeysCompleted: number;
+      percent: number;
+      completed: boolean;
+    };
+    journeys?: Array<{
+      id: number;
+      slug: string;
+      title: string;
+      difficulty: string;
+      isCompleted: boolean;
+      stageAccess: Record<string, boolean>;
+    }>;
+    canChooseNextCulture: boolean;
+  } | null;
 }
 
 export interface Expression {
@@ -214,11 +291,29 @@ export interface ProgressSummary {
   level: number;
 }
 
+export interface NextAction {
+  type: string;
+  journeySlug?: string;
+  material?: string;
+  url: string;
+}
+
 export interface LearnerProgress {
   summary: ProgressSummary;
   levelProgress: LevelProgress;
   journeys: JourneyProgress[];
   completedLessonIds: number[];
+  activeCulture?: {
+    id: number;
+    name: string;
+    slug: string;
+    flagEmoji: string | null;
+    journeysTotal: number;
+    journeysCompleted: number;
+    percent: number;
+    completed: boolean;
+  } | null;
+  nextAction?: NextAction | null;
 }
 
 export interface JourneyProgress {
@@ -233,6 +328,7 @@ export interface JourneyProgress {
   lastActivityAt?: string | null;
   totalLessons?: number;
   completedLessons?: number;
+  practiceCompleted?: boolean;
   scenarioCompleted?: boolean;
   quizPassed?: boolean;
   journey?: Journey;
@@ -317,12 +413,18 @@ export interface AdminLesson {
   title: string;
   order: number;
   content: string | null;
+  slug?: string | null;
+  summary?: string | null;
+  estimatedMinutes?: number;
+  isRequired?: boolean;
+  isPublished?: boolean;
   createdAt: string;
   updatedAt: string;
   expressionCount?: number;
   cultureInsightCount?: number;
   expressions?: Expression[];
   cultureInsights?: CultureInsight[];
+  sections?: LessonSection[];
 }
 
 export interface AdminScenario extends Scenario {

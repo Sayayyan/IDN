@@ -8,12 +8,16 @@ use App\Http\Requests\Admin\LessonRequest;
 use App\Http\Resources\AdminLessonResource;
 use App\Http\Resources\CultureInsightResource;
 use App\Http\Resources\ExpressionResource;
+use App\Http\Resources\LessonSectionResource;
 use App\Models\CultureInsight;
 use App\Models\Expression;
 use App\Models\Lesson;
+use App\Models\LessonSection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class AdminLessonController extends Controller
 {
@@ -51,7 +55,7 @@ class AdminLessonController extends Controller
 
     public function show(Request $request, Lesson $lesson): JsonResponse
     {
-        $lesson->load(['expressions' => fn ($q) => $q->orderBy('sort_order'), 'cultureInsights' => fn ($q) => $q->orderBy('sort_order')])
+        $lesson->load(['expressions' => fn ($q) => $q->orderBy('sort_order'), 'cultureInsights' => fn ($q) => $q->orderBy('sort_order'), 'sections'])
             ->loadCount(['expressions', 'cultureInsights']);
 
         return response()->json([
@@ -139,9 +143,50 @@ class AdminLessonController extends Controller
         return [
             'journey_id' => (int) $request->input('journeyId'),
             'title' => $request->string('title')->toString(),
+            'slug' => $request->input('slug') ?: null,
             'order' => (int) ($request->input('order') ?? 0),
             'content' => $request->input('content'),
+            'summary' => $request->input('summary'),
+            'estimated_minutes' => (int) ($request->input('estimatedMinutes') ?? 5),
+            'is_required' => (bool) $request->boolean('isRequired', true),
+            'is_published' => (bool) $request->boolean('isPublished', true),
         ];
+    }
+
+    // --- Sections (structured reading content) ---------------------------
+
+    /** Replace-all semantics keeps ordering consistent and is simple for the builder UI. */
+    public function syncSections(Request $request, Lesson $lesson): JsonResponse
+    {
+        $validated = $request->validate([
+            'sections' => ['present', 'array', 'max:50'],
+            'sections.*.type' => ['required', Rule::in(LessonSection::TYPES)],
+            'sections.*.title' => ['nullable', 'string', 'max:160'],
+            'sections.*.content' => ['nullable', 'string', 'max:10000'],
+            'sections.*.metadata' => ['nullable', 'array'],
+        ]);
+
+        DB::transaction(function () use ($request, $lesson) {
+            $lesson->sections()->delete();
+
+            foreach ($request->input('sections', []) as $i => $section) {
+                LessonSection::create([
+                    'lesson_id' => $lesson->id,
+                    'type' => $section['type'],
+                    'title' => $section['title'] ?? null,
+                    'content' => $section['content'] ?? null,
+                    'metadata' => $section['metadata'] ?? null,
+                    'sort_order' => ($i + 1) * 10,
+                ]);
+            }
+        });
+
+        return response()->json([
+            'data' => LessonSectionResource::collection(
+                $lesson->sections()->orderBy('sort_order')->get()
+            ),
+            'message' => 'Sections updated.',
+        ]);
     }
 
     private function expressionPayload(ExpressionRequest $request, int $lessonId): array

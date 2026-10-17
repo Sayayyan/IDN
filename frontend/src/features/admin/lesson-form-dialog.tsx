@@ -41,6 +41,12 @@ export function LessonFormDialog({
   );
   const [order, setOrder] = useState(String(lesson?.order ?? 0));
   const [content, setContent] = useState(lesson?.content ?? "");
+  const [summary, setSummary] = useState(lesson?.summary ?? "");
+  const [estimatedMinutes, setEstimatedMinutes] = useState(
+    String(lesson?.estimatedMinutes ?? 5)
+  );
+  const [isRequired, setIsRequired] = useState(lesson?.isRequired ?? true);
+  const [isPublished, setIsPublished] = useState(lesson?.isPublished ?? true);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -60,6 +66,10 @@ export function LessonFormDialog({
       journeyId: Number(journeyId),
       order: Number(order),
       content,
+      summary,
+      estimatedMinutes: Number(estimatedMinutes),
+      isRequired,
+      isPublished,
     };
 
     try {
@@ -135,6 +145,42 @@ export function LessonFormDialog({
           onChange={(e) => setContent(e.target.value)}
           error={errors.content}
         />
+        <Textarea
+          label={isId ? "Ringkasan" : "Summary"}
+          name="summary"
+          value={summary}
+          onChange={(e) => setSummary(e.target.value)}
+        />
+        <div className="grid grid-cols-2 gap-3">
+          <Input
+            label={isId ? "Estimasi baca (menit)" : "Reading time (minutes)"}
+            name="estimatedMinutes"
+            type="number"
+            min={1}
+            value={estimatedMinutes}
+            onChange={(e) => setEstimatedMinutes(e.target.value)}
+          />
+          <div className="flex flex-col justify-end gap-2 pb-1">
+            <label className="flex items-center gap-2 text-sm text-fg">
+              <input
+                type="checkbox"
+                checked={isRequired}
+                onChange={(e) => setIsRequired(e.target.checked)}
+                className="h-4 w-4 accent-[var(--color-primary)]"
+              />
+              {isId ? "Materi wajib" : "Required"}
+            </label>
+            <label className="flex items-center gap-2 text-sm text-fg">
+              <input
+                type="checkbox"
+                checked={isPublished}
+                onChange={(e) => setIsPublished(e.target.checked)}
+                className="h-4 w-4 accent-[var(--color-primary)]"
+              />
+              {isId ? "Publikasikan" : "Published"}
+            </label>
+          </div>
+        </div>
 
         {formError && <p role="alert" className="text-sm text-danger">{formError}</p>}
 

@@ -10,6 +10,7 @@ use App\Models\Journey;
 use App\Models\Quiz;
 use App\Models\QuizAttempt;
 use App\Services\AchievementService;
+use App\Services\ProgressionService;
 use App\Services\QuizService;
 use App\Services\XpService;
 use Illuminate\Http\JsonResponse;
@@ -22,6 +23,7 @@ class QuizController extends Controller
         private readonly QuizService $quizzes,
         private readonly AchievementService $achievements,
         private readonly XpService $xp,
+        private readonly ProgressionService $progression,
     ) {}
 
     /** The published quiz attached to a journey, if any. */
@@ -57,6 +59,12 @@ class QuizController extends Controller
     public function startAttempt(Request $request, Quiz $quiz): JsonResponse
     {
         abort_unless($quiz->is_published, 404);
+
+        // Server-side prerequisite gate: quiz requires materials + practice + scenario.
+        $quiz->load('journey');
+        if ($quiz->journey) {
+            $this->progression->assertStageUnlocked($request->user(), $quiz->journey, 'quiz');
+        }
 
         $quiz->load('questions.options');
         abort_if($quiz->questions->isEmpty(), 422, 'This quiz has no questions yet.');

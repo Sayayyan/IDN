@@ -11,6 +11,8 @@ interface ContinueJourneyProps {
   journey: Journey;
   progress: JourneyProgress;
   isId: boolean;
+  /** Semantic continue target from /me/progress `nextAction`, when available. */
+  nextActionHref?: string | null;
 }
 
 /** Stage accent colors — fixed brand shares per learning stage. */
@@ -28,11 +30,12 @@ const TODO_DOT = "bg-border-strong";
  * stage progression. Data comes from /me/progress (backend-authoritative);
  * the stage derivation is display-only (see journey-stages.ts).
  */
-export function ContinueJourney({ journey, progress, isId }: ContinueJourneyProps) {
+export function ContinueJourney({ journey, progress, isId, nextActionHref }: ContinueJourneyProps) {
   const locale = isId ? "id" : "en";
   const percent = journeyPercent(progress);
   const currentStage = currentStageIndex(progress);
   const stagesDone = progress.status === "completed" ? JOURNEY_STAGES.length : currentStage;
+  const continueHref = nextActionHref ?? `/journeys/${journey.slug}`;
 
   return (
     <section
@@ -98,7 +101,7 @@ export function ContinueJourney({ journey, progress, isId }: ContinueJourneyProp
 
         <div className="shrink-0">
           <Link
-            href={`/journeys/${journey.slug}`}
+            href={continueHref}
             className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             <PlayCircleIcon className="h-4 w-4" />

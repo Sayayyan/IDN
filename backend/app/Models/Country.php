@@ -40,6 +40,12 @@ class Country extends Model
         return $this->hasMany(Journey::class);
     }
 
+    #[Scope]
+    protected function ordered(Builder $query): void
+    {
+        $query->orderBy('sort_order')->orderBy('id');
+    }
+
     public function interestedUsers(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'user_culture_interests');
