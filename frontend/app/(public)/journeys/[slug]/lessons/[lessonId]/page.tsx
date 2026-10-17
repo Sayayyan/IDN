@@ -66,11 +66,19 @@ export default async function LessonPage({ params }: PageProps) {
   // arrange the translation of the first multi-word expression.
   // Deterministic shuffle so SSR and client agree.
   const wordPractice = (() => {
-    const source = (lesson.expressions ?? []).find(
-      (e) => e.translation.trim().split(/\s+/).length >= 3
-    );
+    // Pick the first expression whose translated sentence is short enough to
+    // arrange in full (no truncation, no multi-gloss " / " entries).
+    const candidates = (lesson.expressions ?? []).map((e) => ({
+      expression: e,
+      translated: tx(e.translation, locale).trim(),
+    }));
+    const source =
+      candidates.find((c) => !c.translated.includes("/") && c.translated.split(/\s+/).length >= 3 && c.translated.split(/\s+/).length <= 6) ??
+      candidates.find((c) => !c.translated.includes("/") && c.translated.split(/\s+/).length >= 2);
     if (!source) return null;
-    const words = source.translation.trim().split(/\s+/).slice(0, 6);
+    const translated = source.translated;
+    const circular = translated === source.expression.originalText;
+    const words = translated.split(/\s+/);
     const hash = (s: string) =>
       [...s].reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
     const shuffled = words
@@ -78,12 +86,16 @@ export default async function LessonPage({ params }: PageProps) {
       .sort((a, b) => hash(a.w) + a.i * 7 - (hash(b.w) + b.i * 7))
       .map((x) => x.i);
     return {
-      prompt: isId
-        ? `Susun terjemahan dari "${source.originalText}"`
-        : `Arrange the translation of "${source.originalText}"`,
+      prompt: circular
+        ? isId
+          ? "Susun kalimat yang tepat"
+          : "Arrange the sentence correctly"
+        : isId
+          ? `Susun terjemahan dari "${source.expression.originalText}"`
+          : `Arrange the translation of "${source.expression.originalText}"`,
       tokens: shuffled.map((i) => words[i]),
       correctOrder: words.map((_, i) => shuffled.indexOf(i)),
-      hint: source.usageExplanation || undefined,
+      hint: tx(source.expression.usageExplanation, locale) || undefined,
     };
   })();
 
