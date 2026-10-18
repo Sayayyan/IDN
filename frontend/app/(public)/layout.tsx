@@ -21,12 +21,12 @@ export default async function PublicLayout({ children }: { children: ReactNode }
     }
     return (
       <div className="min-h-screen bg-bg">
-        <UserSidebar />
+        <UserSidebar name={user.name} email={user.email} />
         <AppTopbar name={user.name} email={user.email} />
         <div className="min-h-screen lg:pl-64">
           <main
             id="main-content"
-            className="flex min-h-screen w-full flex-col px-4 pb-12 pt-32 sm:px-6 lg:px-8 lg:pb-10 lg:pt-10 xl:px-10"
+            className="flex min-h-screen w-full flex-col px-4 pb-12 pt-20 sm:px-6 lg:px-8 lg:pb-10 lg:pt-10 xl:px-10"
           >
             {children}
           </main>
