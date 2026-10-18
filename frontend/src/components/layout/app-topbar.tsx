@@ -61,7 +61,7 @@ export function AppTopbar({ name, email, locked = false }: AppTopbarProps) {
   }
 
   return (
-    <div className="fixed right-4 top-3 z-30 flex items-center gap-2 sm:right-6">
+    <div className="fixed right-4 top-3 z-30 hidden items-center gap-2 sm:right-6 lg:flex">
       <LanguageSwitcher className="bg-surface" />
       <ThemeToggle className="h-9 w-9 rounded-full border border-border bg-surface" />
 
