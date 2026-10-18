@@ -1,10 +1,9 @@
 ﻿import Link from "next/link";
 import { redirect } from "next/navigation";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
-import { Progress } from "@/components/ui/progress";
 import { EmptyState } from "@/components/ui/empty-state";
-import { ArrowRightIcon } from "@/components/ui/icons";
 import { ExploreSearch } from "@/features/explore/explore-search";
+import { CountryCard } from "@/features/explore/country-card";
 import { contentApi } from "@/services/content";
 import { serverFetch, getAuthToken } from "@/services/server";
 import { getLocale } from "@/services/locale";
@@ -156,71 +155,16 @@ export default async function ExplorePage({
             const countryJourneys = journeys.filter((j) => j.countryId === country.id);
             const total = countryJourneys.length;
             const completed = countryJourneys.filter((j) => completedIds.has(j.id)).length;
-            const started = countryJourneys.filter((j) => startedIds.has(j.id)).length;
             const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
-            const state =
-              percent > 0 ? "in_progress" : started > 0 ? "in_progress" : "not_started";
-            const intro = tx(country.introduction, locale);
-            const description =
-              intro.length > 120 ? `${intro.slice(0, 120).trim()}…` : intro;
+            const state = countryState(country);
 
             return (
-              <li
+              <CountryCard
                 key={country.id}
-                className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-primary/40"
-              >
-                {/* Small colored identity accent. */}
-                <div
-                  className="flex h-14 items-end justify-between bg-surface-alt px-5 pb-2"
-                  aria-hidden="true"
-                >
-                  <span className="text-3xl">{country.flagEmoji}</span>
-                  <span className="text-xs font-medium text-text-subtle">
-                    {total} {isId ? "perjalanan" : total === 1 ? "Journey" : "Journeys"}
-                    {completed > 0 && ` · ${completed} ${isId ? "selesai" : "done"}`}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h2 className="font-heading text-lg font-semibold text-fg">
-                    {tx(country.name, locale)}
-                  </h2>
-                  <p className="mt-1.5 flex-1 text-sm leading-relaxed text-text-muted">
-                    {description}
-                  </p>
-
-                  {percent > 0 ? (
-                    <div className="mt-4">
-                      <Progress
-                        value={percent}
-                        max={100}
-                        label={
-                          isId
-                            ? `Progres ${percent}%`
-                            : `${percent}% complete`
-                        }
-                      />
-                    </div>
-                  ) : (
-                    <p className="mt-4 text-xs text-text-subtle">
-                      {state === "in_progress"
-                        ? isId
-                          ? "Sudah dimulai"
-                          : "Started"
-                        : isId
-                          ? "Belum dijelajahi"
-                          : "Not explored yet"}
-                    </p>
-                  )}
-
-                  <Link
-                    href={`/explore/${country.slug}`}
-                    className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-primary transition-transform hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  >
-                    {isId ? `Jelajahi ${tx(country.name, locale)}` : `Explore ${country.name}`}
-                    <ArrowRightIcon className="h-4 w-4" />
-                  </Link>
-                </div>
-              </li>
+                item={{ country, total, completed, percent, state }}
+                isId={isId}
+                locale={locale}
+              />
             );
           })}
         </ul>
