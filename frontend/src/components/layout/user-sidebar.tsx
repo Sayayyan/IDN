@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./logo";
 import { LogoutButton } from "./logout-button";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { ThemeToggle } from "./theme-toggle";
 import { userNav, userFooterNav } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/components/locale-provider";
@@ -111,16 +113,38 @@ export function UserSidebar({ locked = false }: UserSidebarProps) {
 
   return (
     <>
-      {/* Mobile top bar trigger. */}
-      <button
-        type="button"
-        onClick={() => setMobileOpen(true)}
-        aria-label={isId ? "Buka menu navigasi" : "Open navigation menu"}
-        aria-expanded={mobileOpen}
-        className="fixed left-4 top-4 z-30 inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-surface text-fg hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
+      {/* Mobile top navbar: logo, language, theme, menu trigger. Desktop
+          (lg+) hides it — the persistent sidebar takes over. */}
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-surface px-4 shadow-sm lg:hidden",
+          locked && "pointer-events-none"
+        )}
+        aria-hidden={locked || undefined}
       >
-        <MenuIcon className="h-5 w-5" />
-      </button>
+        <Link
+          href="/dashboard"
+          tabIndex={locked ? -1 : undefined}
+          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <Logo />
+        </Link>
+        {!locked && (
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            <ThemeToggle className="h-9 w-9 rounded-full border border-border bg-surface" />
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label={isId ? "Buka menu navigasi" : "Open navigation menu"}
+              aria-expanded={mobileOpen}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-surface text-fg transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <MenuIcon className="h-5 w-5" />
+            </button>
+          </div>
+        )}
+      </header>
 
       {/* Mobile drawer. */}
       {mobileOpen && (
