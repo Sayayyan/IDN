@@ -240,21 +240,15 @@
   transform: scale(0.97);
 }
 
-/* Skeleton shimmer */
+/* Skeleton shimmer: flat pulsing tint (no gradient). */
 .skeleton-shimmer {
-  background: linear-gradient(
-    90deg,
-    var(--card) 0%,
-    color-mix(in srgb, var(--card) 90%, var(--border)) 50%,
-    var(--card) 100%
-  );
-  background-size: 200% 100%;
+  background: color-mix(in srgb, var(--card) 90%, var(--border));
   animation: shimmer 1.5s ease-in-out infinite;
 }
 
 @keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
 }
 
 /* Skip link */

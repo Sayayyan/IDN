@@ -17,28 +17,28 @@ export interface CountryCardState {
 const ACCENTS = [
   {
     key: "indigo",
-    header: "from-primary/25 via-primary/10 to-transparent",
+    header: "bg-primary/15",
     chip: "bg-primary/10 text-primary border-primary/25",
     ring: "hover:border-primary/50",
     bar: "bg-primary",
   },
   {
     key: "coral",
-    header: "from-coral/25 via-coral/10 to-transparent",
+    header: "bg-coral/15",
     chip: "bg-coral/10 text-coral border-coral/25",
     ring: "hover:border-coral/50",
     bar: "bg-coral",
   },
   {
     key: "violet",
-    header: "from-lavender/25 via-lavender/10 to-transparent",
+    header: "bg-lavender/15",
     chip: "bg-lavender/10 text-lavender border-lavender/25",
     ring: "hover:border-lavender/50",
     bar: "bg-lavender",
   },
   {
     key: "sky",
-    header: "from-sky/25 via-sky/10 to-transparent",
+    header: "bg-sky/15",
     chip: "bg-sky/10 text-sky border-sky/25",
     ring: "hover:border-sky/50",
     bar: "bg-sky",
@@ -52,9 +52,9 @@ const STATE_BADGE = {
 } as const;
 
 /**
- * Explore country card with a colorful identity header (rotating brand
- * gradients), state badge, and progress. Color is decorative only —
- * state is always conveyed by text as well (WCAG).
+ * Explore country card with a flat colored identity header (rotating brand
+ * accents), state badge, and progress. Color is decorative only — state is
+ * always conveyed by text as well (WCAG).
  */
 export function CountryCard({
   item,
@@ -75,10 +75,10 @@ export function CountryCard({
     <li
       className={`group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${accent.ring}`}
     >
-      {/* Colorful identity header: gradient wash + oversized flag. */}
+      {/* Flat colored identity header: solid tint + oversized flag. */}
       <div
         aria-hidden="true"
-        className={`relative flex h-24 items-end justify-between bg-gradient-to-br ${accent.header} px-5 pb-3`}
+        className={`relative flex h-24 items-end justify-between ${accent.header} px-5 pb-3`}
       >
         <span className="text-5xl drop-shadow-sm transition-transform duration-200 group-hover:scale-110">
           {country.flagEmoji}
