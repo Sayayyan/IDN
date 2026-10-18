@@ -28,12 +28,20 @@ class ProgressService
     public function completeLesson(User $user, Lesson $lesson): array
     {
         return DB::transaction(function () use ($user, $lesson): array {
-            $record = UserLessonProgress::firstOrCreate(
-                ['user_id' => $user->id, 'lesson_id' => $lesson->id],
-                ['started_at' => now(), 'completed_at' => now()],
-            );
+            $record = UserLessonProgress::firstOrNew([
+                'user_id' => $user->id,
+                'lesson_id' => $lesson->id,
+            ]);
 
-            $alreadyCompleted = ! $record->wasRecentlyCreated;
+            // The row may already exist from opening the material (started
+            // only, completed_at NULL). Completion must be stamped explicitly.
+            $alreadyCompleted = $record->exists && $record->completed_at !== null;
+            if (! $alreadyCompleted) {
+                $record->forceFill([
+                    'started_at' => $record->started_at ?? now(),
+                    'completed_at' => now(),
+                ])->save();
+            }
 
             $progress = $this->touchJourney($user, $lesson->journey_id);
 

@@ -10,6 +10,7 @@ use App\Models\Lesson;
 use App\Models\Quiz;
 use App\Models\QuizAttempt;
 use App\Models\Scenario;
+use App\Models\User;
 use App\Models\UserJourneyProgress;
 use App\Models\UserLessonProgress;
 use App\Models\UserScenarioAttempt;
