@@ -4,6 +4,7 @@ import { DashboardHeader } from "@/components/layout/dashboard-header";
 import { Progress } from "@/components/ui/progress";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ArrowRightIcon } from "@/components/ui/icons";
+import { ExploreSearch } from "@/features/explore/explore-search";
 import { contentApi } from "@/services/content";
 import { serverFetch, getAuthToken } from "@/services/server";
 import { getLocale } from "@/services/locale";
@@ -85,29 +86,10 @@ export default async function ExplorePage({
         }
       />
 
-      {/* Search + status filter (server-rendered via query params). */}
+      {/* Live search (debounced text-changed) + status filter links. */}
       {!loadError && countries.length > 0 && (
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <form action="/explore" method="get" role="search" className="flex flex-1 gap-2">
-            <input type="hidden" name="status" value={status} />
-            <label htmlFor="explore-q" className="sr-only">
-              {isId ? "Cari budaya" : "Search cultures"}
-            </label>
-            <input
-              id="explore-q"
-              name="q"
-              type="search"
-              defaultValue={q}
-              placeholder={isId ? "Cari budaya…" : "Search cultures…"}
-              className="h-10 w-full rounded-md border border-border bg-surface px-3 text-sm text-fg placeholder:text-text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            />
-            <button
-              type="submit"
-              className="h-10 shrink-0 rounded-md bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              {isId ? "Cari" : "Search"}
-            </button>
-          </form>
+          <ExploreSearch initialQuery={q} isId={isId} />
           <div className="flex flex-wrap gap-1.5" role="group" aria-label={isId ? "Filter status" : "Status filter"}>
             {statusTabs.map((tab) => {
               const active = status === tab.key;
