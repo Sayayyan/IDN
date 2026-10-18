@@ -122,10 +122,21 @@ export function UserSidebar({ locked = false }: UserSidebarProps) {
         )}
         aria-hidden={locked || undefined}
       >
+        {!locked && (
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            aria-label={isId ? "Buka menu navigasi" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-surface text-fg transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <MenuIcon className="h-5 w-5" />
+          </button>
+        )}
         <Link
           href="/dashboard"
           tabIndex={locked ? -1 : undefined}
-          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="ml-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <Logo />
         </Link>
@@ -133,15 +144,6 @@ export function UserSidebar({ locked = false }: UserSidebarProps) {
           <div className="flex items-center gap-2">
             <LanguageSwitcher />
             <ThemeToggle className="h-9 w-9 rounded-full border border-border bg-surface" />
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label={isId ? "Buka menu navigasi" : "Open navigation menu"}
-              aria-expanded={mobileOpen}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-surface text-fg transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <MenuIcon className="h-5 w-5" />
-            </button>
           </div>
         )}
       </header>
