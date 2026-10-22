@@ -8,13 +8,14 @@ class ChoiceRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        return $this->route('attempt')->user_id === $this->user()->id;
     }
 
     public function rules(): array
     {
         return [
-            'choice_id' => ['required', 'exists:scenario_choices,id'],
+            'choice_id' => ['required', 'integer', 'exists:scenario_choices,id'],
+            'request_key' => ['nullable', 'string', 'uuid', 'max:64'],
         ];
     }
 }

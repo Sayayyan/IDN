@@ -28,6 +28,7 @@ class ProgressService
     public function completeLesson(User $user, Lesson $lesson): array
     {
         return DB::transaction(function () use ($user, $lesson): array {
+            $lesson = Lesson::published()->findOrFail($lesson->id);
             $record = UserLessonProgress::firstOrNew([
                 'user_id' => $user->id,
                 'lesson_id' => $lesson->id,
@@ -98,6 +99,7 @@ class ProgressService
 
         $completedLessons = UserLessonProgress::where('user_id', $user->id)
             ->whereIn('lesson_id', $journey->lessons->pluck('id'))
+            ->whereNotNull('completed_at')
             ->count();
 
         $progress = UserJourneyProgress::firstOrNew([
@@ -155,7 +157,7 @@ class ProgressService
             'journeysInProgress' => UserJourneyProgress::where('user_id', $user->id)
                 ->where('status', UserJourneyProgress::STATUS_IN_PROGRESS)
                 ->count(),
-            'lessonsCompleted' => UserLessonProgress::where('user_id', $user->id)->count(),
+            'lessonsCompleted' => UserLessonProgress::where('user_id', $user->id)->whereNotNull('completed_at')->count(),
             'totalXp' => (int) $user->xp_total,
             'level' => (int) $user->level,
         ];

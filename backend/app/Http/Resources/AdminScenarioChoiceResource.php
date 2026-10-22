@@ -22,6 +22,7 @@ class AdminScenarioChoiceResource extends JsonResource
             'adaptabilityImpact' => $this->adaptability_impact,
             'culturalKnowledgeImpact' => $this->cultural_knowledge_impact,
             'nextSituationId' => $this->next_situation_id,
+            'relatedLessonId' => $this->related_lesson_id,
         ];
     }
 }

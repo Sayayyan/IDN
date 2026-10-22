@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/layout/logo";
 import { Reveal } from "@/components/reveal";
-import { CountUp } from "@/components/count-up";
 import { tx } from "@/lib/content-id";
 import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
@@ -19,11 +18,12 @@ const landingCopy = {
       ["Pahami dampaknya", "Dapatkan umpan balik yang menjelaskan nuansa setiap pilihan."],
       ["Lihat perkembangan", "Simpan progres, kumpulkan XP, dan buka pencapaian budaya."],
     ],
-    stats: [
-      ["1.240+", "Konteks dipelajari", "Ekspresi dan wawasan yang ditempatkan di dalam situasi nyata."],
-      ["4", "Budaya tersedia", "Empat pintu awal untuk membangun pemahaman lintas budaya."],
-      ["68", "Skor awareness", "Empat dimensi membantu melihat perkembanganmu secara utuh."],
-    ],
+    catalog: {
+      cultures: ["Budaya dipublikasikan", "Budaya yang saat ini tersedia di katalog."],
+      journeys: ["Perjalanan dipublikasikan", "Perjalanan belajar yang saat ini tersedia di katalog."],
+      unavailable: "Belum tersedia",
+    },
+    feedback: ["Umpan balik", "Belajar dari pilihan", "Pahami konteks budaya di balik setiap respons."],
   },
   en: {
     steps: [
@@ -34,21 +34,14 @@ const landingCopy = {
       ["Understand the impact", "Receive feedback that explains the nuance of each choice."],
       ["Review your progress", "Save progress, collect XP, and unlock cultural achievements."],
     ],
-    stats: [
-      ["1,240+", "Contexts learned", "Expressions and insights placed within real situations."],
-      ["4", "Cultures available", "Four starting points for building cross-cultural understanding."],
-      ["68", "Awareness score", "Four dimensions show your development as a whole."],
-    ],
+    catalog: {
+      cultures: ["Published cultures", "Cultures currently available in the catalog."],
+      journeys: ["Published journeys", "Learning journeys currently available in the catalog."],
+      unavailable: "Unavailable",
+    },
+    feedback: ["Feedback", "Learn from choices", "Understand the cultural context behind each response."],
   },
 } as const;
-
-function ArrowIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg className={className} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
 
 function SparkIcon() {
   return (
@@ -65,8 +58,7 @@ function HeroPreview({ isId }: { isId: boolean }) {
       <div className="absolute -left-8 top-10 h-32 w-px bg-primary/30" aria-hidden="true" />
       <div className="border border-slate-200 bg-white p-5 shadow-[0_18px_50px_rgba(15,23,42,0.10)] dark:border-slate-700 dark:bg-[#111827]">
         <div className="mb-7 flex items-center justify-between border-b border-border pb-3">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">{isId ? "Situasi hari ini" : "Today's situation"}</span>
-          <span className="text-[10px] text-muted">01 / 03</span>
+          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">{isId ? "Contoh situasi" : "Example situation"}</span>
         </div>
 
         <div className="mb-5 flex items-start gap-3">
@@ -95,7 +87,7 @@ function HeroPreview({ isId }: { isId: boolean }) {
             {isId ? "Pilihanmu dinilai lewat rasa hormat, komunikasi, adaptasi, dan pengetahuan budaya." : "Your choice is reviewed through respect, communication, adaptability, and cultural knowledge."}
           </p>
           <Link href="/scenarios/1" className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
-            {isId ? "Coba demo" : "Try demo"} <ArrowIcon className="h-3 w-3" />
+            {isId ? "Coba demo" : "Try demo"}
           </Link>
         </div>
       </div>
@@ -115,7 +107,6 @@ function CountryItem({ country, isId }: { country: Country; isId: boolean }) {
     >
       <div className="mb-5 flex items-center justify-between">
         <span className="text-2xl" aria-hidden="true">{country.flagEmoji}</span>
-        <ArrowIcon className="text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary" />
       </div>
       <h3 className="text-sm font-semibold text-foreground">{tx(country.name, isId ? "id" : "en")}</h3>
       <p className="mt-2 min-h-14 text-xs leading-relaxed text-muted">{description}</p>
@@ -126,14 +117,11 @@ function CountryItem({ country, isId }: { country: Country; isId: boolean }) {
   );
 }
 
-function FeaturedJourney({ journey, isId }: { journey: Journey | null; isId: boolean }) {
+function FeaturedJourney({ journey, isId }: { journey: Journey; isId: boolean }) {
   const locale = isId ? "id" : "en";
-  const title = journey ? tx(journey.title, locale) : (isId ? "Bertemu Orang Baru" : "Meeting New People");
-  const slug = journey?.slug ?? "meeting-new-people-japan";
-  const description = journey ? tx(journey.description, locale)
-    : (isId
-      ? "Pelajari sapaan, perkenalan diri, dan cara membaca tingkat formalitas saat bertemu seseorang di Jepang."
-      : "Learn greetings, self-introductions, and how to read formality when meeting someone in Japan.");
+  const title = tx(journey.title, locale);
+  const slug = journey.slug;
+  const description = tx(journey.description, locale);
 
   return (
     <section id="journey" className="border-t border-border py-20 sm:py-24">
@@ -141,12 +129,12 @@ function FeaturedJourney({ journey, isId }: { journey: Journey | null; isId: boo
         <div className="mb-9 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
             <h2 className="text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
-              {tx("Japan", locale)} <span className="font-normal text-muted">→</span> {title}
+              {journey.country && <>{tx(journey.country.name, locale)} · </>}{title}
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{description}</p>
           </div>
           <Link href={`/journeys/${slug}`} className="inline-flex items-center gap-2 text-xs font-semibold text-foreground hover:text-primary">
-            {isId ? "Lihat perjalanan" : "View journey"} <ArrowIcon />
+            {isId ? "Lihat perjalanan" : "View journey"}
           </Link>
         </div>
 
@@ -154,8 +142,8 @@ function FeaturedJourney({ journey, isId }: { journey: Journey | null; isId: boo
           <div className="flex flex-col justify-between border-b border-border p-6 sm:p-9 lg:border-b-0 lg:border-r">
             <div>
               <div className="mb-10 flex items-center justify-between">
-                <span className="text-3xl" aria-hidden="true">🇯🇵</span>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">Beginner · 320 XP</span>
+                <span className="text-3xl" aria-hidden="true">{journey.country?.flagEmoji}</span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">{isId ? "Contoh topik belajar" : "Example learning topics"}</span>
               </div>
               <ul className="mt-5 space-y-4">
                 {(isId
@@ -170,7 +158,7 @@ function FeaturedJourney({ journey, isId }: { journey: Journey | null; isId: boo
               </ul>
             </div>
             <Link href={`/journeys/${slug}`} className="mt-10 inline-flex w-fit items-center gap-2 border-b border-foreground pb-1 text-xs font-semibold text-foreground">
-              {isId ? "Mulai preview" : "Start preview"} <ArrowIcon />
+              {isId ? "Mulai preview" : "Start preview"}
             </Link>
           </div>
 
@@ -178,13 +166,9 @@ function FeaturedJourney({ journey, isId }: { journey: Journey | null; isId: boo
             <div className="mx-auto w-full max-w-lg border border-border bg-white p-5 dark:bg-[#111827] sm:p-7">
               <div className="mb-6 flex items-center justify-between">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">{isId ? "Situasi" : "Situation"} 01</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">{isId ? "Contoh situasi" : "Example situation"}</p>
                   <p className="mt-1 text-sm font-semibold text-foreground">{isId ? "Hari pertama di sekolah" : "First day at school"}</p>
                 </div>
-                <span className="rounded-full border border-border px-3 py-1 text-[10px] text-muted">40% {isId ? "selesai" : "complete"}</span>
-              </div>
-              <div className="mb-6 h-1 bg-slate-100 dark:bg-slate-800">
-                <div className="h-full w-2/5 bg-primary" />
               </div>
               <p className="text-base leading-relaxed text-foreground">
                 {isId ? "Seorang teman sekelas menghampirimu. Bagaimana kamu membuka percakapan tanpa terdengar terlalu santai?" : "A classmate approaches you. How do you open the conversation without sounding too casual?"}
@@ -212,14 +196,13 @@ export default async function LandingPage() {
   const isId = locale === "id";
   const copy = landingCopy[locale];
   const steps = copy.steps.map(([title, body], index) => ({ number: `0${index + 1}`, title, body }));
-  const statItems = copy.stats.map(([value, label, body]) => ({ value, label, body }));
   let countries: Country[] = [];
   let journeys: Journey[] = [];
   let loadError = false;
 
   try {
     [countries, journeys] = await Promise.all([
-      contentApi.countries(true),
+      contentApi.countries(),
       contentApi.journeys(),
     ]);
   } catch {
@@ -227,6 +210,19 @@ export default async function LandingPage() {
   }
 
   const featuredJourney = journeys.find((journey) => journey.slug === "meeting-new-people-japan") ?? journeys[0] ?? null;
+  const statItems = [
+    {
+      value: loadError ? copy.catalog.unavailable : countries.length.toLocaleString(isId ? "id-ID" : "en-US"),
+      label: copy.catalog.cultures[0],
+      body: copy.catalog.cultures[1],
+    },
+    {
+      value: loadError ? copy.catalog.unavailable : journeys.length.toLocaleString(isId ? "id-ID" : "en-US"),
+      label: copy.catalog.journeys[0],
+      body: copy.catalog.journeys[1],
+    },
+    { value: copy.feedback[0], label: copy.feedback[1], body: copy.feedback[2] },
+  ];
 
   return (
     <div className="bg-white text-foreground dark:bg-[#0c1220]">
@@ -240,11 +236,11 @@ export default async function LandingPage() {
               {isId ? "CultureBridge mengajarkan bahasa di dalam situasi nyata, agar kamu memahami bukan hanya arti kata, tetapi juga kapan, mengapa, dan bagaimana menggunakannya." : "CultureBridge teaches language through real situations, so you understand not only what words mean, but when, why, and how to use them."}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
-              <Link href="/#cultures" className="inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3 text-xs font-semibold text-white hover:bg-primary-dark">
-                {isId ? "Mulai menjelajah" : "Start exploring"} <ArrowIcon />
+              <Link href="/#cultures" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
+                {isId ? "Mulai menjelajah" : "Start exploring"}
               </Link>
               <Link href="/scenarios/1" className="inline-flex items-center gap-2 text-xs font-semibold text-foreground hover:text-primary">
-                {isId ? "Coba skenario gratis" : "Try a free scenario"} <ArrowIcon />
+                {isId ? "Coba skenario gratis" : "Try a free scenario"}
               </Link>
             </div>
             <p className="mt-6 text-[10px] text-muted">{isId ? "Gratis untuk mulai · Tidak perlu kartu kredit · Demo tanpa login" : "Free to start · No credit card required · Demo without login"}</p>
@@ -261,7 +257,7 @@ export default async function LandingPage() {
               <h2 className="text-2xl font-semibold tracking-[-0.035em] text-foreground sm:text-3xl">{isId ? "Budaya mana yang ingin kamu pahami?" : "Which culture do you want to understand?"}</h2>
             </div>
             <Link href="/#cultures" className="hidden items-center gap-2 text-xs font-semibold text-foreground hover:text-primary sm:inline-flex">
-              {isId ? "Lihat semua budaya" : "View all cultures"} <ArrowIcon />
+              {isId ? "Lihat semua budaya" : "View all cultures"}
             </Link>
             </div>
           </Reveal>
@@ -324,36 +320,34 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      <Reveal>
-        <FeaturedJourney journey={featuredJourney} isId={isId} />
-      </Reveal>
+      {featuredJourney && (
+        <Reveal>
+          <FeaturedJourney journey={featuredJourney} isId={isId} />
+        </Reveal>
+      )}
 
       <section id="impact" className="border-t border-border py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
             <h2 className="max-w-2xl text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
-              {isId ? "Kemajuan Anda terlihat, bukan hanya tersimpan" : "Your progress is visible, not merely stored"}
+              {isId ? "Jelajahi katalog, belajar dari setiap pilihan" : "Explore the catalog, learn from every choice"}
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-              {isId ? "Jejak Budaya merangkum budaya yang dijelajahi, perjalanan yang selesai, XP, pencapaian, dan perkembangan awareness Anda." : "Cultural Progress brings together cultures explored, completed journeys, XP, achievements, and your growing awareness."}
+              {isId ? "Jumlah di bawah berasal dari katalog yang dipublikasikan, bukan statistik aktivitas pengguna. Pelajari konteks dan tinjau umpan balik dari pilihanmu." : "The counts below come from the published catalog, not user activity statistics. Learn the context and review feedback on your choices."}
             </p>
           </Reveal>
 
           <Reveal delay={100}>
             <dl className="mt-12 grid gap-8 sm:grid-cols-3">
-              {statItems.map((item) => {
-                const numeric = parseInt(item.value.replace(/\D/g, ""), 10) || 0;
-                const suffix = item.value.includes("+") ? "+" : "";
-                return (
-                  <div key={item.label} className="border-t border-border pt-5">
-                    <dd className="text-3xl font-semibold tracking-[-0.04em] text-foreground">
-                      <CountUp end={numeric} suffix={suffix} />
-                    </dd>
-                    <dt className="mt-3 text-xs font-semibold text-foreground">{item.label}</dt>
-                    <p className="mt-2 text-xs leading-relaxed text-muted">{item.body}</p>
-                  </div>
-                );
-              })}
+              {statItems.map((item) => (
+                <div key={item.label} className="border-t border-border pt-5">
+                  <dd className="text-3xl font-semibold tracking-[-0.04em] text-foreground">
+                    {item.value}
+                  </dd>
+                  <dt className="mt-3 text-xs font-semibold text-foreground">{item.label}</dt>
+                  <p className="mt-2 text-xs leading-relaxed text-muted">{item.body}</p>
+                </div>
+              ))}
             </dl>
           </Reveal>
         </div>
@@ -370,8 +364,8 @@ export default async function LandingPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/scenarios/1" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-white hover:bg-primary-dark">{isId ? "Coba gratis" : "Try for free"}</Link>
-              <Link href="/register" className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-5 py-2.5 text-xs font-semibold text-fg hover:bg-surface-elevated">{isId ? "Buat akun gratis" : "Create free account"}</Link>
+              <Link href="/scenarios/1" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg">{isId ? "Coba gratis" : "Try for free"}</Link>
+              <Link href="/register" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-6 py-3 text-sm font-semibold text-fg transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg">{isId ? "Buat akun gratis" : "Create free account"}</Link>
             </div>
             </div>
           </Reveal>
@@ -384,7 +378,7 @@ export default async function LandingPage() {
           {/* <div className="border-t border-border pt-8"> */}
             <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
               <div className="max-w-sm">
-                <Logo />
+                <Logo className="gap-2.5 [&_svg]:h-9 [&_svg]:w-9 [&_span]:text-lg sm:[&_svg]:h-10 sm:[&_svg]:w-10 sm:[&_span]:text-xl" />
                 <p className="mt-4 text-sm leading-6 text-text-muted">
                   {isId ? "Platform pembelajaran bahasa dan budaya untuk membantu generasi muda berkomunikasi lintas budaya dengan lebih percaya diri." : "A language and culture learning platform helping young people communicate across cultures with confidence."}
                 </p>
@@ -396,8 +390,10 @@ export default async function LandingPage() {
                   <ul className="mt-3 space-y-2 text-[13px] text-text-muted">
                     <li><Link href="/#cultures" className="transition-colors hover:text-primary">{isId ? "Budaya" : "Cultures"}</Link></li>
                     <li><Link href="/#how-it-works" className="transition-colors hover:text-primary">{isId ? "Cara Kerja" : "How It Works"}</Link></li>
-                    <li><Link href="/scenarios/1" className="transition-colors hover:text-primary">{isId ? "Demo Skenario" : "Scenario Demo"}</Link></li>
-                    <li><Link href="/journeys/meeting-new-people-japan" className="transition-colors hover:text-primary">{isId ? "Perjalanan Pilihan" : "Featured Journey"}</Link></li>
+                    <li><Link href="/scenarios/1" className="transition-colors hover:text-primary">{isId ? "Demo Culture Mission" : "Culture Mission Demo"}</Link></li>
+                    {featuredJourney && (
+                      <li><Link href={`/journeys/${featuredJourney.slug}`} className="transition-colors hover:text-primary">{isId ? "Perjalanan Pilihan" : "Featured Journey"}</Link></li>
+                    )}
                   </ul>
                 </div>
 

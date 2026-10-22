@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Middleware\EnsureUserIsAdmin;
+use App\Http\Middleware\ForceJsonResponse;
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -15,6 +17,14 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
+        $middleware->api(
+            // SecurityHeaders must wrap auth/validation failures too, so it
+            // runs before the route middleware rather than after it.
+            prepend: [SecurityHeaders::class, ForceJsonResponse::class],
+        );
+        $middleware->redirectGuestsTo(
+            fn (Request $request) => $request->is('api/*') ? null : url('/login'),
+        );
         $middleware->alias([
             'admin' => EnsureUserIsAdmin::class,
         ]);

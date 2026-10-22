@@ -4,6 +4,7 @@ import { serverFetch } from "@/services/server";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { ExpressionManager } from "@/features/admin/expression-manager";
 import { InsightManager } from "@/features/admin/insight-manager";
+import { PracticeManager } from "@/features/admin/practice-manager";
 import { SectionBuilder } from "@/features/admin/section-builder";
 import { EmptyState } from "@/components/ui/empty-state";
 import type { AdminLesson, ApiResponse } from "@/types";
@@ -36,7 +37,7 @@ export default async function AdminLessonDetailPage({
               href="/admin/lessons"
               className="text-sm font-medium text-primary hover:underline"
             >
-              {isId ? "← Kembali ke pelajaran" : "← Back to lessons"}
+              {isId ? "Kembali ke pelajaran" : "Back to lessons"}
             </Link>
           }
         />
@@ -58,7 +59,7 @@ export default async function AdminLessonDetailPage({
             href="/admin/lessons"
             className="text-sm font-medium text-text-muted hover:text-fg"
           >
-            {isId ? "← Kembali" : "← Back"}
+            {isId ? "Kembali" : "Back"}
           </Link>
         }
       />
@@ -69,6 +70,10 @@ export default async function AdminLessonDetailPage({
 
       <section className="mb-10">
         <ExpressionManager lesson={lesson.data} isId={isId} />
+      </section>
+
+      <section className="mb-10">
+        <PracticeManager lesson={lesson.data} isId={isId} />
       </section>
 
       <section>

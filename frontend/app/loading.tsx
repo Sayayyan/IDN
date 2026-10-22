@@ -13,11 +13,11 @@ export default async function Loading() {
         {Array.from({ length: 4 }).map((_, index) => (
           <div key={index} className="flex items-center gap-4 border-b border-border px-1 py-5 last:border-b-0">
             <Skeleton className="h-9 w-9 shrink-0 rounded-full" />
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <Skeleton className="h-4 w-48 max-w-1/2 rounded-none" />
               <Skeleton className="mt-2 h-3 w-80 max-w-4/5 rounded-none" />
             </div>
-            <Skeleton className="h-3 w-16 rounded-none" />
+            <Skeleton className="h-3 w-16 shrink-0 rounded-none" />
           </div>
         ))}
       </div>

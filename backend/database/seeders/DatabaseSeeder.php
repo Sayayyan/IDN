@@ -20,5 +20,9 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call(LearningMaterialBackfillSeeder::class);
+        $this->call(MissionLearningLinksSeeder::class);
+        $this->call(CompleteJourneyContentSeeder::class);
+        $this->call(ComparisonContentSeeder::class);
+        $this->call(PracticeSeeder::class);
     }
 }

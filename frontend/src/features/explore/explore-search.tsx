@@ -6,7 +6,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 /**
  * Live search input: filters as the user types (debounced ~350ms) by
  * replacing the `q` query param. No submit button needed. Preserves the
- * current `status` filter; empty input clears `q` from the URL.
+ * other query params (`status`, `view`); empty input clears `q` from the URL.
  */
 export function ExploreSearch({
   initialQuery,
@@ -19,17 +19,19 @@ export function ExploreSearch({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [value, setValue] = useState(initialQuery);
-  const firstRender = useRef(true);
+  /** Last value written to the URL, so the input never rewrites other params. */
+  const committed = useRef(initialQuery);
 
   useEffect(() => {
-    // Skip the initial mount so the URL isn't rewritten on page load.
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
+    // The input already matches the URL: nothing to sync. This also stops a
+    // pending debounced replace from rolling back an unrelated query change
+    // (for example switching the Explore layout or status filter) because the
+    // URL is only rewritten when the learner actually edits the field.
+    if (value === committed.current) return;
 
     const handle = setTimeout(() => {
       const trimmed = value.trim();
+      committed.current = trimmed;
       const params = new URLSearchParams(searchParams.toString());
       if (trimmed) {
         params.set("q", trimmed);

@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { apiConfig } from "@/config/site";
+import { ApiError } from "./api";
 import type { ApiResponse, User } from "@/types";
 
 export const TOKEN_COOKIE = "cb_auth_token";
@@ -78,6 +79,6 @@ export async function serverFetch<T>(
   });
 
   if (res.status === 401 || res.status === 403) return null;
-  if (!res.ok) throw new Error(`API error ${res.status}`);
+  if (!res.ok) throw new ApiError(`API error ${res.status}`, res.status);
   return res.json() as Promise<T>;
 }

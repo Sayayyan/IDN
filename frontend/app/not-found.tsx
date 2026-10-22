@@ -6,10 +6,23 @@ import { getCurrentUser } from "@/services/server";
 export default async function NotFound() {
   const locale = await getLocale();
   const isId = locale === "id";
-  // "Home" for a signed-in user is the dashboard, not the landing page.
-  // Backend failure here must never break the 404 page itself.
+  // "Home" for a signed-in user is their own dashboard (admin or learner),
+  // never the landing page. A backend failure here must never break the 404
+  // page itself.
   const user = await getCurrentUser().catch(() => null);
-  const homeHref = user ? "/dashboard" : "/";
+  const isAdmin = user?.role === "admin";
+  const homeHref = user ? (isAdmin ? "/admin" : "/dashboard") : "/";
+  const homeLabel = !user
+    ? isId
+      ? "Kembali ke beranda"
+      : "Back home"
+    : isAdmin
+      ? isId
+        ? "Kembali ke dasbor admin"
+        : "Back to admin dashboard"
+      : isId
+        ? "Kembali ke dasbor"
+        : "Back to dashboard";
 
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center">
@@ -20,10 +33,22 @@ export default async function NotFound() {
       </p>
       <div className="mt-2 flex gap-3">
         <Link href={homeHref}>
-          <Button>{isId ? "Kembali ke beranda" : "Back home"}</Button>
+          <Button>{homeLabel}</Button>
         </Link>
-        <Link href={user ? "/my-learning" : "/explore"}>
-          <Button variant="outline">{user ? (isId ? "Perjalanan Saya" : "My Learning") : isId ? "Jelajahi budaya" : "Explore cultures"}</Button>
+        <Link href={user ? (isAdmin ? "/admin/countries" : "/my-learning") : "/explore"}>
+          <Button variant="outline">
+            {user
+              ? isAdmin
+                ? isId
+                  ? "Kelola negara"
+                  : "Manage countries"
+                : isId
+                  ? "Perjalanan Saya"
+                  : "My Learning"
+              : isId
+                ? "Jelajahi budaya"
+                : "Explore cultures"}
+          </Button>
         </Link>
       </div>
     </div>

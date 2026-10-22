@@ -4,8 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./logo";
-import { ThemeToggle } from "./theme-toggle";
-import { LanguageSwitcher } from "@/components/language-switcher";
 import { LogoutButton } from "./logout-button";
 import { adminNav } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -23,13 +21,13 @@ export function AdminSidebar() {
     Management: isId ? "Manajemen" : "Management",
   };
   const itemLabels: Record<string, string> = {
-    Dashboard: isId ? "Dasbor" : "Dashboard",
+    Dashboard: "Dashboard",
     Countries: isId ? "Negara" : "Countries",
     Categories: isId ? "Kategori" : "Categories",
     Journeys: isId ? "Perjalanan" : "Journeys",
     Lessons: isId ? "Pelajaran" : "Lessons",
-    Expressions: isId ? "Ekspresi" : "Expressions",
-    Scenarios: isId ? "Skenario" : "Scenarios",
+    Scenarios: "Culture Mission",
+    Comparison: isId ? "Perbandingan" : "Comparison",
     Quizzes: isId ? "Kuis" : "Quizzes",
     Achievements: isId ? "Pencapaian" : "Achievements",
     "XP Rules": isId ? "Aturan XP" : "XP Rules",
@@ -107,15 +105,10 @@ export function AdminSidebar() {
           ))}
         </nav>
 
-        {/* Bottom section: theme/language toggles + Logout. */}
+        {/* Bottom section: Logout. Language, theme and the profile menu live
+            in the top-right bar (AdminTopbar). */}
         <div className="border-t border-border px-3 py-3">
-          <div className="mb-2 flex items-center justify-end gap-1 px-1">
-            <LanguageSwitcher />
-            <ThemeToggle />
-          </div>
-          <div className="border-t border-border pt-2">
-            <LogoutButton isId={isId} />
-          </div>
+          <LogoutButton isId={isId} />
         </div>
       </aside>
     </>

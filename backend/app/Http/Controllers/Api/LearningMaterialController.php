@@ -50,6 +50,7 @@ class LearningMaterialController extends Controller
                 'slug' => $material->slug,
                 'title' => $material->title,
                 'summary' => $material->summary,
+                'topic' => $material->topic,
                 'estimatedMinutes' => $material->estimated_minutes,
                 'order' => $material->order,
                 'isRequired' => $material->is_required,
@@ -126,7 +127,7 @@ class LearningMaterialController extends Controller
     /** Record that the user opened a material (never auto-completes). */
     public function start(Request $request, Lesson $lesson): JsonResponse
     {
-        abort_unless($lesson->is_published, 404);
+        $lesson = Lesson::published()->findOrFail($lesson->id);
 
         UserLessonProgress::firstOrCreate(
             ['user_id' => $request->user()->id, 'lesson_id' => $lesson->id],
@@ -139,7 +140,7 @@ class LearningMaterialController extends Controller
     /** Explicit completion ("Tandai Selesai"). Idempotent. */
     public function complete(Request $request, Lesson $lesson): JsonResponse
     {
-        abort_unless($lesson->is_published, 404);
+        $lesson = Lesson::published()->findOrFail($lesson->id);
 
         $user = $request->user();
 

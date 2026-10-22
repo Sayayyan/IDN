@@ -43,7 +43,7 @@ export default async function AdminScenarioDetailPage({ params }: PageProps) {
         actions={
           <Link href="/admin/scenarios">
             <Button size="sm" variant="outline">
-              {isId ? "← Kembali ke skenario" : "← Back to scenarios"}
+              {isId ? "Kembali ke skenario" : "Back to scenarios"}
             </Button>
           </Link>
         }

@@ -21,6 +21,8 @@ class AdminCountryResource extends JsonResource
             'flagImage' => $this->flag_image,
             'introduction' => $this->introduction,
             'keyTopics' => $this->key_topics ?? [],
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
             'sortOrder' => $this->sort_order,
             'isPublished' => $this->is_published,
             'createdAt' => $this->created_at,

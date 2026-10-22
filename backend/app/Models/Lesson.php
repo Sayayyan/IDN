@@ -17,10 +17,20 @@ use Illuminate\Support\Str;
  */
 #[Fillable([
     'journey_id', 'title', 'slug', 'order', 'content', 'summary',
-    'estimated_minutes', 'is_required', 'is_published',
+    'estimated_minutes', 'topic', 'is_required', 'is_published',
 ])]
 class Lesson extends Model
 {
+    /**
+     * Topic of a reading material, used by the Bahan Belajar filter. `basics`
+     * covers communication and greetings; the rest are context materials.
+     *
+     * @var array<int, string>
+     */
+    public const TOPICS = [
+        'basics', 'school', 'home', 'community', 'climate', 'unique',
+    ];
+
     protected $casts = [
         'order' => 'integer',
         'estimated_minutes' => 'integer',
@@ -64,6 +74,11 @@ class Lesson extends Model
         return $this->hasMany(CultureInsight::class)->orderBy('sort_order');
     }
 
+    public function practices(): HasMany
+    {
+        return $this->hasMany(LessonPractice::class)->orderBy('sort_order')->orderBy('id');
+    }
+
     public function userProgress(): HasMany
     {
         return $this->hasMany(UserLessonProgress::class);
@@ -72,7 +87,8 @@ class Lesson extends Model
     #[Scope]
     protected function published(Builder $query): void
     {
-        $query->where('is_published', true);
+        $query->where($query->qualifyColumn('is_published'), true)
+            ->whereHas('journey', fn (Builder $journey) => $journey->published());
     }
 
     #[Scope]

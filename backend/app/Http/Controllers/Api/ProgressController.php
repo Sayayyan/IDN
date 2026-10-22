@@ -45,6 +45,7 @@ class ProgressController extends Controller
             ->get();
 
         $completedLessonIds = UserLessonProgress::where('user_id', $user->id)
+            ->whereNotNull('completed_at')
             ->pluck('lesson_id')
             ->all();
 
@@ -117,6 +118,14 @@ class ProgressController extends Controller
         $newAchievements = $this->achievements->evaluate($request->user());
         $request->user()->refresh();
 
+        // Keep the returned row as complete as the index payload (required
+        // material counts and the authoritative materials gate).
+        $completedIds = UserLessonProgress::where('user_id', $request->user()->id)
+            ->whereNotNull('completed_at')
+            ->pluck('lesson_id')
+            ->all();
+        $this->enrichJourneyRows($request->user(), collect([$result['journey']]), $completedIds);
+
         return response()->json([
             'data' => [
                 'lessonId' => $result['lessonId'],
@@ -134,6 +143,7 @@ class ProgressController extends Controller
     /** Journey-level detail including per-lesson completion. */
     public function journey(Request $request, Journey $journey): JsonResponse
     {
+        $journey = Journey::published()->findOrFail($journey->id);
         $user = $request->user();
 
         $progress = UserJourneyProgress::where('user_id', $user->id)
@@ -141,9 +151,14 @@ class ProgressController extends Controller
             ->first();
 
         $completedLessonIds = UserLessonProgress::where('user_id', $user->id)
+            ->whereNotNull('completed_at')
             ->whereIn('lesson_id', $journey->lessons()->pluck('id'))
             ->pluck('lesson_id')
             ->all();
+
+        if ($progress) {
+            $this->enrichJourneyRows($user, collect([$progress]), $completedLessonIds);
+        }
 
         return response()->json([
             'data' => [
@@ -173,8 +188,9 @@ class ProgressController extends Controller
 
     /**
      * Attach real completion signals to journey progress rows so the client
-     * never has to infer progress from score dimensions:
-     * lesson counts, scenario completion, and quiz passes.
+     * never has to infer progress from score dimensions: published lesson
+     * counts, the required-material gate, scenario completion, and quiz
+     * passes.
      *
      * @param  Collection<int, UserJourneyProgress>  $rows
      * @param  array<int>  $completedLessonIds
@@ -187,10 +203,25 @@ class ProgressController extends Controller
         }
 
         $lessonTotals = Lesson::whereIn('journey_id', $journeyIds)
+            ->where('is_published', true)
             ->selectRaw('journey_id, count(*) as total')
             ->groupBy('journey_id')
             ->pluck('total', 'journey_id');
         $lessonIdsByJourney = Lesson::whereIn('journey_id', $journeyIds)
+            ->where('is_published', true)
+            ->pluck('journey_id', 'id');
+
+        // The materials stage is gated by required materials only; optional
+        // context materials must not hold it open or closed.
+        $requiredTotals = Lesson::whereIn('journey_id', $journeyIds)
+            ->where('is_published', true)
+            ->where('is_required', true)
+            ->selectRaw('journey_id, count(*) as total')
+            ->groupBy('journey_id')
+            ->pluck('total', 'journey_id');
+        $requiredIdsByJourney = Lesson::whereIn('journey_id', $journeyIds)
+            ->where('is_published', true)
+            ->where('is_required', true)
             ->pluck('journey_id', 'id');
 
         $completedSet = array_flip($completedLessonIds);
@@ -230,11 +261,25 @@ class ProgressController extends Controller
                     $journeyLessonIds[] = $lessonId;
                 }
             }
+            $journeyRequiredIds = [];
+            foreach ($requiredIdsByJourney as $lessonId => $journeyId) {
+                if ($journeyId === $row->journey_id) {
+                    $journeyRequiredIds[] = $lessonId;
+                }
+            }
+
             $row->total_lessons = (int) ($lessonTotals[$row->journey_id] ?? 0);
             $row->completed_lessons = count(array_filter(
                 $journeyLessonIds,
                 fn ($id) => isset($completedSet[$id])
             ));
+            $row->required_lessons = (int) ($requiredTotals[$row->journey_id] ?? 0);
+            $row->required_completed = count(array_filter(
+                $journeyRequiredIds,
+                fn ($id) => isset($completedSet[$id])
+            ));
+            $row->materials_completed = $row->required_lessons > 0
+                && $row->required_completed >= $row->required_lessons;
 
             $journeyScenarioIds = [];
             foreach ($scenarioIdsByJourney as $scenarioId => $journeyId) {
@@ -242,8 +287,7 @@ class ProgressController extends Controller
                     $journeyScenarioIds[] = $scenarioId;
                 }
             }
-            $row->scenario_completed = $journeyScenarioIds !== []
-                && count(array_intersect($journeyScenarioIds, $completedScenarioIds)) === count($journeyScenarioIds);
+            $row->scenario_completed = array_intersect($journeyScenarioIds, $completedScenarioIds) !== [];
 
             $journeyQuizIds = [];
             foreach ($quizJourneyById as $quizId => $journeyId) {

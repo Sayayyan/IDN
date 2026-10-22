@@ -58,12 +58,14 @@ class Journey extends Model
     #[Scope]
     protected function ordered(Builder $query): void
     {
-        $query->orderBy('sort_order')->orderBy('id');
+        $query->orderBy($query->qualifyColumn('sort_order'))->orderBy($query->qualifyColumn('id'));
     }
 
     #[Scope]
     protected function published(Builder $query): void
     {
-        $query->where('is_published', true)->orderBy('sort_order');
+        $query->where($query->qualifyColumn('is_published'), true)
+            ->whereHas('country', fn (Builder $country) => $country->where('is_published', true))
+            ->orderBy($query->qualifyColumn('sort_order'));
     }
 }

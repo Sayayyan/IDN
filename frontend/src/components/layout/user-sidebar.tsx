@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./logo";
@@ -8,7 +8,8 @@ import { LogoutButton } from "./logout-button";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeToggle } from "./theme-toggle";
 import { ProfileMenuButton } from "./profile-menu-button";
-import { userNav, userFooterNav } from "@/config/site";
+import { PlayCircleIcon } from "@/components/ui/icons";
+import { userNav } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/components/locale-provider";
 import {
@@ -26,6 +27,10 @@ const navIcons: Record<string, IconComponent> = {
   "/dashboard": LayoutDashboardIcon,
   "/explore": GlobeIcon,
   "/my-learning": MapIcon,
+  "/continue": PlayCircleIcon,
+  "/review": MapIcon,
+  "/compare": GlobeIcon,
+  "/mastery": MapIcon,
   "/passport": AwardIcon,
   "/achievements": AwardIcon,
   "/profile": UserIcon,
@@ -42,12 +47,53 @@ interface UserSidebarProps {
 export function UserSidebar({ locked = false, name = "", email = "" }: UserSidebarProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const drawerRef = useRef<HTMLElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const drawer = drawerRef.current;
+    const trigger = triggerRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const focusable = () => Array.from(drawer?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []).filter(element => element.getClientRects().length > 0);
+    const focusTimer = window.setTimeout(() => focusable()[0]?.focus(), 100);
+    const containFocus = (event: FocusEvent) => {
+      if (event.target instanceof Node && !drawer?.contains(event.target)) focusable()[0]?.focus();
+    };
+    document.addEventListener("focusin", containFocus);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+      }
+      if (event.key !== "Tab") return;
+      const items = focusable();
+      if (event.shiftKey && document.activeElement === items[0]) {
+        event.preventDefault();
+        items.at(-1)?.focus();
+      } else if (!event.shiftKey && document.activeElement === items.at(-1)) {
+        event.preventDefault();
+        items[0]?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("focusin", containFocus);
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      trigger?.focus();
+    };
+  }, [mobileOpen]);
   const { locale } = useLocale();
   const isId = locale === "id";
   const labels: Record<string, string> = {
-    Dashboard: isId ? "Dasbor" : "Dashboard",
+    Dashboard: "Dashboard",
     Explore: isId ? "Jelajah" : "Explore",
     "My Learning": isId ? "Perjalanan Saya" : "My Learning",
+    "Continue Journey": isId ? "Lanjutkan Perjalanan" : "Continue Journey",
+    "Review Center": isId ? "Pusat Review" : "Review Center",
+    "Compare Cultures": isId ? "Bandingkan Budaya" : "Compare Cultures",
+    "Learning Mastery": isId ? "Performa Belajar" : "Learning Mastery",
     "Cultural Progress": isId ? "Jejak Budaya" : "Culture Passport",
     Achievements: isId ? "Pencapaian" : "Achievements",
     Profile: isId ? "Profil" : "Profile",
@@ -57,12 +103,12 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
     {
       key: "main",
       label: isId ? "Utama" : "Main",
-      items: userNav.slice(0, 3),
+      items: userNav.filter((item) => item.href !== "/passport" && item.href !== "/achievements"),
     },
     {
       key: "progress",
       label: isId ? "Progres" : "Progress",
-      items: userNav.slice(3),
+      items: userNav.filter((item) => item.href === "/passport" || item.href === "/achievements"),
     },
   ];
 
@@ -90,7 +136,7 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
         onClick={onNavigate}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "group relative flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors",
+          "group relative flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
           active
             ? "bg-primary/10 font-semibold text-primary"
@@ -129,11 +175,12 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
       >
         {!locked && (
           <button
+            ref={triggerRef}
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label={isId ? "Buka menu navigasi" : "Open navigation menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-surface text-fg transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface text-fg transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <MenuIcon className="h-5 w-5" />
           </button>
@@ -141,7 +188,7 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
         {!locked && (
           <div className="flex items-center gap-2">
             <LanguageSwitcher />
-            <ThemeToggle className="h-9 w-9 rounded-full border border-border bg-surface" />
+            <ThemeToggle className="h-11 w-11 rounded-full border border-border bg-surface" />
             <ProfileMenuButton name={name} email={email} isId={isId} />
           </div>
         )}
@@ -157,9 +204,12 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
       )}
 
       <aside
+        ref={drawerRef}
+        role={mobileOpen ? "dialog" : undefined}
+        aria-modal={mobileOpen || undefined}
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-border bg-surface transition-transform duration-200 lg:translate-x-0",
-          mobileOpen ? "translate-x-0" : "-translate-x-full"
+          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-border bg-surface transition-transform duration-200 lg:visible lg:translate-x-0",
+          mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full"
         )}
         aria-label={isId ? "Navigasi aplikasi" : "App navigation"}
       >
@@ -169,9 +219,9 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
           </Link>
           <button
             type="button"
-            onClick={() => setMobileOpen(false)}
+            onClick={() => { setMobileOpen(false); triggerRef.current?.focus(); }}
             aria-label={isId ? "Tutup menu" : "Close menu"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-fg hover:bg-surface-elevated lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-fg hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
           >
             <XIcon className="h-5 w-5" />
           </button>
@@ -208,24 +258,11 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
           )}
         </nav>
 
-        {/* Bottom: account section stays here; Profile lives in the top bar too. */}
+        {/* Bottom: account section. The profile lives in the circular avatar
+            menu of the top bar (mobile navbar / AppTopbar), not here. */}
         {!locked && (
           <div className="border-t border-border px-3 py-3">
-            <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-subtle">
-              {isId ? "Akun" : "Account"}
-            </p>
-            <nav aria-label={isId ? "Navigasi akun" : "Account navigation"}>
-              <ul className="flex flex-col gap-1">
-                {userFooterNav.map((item) => (
-                  <li key={item.href}>
-                    {renderItem(item.href, labels[item.label] ?? item.label, () => setMobileOpen(false))}
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <div className="mt-2 border-t border-border pt-2">
-              <LogoutButton isId={isId} />
-            </div>
+            <LogoutButton isId={isId} />
           </div>
         )}
       </aside>

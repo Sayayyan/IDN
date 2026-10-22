@@ -4,6 +4,9 @@ import { DashboardHeader } from "@/components/layout/dashboard-header";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ExploreSearch } from "@/features/explore/explore-search";
 import { CountryCard } from "@/features/explore/country-card";
+import { ExplorerMap } from "@/features/explore/explorer-map";
+import type { CountryCardState } from "@/features/explore/explore-state";
+import { LayoutGridIcon, MapIcon } from "@/components/ui/icons";
 import { contentApi } from "@/services/content";
 import { serverFetch, getAuthToken } from "@/services/server";
 import { getLocale } from "@/services/locale";
@@ -17,14 +20,16 @@ export const metadata = { title: "Jelajah Budaya" };
 export default async function ExplorePage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; status?: string }>;
+  searchParams: Promise<{ q?: string; status?: string; view?: string }>;
 }) {
   const locale = await getLocale();
   const isId = locale === "id";
   const token = await getAuthToken();
   if (!token) redirect("/login");
-  const { q = "", status = "all" } = await searchParams;
+  const { q = "", status = "all", view: viewParam } = await searchParams;
   const query = q.trim().toLowerCase();
+  const view: "cards" | "map" = viewParam === "map" ? "map" : "cards";
+  const trimmedQuery = q.trim();
 
   let countries: Country[] = [];
   let journeys: Journey[] = [];
@@ -51,6 +56,18 @@ export default async function ExplorePage({
       .map((p) => p.journeyId)
   );
 
+  // Catalog-wide ratio shown once at the top. Country cards keep their own
+  // per-country progress, so a completed single-journey country never looks
+  // like the whole catalog is finished.
+  const catalogCountryIds = new Set(countries.map((country) => country.id));
+  const catalogJourneys = journeys.filter((journey) =>
+    catalogCountryIds.has(journey.countryId)
+  );
+  const catalogTotal = catalogJourneys.length;
+  const catalogCompleted = catalogJourneys.filter((journey) =>
+    completedIds.has(journey.id)
+  ).length;
+
   const countryState = (country: Country): "completed" | "in_progress" | "not_started" => {
     const list = journeys.filter((j) => j.countryId === country.id);
     if (list.length > 0 && list.every((j) => completedIds.has(j.id))) return "completed";
@@ -74,6 +91,33 @@ export default async function ExplorePage({
     { key: "completed", id: "Selesai", en: "Completed" },
   ];
 
+  const viewTabs = [
+    { key: "cards" as const, id: "Kartu", en: "Cards", Icon: LayoutGridIcon },
+    { key: "map" as const, id: "Peta", en: "Map", Icon: MapIcon },
+  ];
+
+  /** Keeps the live search and status filter when switching layout. */
+  const viewHref = (next: "cards" | "map") =>
+    `/explore?${new URLSearchParams({
+      ...(trimmedQuery ? { q: trimmedQuery } : {}),
+      ...(status !== "all" ? { status } : {}),
+      view: next,
+    }).toString()}`;
+
+  const visibleItems: CountryCardState[] = visibleCountries.map((country) => {
+    const countryJourneys = journeys.filter((j) => j.countryId === country.id);
+    const total = countryJourneys.length;
+    const completed = countryJourneys.filter((j) => completedIds.has(j.id)).length;
+
+    return {
+      country,
+      total,
+      completed,
+      percent: total === 0 ? 0 : Math.round((completed / total) * 100),
+      state: countryState(country),
+    };
+  });
+
   return (
     <div className="w-full">
       <DashboardHeader
@@ -84,6 +128,14 @@ export default async function ExplorePage({
             : "Find the cultures and journeys you want to learn."
         }
       />
+
+      {!loadError && catalogTotal > 0 && (
+        <p className="mb-4 text-xs font-medium text-text-muted">
+          {isId
+            ? `${catalogCompleted} dari ${catalogTotal} perjalanan budaya selesai`
+            : `${catalogCompleted} of ${catalogTotal} culture journeys complete`}
+        </p>
+      )}
 
       {/* Live search (debounced text-changed) + status filter links. */}
       {!loadError && countries.length > 0 && (
@@ -107,6 +159,33 @@ export default async function ExplorePage({
                       : "border border-border bg-surface text-text-muted hover:text-fg"
                   }`}
                 >
+                  {isId ? tab.id : tab.en}
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Layout switch: the grid stays the default, the map is optional. */}
+          <div
+            className="flex flex-wrap gap-1.5 sm:ml-auto"
+            role="group"
+            aria-label={isId ? "Tampilan daftar budaya" : "Culture layout"}
+          >
+            {viewTabs.map((tab) => {
+              const active = view === tab.key;
+              const { Icon } = tab;
+              return (
+                <Link
+                  key={tab.key}
+                  href={viewHref(tab.key)}
+                  aria-current={active ? "true" : undefined}
+                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                    active
+                      ? "border border-primary/40 bg-primary/10 text-primary"
+                      : "border border-border bg-surface text-text-muted hover:text-fg"
+                  }`}
+                >
+                  <Icon aria-hidden="true" className="h-3.5 w-3.5" />
                   {isId ? tab.id : tab.en}
                 </Link>
               );
@@ -149,30 +228,19 @@ export default async function ExplorePage({
             }
           />
         )
+      ) : view === "map" ? (
+        <ExplorerMap items={visibleItems} isId={isId} locale={locale} />
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2">
-          {visibleCountries.map((country) => {
-            const countryJourneys = journeys.filter((j) => j.countryId === country.id);
-            const total = countryJourneys.length;
-            const completed = countryJourneys.filter((j) => completedIds.has(j.id)).length;
-            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
-            const state = countryState(country);
-
-            return (
-              <CountryCard
-                key={country.id}
-                item={{ country, total, completed, percent, state }}
-                isId={isId}
-                locale={locale}
-              />
-            );
-          })}
+          {visibleItems.map((item) => (
+            <CountryCard key={item.country.id} item={item} isId={isId} locale={locale} />
+          ))}
         </ul>
       )}
 
       <p className="mt-8 text-center text-xs text-text-subtle">
         <Link href="/passport" className="hover:text-primary">
-          {isId ? "Lihat semua progres di Jejak Budaya →" : "See all progress in Culture Passport →"}
+          {isId ? "Lihat semua progres di Jejak Budaya" : "See all progress in Culture Passport"}
         </Link>
       </p>
     </div>

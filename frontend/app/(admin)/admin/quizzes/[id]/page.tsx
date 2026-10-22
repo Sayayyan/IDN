@@ -34,7 +34,7 @@ export default async function AdminQuizDetailPage({
               href="/admin/quizzes"
               className="text-sm font-medium text-primary hover:underline"
             >
-              {isId ? "← Kembali ke kuis" : "← Back to quizzes"}
+              {isId ? "Kembali ke kuis" : "Back to quizzes"}
             </Link>
           }
         />
@@ -56,7 +56,7 @@ export default async function AdminQuizDetailPage({
             href="/admin/quizzes"
             className="text-sm font-medium text-text-muted hover:text-fg"
           >
-            {isId ? "← Kembali" : "← Back"}
+            {isId ? "Kembali" : "Back"}
           </Link>
         }
       />

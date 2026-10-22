@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { apiConfig } from "@/config/site";
+import { isSameOriginRequest, readJsonBody } from "@/lib/request-security";
 import { TOKEN_COOKIE } from "@/services/server";
 
 /**
@@ -9,21 +10,37 @@ import { TOKEN_COOKIE } from "@/services/server";
  * mutation (lesson completion, quiz attempt, quiz submit) is forwarded
  * through this handler using the httpOnly session cookie.
  */
+function noStore(response: NextResponse): NextResponse {
+  response.headers.set("Cache-Control", "no-store");
+  return response;
+}
+
+function badRequest(message: string, status = 400): NextResponse {
+  return noStore(NextResponse.json({ message }, { status }));
+}
+
 async function proxy(
   request: NextRequest,
-  method: "POST",
+  method: "POST" | "DELETE",
   path: string
 ): Promise<NextResponse> {
-  const token = request.cookies.get(TOKEN_COOKIE)?.value;
-  if (!token) {
-    return NextResponse.json(
-      { message: "Your session has expired. Please log in again." },
-      { status: 401 }
-    );
+  if (!isSameOriginRequest(request)) {
+    return badRequest("Cross-site request blocked.", 403);
   }
 
-  const body =
-    method === "POST" ? await request.json().catch(() => undefined) : undefined;
+  const token = request.cookies.get(TOKEN_COOKIE)?.value;
+  if (!token) {
+    return badRequest("Your session has expired. Please log in again.", 401);
+  }
+
+  const parsed = await readJsonBody(request);
+  if (!parsed.ok) {
+    return badRequest(
+      parsed.reason === "too-large" ? "Request body is too large." : "Request body must be valid JSON.",
+      parsed.reason === "too-large" ? 413 : 400
+    );
+  }
+  const body = parsed.value;
 
   let apiResponse: Response;
   try {
@@ -39,17 +56,18 @@ async function proxy(
       cache: "no-store",
     });
   } catch {
-    return NextResponse.json(
-      {
-        message:
-          "Learning service is unavailable. Please make sure the backend and database are running, then try again.",
-      },
-      { status: 503 }
+    return badRequest(
+      "Learning service is unavailable. Please make sure the backend and database are running, then try again.",
+      503
     );
   }
 
+  if (apiResponse.status >= 500) {
+    return badRequest("Learning service is temporarily unavailable. Please try again shortly.", 503);
+  }
+
   const data = await apiResponse.json().catch(() => ({}));
-  return NextResponse.json(data, { status: apiResponse.status });
+  return noStore(NextResponse.json(data, { status: apiResponse.status }));
 }
 
 export async function POST(
@@ -59,21 +77,86 @@ export async function POST(
   const { action } = await params;
   const segments = action ?? [];
 
-  if (segments[0] === "lessons" && segments[2] === "complete" && segments[1]) {
+  if (
+    segments.length === 3 && segments[0] === "scenarios" &&
+    /^\d+$/.test(segments[1]) && segments[2] === "attempts"
+  ) {
+    return proxy(request, "POST", `/scenarios/${segments[1]}/attempts`);
+  }
+
+  if (
+    segments.length === 4 && segments[0] === "scenarios" &&
+    segments[1] === "attempts" && /^\d+$/.test(segments[2]) &&
+    segments[3] === "choices"
+  ) {
+    return proxy(request, "POST", `/scenarios/attempts/${segments[2]}/choices`);
+  }
+
+  if (
+    segments.length === 4 && segments[0] === "materials" &&
+    /^\d+$/.test(segments[1]) && segments[2] === "checks" &&
+    /^\d+$/.test(segments[3])
+  ) {
+    return proxy(request, "POST", `/materials/${segments[1]}/checks/${segments[3]}`);
+  }
+
+  if (
+    segments.length === 3 && segments[0] === "materials" &&
+    /^\d+$/.test(segments[1]) && ["start", "complete"].includes(segments[2])
+  ) {
+    return proxy(request, "POST", `/materials/${segments[1]}/${segments[2]}`);
+  }
+
+  if (
+    segments.length === 3 && segments[0] === "practices" &&
+    /^\d+$/.test(segments[1]) && segments[2] === "attempts"
+  ) {
+    return proxy(request, "POST", `/practices/${segments[1]}/attempts`);
+  }
+
+  if (
+    segments.length === 4 && segments[0] === "journeys" &&
+    /^\d+$/.test(segments[1]) && segments[2] === "practice" && segments[3] === "complete"
+  ) {
+    return proxy(request, "POST", `/journeys/${segments[1]}/practice/complete`);
+  }
+
+  if (
+    segments.length === 3 && segments[0] === "cultures" &&
+    /^\d+$/.test(segments[1]) && segments[2] === "start"
+  ) {
+    return proxy(request, "POST", `/cultures/${segments[1]}/start`);
+  }
+
+  if (segments.length === 3 && segments[0] === "lessons" && segments[2] === "complete" && /^\d+$/.test(segments[1])) {
     return proxy(request, "POST", `/lessons/${segments[1]}/complete`);
   }
 
-  if (segments[0] === "quizzes" && segments[2] === "attempts" && segments[1]) {
+  if (segments.length === 3 && segments[0] === "quizzes" && segments[2] === "attempts" && /^\d+$/.test(segments[1])) {
     return proxy(request, "POST", `/quizzes/${segments[1]}/attempts`);
   }
 
   if (
-    segments[0] === "quiz-attempts" &&
+    segments.length === 3 && segments[0] === "quiz-attempts" &&
     segments[2] === "submit" &&
-    segments[1]
+    /^\d+$/.test(segments[1])
   ) {
     return proxy(request, "POST", `/quizzes/attempts/${segments[1]}/submit`);
   }
 
-  return NextResponse.json({ message: "Not found." }, { status: 404 });
+  return badRequest("Not found.", 404);
+}
+
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: Promise<{ action: string[] }> }
+) {
+  const { action } = await params;
+  const segments = action ?? [];
+
+  if (segments.length === 2 && segments[0] === "cultures" && segments[1] === "active") {
+    return proxy(request, "DELETE", "/cultures/active");
+  }
+
+  return badRequest("Not found.", 404);
 }

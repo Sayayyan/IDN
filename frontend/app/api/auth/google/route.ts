@@ -1,15 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { apiConfig } from "@/config/site";
 import { TOKEN_COOKIE } from "@/services/server";
+import { safeRedirectPath } from "@/lib/safe-redirect";
 
 const STATE_COOKIE = "cb_google_oauth_state";
 const REDIRECT_COOKIE = "cb_google_oauth_redirect";
 const AUTH_MAX_AGE = 60 * 60 * 24 * 30;
 const OAUTH_MAX_AGE = 10 * 60;
-
-function safeRedirect(value: string | null) {
-  return value?.startsWith("/") && !value.startsWith("//") ? value : null;
-}
 
 function loginError(request: NextRequest, error: string) {
   return NextResponse.redirect(new URL(`/login?google_error=${error}`, request.url));
@@ -32,7 +29,7 @@ export async function GET(request: NextRequest) {
 
   if (!code) {
     const state = crypto.randomUUID();
-    const redirect = safeRedirect(request.nextUrl.searchParams.get("redirect"));
+    const redirect = safeRedirectPath(request.nextUrl.searchParams.get("redirect"));
 
     let apiResponse: Response;
     try {
@@ -86,7 +83,7 @@ export async function GET(request: NextRequest) {
   }
 
   const user = payload.data;
-  const requestedRedirect = safeRedirect(request.cookies.get(REDIRECT_COOKIE)?.value ?? null);
+  const requestedRedirect = safeRedirectPath(request.cookies.get(REDIRECT_COOKIE)?.value ?? null);
   const destination = user?.role === "admin"
     ? requestedRedirect ?? "/admin"
     : !user?.profile?.onboardingCompleted

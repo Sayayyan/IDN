@@ -20,8 +20,12 @@ export const publicNav = [
 export const userNav = [
   { label: "Dashboard", href: "/dashboard" },
   { label: "Explore", href: "/explore" },
+  { label: "Continue Journey", href: "/continue" },
   { label: "My Learning", href: "/my-learning" },
+  { label: "Review Center", href: "/review" },
   { label: "Cultural Progress", href: "/passport" },
+  { label: "Compare Cultures", href: "/compare" },
+  { label: "Learning Mastery", href: "/mastery" },
   { label: "Achievements", href: "/achievements" },
 ] as const;
 
@@ -51,8 +55,8 @@ export const adminNav = [
       { label: "Categories", href: "/admin/categories" },
       { label: "Journeys", href: "/admin/journeys" },
       { label: "Lessons", href: "/admin/lessons" },
-      { label: "Expressions", href: "/admin/expressions" },
       { label: "Scenarios", href: "/admin/scenarios" },
+      { label: "Comparison", href: "/admin/comparison" },
       { label: "Quizzes", href: "/admin/quizzes" },
     ],
   },

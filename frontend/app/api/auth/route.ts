@@ -1,17 +1,72 @@
 import { NextRequest, NextResponse } from "next/server";
 import { apiConfig } from "@/config/site";
+import { isSameOriginRequest, readJsonBody } from "@/lib/request-security";
 
 const TOKEN_COOKIE = "cb_auth_token";
 const MAX_AGE = 60 * 60 * 24 * 30;
+const ACTIONS = new Set(["login", "register", "forgot", "reset"]);
 
-function setCorsHeaders(res: NextResponse) {
-  res.headers.set("Access-Control-Allow-Credentials", "true");
-  return res;
+function noStore(response: NextResponse): NextResponse {
+  response.headers.set("Cache-Control", "no-store");
+  return response;
+}
+
+function unavailable(message: string, status = 503): NextResponse {
+  return noStore(NextResponse.json({ message }, { status }));
 }
 
 export async function POST(request: NextRequest) {
-  const body = await request.json().catch(() => ({}));
+  if (!isSameOriginRequest(request)) {
+    return noStore(
+      NextResponse.json({ message: "Cross-site request blocked." }, { status: 403 })
+    );
+  }
+
   const action = request.nextUrl.searchParams.get("action") ?? "login";
+  if (!ACTIONS.has(action)) {
+    return noStore(NextResponse.json({ message: "Not found." }, { status: 404 }));
+  }
+
+  const parsed = await readJsonBody(request);
+  if (!parsed.ok) {
+    return noStore(
+      NextResponse.json(
+        {
+          message:
+            parsed.reason === "too-large"
+              ? "Request body is too large."
+              : "Request body must be valid JSON.",
+        },
+        { status: parsed.reason === "too-large" ? 413 : 400 }
+      )
+    );
+  }
+  const body = parsed.value;
+
+  // Password recovery never issues a session cookie, so it is forwarded
+  // as-is and its body (including validation errors) is passed through.
+  if (action === "forgot" || action === "reset") {
+    const path = action === "forgot" ? "/auth/forgot-password" : "/auth/reset-password";
+    try {
+      const apiRes = await fetch(`${apiConfig.baseUrl}${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(15_000),
+        cache: "no-store",
+      });
+      if (apiRes.status >= 500) {
+        return unavailable("Authentication service is temporarily unavailable. Please try again shortly.");
+      }
+      const data = await apiRes.json().catch(() => ({}));
+      return noStore(NextResponse.json(data, { status: apiRes.status }));
+    } catch {
+      return unavailable(
+        "Authentication service is unavailable. Please make sure the backend and database are running, then try again."
+      );
+    }
+  }
+
   const url = action === "register"
     ? `${apiConfig.baseUrl}/auth/register`
     : `${apiConfig.baseUrl}/auth/login`;
@@ -25,11 +80,8 @@ export async function POST(request: NextRequest) {
       signal: AbortSignal.timeout(10_000),
     });
   } catch {
-    return setCorsHeaders(
-      NextResponse.json(
-        { message: "Authentication service is unavailable. Please make sure the backend and database are running, then try again." },
-        { status: 503 }
-      )
+    return unavailable(
+      "Authentication service is unavailable. Please make sure the backend and database are running, then try again."
     );
   }
 
@@ -37,26 +89,20 @@ export async function POST(request: NextRequest) {
 
   if (!apiRes.ok) {
     if (apiRes.status >= 500) {
-      return setCorsHeaders(
-        NextResponse.json(
-          { message: "Authentication service is temporarily unavailable. Please try again shortly." },
-          { status: 503 }
-        )
-      );
+      return unavailable("Authentication service is temporarily unavailable. Please try again shortly.");
     }
 
-    return setCorsHeaders(
-      NextResponse.json(data, { status: apiRes.status })
-    );
+    return noStore(NextResponse.json(data, { status: apiRes.status }));
   }
 
   if (typeof data.token !== "string" || data.token.length === 0) {
-    return setCorsHeaders(
-      NextResponse.json({ message: "The authentication service returned an invalid response." }, { status: 502 })
-    );
+    return unavailable("The authentication service returned an invalid response.", 502);
   }
 
-  const response = NextResponse.json({ data: data.data, message: data.message }, { status: apiRes.status });
+  const response = NextResponse.json(
+    { data: data.data, message: data.message },
+    { status: apiRes.status }
+  );
   response.cookies.set(TOKEN_COOKIE, data.token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -64,20 +110,46 @@ export async function POST(request: NextRequest) {
     path: "/",
     maxAge: MAX_AGE,
   });
-  return setCorsHeaders(response);
+  return noStore(response);
 }
 
-export async function DELETE() {
+export async function DELETE(request: NextRequest) {
+  if (!isSameOriginRequest(request)) {
+    return noStore(
+      NextResponse.json({ message: "Cross-site request blocked." }, { status: 403 })
+    );
+  }
+
+  // Revoke the server-side access token before dropping the cookie, so a
+  // copied token cannot stay valid for the rest of its 30-day lifetime.
+  const token = request.cookies.get(TOKEN_COOKIE)?.value;
+  if (token) {
+    try {
+      await fetch(`${apiConfig.baseUrl}/auth/logout`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        signal: AbortSignal.timeout(8_000),
+        cache: "no-store",
+      });
+    } catch {
+      // Clearing the browser cookie is still the safe local outcome.
+    }
+  }
+
   const response = NextResponse.json({ message: "Logged out." });
   response.cookies.delete(TOKEN_COOKIE);
-  return setCorsHeaders(response);
+  return noStore(response);
 }
 
 /** GET /api/auth/me — resolve the signed-in user from the session cookie. */
 export async function GET(request: NextRequest) {
   const token = request.cookies.get(TOKEN_COOKIE)?.value;
   if (!token) {
-    return NextResponse.json({ data: null }, { status: 401 });
+    return noStore(NextResponse.json({ data: null }, { status: 401 }));
   }
 
   try {
@@ -91,11 +163,11 @@ export async function GET(request: NextRequest) {
       signal: AbortSignal.timeout(8_000),
     });
     if (!apiRes.ok) {
-      return NextResponse.json({ data: null }, { status: apiRes.status });
+      return noStore(NextResponse.json({ data: null }, { status: apiRes.status }));
     }
     const json = await apiRes.json();
-    return setCorsHeaders(NextResponse.json({ data: json.data ?? null }));
+    return noStore(NextResponse.json({ data: json.data ?? null }));
   } catch {
-    return NextResponse.json({ data: null }, { status: 503 });
+    return unavailable("Authentication service is unavailable.", 503);
   }
 }

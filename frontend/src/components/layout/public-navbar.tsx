@@ -19,7 +19,7 @@ export function PublicNavbar() {
   const navLabel: Record<string, string> = {
     Explore: isId ? "Jelajah" : "Explore",
     "How It Works": isId ? "Cara Kerja" : "How It Works",
-    "Scenario Demo": isId ? "Demo Skenario" : "Scenario Demo",
+    "Scenario Demo": isId ? "Demo Culture Mission" : "Culture Mission Demo",
   };
 
   return (

@@ -65,7 +65,7 @@ export function ProfileMenuButton({
         aria-haspopup="menu"
         aria-label={isId ? "Menu akun" : "Account menu"}
         className={cn(
-          "flex h-10 w-10 items-center justify-center rounded-full border text-xs font-bold transition-colors",
+          "flex h-11 w-11 items-center justify-center rounded-full border text-xs font-bold transition-colors",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
           open
             ? "border-primary bg-primary text-white"

@@ -36,6 +36,7 @@ class Quiz extends Model
     #[Scope]
     protected function published(Builder $query): void
     {
-        $query->where('is_published', true);
+        $query->where($query->qualifyColumn('is_published'), true)
+            ->whereHas('journey', fn (Builder $journey) => $journey->published());
     }
 }

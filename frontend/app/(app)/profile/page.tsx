@@ -5,6 +5,7 @@ import { getAuthToken, serverFetch } from "@/services/server";
 import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
 import { tx } from "@/lib/content-id";
+import { LearningPreferences } from "@/features/preferences/learning-preferences";
 import type { User, Country } from "@/types";
 
 export const dynamic = "force-dynamic";
@@ -78,15 +79,15 @@ export default async function ProfilePage() {
             {isId ? "Akun" : "Account"}
           </h2>
           <dl className="mt-4 flex flex-col divide-y divide-border">
-            <div className="flex items-center justify-between py-3">
+            <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3 [&>dd]:min-w-0 [&>dd]:break-all">
               <dt className="text-sm text-text-muted">{isId ? "Nama" : "Name"}</dt>
               <dd className="text-sm font-medium text-fg">{user.name}</dd>
             </div>
-            <div className="flex items-center justify-between py-3">
+            <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3 [&>dd]:min-w-0 [&>dd]:break-all">
               <dt className="text-sm text-text-muted">Email</dt>
               <dd className="text-sm font-medium text-fg">{user.email}</dd>
             </div>
-            <div className="flex items-center justify-between py-3">
+            <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3 [&>dd]:min-w-0 [&>dd]:break-all">
               <dt className="text-sm text-text-muted">{isId ? "Peran" : "Role"}</dt>
               <dd>
                 <Badge variant={user.role === "admin" ? "primary" : "default"}>
@@ -106,7 +107,7 @@ export default async function ProfilePage() {
             {isId ? "Preferensi Belajar" : "Learning preferences"}
           </h2>
           <dl className="mt-4 flex flex-col divide-y divide-border">
-            <div className="flex items-center justify-between py-3">
+            <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3 [&>dd]:min-w-0 [&>dd]:break-all">
               <dt className="text-sm text-text-muted">
                 {isId ? "Negara asal" : "Origin country"}
               </dt>
@@ -118,7 +119,7 @@ export default async function ProfilePage() {
                     : "Not set"}
               </dd>
             </div>
-            <div className="flex items-center justify-between py-3">
+            <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3 [&>dd]:min-w-0 [&>dd]:break-all">
               <dt className="text-sm text-text-muted">
                 {isId ? "Tujuan belajar" : "Learning goal"}
               </dt>
@@ -126,7 +127,7 @@ export default async function ProfilePage() {
                 {goal ? goal[locale] : isId ? "Belum diatur" : "Not set"}
               </dd>
             </div>
-            <div className="flex items-center justify-between py-3">
+            <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3 [&>dd]:min-w-0 [&>dd]:break-all">
               <dt className="text-sm text-text-muted">{isId ? "Level" : "Level"}</dt>
               <dd className="text-sm font-medium text-fg">
                 {user.level} · {user.xpTotal} XP
@@ -135,6 +136,7 @@ export default async function ProfilePage() {
           </dl>
         </section>
       </div>
+      <LearningPreferences />
     </div>
   );
 }

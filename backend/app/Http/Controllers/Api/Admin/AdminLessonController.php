@@ -4,20 +4,24 @@ namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Requests\Admin\CultureInsightRequest;
 use App\Http\Requests\Admin\ExpressionRequest;
+use App\Http\Requests\Admin\LessonPracticeRequest;
 use App\Http\Requests\Admin\LessonRequest;
 use App\Http\Resources\AdminLessonResource;
 use App\Http\Resources\CultureInsightResource;
 use App\Http\Resources\ExpressionResource;
+use App\Http\Resources\LessonPracticeResource;
 use App\Http\Resources\LessonSectionResource;
 use App\Models\CultureInsight;
 use App\Models\Expression;
 use App\Models\Lesson;
+use App\Models\LessonPractice;
 use App\Models\LessonSection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class AdminLessonController extends Controller
 {
@@ -37,6 +41,12 @@ class AdminLessonController extends Controller
                 'journeyTitle' => $lesson->journey?->title,
                 'title' => $lesson->title,
                 'order' => $lesson->order,
+                'slug' => $lesson->slug,
+                'summary' => $lesson->summary,
+                'topic' => $lesson->topic,
+                'estimatedMinutes' => $lesson->estimated_minutes,
+                'isRequired' => (bool) $lesson->is_required,
+                'isPublished' => (bool) $lesson->is_published,
                 'expressionCount' => $lesson->expression_count ?? 0,
                 'cultureInsightCount' => $lesson->culture_insight_count ?? 0,
             ]),
@@ -55,8 +65,13 @@ class AdminLessonController extends Controller
 
     public function show(Request $request, Lesson $lesson): JsonResponse
     {
-        $lesson->load(['expressions' => fn ($q) => $q->orderBy('sort_order'), 'cultureInsights' => fn ($q) => $q->orderBy('sort_order'), 'sections'])
-            ->loadCount(['expressions', 'cultureInsights']);
+        $lesson->load([
+            'expressions' => fn ($q) => $q->orderBy('sort_order'),
+            'cultureInsights' => fn ($q) => $q->orderBy('sort_order'),
+            'sections',
+            'practices.expression',
+        ])
+            ->loadCount(['expressions', 'cultureInsights', 'practices']);
 
         return response()->json([
             'data' => (new AdminLessonResource($lesson))->toArray($request),
@@ -138,6 +153,137 @@ class AdminLessonController extends Controller
         return response()->json(['message' => 'Culture insight deleted.'], 204);
     }
 
+    // --- Practice exercises (Latihan) ------------------------------------
+
+    public function storePractice(LessonPracticeRequest $request, Lesson $lesson): JsonResponse
+    {
+        $practice = DB::transaction(function () use ($request, $lesson): LessonPractice {
+            $practice = LessonPractice::create($this->practicePayload($request, $lesson->id));
+            $this->syncPracticeOptions($practice, $request);
+
+            return $practice;
+        });
+
+        return response()->json([
+            'data' => (new LessonPracticeResource($practice->load(['expression', 'options.expression'])))->toArray($request),
+            'message' => 'Practice exercise added.',
+        ], 201);
+    }
+
+    public function updatePractice(
+        LessonPracticeRequest $request,
+        Lesson $lesson,
+        LessonPractice $practice,
+    ): JsonResponse {
+        DB::transaction(function () use ($request, $lesson, $practice): void {
+            $practice->update($this->practicePayload($request, $lesson->id));
+            $this->syncPracticeOptions($practice, $request);
+        });
+
+        return response()->json([
+            'data' => (new LessonPracticeResource($practice->fresh()->load(['expression', 'options.expression'])))->toArray($request),
+            'message' => 'Practice exercise updated.',
+        ]);
+    }
+
+    public function destroyPractice(Request $request, Lesson $lesson, LessonPractice $practice): JsonResponse
+    {
+        // Learner progress is evidence for a deleted exercise; cascading is
+        // intentional so stale progress rows never block a re-authored set.
+        $practice->delete();
+
+        return response()->json(['message' => 'Practice exercise deleted.'], 204);
+    }
+
+    private function practicePayload(LessonPracticeRequest $request, int $lessonId): array
+    {
+        $tokens = $request->input('tokens');
+        $tokens = is_array($tokens)
+            ? array_values(array_filter(array_map(
+                fn ($token) => is_string($token) ? trim($token) : null,
+                $tokens
+            ), fn ($token) => $token !== null && $token !== ''))
+            : null;
+
+        // A choice exercise derives its expected answer from the correct
+        // option, so the expression text is stored in exactly one place.
+        $expectedAnswer = $request->string('expectedAnswer')->toString();
+        $optionExpressionId = $this->correctOptionExpressionId($request);
+
+        if ($optionExpressionId !== null) {
+            $expectedAnswer = (string) Expression::whereKey($optionExpressionId)->value('original_text');
+        }
+
+        return [
+            'lesson_id' => $lessonId,
+            'expression_id' => $request->input('expressionId') ?: $optionExpressionId,
+            'type' => $request->string('type')->toString(),
+            'situation' => $request->input('situation') ?: null,
+            'prompt' => $request->input('prompt') ?: null,
+            'source_text' => $request->input('sourceText') ?: null,
+            'expected_answer' => $expectedAnswer,
+            'tokens' => $tokens === [] ? null : $tokens,
+            'feedback_correct' => $request->input('feedbackCorrect') ?: null,
+            'feedback_retry' => $request->input('feedbackRetry') ?: null,
+            'culture_note' => $request->input('cultureNote') ?: null,
+            'sort_order' => (int) ($request->input('sortOrder') ?? 0),
+            'is_required' => (bool) $request->boolean('isRequired', true),
+            'is_published' => (bool) $request->boolean('isPublished', true),
+        ];
+    }
+
+    /** Expression id of the option marked correct, when options were sent. */
+    private function correctOptionExpressionId(LessonPracticeRequest $request): ?int
+    {
+        $options = $request->input('options');
+
+        if (! is_array($options) || count($options) < 2) {
+            return null;
+        }
+
+        $correct = collect($options)->first(
+            fn ($option) => is_array($option)
+                && filter_var($option['isCorrect'] ?? false, FILTER_VALIDATE_BOOLEAN)
+                && isset($option['expressionId'])
+        );
+
+        return $correct === null ? null : (int) $correct['expressionId'];
+    }
+
+    /** Replace the authored answer options of a choice exercise. */
+    private function syncPracticeOptions(LessonPractice $practice, LessonPracticeRequest $request): void
+    {
+        $options = $request->input('options');
+
+        $practice->options()->delete();
+
+        if (! is_array($options) || $options === []) {
+            return;
+        }
+
+        $seen = [];
+
+        foreach (array_values($options) as $index => $option) {
+            if (! is_array($option) || ! isset($option['expressionId'])) {
+                continue;
+            }
+
+            $expressionId = (int) $option['expressionId'];
+
+            if (isset($seen[$expressionId])) {
+                continue;
+            }
+
+            $seen[$expressionId] = true;
+
+            $practice->options()->create([
+                'expression_id' => $expressionId,
+                'is_correct' => filter_var($option['isCorrect'] ?? false, FILTER_VALIDATE_BOOLEAN),
+                'sort_order' => $index,
+            ]);
+        }
+    }
+
     private function payload(LessonRequest $request): array
     {
         return [
@@ -145,6 +291,7 @@ class AdminLessonController extends Controller
             'title' => $request->string('title')->toString(),
             'slug' => $request->input('slug') ?: null,
             'order' => (int) ($request->input('order') ?? 0),
+            'topic' => $request->input('topic') ?: null,
             'content' => $request->input('content'),
             'summary' => $request->input('summary'),
             'estimated_minutes' => (int) ($request->input('estimatedMinutes') ?? 5),
@@ -166,10 +313,34 @@ class AdminLessonController extends Controller
             'sections.*.metadata' => ['nullable', 'array'],
         ]);
 
-        DB::transaction(function () use ($request, $lesson) {
+        foreach ($validated['sections'] as $i => $section) {
+            if ($section['type'] !== 'knowledge_check') {
+                continue;
+            }
+
+            $check = validator($section, [
+                'content' => ['required', 'string', 'max:10000'],
+                'metadata' => ['required', 'array:options,correctOptionId,explanation'],
+                'metadata.options' => ['required', 'array', 'list', 'min:2', 'max:4'],
+                'metadata.options.*' => ['required', 'array:id,text'],
+                'metadata.options.*.id' => ['required', 'string', 'max:32', 'regex:/^[a-zA-Z0-9_-]+$/', 'distinct:strict'],
+                'metadata.options.*.text' => ['required', 'string', 'max:1000'],
+                'metadata.correctOptionId' => ['required', 'string', Rule::in(collect($section['metadata']['options'] ?? [])->filter(fn ($option) => is_array($option))->pluck('id')->all())],
+                'metadata.explanation' => ['required', 'string', 'max:3000'],
+            ]);
+            if ($check->fails()) {
+                $errors = [];
+                foreach ($check->errors()->messages() as $key => $messages) {
+                    $errors["sections.{$i}.{$key}"] = $messages;
+                }
+                throw ValidationException::withMessages($errors);
+            }
+        }
+
+        DB::transaction(function () use ($validated, $lesson) {
             $lesson->sections()->delete();
 
-            foreach ($request->input('sections', []) as $i => $section) {
+            foreach ($validated['sections'] as $i => $section) {
                 LessonSection::create([
                     'lesson_id' => $lesson->id,
                     'type' => $section['type'],

@@ -56,8 +56,12 @@ const themeInitScript = `
   try {
     var stored = localStorage.getItem('culturebridge-theme');
     var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var theme = stored || (prefersDark ? 'dark' : 'light');
+    var theme = stored === 'light' || stored === 'dark' ? stored : (prefersDark ? 'dark' : 'light');
     if (theme === 'dark') document.documentElement.classList.add('dark');
+    var reading = JSON.parse(localStorage.getItem('culturebridge-reading-preferences') || '{}');
+    document.documentElement.classList.toggle('larger-text', reading.largerText === true);
+    document.documentElement.classList.toggle('reduce-motion', reading.reducedMotion === true);
+    document.documentElement.classList.toggle('high-contrast', reading.highContrast === true);
   } catch (e) {}
 })();
 `;

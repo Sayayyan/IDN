@@ -25,7 +25,7 @@ export default async function AdminScenariosPage() {
   return (
     <div className="flex w-full flex-col">
       <AdminPageHeader
-        title={isId ? "Skenario" : "Scenarios"}
+        title="Culture Mission"
         description={
           isId
             ? "Bangun percakapan dan pilihan bercabang untuk pembelajar."

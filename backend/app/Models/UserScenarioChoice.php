@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['attempt_id', 'situation_id', 'choice_id', 'selected_at'])]
+#[Fillable(['attempt_id', 'situation_id', 'choice_id', 'selected_at', 'request_key'])]
 class UserScenarioChoice extends Model
 {
     public $timestamps = false;

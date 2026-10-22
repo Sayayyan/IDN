@@ -61,7 +61,7 @@ class AchievementService
         $value = $achievement->requirement_value;
 
         return match ($achievement->requirement_type) {
-            'lessons_completed' => UserLessonProgress::where('user_id', $user->id)->count() >= $value,
+            'lessons_completed' => UserLessonProgress::where('user_id', $user->id)->whereNotNull('completed_at')->count() >= $value,
             'journeys_completed' => UserJourneyProgress::where('user_id', $user->id)
                 ->where('status', UserJourneyProgress::STATUS_COMPLETED)
                 ->count() >= $value,

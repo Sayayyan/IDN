@@ -251,6 +251,41 @@
   50% { opacity: 0.55; }
 }
 
+html.larger-text {
+  font-size: 18px;
+}
+
+html.high-contrast {
+  --muted: #384152;
+  --text-subtle: #4a5362;
+  --border: #8b94a3;
+  --border-strong: #687386;
+}
+
+html.high-contrast.dark {
+  --muted: #e0e4ed;
+  --text-subtle: #d1d8e4;
+  --border: #7c879a;
+  --border-strong: #a3afc2;
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.reduce-motion .reveal,
+html.reduce-motion .reveal-load {
+  opacity: 1;
+  transform: none;
+  animation: none;
+  transition: none;
+}
+
 /* Skip link */
 .skip-link {
   position: absolute;

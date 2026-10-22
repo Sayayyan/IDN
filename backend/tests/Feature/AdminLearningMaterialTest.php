@@ -136,6 +136,51 @@ class AdminLearningMaterialTest extends TestCase
             ->assertStatus(422);
     }
 
+    public function test_topic_is_validated_and_exposed_to_the_public_index(): void
+    {
+        $created = $this->actingAs($this->admin)
+            ->postJson('/api/admin/lessons', [
+                'journeyId' => $this->journey->id,
+                'title' => 'School Life in Japan',
+                'topic' => 'school',
+                'estimatedMinutes' => 7,
+                'isRequired' => false,
+                'isPublished' => true,
+            ])
+            ->assertCreated()
+            ->assertJsonPath('data.topic', 'school');
+
+        $materialId = $created->json('data.id');
+
+        $this->actingAs($this->admin)
+            ->putJson("/api/admin/lessons/{$materialId}", [
+                'journeyId' => $this->journey->id,
+                'title' => 'School Life in Japan',
+                'topic' => 'not-a-topic',
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('topic');
+
+        $index = $this->actingAs($this->user)
+            ->getJson("/api/journeys/{$this->journey->slug}/materials")
+            ->assertOk();
+
+        $this->assertSame('school', $index->json('data.materials.0.topic'));
+
+        // The edit dialog is fed from the admin list, so the list must carry
+        // every editable field (otherwise saving would clear it).
+        $list = $this->actingAs($this->admin)
+            ->getJson('/api/admin/lessons')
+            ->assertOk();
+
+        $row = collect($list->json('data'))->firstWhere('id', $materialId);
+
+        $this->assertSame('school', $row['topic']);
+        $this->assertTrue($row['isPublished']);
+        $this->assertFalse($row['isRequired']);
+        $this->assertSame(7, $row['estimatedMinutes']);
+    }
+
     public function test_new_published_content_appears_through_public_api(): void
     {
         $this->actingAs($this->admin)

@@ -88,7 +88,7 @@ export default function RegisterPage() {
           <Alert variant="danger" className="mb-4">{formError}</Alert>
         )}
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+        <form onSubmit={handleSubmit} method="post" className="flex flex-col gap-4" noValidate>
           <Input
             label={isId ? "Nama" : "Name"}
             name="name"

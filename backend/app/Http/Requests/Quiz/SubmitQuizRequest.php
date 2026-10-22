@@ -15,7 +15,7 @@ class SubmitQuizRequest extends FormRequest
     {
         return [
             'answers' => ['required', 'array', 'min:1'],
-            'answers.*.questionId' => ['required', 'integer'],
+            'answers.*.questionId' => ['required', 'integer', 'distinct'],
             'answers.*.optionId' => ['nullable', 'integer'],
         ];
     }

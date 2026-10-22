@@ -94,7 +94,7 @@ export function CountryCard({ country, className }: { country: CountryCardData; 
           <span className="text-xs text-text-subtle">{isId ? "Segera hadir" : "Coming soon"}</span>
         )}
         <span className={cn("text-sm font-medium transition-transform group-hover:translate-x-0.5", accent.text)}>
-          {isId ? "Jelajahi" : "Explore"} →
+          {isId ? "Jelajahi" : "Explore"}
         </span>
       </div>
 

@@ -22,13 +22,13 @@ export function LandingNavbar() {
     <header className="sticky top-0 z-50 border-b border-border bg-surface">
       <nav
         aria-label={isId ? "Navigasi utama" : "Main navigation"}
-        className="mx-auto flex min-h-14 max-w-6xl items-center justify-between px-5 sm:px-8"
+        className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8"
       >
-        <Link href="/" className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <Logo className="[&_svg]:h-6 [&_svg]:w-6 [&_span]:text-sm" />
+        <Link href="/" className="inline-flex min-h-11 shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <Logo className="gap-2.5 [&_svg]:h-9 [&_svg]:w-9 [&_span]:text-lg sm:[&_svg]:h-10 sm:[&_svg]:w-10 sm:[&_span]:text-xl" />
         </Link>
 
-        <div className="hidden items-center gap-7 md:flex">
+        <div className="hidden items-center gap-7 lg:flex">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -40,7 +40,7 @@ export function LandingNavbar() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher />
           <ThemeToggle className="h-8 w-8" />
           <Link href="/login" className="text-xs font-semibold text-foreground hover:text-primary">
@@ -48,7 +48,7 @@ export function LandingNavbar() {
           </Link>
           <Link
             href="/register"
-            className="rounded-full bg-primary px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-dark"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             {isId ? "Daftar" : "Sign up"}
           </Link>
@@ -59,7 +59,7 @@ export function LandingNavbar() {
           aria-label={isId ? "Buka menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
-          className="rounded-md p-2 text-foreground md:hidden"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -68,7 +68,7 @@ export function LandingNavbar() {
       </nav>
 
       {open && (
-        <div className="absolute inset-x-0 top-full z-50 border-b border-border bg-surface px-5 py-4 shadow-lg md:hidden">
+        <div className="absolute inset-x-0 top-full z-50 border-b border-border bg-surface px-5 py-4 shadow-lg lg:hidden">
           <div className="mx-auto flex max-w-6xl flex-col gap-1">
             {links.map((link) => (
               <Link
@@ -80,11 +80,11 @@ export function LandingNavbar() {
                 {link.label}
               </Link>
             ))}
-            <div className="mt-3 flex items-center gap-3 border-t border-border pt-4">
+            <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-border pt-4">
               <LanguageSwitcher />
               <ThemeToggle />
               <Link href="/login" className="px-3 text-sm font-semibold text-foreground">{isId ? "Masuk" : "Login"}</Link>
-              <Link href="/register" className="ml-auto rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white">{isId ? "Daftar" : "Sign up"}</Link>
+              <Link href="/register" className="ml-auto inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg">{isId ? "Daftar" : "Sign up"}</Link>
             </div>
           </div>
         </div>

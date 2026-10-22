@@ -6,6 +6,7 @@ import type {
   JourneyMaterialsIndex,
   CulturePathState,
   Lesson,
+  PracticeAttemptResult,
   Quiz,
 } from "@/types";
 
@@ -47,7 +48,7 @@ export const contentApi = {
       >(`/journeys/${journeySlug}/materials/${material}`)
     ),
   startMaterial: (materialId: number) =>
-    api.post<ApiResponse<{ started: boolean }>>(`/materials/${materialId}/start`),
+    api.post<ApiResponse<{ started: boolean }>>(`/api/progress/materials/${materialId}/start`),
   completeMaterial: (materialId: number) =>
     api.post<
       ApiResponse<{
@@ -56,14 +57,38 @@ export const contentApi = {
         xpTotal: number;
         practiceUnlocked: boolean;
       }>
-    >(`/materials/${materialId}/complete`),
-  completePractice: (journeySlug: string) =>
+    >(`/api/progress/materials/${materialId}/complete`),
+  completePractice: (journeyId: number) =>
     api.post<ApiResponse<{ practiceCompleted: boolean; alreadyCompleted: boolean }>>(
-      `/journeys/${journeySlug}/practice/complete`
+      `/api/progress/journeys/${journeyId}/practice/complete`
+    ),
+  // Latihan (Practice) — the backend grades the answer and owns the XP. A
+  // word builder submits tokens, a choice submits the picked option id.
+  submitPracticeAttempt: (
+    practiceId: number,
+    answer: { tokens?: string[]; optionId?: number }
+  ) =>
+    unwrap(
+      api.post<ApiResponse<PracticeAttemptResult>>(
+        `/api/progress/practices/${practiceId}/attempts`,
+        answer
+      )
     ),
   culturePath: () => unwrap(api.get<ApiResponse<CulturePathState>>("/me/culture-path")),
   startCulture: (countryId: number) =>
     api.post<ApiResponse<{ started: boolean; alreadyActive: boolean }>>(
-      `/cultures/${countryId}/start`
+      `/api/progress/cultures/${countryId}/start`
     ),
+  cancelCulture: () =>
+    api.delete<
+      ApiResponse<{
+        cancelled: boolean;
+        previousCulture: {
+          id: number;
+          slug: string;
+          name: string;
+          flagEmoji: string | null;
+        } | null;
+      }>
+    >("/api/progress/cultures/active"),
 };

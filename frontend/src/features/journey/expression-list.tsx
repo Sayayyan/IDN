@@ -37,7 +37,10 @@ function ExpressionCard({ expression, index }: { expression: Expression; index: 
     if (!expression.audioUrl || audioError) return;
     setPlaying(true);
     const audio = new Audio(expression.audioUrl);
-    audio.play().catch(() => setAudioError(true));
+    audio.play().catch(() => {
+      setAudioError(true);
+      setPlaying(false);
+    });
     audio.onended = () => setPlaying(false);
     audio.onerror = () => {
       setAudioError(true);
@@ -47,7 +50,7 @@ function ExpressionCard({ expression, index }: { expression: Expression; index: 
 
   return (
     <div className="flex flex-col gap-3 p-5">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <span
             aria-hidden="true"

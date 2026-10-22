@@ -64,22 +64,65 @@ class AdminCmsTest extends TestCase
             'flagEmoji' => '🇹🇭',
             'introduction' => 'Land of smiles.',
             'keyTopics' => ['Respect', 'Hierarchy'],
+            'latitude' => 15.87,
+            'longitude' => 100.99,
             'sortOrder' => 5,
             'isPublished' => true,
         ]);
-        $create->assertCreated()->assertJsonPath('data.name', 'Thailand');
+        $create->assertCreated()
+            ->assertJsonPath('data.name', 'Thailand')
+            ->assertJsonPath('data.latitude', 15.87)
+            ->assertJsonPath('data.longitude', 100.99);
         $countryId = $create->json('data.id');
 
         $this->actingAs($admin)->getJson('/api/admin/countries')
             ->assertOk()
             ->assertJsonPath('data.0.name', 'Thailand');
 
+        // Clearing the coordinates removes the country from the map only.
         $this->actingAs($admin)->putJson("/api/admin/countries/{$countryId}", [
             'name' => 'Thailand', 'isPublished' => false, 'sortOrder' => 6,
-        ])->assertOk()->assertJsonPath('data.isPublished', false);
+            'latitude' => '', 'longitude' => '',
+        ])->assertOk()
+            ->assertJsonPath('data.isPublished', false)
+            ->assertJsonPath('data.latitude', null)
+            ->assertJsonPath('data.longitude', null);
 
         $this->actingAs($admin)->deleteJson("/api/admin/countries/{$countryId}")
             ->assertNoContent();
+    }
+
+    public function test_country_map_coordinates_are_optional_and_validated(): void
+    {
+        $admin = $this->admin();
+
+        // Coordinates are optional: a country without them is still valid.
+        $this->actingAs($admin)->postJson('/api/admin/countries', [
+            'name' => 'Vietnam',
+            'isPublished' => true,
+        ])->assertCreated()
+            ->assertJsonPath('data.latitude', null)
+            ->assertJsonPath('data.longitude', null);
+
+        // Out-of-range and non-numeric values are rejected.
+        $this->actingAs($admin)->postJson('/api/admin/countries', [
+            'name' => 'Atlantis', 'latitude' => 120, 'longitude' => 200,
+        ])->assertUnprocessable()->assertJsonValidationErrors(['latitude', 'longitude']);
+
+        $this->actingAs($admin)->postJson('/api/admin/countries', [
+            'name' => 'Atlantis', 'latitude' => 'north', 'longitude' => 'west',
+        ])->assertUnprocessable()->assertJsonValidationErrors(['latitude', 'longitude']);
+
+        // The public payload exposes the coordinates for the explorer map.
+        Country::create([
+            'name' => 'Thailand', 'slug' => 'thailand', 'flag_emoji' => '🇹🇭',
+            'introduction' => 'Intro', 'latitude' => 15.87, 'longitude' => 100.99,
+            'sort_order' => 9, 'is_published' => true,
+        ]);
+
+        $this->getJson('/api/countries')
+            ->assertOk()
+            ->assertJsonFragment(['latitude' => 15.87, 'longitude' => 100.99]);
     }
 
     public function test_admin_can_crud_journeys_with_relations_loaded(): void
@@ -250,17 +293,36 @@ class AdminCmsTest extends TestCase
             'user_id' => $learner->id, 'journey_id' => $journey->id, 'status' => 'completed', 'completed_at' => now(),
         ]);
 
+        $completedLesson = Lesson::create([
+            'journey_id' => $journey->id, 'title' => 'Completed material', 'content' => 'Body',
+            'order' => 1, 'is_published' => true,
+        ]);
+        $startedLesson = Lesson::create([
+            'journey_id' => $journey->id, 'title' => 'Started material', 'content' => 'Body',
+            'order' => 2, 'is_published' => true,
+        ]);
+        UserLessonProgress::create([
+            'user_id' => $learner->id, 'lesson_id' => $completedLesson->id,
+            'started_at' => now(), 'completed_at' => now(),
+        ]);
+        UserLessonProgress::create([
+            'user_id' => $learner->id, 'lesson_id' => $startedLesson->id,
+            'started_at' => now(), 'completed_at' => null,
+        ]);
+
         $this->seed(AchievementSeeder::class);
 
         $response = $this->actingAs($admin)->getJson('/api/admin/analytics/overview');
         $response->assertOk()
             ->assertJsonPath('data.users.total', 2)
             ->assertJsonPath('data.learning.journeysCompleted', 1)
+            ->assertJsonPath('data.learning.lessonsCompleted', 1)
             ->assertJsonPath('data.content.countries', 1)
+            ->assertJsonPath('data.content.lessons', 2)
             ->assertJsonStructure([
                 'data' => [
                     'users' => ['total', 'newThisWeek', 'activeLearners'],
-                    'content' => ['countries', 'journeys', 'publishedJourneys', 'achievements'],
+                    'content' => ['countries', 'journeys', 'publishedJourneys', 'lessons', 'achievements'],
                     'learning' => ['journeysStarted', 'journeysCompleted', 'lessonsCompleted', 'scenariosCompleted', 'quizzesPassed', 'quizPassRate'],
                     'gamification' => ['totalXp', 'achievementsUnlocked'],
                 ],

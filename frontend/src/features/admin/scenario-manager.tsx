@@ -10,14 +10,14 @@ interface ScenarioManagerProps {
   isId: boolean;
 }
 
-/** Hosts the "Add scenario" button + the create dialog. Sits in the page header. */
+/** Hosts the "Add Culture Mission" button + the create dialog. Sits in the page header. */
 export function ScenarioManager({ journeys, isId }: ScenarioManagerProps) {
   const [open, setOpen] = useState(false);
 
   return (
     <>
       <Button onClick={() => setOpen(true)} size="sm">
-        {isId ? "Tambah skenario" : "Add scenario"}
+        {isId ? "Tambah Misi Budaya" : "Add Culture Mission"}
       </Button>
       <ScenarioFormDialog
         open={open}

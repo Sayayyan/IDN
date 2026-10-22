@@ -108,13 +108,13 @@ export function CompleteLessonButton({
       {completed && nextLessonId ? (
         <Link href={`/journeys/${journeySlug}/lessons/${nextLessonId}`}>
           <Button variant="outline">
-            {isId ? "Pelajaran berikutnya" : "Next lesson"} →
+            {isId ? "Pelajaran berikutnya" : "Next lesson"}
           </Button>
         </Link>
       ) : completed && hasQuiz ? (
-        <Link href={`/journeys/${journeySlug}/quiz`}>
+        <Link href={`/journeys/${journeySlug}`}>
           <Button variant="outline">
-            {isId ? "Lanjut ke kuis" : "Continue to quiz"} →
+            {isId ? "Lihat tahap berikutnya" : "View next stage"}
           </Button>
         </Link>
       ) : null}

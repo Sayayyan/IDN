@@ -1,4 +1,4 @@
-import { apiConfig } from "@/config/site";
+import { apiConfig, siteConfig } from "@/config/site";
 import type { ApiErrorResponse, ApiResponse } from "@/types";
 
 export class ApiError extends Error {
@@ -20,7 +20,9 @@ interface RequestOptions extends RequestInit {
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { params, headers, ...rest } = options;
 
-  const url = new URL(`${apiConfig.baseUrl}${path}`);
+  const url = path.startsWith("/api/")
+    ? new URL(path, typeof window === "undefined" ? siteConfig.url : window.location.origin)
+    : new URL(`${apiConfig.baseUrl}${path}`);
   if (params) {
     Object.entries(params).forEach(([key, value]) => {
       if (value !== undefined) url.searchParams.set(key, String(value));

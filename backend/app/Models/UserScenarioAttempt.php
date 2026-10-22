@@ -24,6 +24,29 @@ class UserScenarioAttempt extends Model
         'is_completed' => 'boolean',
     ];
 
+    /** @return array{communication: int, respect: int, adaptability: int, culturalKnowledge: int} */
+    public function scores(): array
+    {
+        return [
+            'communication' => $this->communication_score,
+            'respect' => $this->respect_score,
+            'adaptability' => $this->adaptability_score,
+            'culturalKnowledge' => $this->cultural_knowledge_score,
+        ];
+    }
+
+    public function currentSituation(): ?ScenarioSituation
+    {
+        if ($this->is_completed) {
+            return null;
+        }
+
+        $last = $this->choices()->orderByDesc('selected_at')->orderByDesc('id')->with('choice')->first();
+        $id = $last ? $last->choice?->next_situation_id : $this->scenario->entrySituationOrNull()?->id;
+
+        return $id ? $this->scenario->situations()->with('choices')->find($id) : null;
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

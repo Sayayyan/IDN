@@ -134,6 +134,15 @@ export const MapIcon = (p: IconProps) => (
   </svg>
 );
 
+export const LayoutGridIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <rect x="3" y="3" width="7" height="7" rx="1" />
+    <rect x="14" y="3" width="7" height="7" rx="1" />
+    <rect x="3" y="14" width="7" height="7" rx="1" />
+    <rect x="14" y="14" width="7" height="7" rx="1" />
+  </svg>
+);
+
 export const ClipboardCheckIcon = (p: IconProps) => (
   <svg {...base} {...p}>
     <rect x="8" y="2" width="8" height="4" rx="1" />
@@ -200,5 +209,18 @@ export const UserIcon = (p: IconProps) => (
   <svg {...base} {...p}>
     <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
     <circle cx="12" cy="7" r="4" />
+  </svg>
+);
+
+export const CheckIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+export const LockIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <rect x="4" y="10.5" width="16" height="10.5" rx="2" />
+    <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
   </svg>
 );

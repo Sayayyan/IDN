@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Admin;
 use App\Models\Achievement;
 use App\Models\Country;
 use App\Models\Journey;
+use App\Models\Lesson;
 use App\Models\QuizAttempt;
 use App\Models\User;
 use App\Models\UserJourneyProgress;
@@ -27,7 +28,7 @@ class AdminAnalyticsController extends Controller
 
         $journeysStarted = UserJourneyProgress::count();
         $journeysCompleted = UserJourneyProgress::where('status', 'completed')->count();
-        $lessonsCompleted = UserLessonProgress::count();
+        $lessonsCompleted = UserLessonProgress::whereNotNull('completed_at')->count();
         $scenariosCompleted = UserScenarioAttempt::where('is_completed', true)->count();
         $quizzesPassed = QuizAttempt::where('is_passed', true)->count();
         $quizPassRate = QuizAttempt::whereNotNull('completed_at')->count() > 0
@@ -47,6 +48,7 @@ class AdminAnalyticsController extends Controller
                     'countries' => Country::count(),
                     'journeys' => Journey::count(),
                     'publishedJourneys' => Journey::where('is_published', true)->count(),
+                    'lessons' => Lesson::count(),
                     'achievements' => Achievement::count(),
                 ],
                 'learning' => [

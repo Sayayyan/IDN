@@ -12,20 +12,38 @@ export default function ForgotPasswordPage() {
   const isId = locale === "id";
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState("");
+  const [fieldError, setFieldError] = useState("");
+  const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [mailer, setMailer] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setError("");
+    setFieldError("");
+    setFormError("");
     setLoading(true);
 
     try {
-      // Demo only — real password reset flow not implemented yet
-      await new Promise((r) => setTimeout(r, 800));
+      const res = await fetch("/api/auth?action=forgot", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        if (data.errors?.email) {
+          setFieldError((data.errors.email as string[])[0]);
+        } else {
+          setFormError(data.message ?? (isId ? "Permintaan gagal. Silakan coba lagi." : "The request failed. Please try again."));
+        }
+        return;
+      }
+
+      setMailer(typeof data.data?.mailer === "string" ? data.data.mailer : null);
       setSubmitted(true);
     } catch {
-      setError(isId ? "Terjadi kesalahan. Silakan coba lagi." : "Something went wrong. Please try again.");
+      setFormError(isId ? "Terjadi masalah jaringan. Periksa koneksi Anda." : "Network error. Please check your connection.");
     } finally {
       setLoading(false);
     }
@@ -33,15 +51,27 @@ export default function ForgotPasswordPage() {
 
   if (submitted) {
     return (
-      <div className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-4 py-12 sm:px-6">
+      <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
         <Alert variant="success" title={isId ? "Periksa email Anda" : "Check your email"}>
           {isId
-            ? `Jika akun untuk ${email || "email tersebut"} tersedia, tautan pengaturan ulang akan segera dikirim.`
-            : `If an account exists for ${email || "that email"}, you'll receive a password reset link shortly.`}
+            ? "Jika akun untuk email tersebut tersedia, tautan pengaturan ulang kata sandi sudah dikirim."
+            : "If an account exists for that email, a password reset link has been sent."}
         </Alert>
+        {mailer === "log" && (
+          <p className="mt-4 text-sm leading-relaxed text-text-muted">
+            {isId
+              ? "Lingkungan demo ini memakai pengiriman email ke log server, bukan kotak masuk. Tautan reset tercatat di backend/storage/logs/laravel.log. Untuk pengiriman sungguhan, atur MAIL_MAILER yang sesuai."
+              : "This demo environment delivers mail to the server log instead of an inbox. The reset link is written to backend/storage/logs/laravel.log. Configure a real MAIL_MAILER for actual delivery."}
+          </p>
+        )}
+        <p className="mt-4 text-sm leading-relaxed text-text-muted">
+          {isId
+            ? "Sudah punya tautan? Buka halaman pengaturan ulang kata sandi dari tautan tersebut."
+            : "Already have the link? Open the password reset page from that link."}
+        </p>
         <p className="mt-6 text-center text-sm text-text-muted">
           <Link href="/login" className="font-medium text-primary hover:underline">
-            ← {isId ? "Kembali ke login" : "Back to login"}
+            {isId ? "Kembali ke login" : "Back to login"}
           </Link>
         </p>
       </div>
@@ -49,27 +79,28 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-4 py-12 sm:px-6">
+    <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
       <div className="mb-8">
         <h1 className="font-heading text-2xl font-semibold text-fg">{isId ? "Lupa kata sandi" : "Forgot password"}</h1>
         <p className="mt-1 text-sm text-text-muted">
-          {isId ? "Masukkan email dan kami akan mengirim tautan pengaturan ulang." : "Enter your email and we'll send you a reset link."}
+          {isId ? "Masukkan email akun Anda dan kami akan mengirimkan tautan pengaturan ulang." : "Enter your account email and we will send a reset link."}
         </p>
       </div>
 
-      {error && (
-        <Alert variant="danger" className="mb-4">{error}</Alert>
+      {formError && (
+        <Alert variant="danger" className="mb-4">{formError}</Alert>
       )}
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+      <form onSubmit={handleSubmit} method="post" className="flex flex-col gap-4" noValidate>
         <Input
-          label="Email"
+          label={isId ? "Email" : "Email"}
           type="email"
           name="email"
           autoComplete="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          error={fieldError}
         />
         <Button type="submit" isLoading={loading} className="mt-2">
           {isId ? "Kirim tautan" : "Send reset link"}
@@ -78,7 +109,7 @@ export default function ForgotPasswordPage() {
 
       <p className="mt-6 text-center text-sm text-text-muted">
         <Link href="/login" className="font-medium text-primary hover:underline">
-          ← {isId ? "Kembali ke login" : "Back to login"}
+          {isId ? "Kembali ke login" : "Back to login"}
         </Link>
       </p>
     </div>

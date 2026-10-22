@@ -35,7 +35,9 @@ class AdminScenarioController extends Controller
                 'title' => $scenario->title,
                 'description' => $scenario->description,
                 'isPublished' => $scenario->is_published,
-                'situationCount' => $scenario->situation_count ?? 0,
+                'coverImage' => $scenario->cover_image,
+                'estimatedDurationMinutes' => $scenario->estimated_duration_minutes,
+                'situationCount' => $scenario->situations_count,
             ]),
         ]);
     }
@@ -101,6 +103,7 @@ class AdminScenarioController extends Controller
 
     public function destroySituation(Request $request, Scenario $scenario, ScenarioSituation $situation): JsonResponse
     {
+        abort_unless($situation->scenario_id === $scenario->id, 404);
         $situation->delete();
 
         return response()->json(['message' => 'Situation deleted.'], 204);
@@ -130,6 +133,7 @@ class AdminScenarioController extends Controller
 
     public function destroyChoice(Request $request, Scenario $scenario, ScenarioSituation $situation, ScenarioChoice $choice): JsonResponse
     {
+        abort_unless($situation->scenario_id === $scenario->id && $choice->situation_id === $situation->id, 404);
         $choice->delete();
 
         return response()->json(['message' => 'Choice deleted.'], 204);
@@ -137,13 +141,20 @@ class AdminScenarioController extends Controller
 
     private function payload(ScenarioRequest $request): array
     {
-        return [
+        $data = [
             'journey_id' => (int) $request->input('journeyId'),
             'title' => $request->string('title')->toString(),
             'description' => $request->input('description'),
-            'cover_image' => $request->input('coverImage'),
             'is_published' => (bool) $request->input('isPublished', false),
         ];
+
+        foreach (['coverImage' => 'cover_image', 'estimatedDurationMinutes' => 'estimated_duration_minutes'] as $input => $column) {
+            if ($request->exists($input)) {
+                $data[$column] = $request->input($input);
+            }
+        }
+
+        return $data;
     }
 
     private function saveSituation(ScenarioSituationRequest $request, Scenario $scenario, ?ScenarioSituation $situation = null): ScenarioSituation
@@ -190,6 +201,10 @@ class AdminScenarioController extends Controller
             'cultural_knowledge_impact' => (int) ($request->input('culturalKnowledgeImpact') ?? 0),
             'next_situation_id' => $request->input('nextSituationId'),
         ];
+
+        if ($request->exists('relatedLessonId')) {
+            $data['related_lesson_id'] = $request->input('relatedLessonId');
+        }
 
         if ($choice) {
             $choice->update($data);

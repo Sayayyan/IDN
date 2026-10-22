@@ -36,8 +36,8 @@ export function ScenarioTable({ rows, journeys, isId }: ScenarioTableProps) {
         e instanceof ApiError
           ? e.message
           : isId
-            ? "Gagal menghapus skenario."
-            : "Failed to delete scenario."
+            ? "Gagal menghapus Misi Budaya."
+            : "Failed to delete Culture Mission."
       );
       setBusy(false);
     }
@@ -124,7 +124,7 @@ export function ScenarioTable({ rows, journeys, isId }: ScenarioTableProps) {
       )}
       <ConfirmDialog
         open={Boolean(deleting)}
-        title={isId ? "Hapus skenario" : "Delete scenario"}
+        title={isId ? "Hapus Misi Budaya" : "Delete Culture Mission"}
         description={
           isId
             ? `Hapus "${deleting?.title}"? Tindakan ini tidak dapat dibatalkan.`

@@ -102,6 +102,22 @@ class LearningMaterialProgressionTest extends TestCase
         $this->assertSame(1, $response->json('data.progress.requiredMaterialsTotal'));
     }
 
+    public function test_material_reader_receives_authored_sections(): void
+    {
+        $material = $this->material();
+        $material->sections()->create([
+            'type' => 'culture_note', 'title' => 'Context matters',
+            'content' => 'Formality may vary with the relationship.', 'sort_order' => 10,
+        ]);
+
+        $this->actingAs($this->user)
+            ->getJson("/api/journeys/{$this->journey->slug}/materials/{$material->slug}")
+            ->assertOk()
+            ->assertJsonPath('data.material.slug', $material->slug)
+            ->assertJsonPath('data.material.sections.0.type', 'culture_note')
+            ->assertJsonPath('data.material.sections.0.content', 'Formality may vary with the relationship.');
+    }
+
     public function test_opening_a_material_records_start_but_not_completion(): void
     {
         $material = $this->material();

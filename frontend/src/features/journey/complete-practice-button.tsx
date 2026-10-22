@@ -11,11 +11,11 @@ import { contentApi } from "@/services/content";
  * materials are still incomplete.
  */
 export function CompletePracticeButton({
-  journeySlug,
+  journeyId,
   locked,
   locale,
 }: {
-  journeySlug: string;
+  journeyId: number;
   locked: boolean;
   locale: "id" | "en";
 }) {
@@ -30,7 +30,7 @@ export function CompletePracticeButton({
     setSubmitting(true);
     setError(null);
     try {
-      await contentApi.completePractice(journeySlug);
+      await contentApi.completePractice(journeyId);
       setDone(true);
       startTransition(() => router.refresh());
     } catch (err) {
@@ -60,7 +60,7 @@ export function CompletePracticeButton({
       <Button onClick={handleComplete} disabled={submitting}>
         {submitting
           ? (isId ? "Menyimpan…" : "Saving…")
-          : (isId ? "Tandai Latihan Selesai →" : "Mark Practice Complete →")}
+          : (isId ? "Tandai Latihan Selesai" : "Mark Practice Complete")}
       </Button>
       {error && (
         <p className="mt-2 text-sm text-coral" role="alert">

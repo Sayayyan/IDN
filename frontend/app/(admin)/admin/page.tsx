@@ -15,7 +15,6 @@ import {
   BookOpenIcon,
   ZapIcon,
   AwardIcon,
-  ArrowRightIcon,
 } from "@/components/ui/icons";
 import type {
   AdminAnalyticsOverview,
@@ -147,13 +146,13 @@ export default async function AdminPage() {
     },
     {
       label: isId ? "Negara" : "Countries",
-      value: countries.length,
+      value: d?.content.countries ?? countries.length,
       icon: <GlobeIcon className="h-5 w-5" />,
       tone: "slate",
     },
     {
       label: isId ? "Perjalanan" : "Journeys",
-      value: journeys.length,
+      value: d?.content.journeys ?? journeys.length,
       icon: <BookOpenIcon className="h-5 w-5" />,
       tone: "slate",
     },
@@ -227,7 +226,6 @@ export default async function AdminPage() {
                 </div>
                 <span className="mt-auto inline-flex items-center gap-1 text-xs font-medium text-primary">
                   {isId ? "Buka" : "Open"}
-                  <ArrowRightIcon className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </Link>
             ))}
@@ -378,7 +376,9 @@ export default async function AdminPage() {
               <dt className="text-xs uppercase tracking-wide text-text-subtle">
                 {isId ? "Pelajaran" : "Lessons"}
               </dt>
-              <dd className="mt-1 text-2xl font-bold text-fg">{lessonCount}</dd>
+              <dd className="mt-1 text-2xl font-bold text-fg">
+                {d?.content.lessons ?? lessonCount}
+              </dd>
             </div>
             <div className="rounded-lg bg-surface-elevated/40 p-4">
               <dt className="text-xs uppercase tracking-wide text-text-subtle">

@@ -25,7 +25,7 @@ class CountryController extends Controller
     public function show(Request $request, string $slug): JsonResponse
     {
         $country = Country::where('slug', $slug)->published()->firstOrFail();
-        $country->load(['journeys' => fn ($j) => $j->published()->withCount('lessons')]);
+        $country->load(['journeys' => fn ($j) => $j->published()->withCount(['lessons' => fn ($query) => $query->published()])]);
 
         return response()->json([
             'data' => (new CountryResource($country))->toArray($request),

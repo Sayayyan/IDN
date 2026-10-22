@@ -89,8 +89,8 @@ export default async function AchievementsPage() {
           title={isId ? "Pencapaian pertama Anda menanti" : "Your first achievement is waiting"}
           description={
             isId
-              ? "Selesaikan perjalanan, skenario, atau kuis untuk mulai mendapatkan lencana."
-              : "Complete a journey, scenario, or quiz to start earning badges."
+              ? "Selesaikan perjalanan, Culture Mission, atau Final Challenge untuk mulai mendapatkan lencana."
+              : "Complete a journey, Culture Mission, or Final Challenge to start earning badges."
           }
           action={
             <Link href="/explore">

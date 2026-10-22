@@ -19,6 +19,7 @@ class ScenarioRequest extends FormRequest
             'description' => ['nullable', 'string', 'max:2000'],
             'coverImage' => ['nullable', 'string', 'max:255'],
             'isPublished' => ['boolean'],
+            'estimatedDurationMinutes' => ['nullable', 'integer', 'min:1', 'max:65535'],
         ];
     }
 }

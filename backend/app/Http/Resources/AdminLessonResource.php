@@ -17,6 +17,7 @@ class AdminLessonResource extends JsonResource
             'content' => $this->content,
             'slug' => $this->slug,
             'summary' => $this->summary,
+            'topic' => $this->topic,
             'estimatedMinutes' => $this->estimated_minutes,
             'isRequired' => (bool) $this->is_required,
             'isPublished' => (bool) $this->is_published,
@@ -24,8 +25,10 @@ class AdminLessonResource extends JsonResource
             'updatedAt' => $this->updated_at,
             'expressionCount' => $this->whenCounted('expressions'),
             'cultureInsightCount' => $this->whenCounted('cultureInsights'),
+            'practiceCount' => $this->whenCounted('practices'),
             'expressions' => $this->whenLoaded('expressions', fn () => ExpressionResource::collection($this->expressions)),
             'cultureInsights' => $this->whenLoaded('cultureInsights', fn () => CultureInsightResource::collection($this->cultureInsights)),
+            'practices' => $this->whenLoaded('practices', fn () => LessonPracticeResource::collection($this->practices)),
             'sections' => $this->whenLoaded('sections', fn () => LessonSectionResource::collection($this->sections)),
         ];
     }

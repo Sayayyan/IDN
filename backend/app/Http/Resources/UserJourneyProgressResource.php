@@ -21,6 +21,10 @@ class UserJourneyProgressResource extends JsonResource
             'lastActivityAt' => $this->updated_at,
             'totalLessons' => $this->total_lessons ?? 0,
             'completedLessons' => $this->completed_lessons ?? 0,
+            'requiredLessons' => $this->required_lessons ?? 0,
+            'requiredCompleted' => $this->required_completed ?? 0,
+            'materialsCompleted' => (bool) ($this->materials_completed ?? false),
+            'practiceCompleted' => $this->practice_completed_at !== null,
             'scenarioCompleted' => (bool) ($this->scenario_completed ?? false),
             'quizPassed' => (bool) ($this->quiz_passed ?? false),
         ];

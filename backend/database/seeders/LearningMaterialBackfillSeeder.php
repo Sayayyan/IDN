@@ -13,17 +13,30 @@ use Illuminate\Support\Str;
 
 /**
  * Backfills the new learning-material structure without destroying data:
- * - existing lessons become published, required materials;
+ * - legacy lessons (the ones that still carry a `content` paragraph) become
+ *   published, required materials;
  * - each lesson's first content paragraph becomes its summary;
  * - lesson content is converted into an intro text section;
  * - progress rows get a started_at (<= completed_at) so they are valid;
  * - users with any journey progress keep their most recent country active.
+ *
+ * Structured materials created by {@see LearningMaterialSeeder} keep their
+ * curated slug, summary and sections; this seeder skips them.
  */
 class LearningMaterialBackfillSeeder extends Seeder
 {
     public function run(): void
     {
         foreach (Lesson::with('journey')->get() as $lesson) {
+            $content = trim((string) $lesson->content);
+
+            // Structured materials store their copy in sections and leave the
+            // legacy column empty. They already have a curated slug, summary and
+            // publication state, so the backfill must not rewrite them.
+            if ($content === '') {
+                continue;
+            }
+
             $baseSlug = Str::slug($lesson->title);
             $slug = $baseSlug;
             $i = 2;
@@ -31,8 +44,7 @@ class LearningMaterialBackfillSeeder extends Seeder
                 $slug = $baseSlug.'-'.$i++;
             }
 
-            $content = trim((string) $lesson->content);
-            $summary = $content !== '' ? mb_substr($content, 0, 160) : null;
+            $summary = mb_substr($content, 0, 160);
 
             $lesson->update([
                 'slug' => $slug,
@@ -42,7 +54,7 @@ class LearningMaterialBackfillSeeder extends Seeder
                 'is_published' => true,
             ]);
 
-            if ($content !== '' && ! LessonSection::where('lesson_id', $lesson->id)->exists()) {
+            if (! LessonSection::where('lesson_id', $lesson->id)->exists()) {
                 LessonSection::create([
                     'lesson_id' => $lesson->id,
                     'type' => 'text',

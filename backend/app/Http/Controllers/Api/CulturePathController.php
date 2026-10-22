@@ -60,6 +60,27 @@ class CulturePathController extends Controller
         ]);
     }
 
+    /**
+     * Leave the active culture path. Progress is intentionally preserved;
+     * this only frees the learner to start another culture.
+     */
+    public function cancel(Request $request): JsonResponse
+    {
+        $previous = $this->progression->cancelCulture($request->user());
+
+        return response()->json([
+            'data' => [
+                'cancelled' => true,
+                'previousCulture' => $previous === null ? null : [
+                    'id' => $previous->id,
+                    'slug' => $previous->slug,
+                    'name' => $previous->name,
+                    'flagEmoji' => $previous->flag_emoji,
+                ],
+            ],
+        ]);
+    }
+
     /** Explicitly start (or re-select) a culture path. */
     public function start(Request $request, Country $country): JsonResponse
     {

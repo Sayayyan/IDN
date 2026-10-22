@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable([
     'situation_id', 'choice_text', 'feedback_title', 'feedback_body',
     'feedback_category', 'communication_impact', 'respect_impact',
-    'adaptability_impact', 'cultural_knowledge_impact', 'next_situation_id',
+    'adaptability_impact', 'cultural_knowledge_impact', 'next_situation_id', 'related_lesson_id',
 ])]
 class ScenarioChoice extends Model
 {
@@ -29,6 +29,27 @@ class ScenarioChoice extends Model
     public function situation(): BelongsTo
     {
         return $this->belongsTo(ScenarioSituation::class, 'situation_id');
+    }
+
+    public function relatedLesson(): BelongsTo
+    {
+        return $this->belongsTo(Lesson::class, 'related_lesson_id');
+    }
+
+    /** @return array{title: string, url: string}|null */
+    public function relatedMaterial(): ?array
+    {
+        $lesson = $this->relatedLesson;
+        $journey = $this->situation->scenario->journey;
+
+        if (! $lesson || ! $lesson->is_published || ! $journey || $lesson->journey_id !== $journey->id) {
+            return null;
+        }
+
+        return [
+            'title' => $lesson->title,
+            'url' => '/journeys/'.rawurlencode($journey->slug).'/materials/'.rawurlencode($lesson->slug),
+        ];
     }
 
     public function nextSituation(): BelongsTo

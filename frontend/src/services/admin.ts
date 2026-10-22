@@ -5,6 +5,7 @@ import type {
   AdminCountry,
   AdminJourney,
   AdminLesson,
+  AdminLessonPractice,
   AdminQuiz,
   AdminScenario,
   AdminUser,
@@ -84,8 +85,12 @@ export const adminApi = {
   deleteJourney: (id: number) => api.delete(path(`/journeys/${id}`)),
 
   // --- Lessons ----------------------------------------------------------
-  lessons: () =>
-    unwrap(api.get<ApiResponse<AdminLesson[]>>(path("/lessons"))),
+  lessons: (journeyId?: number) =>
+    unwrap(
+      api.get<ApiResponse<AdminLesson[]>>(path("/lessons"), {
+        params: { journey_id: journeyId },
+      })
+    ),
   lesson: (id: number) =>
     unwrap(api.get<ApiResponse<AdminLesson>>(path(`/lessons/${id}`))),
   createLesson: (body: Record<string, unknown>) =>
@@ -115,6 +120,28 @@ export const adminApi = {
     ),
   deleteExpression: (lessonId: number, expressionId: number) =>
     api.delete(path(`/lessons/${lessonId}/expressions/${expressionId}`)),
+
+  // --- Lesson practices (Latihan) ---------------------------------------
+  createPractice: (lessonId: number, body: Record<string, unknown>) =>
+    unwrap(
+      api.post<ApiResponse<AdminLessonPractice>>(
+        path(`/lessons/${lessonId}/practices`),
+        body
+      )
+    ),
+  updatePractice: (
+    lessonId: number,
+    practiceId: number,
+    body: Record<string, unknown>
+  ) =>
+    unwrap(
+      api.put<ApiResponse<AdminLessonPractice>>(
+        path(`/lessons/${lessonId}/practices/${practiceId}`),
+        body
+      )
+    ),
+  deletePractice: (lessonId: number, practiceId: number) =>
+    api.delete(path(`/lessons/${lessonId}/practices/${practiceId}`)),
 
   createInsight: (lessonId: number, body: Record<string, unknown>) =>
     unwrap(

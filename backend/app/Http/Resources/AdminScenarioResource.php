@@ -15,6 +15,7 @@ class AdminScenarioResource extends JsonResource
             'title' => $this->title,
             'description' => $this->description,
             'coverImage' => $this->cover_image,
+            'estimatedDurationMinutes' => $this->estimated_duration_minutes,
             'isPublished' => $this->is_published,
             'createdAt' => $this->created_at,
             'updatedAt' => $this->updated_at,

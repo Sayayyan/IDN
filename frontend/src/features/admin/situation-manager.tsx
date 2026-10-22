@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +12,7 @@ import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { adminApi } from "@/services/admin";
 import { ApiError } from "@/services/api";
 import type {
+  AdminLesson,
   AdminScenario,
   ScenarioChoice,
   ScenarioFeedback,
@@ -130,7 +131,13 @@ export function SituationManager({ scenario, isId }: SituationManagerProps) {
               </div>
 
               <div className="mt-5 border-t border-border pt-4">
-                <ChoiceList scenarioId={scenario.id} situation={sit} isId={isId} />
+                <ChoiceList
+                  scenarioId={scenario.id}
+                  journeyId={scenario.journeyId}
+                  situation={sit}
+                  situations={situations}
+                  isId={isId}
+                />
               </div>
             </div>
           ))}
@@ -339,11 +346,19 @@ function SituationFormDialog({
 
 interface ChoiceListProps {
   scenarioId: number;
+  journeyId: number;
   situation: ScenarioSituation;
+  situations: ScenarioSituation[];
   isId: boolean;
 }
 
-function ChoiceList({ scenarioId, situation, isId }: ChoiceListProps) {
+function ChoiceList({
+  scenarioId,
+  journeyId,
+  situation,
+  situations,
+  isId,
+}: ChoiceListProps) {
   const router = useRouter();
   const choices = situation.choices ?? [];
 
@@ -449,6 +464,8 @@ function ChoiceList({ scenarioId, situation, isId }: ChoiceListProps) {
         <ChoiceFormDialog
           open={Boolean(creating)}
           scenarioId={scenarioId}
+          journeyId={journeyId}
+          situations={situations}
           situationId={situation.id}
           isId={isId}
           onClose={() => setCreating(false)}
@@ -458,6 +475,8 @@ function ChoiceList({ scenarioId, situation, isId }: ChoiceListProps) {
         <ChoiceFormDialog
           open={Boolean(editing)}
           scenarioId={scenarioId}
+          journeyId={journeyId}
+          situations={situations}
           situationId={situation.id}
           choice={editing}
           isId={isId}
@@ -497,6 +516,8 @@ function ChoiceList({ scenarioId, situation, isId }: ChoiceListProps) {
 interface ChoiceFormDialogProps {
   open: boolean;
   scenarioId: number;
+  journeyId: number;
+  situations: ScenarioSituation[];
   situationId: number;
   choice?: ScenarioChoice | null;
   isId: boolean;
@@ -506,6 +527,8 @@ interface ChoiceFormDialogProps {
 function ChoiceFormDialog({
   open,
   scenarioId,
+  journeyId,
+  situations,
   situationId,
   choice,
   isId,
@@ -536,13 +559,54 @@ function ChoiceFormDialog({
   const [nextSituationId, setNextSituationId] = useState(
     choice?.nextSituationId ? String(choice.nextSituationId) : ""
   );
+  const [relatedLessonId, setRelatedLessonId] = useState(
+    choice && choice.relatedLessonId === undefined
+      ? "__keep"
+      : choice?.relatedLessonId != null
+        ? String(choice.relatedLessonId)
+        : ""
+  );
+  const [materials, setMaterials] = useState<AdminLesson[]>([]);
+  const [materialsLoading, setMaterialsLoading] = useState(true);
+  const [materialsError, setMaterialsError] = useState(false);
+  const [materialsRetry, setMaterialsRetry] = useState(0);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    adminApi.lessons(journeyId)
+      .then((lessons) => {
+        if (active) {
+          setMaterials(lessons.filter((lesson) => lesson.journeyId === journeyId));
+          setMaterialsError(false);
+        }
+      })
+      .catch(() => {
+        if (active) setMaterialsError(true);
+      })
+      .finally(() => {
+        if (active) setMaterialsLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [journeyId, materialsRetry]);
+
+  const destinations = situations.filter(
+    (s) => s.scenarioId === scenarioId && s.id !== situationId
+  );
+  const keepUnknownRelation = Boolean(choice && choice.relatedLessonId === undefined);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError("");
     setLoading(true);
+
+    setFieldErrors({});
 
     const body = {
       choiceText,
@@ -553,9 +617,10 @@ function ChoiceFormDialog({
       respectImpact: Number(respectImpact) || 0,
       adaptabilityImpact: Number(adaptabilityImpact) || 0,
       culturalKnowledgeImpact: Number(culturalKnowledgeImpact) || 0,
-      nextSituationId: nextSituationId
-        ? Number(nextSituationId)
-        : undefined,
+      nextSituationId: nextSituationId ? Number(nextSituationId) : null,
+      ...(relatedLessonId === "__keep"
+        ? {}
+        : { relatedLessonId: relatedLessonId ? Number(relatedLessonId) : null }),
     };
 
     try {
@@ -573,6 +638,10 @@ function ChoiceFormDialog({
       onClose();
     } catch (err) {
       if (err instanceof ApiError) {
+        setFieldErrors({
+          relatedLessonId: err.errors?.relatedLessonId?.[0] ?? "",
+          nextSituationId: err.errors?.nextSituationId?.[0] ?? "",
+        });
         setFormError(err.message);
       } else {
         setFormError(
@@ -614,6 +683,11 @@ function ChoiceFormDialog({
           onChange={(e) => setFeedbackTitle(e.target.value)}
           required
         />
+        <p className="rounded-md border border-border bg-surface-elevated p-3 text-xs leading-relaxed text-text-muted">
+          {isId
+            ? "Jelaskan mengapa pilihan ini sesuai atau kurang sesuai dalam situasi, hubungan, dan lingkungan ini. Gunakan bahasa seperti ‘dapat’ atau ‘sering’, bukan klaim bahwa semua orang dari suatu budaya selalu bertindak sama."
+            : "Explain why this choice works or needs care in this setting and relationship. Use contextual language such as ‘can’ or ‘often’; avoid claims that everyone from a culture always behaves the same way."}
+        </p>
         <Textarea
           label={isId ? "Isi umpan balik" : "Feedback body"}
           name="feedbackBody"
@@ -633,7 +707,7 @@ function ChoiceFormDialog({
             label: isId ? o.labelId : o.labelEn,
           }))}
         />
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           <Input
             label={isId ? "Dampak komunikasi" : "Communication impact"}
             name="communicationImpact"
@@ -665,22 +739,66 @@ function ChoiceFormDialog({
             onChange={(e) => setCulturalKnowledgeImpact(e.target.value)}
           />
         </div>
-        <Input
-          label={
-            isId
-              ? "ID situasi berikutnya (opsional)"
-              : "Next situation ID (optional)"
-          }
+        <Select
+          label={isId ? "Situasi berikutnya" : "Next situation"}
           name="nextSituationId"
-          type="number"
           value={nextSituationId}
           onChange={(e) => setNextSituationId(e.target.value)}
-          hint={
-            isId
-              ? "Kosongkan untuk mengakhiri cabang."
-              : "Leave blank to end the branch."
-          }
+          error={fieldErrors.nextSituationId}
+          options={[
+            { value: "", label: isId ? "Akhiri cabang" : "End branch" },
+            ...(nextSituationId && !destinations.some((s) => String(s.id) === nextSituationId)
+              ? [{ value: nextSituationId, label: isId ? "Tujuan tersimpan (periksa alur)" : "Saved destination (review flow)" }]
+              : []),
+            ...destinations.map((s) => ({
+              value: String(s.id),
+              label: `#${s.order} · ${s.characterName ? `${s.characterName}: ` : ""}${s.storyText.slice(0, 80)}`,
+            })),
+          ]}
         />
+        <div className="space-y-2">
+          <Select
+            label={isId ? "Materi terkait (opsional)" : "Related material (optional)"}
+            name="relatedLessonId"
+            value={relatedLessonId}
+            onChange={(e) => setRelatedLessonId(e.target.value)}
+            disabled={materialsLoading}
+            error={fieldErrors.relatedLessonId}
+            options={[
+              ...(keepUnknownRelation
+                ? [{ value: "__keep", label: isId ? "Pertahankan tautan tersimpan" : "Keep existing link" }]
+                : []),
+              { value: "", label: isId ? "Tanpa materi terkait" : "No related material" },
+              ...(relatedLessonId && relatedLessonId !== "__keep" && !materials.some((m) => String(m.id) === relatedLessonId)
+                ? [{ value: relatedLessonId, label: isId ? "Materi tersimpan (tidak tersedia di daftar)" : "Saved material (unavailable in list)" }]
+                : []),
+              ...materials.map((m) => ({ value: String(m.id), label: m.title })),
+            ]}
+          />
+          <p role="status" className="text-xs text-text-muted">
+            {materialsLoading
+              ? (isId ? "Memuat materi…" : "Loading materials…")
+              : materialsError
+                ? (isId ? "Materi gagal dimuat. Tautan tersimpan tetap dipertahankan kecuali Anda mengubahnya." : "Materials could not load. Existing links are preserved unless you change them.")
+                : materials.length === 0
+                  ? (isId ? "Belum ada materi dalam perjalanan ini." : "No materials in this journey yet.")
+                  : (isId ? "Hanya materi dari perjalanan misi ini yang ditampilkan." : "Only materials from this mission’s journey are listed.")}
+          </p>
+          {materialsError && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              disabled={materialsLoading}
+              onClick={() => {
+                setMaterialsLoading(true);
+                setMaterialsRetry((value) => value + 1);
+              }}
+            >
+              {isId ? "Muat ulang materi" : "Retry materials"}
+            </Button>
+          )}
+        </div>
 
         {formError && (
           <p role="alert" className="text-sm text-danger">

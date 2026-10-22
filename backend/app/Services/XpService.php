@@ -31,6 +31,8 @@ class XpService
 
     public const REASON_SCENARIO_COMPLETED = 'scenario_completed';
 
+    public const REASON_PRACTICE_ITEM_COMPLETED = 'practice_item_completed';
+
     public const REASON_ACHIEVEMENT = 'achievement';
 
     /**
@@ -51,6 +53,8 @@ class XpService
         }
 
         return DB::transaction(function () use ($user, $amount, $reason, $sourceType, $sourceId): bool {
+            User::whereKey($user->id)->lockForUpdate()->firstOrFail();
+
             $alreadyRecorded = XpTransaction::where('user_id', $user->id)
                 ->where('reason', $reason)
                 ->where('source_type', $sourceType)
@@ -124,7 +128,10 @@ class XpService
     /**
      * Describe progress inside the current level, for progress bars.
      *
-     * @return array{level: int, current: int, required: int, percent: int}
+     * `title` is the explorer name of the level (config-driven, localized by
+     * the client) and `nextTitle` is the name the learner is working toward.
+     *
+     * @return array{level: int, current: int, required: int, percent: int, title: string, nextTitle: string}
      */
     public function levelProgress(int $xp): array
     {
@@ -138,6 +145,28 @@ class XpService
             'current' => $xp - $floor,
             'required' => $span,
             'percent' => (int) round((($xp - $floor) / $span) * 100),
+            'title' => $this->levelTitle($level),
+            'nextTitle' => $this->levelTitle($level + 1),
         ];
+    }
+
+    /**
+     * Explorer title for a level. Levels beyond the configured list keep the
+     * highest title so the label never disappears as XP keeps growing.
+     */
+    public function levelTitle(int $level): string
+    {
+        /** @var array<int, string> $titles */
+        $titles = (array) config('gamification.level_titles', []);
+
+        if ($titles === []) {
+            return 'Level '.$level;
+        }
+
+        if (isset($titles[$level])) {
+            return (string) $titles[$level];
+        }
+
+        return (string) end($titles);
     }
 }

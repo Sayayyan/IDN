@@ -153,7 +153,7 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
           <div className="mt-6 flex items-center justify-between">
             <Button variant="ghost" onClick={() => setStep(1)}>{isId ? "Lewati" : "Skip"}</Button>
             <Button onClick={() => setStep(1)}>
-              {isId ? "Lanjut" : "Continue"} <span aria-hidden="true">→</span>
+              {isId ? "Lanjut" : "Continue"}
             </Button>
           </div>
         </section>
@@ -191,7 +191,7 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
           <div className="mt-6 flex items-center justify-between">
             <Button variant="ghost" onClick={() => setStep(0)}>{isId ? "Kembali" : "Back"}</Button>
             <Button onClick={() => setStep(2)}>
-              {isId ? "Lanjut" : "Continue"} <span aria-hidden="true">→</span>
+              {isId ? "Lanjut" : "Continue"}
             </Button>
           </div>
         </section>

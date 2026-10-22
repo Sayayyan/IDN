@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Admin;
 use App\Http\Requests\Admin\CountryRequest;
 use App\Http\Resources\AdminCountryResource;
 use App\Models\Country;
+use App\Models\PassportStamp;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -56,6 +57,10 @@ class AdminCountryController extends Controller
 
     public function destroy(Request $request, Country $country): JsonResponse
     {
+        if (PassportStamp::where('country_id', $country->id)->exists()) {
+            return response()->json(['message' => 'This country has earned passport stamps. Unpublish it instead to preserve learning records.'], 409);
+        }
+
         $country->delete();
 
         return response()->json(['message' => 'Country deleted.'], 204);
@@ -69,6 +74,9 @@ class AdminCountryController extends Controller
             'flag_image' => $request->input('flagImage'),
             'introduction' => $request->input('introduction'),
             'key_topics' => $request->input('keyTopics'),
+            // Empty string clears the coordinate; the map simply omits it.
+            'latitude' => $request->filled('latitude') ? (float) $request->input('latitude') : null,
+            'longitude' => $request->filled('longitude') ? (float) $request->input('longitude') : null,
             'sort_order' => (int) ($request->input('sortOrder') ?? 0),
             'is_published' => (bool) $request->input('isPublished', false),
         ];

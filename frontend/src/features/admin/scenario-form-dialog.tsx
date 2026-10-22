@@ -23,9 +23,10 @@ interface FieldErrors {
   title?: string;
   journeyId?: string;
   description?: string;
+  estimatedDurationMinutes?: string;
 }
 
-/** Create/edit dialog for a scenario. */
+/** Create/edit dialog for a Culture Mission. */
 export function ScenarioFormDialog({
   open,
   scenario,
@@ -40,6 +41,11 @@ export function ScenarioFormDialog({
     scenario?.journeyId ? String(scenario.journeyId) : ""
   );
   const [description, setDescription] = useState(scenario?.description ?? "");
+  const [estimatedDurationMinutes, setEstimatedDurationMinutes] = useState(
+    scenario?.estimatedDurationMinutes != null
+      ? String(scenario.estimatedDurationMinutes)
+      : ""
+  );
   const [isPublished, setIsPublished] = useState(scenario?.isPublished ?? false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState("");
@@ -55,6 +61,8 @@ export function ScenarioFormDialog({
       title,
       journeyId: Number(journeyId),
       description: description || undefined,
+      estimatedDurationMinutes:
+        estimatedDurationMinutes === "" ? null : Number(estimatedDurationMinutes),
       isPublished,
     };
 
@@ -73,12 +81,13 @@ export function ScenarioFormDialog({
             title: err.errors.title?.[0],
             journeyId: err.errors.journeyId?.[0],
             description: err.errors.description?.[0],
+            estimatedDurationMinutes: err.errors.estimatedDurationMinutes?.[0],
           });
         }
         setFormError(err.message);
       } else {
         setFormError(
-          isId ? "Gagal menyimpan skenario." : "Failed to save scenario."
+          isId ? "Gagal menyimpan Misi Budaya." : "Failed to save Culture Mission."
         );
       }
     } finally {
@@ -93,11 +102,11 @@ export function ScenarioFormDialog({
       title={
         isEdit
           ? isId
-            ? "Sunting skenario"
-            : "Edit scenario"
+            ? "Sunting Misi Budaya"
+            : "Edit Culture Mission"
           : isId
-            ? "Tambah skenario"
-            : "Add scenario"
+            ? "Tambah Misi Budaya"
+            : "Add Culture Mission"
       }
       className="max-w-lg"
     >
@@ -128,6 +137,21 @@ export function ScenarioFormDialog({
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           error={errors.description}
+        />
+        <Input
+          label={
+            isId
+              ? "Estimasi durasi (menit, opsional)"
+              : "Estimated duration (minutes, optional)"
+          }
+          name="estimatedDurationMinutes"
+          type="number"
+          min={1}
+          step={1}
+          value={estimatedDurationMinutes}
+          onChange={(e) => setEstimatedDurationMinutes(e.target.value)}
+          error={errors.estimatedDurationMinutes}
+          hint={isId ? "Kosongkan jika belum ditentukan." : "Leave blank if not specified."}
         />
         <label className="flex items-center gap-2 text-sm text-fg">
           <input

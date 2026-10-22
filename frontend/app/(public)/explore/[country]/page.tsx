@@ -117,7 +117,7 @@ export default async function CountryPage({ params }: PageProps) {
                     </p>
                   </div>
                   <span className="text-sm font-medium text-primary sm:ml-4">
-                    {isId ? "Mulai" : "Start"} →
+                    {isId ? "Mulai" : "Start"}
                   </span>
                 </Link>
               </li>

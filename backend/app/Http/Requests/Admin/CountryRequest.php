@@ -22,6 +22,9 @@ class CountryRequest extends FormRequest
             'introduction' => ['nullable', 'string', 'max:2000'],
             'keyTopics' => ['nullable', 'array'],
             'keyTopics.*' => ['string', 'max:80'],
+            // Optional explorer-map coordinates (degrees).
+            'latitude' => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180'],
             'sortOrder' => ['nullable', 'integer', 'min:0', 'max:65535'],
             'isPublished' => ['boolean'],
         ];

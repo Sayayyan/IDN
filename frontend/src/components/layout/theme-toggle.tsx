@@ -17,7 +17,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         ? (isId ? "Gunakan mode terang" : "Switch to light mode")
         : (isId ? "Gunakan mode gelap" : "Switch to dark mode")}
       className={cn(
-        "inline-flex h-10 w-10 items-center justify-center rounded-md text-fg",
+        "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-fg",
         "hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
         className
       )}

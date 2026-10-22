@@ -73,7 +73,7 @@ export default async function MyLearningPage() {
   const completedRows = rows(completed);
 
   return (
-    <div className="w-full">
+    <div className="flex w-full flex-1 flex-col">
       <DashboardHeader
         title={isId ? "Perjalanan Saya" : "My Learning"}
         subtitle={
@@ -84,7 +84,7 @@ export default async function MyLearningPage() {
       />
 
       {/* In progress. */}
-      <section aria-labelledby="in-progress-title" className="mb-10">
+      <section aria-labelledby="in-progress-title" className="mb-10 flex flex-1 flex-col">
         <h2 id="in-progress-title" className="mb-4 font-heading text-lg font-semibold text-fg">
           {isId ? "Sedang Dipelajari" : "In progress"}
           <span className="ml-2 text-sm font-normal text-text-muted">
@@ -93,7 +93,7 @@ export default async function MyLearningPage() {
         </h2>
         {inProgressRows.length === 0 ? (
           <EmptyState
-            className="rounded-xl border border-border bg-surface"
+            className="flex-1 rounded-xl border border-border bg-surface"
             title={isId ? "Belum ada perjalanan aktif" : "No active journeys"}
             description={
               isId
@@ -143,7 +143,7 @@ export default async function MyLearningPage() {
                     href={`/journeys/${journey.slug}`}
                     className="text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
-                    {isId ? "Lanjutkan →" : "Continue →"}
+                    {isId ? "Lanjutkan" : "Continue"}
                   </Link>
                 </div>
               </li>
@@ -153,7 +153,7 @@ export default async function MyLearningPage() {
       </section>
 
       {/* Completed. */}
-      <section aria-labelledby="completed-title">
+      <section aria-labelledby="completed-title" className="flex flex-1 flex-col">
         <h2 id="completed-title" className="mb-4 font-heading text-lg font-semibold text-fg">
           {isId ? "Selesai" : "Completed"}
           <span className="ml-2 text-sm font-normal text-text-muted">
@@ -162,7 +162,7 @@ export default async function MyLearningPage() {
         </h2>
         {completedRows.length === 0 ? (
           <EmptyState
-            className="rounded-xl border border-border bg-surface"
+            className="flex-1 rounded-xl border border-border bg-surface"
             title={isId ? "Belum ada perjalanan selesai" : "Nothing completed yet"}
             description={
               isId
@@ -194,7 +194,7 @@ export default async function MyLearningPage() {
                     href={`/journeys/${journey.slug}`}
                     className="text-sm font-medium text-text-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
-                    {isId ? "Ulangi" : "Review"} →
+                    {isId ? "Ulangi" : "Review"}
                   </Link>
                 </div>
               </li>

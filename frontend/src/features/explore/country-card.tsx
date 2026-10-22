@@ -1,17 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { Progress } from "@/components/ui/progress";
-import { ArrowRightIcon } from "@/components/ui/icons";
 import { tx } from "@/lib/content-id";
-import type { Country } from "@/types";
+import {
+  STATE_BADGE,
+  journeyCompletionLabel,
+  type CountryCardState,
+} from "./explore-state";
 
-export interface CountryCardState {
-  country: Country;
-  total: number;
-  completed: number;
-  percent: number;
-  state: "completed" | "in_progress" | "not_started";
-}
+export type { CountryCardState };
 
 /** Rotating brand accents (fixed shares of the palette, not per-country logic). */
 const ACCENTS = [
@@ -45,12 +43,6 @@ const ACCENTS = [
   },
 ] as const;
 
-const STATE_BADGE = {
-  completed: { id: "Selesai", en: "Completed", cls: "bg-success/10 text-success border border-success/25" },
-  in_progress: { id: "Sedang berjalan", en: "In progress", cls: "bg-accent/15 text-accent border border-accent/30" },
-  not_started: { id: "Baru", en: "New", cls: "bg-surface-elevated text-text-muted border border-border" },
-} as const;
-
 /**
  * Explore country card with a flat colored identity header (rotating brand
  * accents), state badge, and progress. Color is decorative only — state is
@@ -70,6 +62,7 @@ export function CountryCard({
   const badge = STATE_BADGE[state];
   const intro = tx(country.introduction, locale);
   const description = intro.length > 120 ? `${intro.slice(0, 120).trim()}…` : intro;
+  const completionLabel = journeyCompletionLabel(completed, total, isId);
 
   return (
     <li
@@ -121,18 +114,16 @@ export function CountryCard({
           </p>
         )}
 
-        {completed > 0 && (
-          <p className="mt-2 text-xs font-medium text-success">
-            ✓ {completed}/{total} {isId ? "perjalanan selesai" : "journeys done"}
-          </p>
+        {completionLabel && (
+          <p className="mt-2 text-xs font-medium text-success">✓ {completionLabel}</p>
         )}
 
-        <span
-          className={`mt-4 inline-flex items-center gap-1.5 self-start rounded-full px-3 py-1.5 text-sm font-semibold text-white transition-colors ${accent.bar} group-hover:brightness-110`}
+        <Link
+          href={`/explore/${country.slug}`}
+          className={`mt-4 inline-flex items-center gap-1.5 self-start rounded-full px-3 py-1.5 text-sm font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${accent.bar} group-hover:brightness-110`}
         >
           {isId ? `Jelajahi ${tx(country.name, locale)}` : `Explore ${country.name}`}
-          <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        </span>
+        </Link>
       </div>
     </li>
   );

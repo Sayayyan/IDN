@@ -5,10 +5,12 @@ namespace App\Services;
 use App\Models\Country;
 use App\Models\Journey;
 use App\Models\Lesson;
+use App\Models\LessonPractice;
 use App\Models\QuizAttempt;
 use App\Models\User;
 use App\Models\UserJourneyProgress;
 use App\Models\UserLessonProgress;
+use App\Models\UserPracticeProgress;
 use App\Models\UserScenarioAttempt;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
@@ -90,13 +92,64 @@ class ProgressionService
             ->where('journey_id', $journey->id)
             ->first();
 
-        return $progress?->practice_completed_at !== null;
+        // Legacy signal (kept so progress recorded before exercises existed
+        // is never lost) plus the evidence-based signal below.
+        if ($progress?->practice_completed_at !== null) {
+            return true;
+        }
+
+        $items = $this->practiceItemProgress($user, $journey);
+
+        return $items['total'] > 0 && $items['allCompleted'];
+    }
+
+    /**
+     * Published, required exercises of a journey's published materials.
+     *
+     * Exercises a learner cannot answer (a single token, or a choice without
+     * exactly one correct option) are left out of the denominator so a
+     * mis-authored exercise can never make the practice stage impossible to
+     * finish.
+     */
+    public function requiredPractices(Journey $journey): Collection
+    {
+        return LessonPractice::published()
+            ->where('is_required', true)
+            ->whereIn('lesson_id', $journey->lessons()->pluck('id'))
+            ->ordered()
+            ->get()
+            ->filter(fn (LessonPractice $practice): bool => $practice->isPlayable())
+            ->values();
+    }
+
+    /**
+     * Practice item progress for a user on a journey.
+     *
+     * @return array{total:int, completed:int, percent:int, allCompleted:bool}
+     */
+    public function practiceItemProgress(User $user, Journey $journey): array
+    {
+        $practices = $this->requiredPractices($journey);
+        $total = $practices->count();
+
+        $completed = $total === 0 ? 0 : UserPracticeProgress::where('user_id', $user->id)
+            ->whereNotNull('completed_at')
+            ->whereIn('lesson_practice_id', $practices->pluck('id'))
+            ->count();
+
+        return [
+            'total' => $total,
+            'completed' => $completed,
+            'percent' => $total > 0 ? (int) floor(($completed / $total) * 100) : 0,
+            'allCompleted' => $total > 0 && $completed >= $total,
+        ];
     }
 
     public function scenarioCompleted(User $user, Journey $journey): bool
     {
         return UserScenarioAttempt::where('user_scenario_attempts.user_id', $user->id)
             ->where('is_completed', true)
+            ->whereNotNull('completed_at')
             ->whereIn('scenario_id', $journey->scenarios()->where('is_published', true)->pluck('id'))
             ->exists();
     }
@@ -110,6 +163,7 @@ class ProgressionService
             : QuizAttempt::where('user_id', $user->id)
                 ->whereIn('quiz_id', $quizIds)
                 ->where('is_passed', true)
+                ->whereNotNull('completed_at')
                 ->exists();
     }
 
@@ -197,6 +251,11 @@ class ProgressionService
                 $journey->id,
             );
 
+            $country = $journey->country;
+            if ($country !== null && $journey->is_published && $journey->is_required) {
+                app(PassportService::class)->awardForCompletion($user, $country);
+            }
+
             return true;
         }
 
@@ -217,6 +276,7 @@ class ProgressionService
     {
         $material = $this->materialProgress($user, $journey);
         $access = $this->stageAccess($user, $journey);
+        $practiceItems = $this->practiceItemProgress($user, $journey);
 
         $stageStatus = function (bool $done, bool $unlocked): string {
             if ($done) {
@@ -235,7 +295,9 @@ class ProgressionService
             ],
             'practice' => [
                 'status' => $stageStatus($this->practiceCompleted($user, $journey), $access['practice']),
-                'detail' => null,
+                'detail' => $practiceItems['total'] > 0
+                    ? "{$practiceItems['completed']} / {$practiceItems['total']}"
+                    : null,
             ],
             'scenario' => [
                 'status' => $stageStatus($this->scenarioCompleted($user, $journey), $access['scenario']),
@@ -265,32 +327,82 @@ class ProgressionService
 
     /**
      * Record practice completion for a journey. Idempotent; awards XP once.
-     * Rule (documented): practice is complete when the user has successfully
-     * arranged every required Word Builder item in the journey's practice set.
+     * Rule (documented): practice is complete when every required Word
+     * Builder item in the journey's practice set has been arranged
+     * correctly (evidence-based), or when a journey without exercises was
+     * marked complete through the legacy path.
+     *
+     * @return array{alreadyCompleted:bool, xpAwarded:int}
      */
     public function completePractice(User $user, Journey $journey): array
     {
         return DB::transaction(function () use ($user, $journey): array {
+            $journey = Journey::published()->findOrFail($journey->id);
+
+            // Completion must be backed by evidence: every playable required
+            // exercise has to be arranged correctly. Journeys without any
+            // authored exercises keep the legacy manual completion path.
+            $items = $this->practiceItemProgress($user, $journey);
+            if ($items['total'] > 0 && ! $items['allCompleted']) {
+                abort(response()->json([
+                    'code' => 'PRACTICE_INCOMPLETE',
+                    'message' => 'Complete every required practice exercise before finishing this stage.',
+                    'progress' => $items,
+                ], 403));
+            }
+
             $progress = $this->touchJourney($user, $journey->id);
 
             $alreadyDone = $progress->practice_completed_at !== null;
+            $xpAwarded = 0;
 
             if (! $alreadyDone) {
                 $progress->forceFill(['practice_completed_at' => now()])->save();
 
-                $this->xp->award(
-                    $user,
-                    (int) config('gamification.practice_xp', 30),
-                    'practice_completed',
-                    'journey',
-                    $journey->id,
-                );
+                $amount = (int) config('gamification.practice_xp', 30);
+
+                if ($this->xp->award($user, $amount, 'practice_completed', 'journey', $journey->id)) {
+                    $xpAwarded = $amount;
+                }
             }
 
             $this->refreshJourneyCompletion($user, $journey);
 
-            return ['alreadyCompleted' => $alreadyDone];
+            return ['alreadyCompleted' => $alreadyDone, 'xpAwarded' => $xpAwarded];
         });
+    }
+
+    /**
+     * Refresh the practice stage after an exercise was graded correct.
+     *
+     * The stage is only completed once every required exercise has been
+     * arranged correctly; the stage XP is still awarded exactly once via
+     * completePractice(). Journeys without authored exercises keep the
+     * legacy manual completion path.
+     *
+     * @return array{stageCompleted:bool, alreadyCompleted:bool, xpAwarded:int, progress:array}
+     */
+    public function syncPracticeStage(User $user, Journey $journey): array
+    {
+        $progress = $this->practiceItemProgress($user, $journey);
+
+        if (! $progress['allCompleted']) {
+            return [
+                'stageCompleted' => false,
+                'alreadyCompleted' => false,
+                'xpAwarded' => 0,
+                'progress' => $progress,
+            ];
+        }
+
+        $result = $this->completePractice($user, $journey);
+
+        return [
+            'stageCompleted' => true,
+            'alreadyCompleted' => $result['alreadyCompleted'],
+            'xpAwarded' => $result['xpAwarded'],
+            'progress' => $progress,
+        ];
     }
 
     /** Create-or-touch helper shared with ProgressService semantics. */
@@ -422,5 +534,27 @@ class ProgressionService
         }
 
         return ['started' => true, 'alreadyActive' => $currentId === $country->id];
+    }
+
+    /**
+     * Leave the active culture path without deleting learning history.
+     *
+     * The learner keeps every lesson, practice, mission and quiz result; only
+     * the active pointer is cleared so another culture can be chosen. Calling
+     * this when no culture is active is a safe no-op.
+     */
+    public function cancelCulture(User $user): ?Country
+    {
+        $profile = $user->profile;
+
+        if ($profile?->active_country_id === null) {
+            return null;
+        }
+
+        $country = Country::find($profile->active_country_id);
+
+        $profile->forceFill(['active_country_id' => null])->save();
+
+        return $country;
     }
 }

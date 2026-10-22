@@ -11,9 +11,22 @@ export interface DialogProps {
   description?: string;
   children?: ReactNode;
   className?: string;
+  /**
+   * Softens the page behind the dialog. Used by the wider content forms so
+   * the card reads as its own surface instead of blending into the table.
+   */
+  blurBackdrop?: boolean;
 }
 
-export function Dialog({ open, onClose, title, description, children, className }: DialogProps) {
+export function Dialog({
+  open,
+  onClose,
+  title,
+  description,
+  children,
+  className,
+  blurBackdrop = false,
+}: DialogProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
 
@@ -61,38 +74,54 @@ export function Dialog({ open, onClose, title, description, children, className 
   if (!open) return null;
 
   return createPortal(
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={title ? "dialog-title" : undefined}
-      aria-describedby={description ? "dialog-desc" : undefined}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-    >
+    <>
+      {/* Backdrop sits below the scroll container; clicks on the empty space
+          around the card are handled by that container instead, so the card
+          can stay scrollable when it is taller than the viewport. It is
+          stacked above the app chrome (sidebars sit at z-50) so the page
+          behind the card, sidebar included, is blurred. */}
       <div
         aria-hidden="true"
-        onClick={onClose}
-        className="absolute inset-0 bg-dark/60"
+        className={cn("fixed inset-0 z-[60] bg-dark/60", blurBackdrop && "backdrop-blur-sm")}
       />
       <div
-        ref={dialogRef}
-        className={cn(
-          "relative z-10 w-full max-w-md rounded-lg border border-border bg-surface p-6 shadow-lg",
-          className
-        )}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={title ? "dialog-title" : undefined}
+        aria-describedby={description ? "dialog-desc" : undefined}
+        className="fixed inset-0 z-[70] overflow-y-auto p-4"
+        onClick={(event) => {
+          // Any click that does not land inside the card itself (the padding,
+          // the margin around a short card, or the space below a tall one)
+          // closes the dialog.
+          if (dialogRef.current && !dialogRef.current.contains(event.target as Node)) {
+            onClose();
+          }
+        }}
       >
-        {title && (
-          <h2 id="dialog-title" className="text-lg font-semibold text-fg">
-            {title}
-          </h2>
-        )}
-        {description && (
-          <p id="dialog-desc" className="mt-1 text-sm text-text-muted">
-            {description}
-          </p>
-        )}
-        <div className={cn(title && "mt-4")}>{children}</div>
+        <div className="flex min-h-full items-center justify-center">
+          <div
+            ref={dialogRef}
+            className={cn(
+              "relative w-full max-w-md rounded-lg border border-border bg-surface p-6 shadow-lg",
+              className
+            )}
+          >
+            {title && (
+              <h2 id="dialog-title" className="text-lg font-semibold text-fg">
+                {title}
+              </h2>
+            )}
+            {description && (
+              <p id="dialog-desc" className="mt-1 text-sm text-text-muted">
+                {description}
+              </p>
+            )}
+            <div className={cn(title && "mt-4")}>{children}</div>
+          </div>
+        </div>
       </div>
-    </div>,
+    </>,
     document.body
   );
 }

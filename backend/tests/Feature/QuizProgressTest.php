@@ -175,6 +175,36 @@ class QuizProgressTest extends TestCase
         $this->assertSame($expected, $user->refresh()->xp_total);
     }
 
+    public function test_duplicate_answers_cannot_inflate_a_quiz_score(): void
+    {
+        $user = $this->learner();
+        $quiz = $this->quiz();
+        $this->unlockQuizStages($user, $this->lastJourney, $this->lastMaterial);
+        $attemptId = $this->actingAs($user)->postJson("/api/quizzes/{$quiz->id}/attempts")->json('data.attemptId');
+        $question = $quiz->questions->first();
+        $answer = ['questionId' => $question->id, 'optionId' => $question->options->firstWhere('is_correct', true)->id];
+
+        $this->postJson("/api/quizzes/attempts/{$attemptId}/submit", ['answers' => [$answer, $answer]])
+            ->assertUnprocessable();
+        $this->assertDatabaseHas('quiz_attempts', ['id' => $attemptId, 'completed_at' => null, 'score' => 0]);
+        $this->assertDatabaseMissing('quiz_answers', ['attempt_id' => $attemptId]);
+    }
+
+    public function test_quiz_option_must_belong_to_the_submitted_question(): void
+    {
+        $user = $this->learner();
+        $quiz = $this->quiz();
+        $this->unlockQuizStages($user, $this->lastJourney, $this->lastMaterial);
+        $attemptId = $this->actingAs($user)->postJson("/api/quizzes/{$quiz->id}/attempts")->json('data.attemptId');
+
+        $this->postJson("/api/quizzes/attempts/{$attemptId}/submit", ['answers' => [[
+            'questionId' => $quiz->questions->first()->id,
+            'optionId' => $quiz->questions->last()->options->first()->id,
+        ]]])->assertUnprocessable();
+        $this->assertDatabaseMissing('quiz_answers', ['attempt_id' => $attemptId]);
+        $this->assertDatabaseHas('quiz_attempts', ['id' => $attemptId, 'completed_at' => null]);
+    }
+
     public function test_failing_a_quiz_awards_no_xp(): void
     {
         $user = $this->learner();

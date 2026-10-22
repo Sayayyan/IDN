@@ -16,7 +16,6 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
             href="/"
             className="inline-flex w-fit items-center gap-2 rounded-md text-sm font-medium text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <span aria-hidden="true">←</span>
             <span className="hidden sm:inline">{locale === "id" ? "Kembali ke beranda" : "Back to home"}</span>
             <span className="sm:hidden">{locale === "id" ? "Kembali" : "Back"}</span>
           </Link>

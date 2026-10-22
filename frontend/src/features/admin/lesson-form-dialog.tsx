@@ -40,6 +40,7 @@ export function LessonFormDialog({
     lesson?.journeyId != null ? String(lesson.journeyId) : ""
   );
   const [order, setOrder] = useState(String(lesson?.order ?? 0));
+  const [topic, setTopic] = useState(lesson?.topic ?? "");
   const [content, setContent] = useState(lesson?.content ?? "");
   const [summary, setSummary] = useState(lesson?.summary ?? "");
   const [estimatedMinutes, setEstimatedMinutes] = useState(
@@ -55,6 +56,16 @@ export function LessonFormDialog({
     ...journeys.map((j) => ({ value: String(j.id), label: j.title })),
   ];
 
+  const topicOptions = [
+    { value: "", label: isId ? "Tanpa topik" : "No topic" },
+    { value: "basics", label: isId ? "Dasar / komunikasi" : "Basics / communication" },
+    { value: "school", label: isId ? "Sekolah" : "School" },
+    { value: "home", label: isId ? "Rumah" : "Home" },
+    { value: "community", label: isId ? "Masyarakat umum" : "Community" },
+    { value: "climate", label: isId ? "Iklim & cuaca" : "Climate & weather" },
+    { value: "unique", label: isId ? "Hal unik" : "Unique highlights" },
+  ];
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
@@ -65,6 +76,7 @@ export function LessonFormDialog({
       title,
       journeyId: Number(journeyId),
       order: Number(order),
+      topic: topic || null,
       content,
       summary,
       estimatedMinutes: Number(estimatedMinutes),
@@ -137,6 +149,13 @@ export function LessonFormDialog({
           value={order}
           onChange={(e) => setOrder(e.target.value)}
           error={errors.order}
+        />
+        <Select
+          label={isId ? "Topik bahan" : "Material topic"}
+          name="topic"
+          value={topic}
+          onChange={(e) => setTopic(e.target.value)}
+          options={topicOptions}
         />
         <Textarea
           label={isId ? "Konten" : "Content"}

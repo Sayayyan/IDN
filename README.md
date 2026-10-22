@@ -81,12 +81,7 @@ Setiap tahap dikunci di sisi backend dan hanya terbuka setelah tahap sebelumnya 
 
 ### Kualitas Kode
 
-```
-Backend Tests     [==========================================] 59/59 passed
-Assertions        [==========================================] 257/257 passed
-Frontend Lint     [==========================================] 0 errors
-Production Build  [==========================================] success
-```
+Hasil regresi dan perintah verifikasi dicatat di [`docs/competition-enhancement.md`](docs/competition-enhancement.md). Jalankan ulang pengujian setelah perubahan; hasil pengujian lokal bukan jaminan bebas bug atau sertifikasi aksesibilitas.
 
 ### Komposisi Test Suite
 
@@ -98,12 +93,9 @@ Production Build  [==========================================] success
 | Admin CMS | CRUD materi dan section dengan validasi tipe |
 | Auth dan Onboarding | registrasi, login, profil |
 
-### Performa API (local, setelah optimasi)
+### Performa API lokal
 
-```
-Sebelum  ~720 ms/request   (single worker, tanpa OPcache)
-Sesudah  ~145 ms/request   (8 worker + OPcache)   -- 5x lebih cepat
-```
+Belum ada benchmark beban yang dapat direproduksi untuk membuktikan peningkatan performa atau kapasitas pengguna. PHP built-in server hanya untuk pengembangan; `PHP_CLI_SERVER_WORKERS` tidak menyediakan multi-worker pada Windows. Gunakan web server produksi yang sesuai dan ukur ulang pada lingkungan deployment.
 
 ---
 
@@ -234,7 +226,7 @@ IDN/
 |   |   |-- migrations/
 |   |   `-- seeders/              # Konten budaya + backfill
 |   |-- tests/Feature/            # 59 test, 257 assertion
-|   `-- start-dev.ps1             # Dev server multi-worker
+|   `-- start-dev.ps1             # Dev server (multi-worker tidak tersedia pada Windows)
 |-- frontend/                     # Next.js App
 |   |-- app/(public)/             # Halaman publik (landing, journeys)
 |   |-- app/(app)/                # Halaman auth (dashboard, explore, ...)
@@ -329,7 +321,7 @@ Backend berjalan di `http://localhost:8000`, frontend di `http://localhost:3000`
 
 | Perintah | Folder | Fungsi |
 |----------|--------|--------|
-| `powershell -File start-dev.ps1` | backend | Jalankan API dengan 8 worker PHP |
+| `powershell -File start-dev.ps1` | backend | Jalankan API pengembangan; pada Windows tetap single-worker |
 | `php artisan test --compact` | backend | Jalankan test suite |
 | `vendor/bin/pint --dirty` | backend | Perbaiki code style |
 | `npm run dev` | frontend | Jalankan frontend development |
@@ -468,6 +460,6 @@ Proyek ini dilisensikan di bawah [MIT License](LICENSE).
 
 **CultureBridge** - IDN IT FEST 2026
 
-Dibuat oleh Tim CultureBridge
+Dibuat oleh Tim bismillah akur
 
 </div>

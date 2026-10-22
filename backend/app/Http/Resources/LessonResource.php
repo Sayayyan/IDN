@@ -15,6 +15,12 @@ class LessonResource extends JsonResource
             'title' => $this->title,
             'order' => $this->order,
             'content' => $this->content,
+            'slug' => $this->slug,
+            'summary' => $this->summary,
+            'topic' => $this->topic,
+            'estimatedMinutes' => $this->estimated_minutes,
+            'isRequired' => $this->is_required,
+            'sections' => $this->whenLoaded('sections', fn () => LessonSectionResource::collection($this->sections)),
             'expressions' => $this->whenLoaded('expressions', fn () => ExpressionResource::collection($this->expressions)),
             'cultureInsights' => $this->whenLoaded('cultureInsights', fn () => CultureInsightResource::collection($this->cultureInsights)),
         ];

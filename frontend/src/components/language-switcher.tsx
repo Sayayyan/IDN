@@ -30,7 +30,11 @@ export function LanguageSwitcher({ className, inverse = false }: { className?: s
           aria-pressed={locale === option.value}
           onClick={() => setLocale(option.value)}
           className={cn(
-            "rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors disabled:opacity-60",
+            // Compact visual pill; the pseudo-element keeps a 44px-tall touch
+            // target without making the control look oversized.
+            "relative inline-flex h-7 min-w-9 items-center justify-center rounded-full px-2 text-[10px] font-semibold leading-none tracking-wide transition-colors",
+            "after:absolute after:inset-x-0 after:-inset-y-2 after:content-['']",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-60",
             locale === option.value
               ? inverse ? "bg-white text-black" : "bg-fg text-bg"
               : inverse ? "text-slate-400 hover:text-white" : "text-muted hover:text-foreground"

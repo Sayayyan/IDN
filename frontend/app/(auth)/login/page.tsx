@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { useLocale } from "@/components/locale-provider";
 import { GoogleAuthButton } from "@/components/google-auth-button";
+import { safeRedirectPath } from "@/lib/safe-redirect";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -15,9 +16,7 @@ export default function LoginPage() {
   const isId = locale === "id";
   const searchParams = useSearchParams();
   const requestedRedirect = searchParams.get("redirect");
-  const redirectTarget = requestedRedirect?.startsWith("/") && !requestedRedirect.startsWith("//")
-    ? requestedRedirect
-    : "/dashboard";
+  const redirectTarget = safeRedirectPath(requestedRedirect);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -63,9 +62,7 @@ export default function LoginPage() {
         return;
       }
 
-      const destination = requestedRedirect
-        ? redirectTarget
-        : data.data?.role === "admin" ? "/admin" : "/dashboard";
+      const destination = redirectTarget ?? (data.data?.role === "admin" ? "/admin" : "/dashboard");
       router.push(destination);
       router.refresh();
     } catch {
@@ -91,7 +88,7 @@ export default function LoginPage() {
           </Alert>
         )}
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+        <form onSubmit={handleSubmit} method="post" className="flex flex-col gap-4" noValidate>
           <Input
             label={isId ? "Email" : "Email"}
             type="email"
@@ -126,7 +123,7 @@ export default function LoginPage() {
           <p className="mb-3 text-center text-xs font-medium text-text-subtle">
             {isId ? "Masuk dengan Google" : "Sign in with Google"}
           </p>
-          <GoogleAuthButton redirect={requestedRedirect} />
+          <GoogleAuthButton redirect={redirectTarget} />
         </div>
 
         <p className="mt-6 text-center text-sm text-text-muted">

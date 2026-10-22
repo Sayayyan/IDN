@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { contentApi } from "@/services/content";
+import { CancelCultureButton } from "@/features/culture/cancel-culture-button";
 import { getAuthToken } from "@/services/server";
 import { serverFetch } from "@/services/server";
 import { getLocale } from "@/services/locale";
@@ -64,6 +65,12 @@ export default async function JourneyDetailPage({ params }: PageProps) {
     (p) => p.journeyId === journey.id
   );
   const journeyStatus = journeyProgress?.status ?? "not_started";
+  const activeCulture = progress?.data.activeCulture ?? null;
+  const canCancelCulture =
+    isLoggedIn &&
+    activeCulture !== null &&
+    !activeCulture.completed &&
+    journey.country?.slug === activeCulture.slug;
 
   // Authoritative stage states from the progression engine (fallback:
   // derive from legacy signals when the endpoint has no stage data yet).
@@ -119,7 +126,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
   const nodeDotSafe = (state: string) => nodeDot(state as NodeState);
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-10">
+    <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-8 sm:px-6 lg:py-10">
       <nav aria-label={isId ? "Navigasi remah" : "Breadcrumb"} className="mb-4 text-sm text-text-muted">
         <Link href={isLoggedIn ? "/explore" : "/#cultures"} className="hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
           {isId ? "Jelajah" : "Explore"}
@@ -180,9 +187,17 @@ export default async function JourneyDetailPage({ params }: PageProps) {
             />
           </div>
         )}
+        {canCancelCulture && (
+          <div className="mt-3">
+            <CancelCultureButton
+              isId={isId}
+              countryName={tx(activeCulture.name, locale)}
+            />
+          </div>
+        )}
       </header>
 
-      {/* Single learning-path timeline: Bahan Belajar â†’ Latihan â†’ Simulasi â†’ Kuis. */}
+      {/* Single learning-path timeline: Bahan Belajar → Latihan → Culture Mission → Final Challenge. */}
       <section aria-labelledby="path-title" className="mb-6">
         <h2 id="path-title" className="mb-3 font-heading text-lg font-semibold text-fg">
           {isId ? "Alur belajar" : "Learning path"}
@@ -191,7 +206,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
           {/* Stage 1: Bahan Belajar. */}
           <li className="flex items-center gap-4 p-4">
             <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDotSafe(sMaterials)}`}>
-              {sMaterials === "done" ? "âœ“" : "01"}
+              {sMaterials === "done" ? "✓" : "01"}
             </span>
             <div className="min-w-0 flex-1">
               <p className="font-medium text-fg">{isId ? "Bahan Belajar" : "Learning Materials"}</p>
@@ -208,15 +223,15 @@ export default async function JourneyDetailPage({ params }: PageProps) {
               className="shrink-0 text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
             >
               {isLoggedIn
-                ? (completedCount > 0 ? (isId ? "Lanjut â†’" : "Continue â†’") : (isId ? "Mulai â†’" : "Start â†’"))
-                : (isId ? "Daftar â†’" : "Sign up â†’")}
+                ? (completedCount > 0 ? (isId ? "Lanjut" : "Continue") : (isId ? "Mulai" : "Start"))
+                : (isId ? "Daftar" : "Sign up")}
             </Link>
           </li>
 
           {/* Stage 2: Latihan (Word Builder). */}
           <li className="flex items-center gap-4 border-t border-border p-4">
             <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDotSafe(sPractice)}`}>
-              {sPractice === "done" ? "âœ“" : "02"}
+              {sPractice === "done" ? "✓" : "02"}
             </span>
             <div className="min-w-0 flex-1">
               <p className="font-medium text-fg">{isId ? "Latihan" : "Practice"}</p>
@@ -241,26 +256,26 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                 className="shrink-0 text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
               >
                 {sPractice === "done"
-                  ? (isId ? "Ulangi â†’" : "Replay â†’")
-                  : (isId ? "Mulai â†’" : "Start â†’")}
+                  ? (isId ? "Ulangi" : "Replay")
+                  : (isId ? "Mulai" : "Start")}
               </Link>
             )}
           </li>
 
-          {/* Stage 3: Simulasi (scenario). */}
+          {/* Stage 3: Culture Mission (scenario). */}
           <li className="flex items-center gap-4 border-t border-border p-4">
             <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDotSafe(sScenario)}`}>
-              {sScenario === "done" ? "âœ“" : "03"}
+              {sScenario === "done" ? "✓" : "03"}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-medium text-fg">{isId ? "Simulasi" : "Simulation"}</p>
+              <p className="font-medium text-fg">Culture Mission</p>
               <p className="truncate text-xs text-text-subtle">
                 {sScenario === "locked"
                   ? (isId ? "Selesaikan Latihan untuk membuka" : "Complete Practice to unlock")
                   : !demoScenario
                     ? (isId ? "Segera hadir" : "Coming soon")
                     : sScenario === "done"
-                      ? (isId ? "Skenario selesai" : "Scenario complete")
+                      ? (isId ? "Misi selesai" : "Mission complete")
                       : tx(demoScenario.title, locale)}
               </p>
             </div>
@@ -270,15 +285,15 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                 className="shrink-0 text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
               >
                 {sScenario === "done"
-                  ? (isId ? "Ulangi â†’" : "Replay â†’")
+                  ? (isId ? "Ulangi" : "Replay")
                   : !isLoggedIn
-                    ? (isId ? "Coba demo â†’" : "Try demo â†’")
-                    : (isId ? "Mainkan â†’" : "Play â†’")}
+                    ? (isId ? "Coba demo" : "Try demo")
+                    : (isId ? "Mainkan" : "Play")}
               </Link>
             ) : (
               <Badge variant="outline">
                 {sScenario === "locked"
-                  ? (isId ? "ðŸ”’ Terkunci" : "ðŸ”’ Locked")
+                  ? (isId ? "Terkunci" : "Locked")
                   : (isId ? "Segera hadir" : "Coming soon")}
               </Badge>
             )}
@@ -287,18 +302,18 @@ export default async function JourneyDetailPage({ params }: PageProps) {
           {/* Stage 4: Kuis. */}
           <li className="flex items-center gap-4 border-t border-border p-4">
             <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDotSafe(sQuiz)}`}>
-              {sQuiz === "done" ? "âœ“" : "04"}
+              {sQuiz === "done" ? "✓" : "04"}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-medium text-fg">{isId ? "Kuis" : "Quiz"}</p>
+              <p className="font-medium text-fg">Final Challenge</p>
               <p className="text-xs text-text-subtle">
                 {sQuiz === "locked"
-                  ? (isId ? "Selesaikan Simulasi terlebih dahulu" : "Complete the Simulation first")
+                  ? (isId ? "Selesaikan Culture Mission terlebih dahulu" : "Complete the Culture Mission first")
                   : !quiz
                     ? (isId ? "Segera hadir" : "Coming soon")
                     : quizDone
-                      ? (isId ? "Kuis lulus" : "Quiz passed")
-                      : `${quizCount} ${isId ? "pertanyaan" : "questions"} Â· ${isId ? "lulus" : "pass"} ${quiz.passThreshold}% Â· +${quiz.xpReward} XP`}
+                      ? (isId ? "Final Challenge lulus" : "Final Challenge passed")
+                      : `${quizCount} ${isId ? "pertanyaan" : "questions"} · ${isId ? "lulus" : "pass"} ${quiz.passThreshold}% · +${quiz.xpReward} XP`}
               </p>
             </div>
             {quiz && sQuiz !== "locked" && isLoggedIn ? (
@@ -306,14 +321,14 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                 href={`/journeys/${slug}/quiz`}
                 className="shrink-0 text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
               >
-                {quizDone ? (isId ? "Ulangi â†’" : "Retake â†’") : (isId ? "Kerjakan â†’" : "Take â†’")}
+                {quizDone ? (isId ? "Ulangi" : "Retake") : (isId ? "Kerjakan" : "Take")}
               </Link>
             ) : quiz && !isLoggedIn ? (
               <Badge variant="outline">{isId ? "Masuk untuk membuka" : "Login to unlock"}</Badge>
             ) : (
               <Badge variant="outline">
                 {sQuiz === "locked"
-                  ? (isId ? "ðŸ”’ Terkunci" : "ðŸ”’ Locked")
+                  ? (isId ? "Terkunci" : "Locked")
                   : (isId ? "Segera hadir" : "Coming soon")}
               </Badge>
             )}
@@ -352,7 +367,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                         : "border-border text-text-muted"
                     }`}
                   >
-                    {isDone ? "âœ“" : i + 1}
+                    {isDone ? "✓" : i + 1}
                   </span>
                   <div className="min-w-0 flex-1">
                     {isLoggedIn ? (

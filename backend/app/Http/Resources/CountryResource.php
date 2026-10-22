@@ -17,6 +17,8 @@ class CountryResource extends JsonResource
             'flagImage' => $this->flag_image,
             'introduction' => $this->introduction,
             'keyTopics' => $this->key_topics ?? [],
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
             'sortOrder' => $this->sort_order,
             'journeyCount' => $this->whenCounted('journeys'),
             'journeys' => $this->whenLoaded('journeys', fn () => JourneyResource::collection($this->journeys)),

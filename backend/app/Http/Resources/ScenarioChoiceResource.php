@@ -7,13 +7,20 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class ScenarioChoiceResource extends JsonResource
 {
+    private bool $revealFeedback = false;
+
+    public function withFeedback(): self
+    {
+        $this->revealFeedback = true;
+
+        return $this;
+    }
+
     public function toArray(Request $request): array
     {
-        // Reveal feedback only when:
-        // 1. Submitting a choice (attempt flow — backend authoritative)
-        // 2. Demo mode (?demo=1) — guest can play scenario client-side without saving
-        $revealed = $request->routeIs('api.scenarios.attempts.choices')
-            || $request->boolean('demo');
+        $revealed = $this->revealFeedback
+            || ($request->routeIs('api.scenarios.show') && $request->boolean('demo')
+                && (int) $this->situation->scenario_id === 1);
 
         return [
             'id' => $this->id,
@@ -27,6 +34,7 @@ class ScenarioChoiceResource extends JsonResource
             'adaptabilityImpact' => $this->when($revealed, $this->adaptability_impact),
             'culturalKnowledgeImpact' => $this->when($revealed, $this->cultural_knowledge_impact),
             'nextSituationId' => $this->when($revealed, $this->next_situation_id),
+            'relatedMaterial' => $this->when($this->revealFeedback === true, fn () => $this->resource->relatedMaterial()),
         ];
     }
 }

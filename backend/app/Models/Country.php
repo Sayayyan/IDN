@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
 
 #[Fillable([
     'name', 'slug', 'flag_emoji', 'flag_image', 'introduction',
-    'key_topics', 'sort_order', 'is_published',
+    'key_topics', 'latitude', 'longitude', 'sort_order', 'is_published',
 ])]
 class Country extends Model
 {
@@ -20,6 +20,8 @@ class Country extends Model
         'is_published' => 'boolean',
         'sort_order' => 'integer',
         'key_topics' => 'array',
+        'latitude' => 'float',
+        'longitude' => 'float',
     ];
 
     protected static function booted(): void

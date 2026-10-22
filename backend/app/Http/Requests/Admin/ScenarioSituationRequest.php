@@ -6,6 +6,15 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class ScenarioSituationRequest extends FormRequest
 {
+    protected function prepareForValidation(): void
+    {
+        $scenario = $this->route('scenario');
+        $situation = $this->route('situation');
+        abort_if($situation && $situation->scenario_id !== $scenario->id, 404);
+
+        $this->merge(['scenarioId' => $scenario->id]);
+    }
+
     public function authorize(): bool
     {
         return true;

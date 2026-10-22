@@ -26,11 +26,13 @@ export function CompleteMaterialButton({
   const isId = locale === "id";
   const router = useRouter();
   const [done, setDone] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const [submitting, setSubmitting] = useState(false);
 
   async function handleComplete() {
     setSubmitting(true);
+    setError(null);
     try {
       await contentApi.completeMaterial(materialId);
       setDone(true);
@@ -42,6 +44,8 @@ export function CompleteMaterialButton({
         }
         router.refresh();
       });
+    } catch {
+      setError(isId ? "Materi belum tersimpan. Periksa koneksi atau masuk kembali, lalu coba lagi." : "Your completion was not saved. Check your connection or sign in again, then retry.");
     } finally {
       setSubmitting(false);
     }
@@ -56,12 +60,15 @@ export function CompleteMaterialButton({
   }
 
   return (
-    <Button onClick={handleComplete} disabled={submitting || pending}>
-      {submitting || pending
-        ? (isId ? "Menyimpan…" : "Saving…")
-        : nextMaterialSlug
-          ? (isId ? "Tandai Selesai & Lanjutkan →" : "Mark Complete & Continue →")
-          : (isId ? "Tandai Selesai" : "Mark Complete")}
-    </Button>
+    <div>
+      <Button onClick={handleComplete} disabled={submitting || pending}>
+        {submitting || pending
+          ? (isId ? "Menyimpan…" : "Saving…")
+          : nextMaterialSlug
+            ? (isId ? "Tandai Selesai & Lanjutkan" : "Mark Complete & Continue")
+            : (isId ? "Tandai Selesai" : "Mark Complete")}
+      </Button>
+      {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
+    </div>
   );
 }

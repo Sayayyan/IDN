@@ -45,7 +45,7 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
 
   const begin = useCallback(() => {
     if (!entry) {
-      setError(isId ? "Skenario ini belum memiliki situasi awal." : "This scenario has no starting situation.");
+      setError(isId ? "Culture Mission ini belum memiliki situasi awal." : "This Culture Mission has no starting situation.");
       return;
     }
     setCurrent(entry);
@@ -78,10 +78,10 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
 
       setSelectedChoice(fb as ScenarioChoice);
       setScores((s) => ({
-        communication: s.communication + (fb.communicationImpact ?? 0),
-        respect: s.respect + (fb.respectImpact ?? 0),
-        adaptability: s.adaptability + (fb.adaptabilityImpact ?? 0),
-        culturalKnowledge: s.culturalKnowledge + (fb.culturalKnowledgeImpact ?? 0),
+        communication: s.communication + Math.max(0, fb.communicationImpact ?? 0),
+        respect: s.respect + Math.max(0, fb.respectImpact ?? 0),
+        adaptability: s.adaptability + Math.max(0, fb.adaptabilityImpact ?? 0),
+        culturalKnowledge: s.culturalKnowledge + Math.max(0, fb.culturalKnowledgeImpact ?? 0),
       }));
       setPhase("feedback");
     },
@@ -109,13 +109,13 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
   if (!entry) {
     return (
       <div className="mx-auto max-w-2xl py-12 text-center">
-        <Alert variant="warning">{isId ? "Skenario ini belum siap." : "This scenario is not ready yet."}</Alert>
+        <Alert variant="warning">{isId ? "Culture Mission ini belum siap." : "This Culture Mission is not ready yet."}</Alert>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col">
       {error && <Alert variant="danger" className="mb-4">{error}</Alert>}
 
       {isDemo && phase === "intro" && (
@@ -125,13 +125,13 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
       )}
 
       {phase === "intro" && (
-        <div className="flex flex-col items-center gap-4 py-8 text-center">
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 py-8 text-center">
           <h2 className="font-heading text-2xl font-semibold text-fg">{isId ? "Siap memulai?" : "Ready to begin?"}</h2>
           <p className="max-w-md text-sm text-text-muted">
-            {isId ? `Anda akan melalui ${situations.length} situasi. Tidak ada jawaban yang sepenuhnya salah, setiap pilihan membantu Anda memahami budaya lebih jauh.` : `You'll walk through ${situations.length} situations. There are no wrong answers, only choices that teach you more about the culture.`}
+            {isId ? `Coba Culture Mission dengan ${situations.length} situasi tersedia. Jalur dapat berubah mengikuti pilihanmu. Pahami alasan di balik setiap respons, sesuai konteks hubungan dan situasi.` : `Try a Culture Mission with ${situations.length} available situations. Your path may vary with your choices. Explore the reasons behind each response in its relationship and situation.`}
           </p>
           <Button size="lg" onClick={begin}>
-            {isDemo ? (isId ? "Coba demo" : "Try the demo") : (isId ? "Mulai skenario" : "Start scenario")}
+            {isDemo ? (isId ? "Coba demo" : "Try the demo") : (isId ? "Mulai Misi" : "Start Mission")}
           </Button>
         </div>
       )}
@@ -220,7 +220,7 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
       {phase === "complete" && (
         <section aria-labelledby="result-title" className="flex flex-col items-center gap-4 py-8 text-center">
           <h2 id="result-title" className="font-heading text-2xl font-semibold text-fg">
-            {isId ? "Skor Kesadaran Budaya Anda" : "Your Cultural Awareness Score"}
+            {isId ? "Hasil demo Culture Mission" : "Culture Mission demo result"}
           </h2>
           <p className="max-w-md text-sm text-text-muted">
             {isId ? "Skor ini mencerminkan keputusan Anda dalam skenario ini. Ini bukan pengukuran psikologis, melainkan alat belajar untuk menunjukkan kekuatan awareness Anda." : "These scores reflect your decisions in this scenario. They are not a psychological measurement, they are a learning tool to show where your awareness is strongest."}

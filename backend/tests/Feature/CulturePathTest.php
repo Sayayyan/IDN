@@ -85,7 +85,8 @@ class CulturePathTest extends TestCase
         $question = QuizQuestion::create(['quiz_id' => $quiz->id, 'question_text' => 'Q', 'order' => 1]);
         $option = QuizOption::create(['question_id' => $question->id, 'option_text' => 'R', 'is_correct' => true]);
         $attempt = QuizAttempt::create([
-            'user_id' => $this->user->id, 'quiz_id' => $quiz->id, 'total' => 1, 'score' => 1, 'is_passed' => true,
+            'user_id' => $this->user->id, 'quiz_id' => $quiz->id, 'total' => 1, 'score' => 1,
+            'is_passed' => true, 'started_at' => now(), 'completed_at' => now(),
         ]);
         QuizAnswer::create([
             'attempt_id' => $attempt->id, 'question_id' => $question->id,
@@ -166,6 +167,47 @@ class CulturePathTest extends TestCase
 
         $progress = $service->culturePathProgress($this->user, $japan);
         $this->assertTrue($progress['completed'], 'Optional trailing journey should not block completion');
+    }
+
+    public function test_cancelling_active_culture_preserves_progress_and_allows_another(): void
+    {
+        $japan = $this->country('Japan');
+        $korea = $this->country('South Korea');
+        $japanJourney = $this->journey($japan, 1);
+        $this->journey($korea, 1);
+
+        $this->actingAs($this->user)->postJson("/api/cultures/{$japan->id}/start")->assertOk();
+
+        $lesson = Lesson::create([
+            'journey_id' => $japanJourney->id, 'title' => 'M', 'order' => 1,
+            'is_published' => true, 'is_required' => true,
+        ]);
+        app(ProgressService::class)->completeLesson($this->user, $lesson);
+
+        $this->actingAs($this->user)
+            ->deleteJson('/api/cultures/active')
+            ->assertOk()
+            ->assertJsonPath('data.cancelled', true)
+            ->assertJsonPath('data.previousCulture.id', $japan->id);
+
+        $this->assertNull($this->user->profile()->firstOrFail()->active_country_id);
+        $this->assertSame(1, UserJourneyProgress::where('user_id', $this->user->id)
+            ->where('journey_id', $japanJourney->id)
+            ->count());
+
+        // The cancelled culture is no longer a gate for starting another one.
+        $this->actingAs($this->user)
+            ->postJson("/api/cultures/{$korea->id}/start")
+            ->assertOk();
+    }
+
+    public function test_cancelling_when_no_culture_is_active_is_safe(): void
+    {
+        $this->actingAs($this->user)
+            ->deleteJson('/api/cultures/active')
+            ->assertOk()
+            ->assertJsonPath('data.cancelled', true)
+            ->assertJsonPath('data.previousCulture', null);
     }
 
     public function test_completion_allows_selection_of_next_culture_and_keeps_history(): void

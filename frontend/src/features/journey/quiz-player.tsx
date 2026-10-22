@@ -53,8 +53,8 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
     } catch {
       setError(
         isId
-          ? "Gagal memulai kuis. Silakan coba lagi."
-          : "Failed to start the quiz. Please try again."
+          ? "Gagal memulai Final Challenge. Silakan coba lagi."
+          : "Failed to start the Final Challenge. Please try again."
       );
     } finally {
       setLoading(false);
@@ -111,14 +111,14 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
     return (
       <Alert variant="warning">
         {isId
-          ? "Kuis ini belum memiliki pertanyaan."
-          : "This quiz has no questions yet."}
+          ? "Final Challenge ini belum memiliki pertanyaan."
+          : "This Final Challenge has no questions yet."}
       </Alert>
     );
   }
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col">
       {error && (
         <Alert variant="danger" className="mb-4">
           {error}
@@ -126,7 +126,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
       )}
 
       {phase === "intro" && (
-        <section className="flex flex-col items-center gap-4 py-8 text-center">
+        <section className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
           <Badge variant="gold">
             {quiz.xpReward} XP · {isId ? "Lulus" : "Pass"} {quiz.passThreshold}%
           </Badge>
@@ -135,11 +135,11 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
           </h2>
           <p className="max-w-md text-sm text-text-muted">
             {isId
-              ? `Kuis ini berisi ${total} pertanyaan tentang ${tx(journeyTitle, locale)}. Anda dapat mengulang kuis ini, tetapi XP hanya diberikan sekali saat pertama kali lulus.`
-              : `This quiz has ${total} questions about ${journeyTitle}. You can retake it, but XP is only awarded the first time you pass.`}
+              ? `Final Challenge ini berisi ${total} pertanyaan tentang ${tx(journeyTitle, locale)}. Anda dapat mengulangnya, tetapi XP hanya diberikan sekali saat pertama kali lulus.`
+              : `This Final Challenge has ${total} questions about ${journeyTitle}. You can retake it, but XP is only awarded the first time you pass.`}
           </p>
           <Button size="lg" onClick={begin} isLoading={loading}>
-            {isId ? "Mulai kuis" : "Start quiz"}
+            {isId ? "Mulai Final Challenge" : "Start Final Challenge"}
           </Button>
         </section>
       )}
@@ -204,7 +204,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
               onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
               disabled={currentIndex === 0 || loading}
             >
-              ← {isId ? "Sebelumnya" : "Previous"}
+              {isId ? "Sebelumnya" : "Previous"}
             </Button>
 
             {currentIndex < total - 1 ? (
@@ -212,7 +212,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
                 onClick={() => setCurrentIndex((i) => Math.min(total - 1, i + 1))}
                 disabled={selectedOptionId === null || loading}
               >
-                {isId ? "Berikutnya" : "Next"} →
+                {isId ? "Berikutnya" : "Next"}
               </Button>
             ) : (
               <Button
@@ -356,7 +356,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
           <div className="flex flex-wrap gap-3">
             <Link href={`/journeys/${journeySlug}`}>
               <Button variant="outline">
-                ← {isId ? "Kembali ke perjalanan" : "Back to journey"}
+                {isId ? "Kembali ke perjalanan" : "Back to journey"}
               </Button>
             </Link>
             <Button
@@ -369,7 +369,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
                 setResult(null);
               }}
             >
-              {isId ? "Ulangi kuis" : "Retake quiz"}
+              {isId ? "Ulangi Final Challenge" : "Retake Final Challenge"}
             </Button>
           </div>
         </section>

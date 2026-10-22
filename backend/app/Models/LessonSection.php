@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['lesson_id', 'type', 'title', 'content', 'metadata', 'sort_order'])]
 class LessonSection extends Model
 {
-    public const TYPES = ['text', 'culture_note', 'expression', 'example', 'tip', 'warning', 'key_takeaway'];
+    public const TYPES = ['text', 'culture_note', 'expression', 'example', 'tip', 'warning', 'key_takeaway', 'knowledge_check'];
 
     protected $casts = [
         'metadata' => 'array',

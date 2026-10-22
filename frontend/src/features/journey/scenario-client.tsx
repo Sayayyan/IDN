@@ -1,61 +1,29 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useRef, useState } from "react";
 import { ScenarioPlayer } from "@/features/journey/scenario-player";
-import { apiConfig } from "@/config/site";
-import type { Scenario, ScenarioSituation, ScenarioChoice } from "@/types";
+import { scenarioApi } from "@/services/scenario";
+import type { Scenario } from "@/types";
 
-interface ScenarioClientProps {
-  scenario: Scenario;
-  token: string;
-}
-
-export function ScenarioClient({ scenario, token }: ScenarioClientProps) {
+export function ScenarioClient({ scenario }: { scenario: Scenario }) {
   const [attemptId, setAttemptId] = useState<number | null>(null);
+  const pending = useRef<{ choiceId: number; key: string } | null>(null);
 
-  const startAttempt = useCallback(async () => {
-    const res = await fetch(`${apiConfig.baseUrl}/scenarios/${scenario.id}/attempts`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    if (!res.ok) throw new Error("Failed to start attempt");
-    const json = await res.json();
-    setAttemptId(json.data.attemptId);
-    return json.data as { attemptId: number; situation: ScenarioSituation };
-  }, [scenario.id, token]);
+  const startAttempt = async () => {
+    const data = await scenarioApi.startAttempt(scenario.id);
+    setAttemptId(data.attemptId);
+    pending.current = null;
+    return data;
+  };
 
-  const submitChoice = useCallback(
-    async (choiceId: number) => {
-      if (!attemptId) throw new Error("No active attempt");
-      const res = await fetch(`${apiConfig.baseUrl}/scenarios/attempts/${attemptId}/choices`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({ choice_id: choiceId }),
-      });
-      if (!res.ok) throw new Error("Failed to submit choice");
-      const json = await res.json();
-      return json.data as {
-        choice: ScenarioChoice;
-        isLast: boolean;
-        nextSituation?: ScenarioSituation;
-      };
-    },
-    [attemptId, token]
-  );
+  const submitChoice = async (choiceId: number) => {
+    if (!attemptId) throw new Error("No active attempt");
+    // Keep the same key after a lost response so retry cannot record a second decision.
+    pending.current ??= { choiceId, key: crypto.randomUUID() };
+    const data = await scenarioApi.submitChoice(attemptId, pending.current.choiceId, pending.current.key);
+    pending.current = null;
+    return data;
+  };
 
-  const totalSituations = scenario.situations?.length ?? 0;
-
-  return (
-    <ScenarioPlayer
-      startAttempt={startAttempt}
-      submitChoice={submitChoice}
-      totalSituations={totalSituations}
-    />
-  );
+  return <ScenarioPlayer scenario={scenario} attemptId={attemptId} startAttempt={startAttempt} submitChoice={submitChoice} />;
 }

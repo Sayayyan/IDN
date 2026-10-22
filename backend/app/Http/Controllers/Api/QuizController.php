@@ -47,7 +47,7 @@ class QuizController extends Controller
 
     public function show(Request $request, Quiz $quiz): JsonResponse
     {
-        abort_unless($quiz->is_published, 404);
+        $quiz = Quiz::published()->findOrFail($quiz->id);
 
         $quiz->load(['questions.options']);
 
@@ -58,7 +58,7 @@ class QuizController extends Controller
 
     public function startAttempt(Request $request, Quiz $quiz): JsonResponse
     {
-        abort_unless($quiz->is_published, 404);
+        $quiz = Quiz::published()->findOrFail($quiz->id);
 
         // Server-side prerequisite gate: quiz requires materials + practice + scenario.
         $quiz->load('journey');

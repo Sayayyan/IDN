@@ -17,7 +17,7 @@ class JourneyController extends Controller
             ->when($request->input('country_id'), fn ($q, $id) => $q->where('country_id', $id))
             ->when($request->input('country_slug'), fn ($q, $slug) => $q->whereHas('country', fn ($c) => $c->where('slug', $slug)))
             ->with(['country', 'category'])
-            ->withCount('lessons')
+            ->withCount(['lessons' => fn ($query) => $query->published()])
             ->orderBy('sort_order')
             ->get();
 
@@ -39,7 +39,7 @@ class JourneyController extends Controller
     public function lessons(string $slug): JsonResponse
     {
         $journey = Journey::where('slug', $slug)->published()->firstOrFail();
-        $lessons = $journey->lessons()->orderBy('order')->get();
+        $lessons = $journey->lessons()->published()->orderBy('order')->get();
 
         return response()->json([
             'data' => LessonResource::collection($lessons),
@@ -49,7 +49,7 @@ class JourneyController extends Controller
     public function lesson(string $slug, int $lessonId): JsonResponse
     {
         $journey = Journey::where('slug', $slug)->published()->firstOrFail();
-        $lesson = $journey->lessons()->with(['expressions', 'cultureInsights'])->findOrFail($lessonId);
+        $lesson = $journey->lessons()->published()->with(['expressions', 'cultureInsights'])->findOrFail($lessonId);
 
         return response()->json([
             'data' => (new LessonResource($lesson))->toArray(request()),
