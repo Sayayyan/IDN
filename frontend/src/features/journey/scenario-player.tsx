@@ -151,7 +151,7 @@ export function ScenarioPlayer({ scenario, attemptId, startAttempt, submitChoice
           <p className="mt-3 text-sm leading-relaxed text-text-muted">{isId ? "Performa ini hanya menggambarkan aktivitas belajar di CultureBridge, bukan pengukuran ilmiah kemampuan atau kepribadian." : "These results describe performance in CultureBridge learning activities, not a scientific measure of ability or personality."}</p>
           <dl className="my-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {feedback.scores && (Object.keys(dimensionLabels) as Array<keyof typeof dimensionLabels>).map((key) => (
-              <div key={key} className="rounded-lg border border-border bg-surface p-3">
+              <div key={key} className="surface-paper rounded-lg p-3">
                 <dt className="text-xs text-text-muted">{dimensionLabels[key]}</dt>
                 <dd className="mt-2 text-xl font-semibold text-fg">{feedback.scores[key]} <span className="text-xs font-normal text-text-muted">{isId ? "poin" : "points"}</span></dd>
               </div>
@@ -160,7 +160,7 @@ export function ScenarioPlayer({ scenario, attemptId, startAttempt, submitChoice
           {typeof feedback.xpAwarded === "number" && <p className="mb-3 font-semibold text-fg">{feedback.xpAwarded > 0 ? `+${feedback.xpAwarded} XP` : (isId ? "XP misi ini sudah pernah diperoleh." : "XP for this mission was already earned.")}</p>}
           {(feedback.unlockedAchievements ?? []).map((achievement) => <p key={achievement.id} className="mb-2 text-sm text-fg">{isId ? "Pencapaian baru: " : "Achievement unlocked: "}{tx(achievement.name, locale)}</p>)}
           <div className="mt-6 flex flex-wrap gap-3">
-            {attemptId && <Link href={`/scenarios/${scenario.id}/attempts/${attemptId}`} className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-medium text-white hover:bg-primary-dark">{isId ? "Lihat Decision Map" : "View Decision Map"}</Link>}
+            {attemptId && <Link href={`/scenarios/${scenario.id}/attempts/${attemptId}`} className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-ink hover:bg-primary-dark">{isId ? "Lihat Decision Map" : "View Decision Map"}</Link>}
             {scenario.journeySlug && <Link href={`/journeys/${scenario.journeySlug}/quiz`} className="inline-flex min-h-11 items-center rounded-md border border-border-strong px-5 text-sm font-medium text-fg hover:bg-surface-elevated">Final Challenge</Link>}
           </div>
         </section>

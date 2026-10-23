@@ -132,7 +132,7 @@ export default async function AdminAnalyticsPage() {
 
       <section
         aria-labelledby="xp-trend-title"
-        className="mb-8 rounded-md border border-border bg-surface p-6"
+        className="mb-8 surface-paper rounded-md p-6"
       >
         <h2 id="xp-trend-title" className="font-heading text-lg font-semibold text-fg">
           {isId ? "Tren XP (14 hari terakhir)" : "XP trend (last 14 days)"}
@@ -149,7 +149,7 @@ export default async function AdminAnalyticsPage() {
 
       <section
         aria-labelledby="top-journeys-title"
-        className="rounded-md border border-border bg-surface p-6"
+        className="surface-paper rounded-md p-6"
       >
         <h2
           id="top-journeys-title"

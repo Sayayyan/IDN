@@ -22,7 +22,7 @@ interface ReviewResponse {
 }
 
 const actionClass =
-  "inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg";
+  "inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-ink transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg";
 
 export async function generateMetadata() {
   const isId = (await getLocale()) === "id";
@@ -63,7 +63,7 @@ export default async function ReviewPage() {
 
       {failed ? (
         <div className="flex flex-1 items-center justify-center">
-          <section aria-labelledby="review-error" className="w-full max-w-xl rounded-xl border border-border bg-surface p-6 text-center shadow-sm sm:p-8">
+          <section aria-labelledby="review-error" className="w-full max-w-xl surface-paper rounded-lg p-6 text-center sm:p-8">
             <h2 id="review-error" className="text-lg font-semibold text-fg">
               {isId ? "Ulasan belum dapat dimuat" : "Could not load your review"}
             </h2>
@@ -79,7 +79,7 @@ export default async function ReviewPage() {
         </div>
       ) : items.length === 0 ? (
         <div className="flex flex-1 items-center justify-center">
-          <section aria-labelledby="review-empty" className="w-full max-w-xl rounded-xl border border-border bg-surface p-6 text-center shadow-sm sm:p-8">
+          <section aria-labelledby="review-empty" className="w-full max-w-xl surface-paper rounded-lg p-6 text-center sm:p-8">
             <h2 id="review-empty" className="text-lg font-semibold text-fg">
               {isId ? "Belum ada yang perlu diulas" : "Nothing to review right now"}
             </h2>
@@ -107,7 +107,7 @@ export default async function ReviewPage() {
           </div>
           <ul className="grid gap-4 md:grid-cols-2">
             {items.map((item) => (
-              <li key={item.key} className="flex min-w-0 flex-col rounded-xl border border-border bg-surface p-5 sm:p-6">
+              <li key={item.key} className="flex min-w-0 flex-col surface-paper rounded-lg p-5 sm:p-6">
                 <p className="text-xs font-medium text-primary">
                   {item.reason === "quiz_mistakes"
                     ? (isId ? "Ulasan kuis" : "Quiz review")

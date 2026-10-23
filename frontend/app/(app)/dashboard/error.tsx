@@ -16,7 +16,7 @@ export default function DashboardError({
   const isId = locale === "id";
 
   return (
-    <div className="flex min-h-[50vh] w-full flex-col items-center justify-center rounded-xl border border-border bg-surface p-8 text-center">
+    <div className="flex min-h-[50vh] w-full flex-col items-center justify-center surface-paper rounded-lg p-8 text-center">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-danger">
         {isId ? "Terjadi kesalahan" : "Something went wrong"}
       </p>

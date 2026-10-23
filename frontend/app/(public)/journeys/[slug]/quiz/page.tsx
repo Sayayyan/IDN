@@ -76,7 +76,7 @@ export default async function JourneyQuizPage({ params }: PageProps) {
       {quiz ? (
         <QuizPlayer quiz={quiz} journeySlug={slug} journeyTitle={journey.title} />
       ) : (
-        <div className="rounded-2xl border border-border bg-surface p-6">
+        <div className="surface-paper rounded-lg p-6">
           <Badge variant="outline" className="mb-3">
             {isId ? "Belum tersedia" : "Not available yet"}
           </Badge>

@@ -91,7 +91,7 @@ export function SectionBuilder({ lesson, isId }: { lesson: AdminLesson; isId: bo
   }
 
   return (
-    <div className="rounded-lg border border-border bg-surface p-5 shadow-sm">
+    <div className="surface-paper rounded-lg p-5">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="font-heading text-base font-semibold text-fg">
           {isId ? "Bagian Bahan Belajar" : "Material Sections"}

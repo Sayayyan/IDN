@@ -84,7 +84,7 @@ export default async function MaterialsIndexPage({ params }: PageProps) {
           </header>
 
           {materials.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-border bg-surface p-8 text-center">
+            <div className="rounded-lg border border-dashed border-border bg-surface p-8 text-center">
               <p className="text-sm text-text-muted">
                 {isId ? "Belum ada bahan belajar yang tersedia." : "No learning materials available yet."}
               </p>

@@ -203,7 +203,7 @@ export function QuestionFormDialog({
               {options.map((opt, i) => (
                 <li
                   key={opt.id ?? `new-${i}`}
-                  className="rounded-md border border-border bg-surface-elevated/40 p-3"
+                  className="surface-paper rounded-md-elevated/40 p-3"
                 >
                   <div className="flex items-start gap-3">
                     <span className="mt-2 text-xs font-semibold text-text-subtle">

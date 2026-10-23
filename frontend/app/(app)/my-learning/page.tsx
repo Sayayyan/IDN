@@ -36,7 +36,7 @@ export default async function MyLearningPage() {
         />
         <div
           role="alert"
-          className="rounded-lg border border-border bg-surface p-8 text-center shadow-sm"
+          className="surface-paper rounded-lg p-8 text-center"
         >
           <p className="text-sm text-text-muted">
             {isId
@@ -93,7 +93,7 @@ export default async function MyLearningPage() {
         </h2>
         {inProgressRows.length === 0 ? (
           <EmptyState
-            className="flex-1 rounded-xl border border-border bg-surface"
+            className="flex-1 surface-paper rounded-lg"
             title={isId ? "Belum ada perjalanan aktif" : "No active journeys"}
             description={
               isId
@@ -111,7 +111,7 @@ export default async function MyLearningPage() {
             {inProgressRows.map(({ p, journey }) => (
               <li
                 key={p.journeyId}
-                className="flex flex-col rounded-xl border border-border bg-surface p-5"
+                className="flex flex-col surface-paper rounded-lg p-5"
               >
                 {journey.country && (
                   <p className="text-xs text-text-subtle">
@@ -162,7 +162,7 @@ export default async function MyLearningPage() {
         </h2>
         {completedRows.length === 0 ? (
           <EmptyState
-            className="flex-1 rounded-xl border border-border bg-surface"
+            className="flex-1 surface-paper rounded-lg"
             title={isId ? "Belum ada perjalanan selesai" : "Nothing completed yet"}
             description={
               isId
@@ -175,7 +175,7 @@ export default async function MyLearningPage() {
             {completedRows.map(({ journey }) => (
               <li
                 key={journey.id}
-                className="flex flex-col rounded-xl border border-lime/40 bg-surface p-5"
+                className="flex flex-col rounded-lg border border-lime/40 bg-surface p-5"
               >
                 {journey.country && (
                   <p className="text-xs text-text-subtle">

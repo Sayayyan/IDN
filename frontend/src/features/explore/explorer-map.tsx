@@ -97,14 +97,14 @@ export function ExplorerMap({
       className="mb-6"
     >
       {placed.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-border bg-surface-alt p-4 text-sm text-text-muted">
+        <p className="rounded-lg border border-dashed border-border bg-surface-alt p-4 text-sm text-text-muted">
           {isId
             ? "Belum ada budaya dengan koordinat peta. Daftar di bawah tetap menampilkan semua budaya yang tersedia."
             : "No culture has map coordinates yet. The list below still shows every available culture."}
         </p>
       ) : (
         <figure className="m-0">
-          <div className="@container relative aspect-[360/146] w-full overflow-hidden rounded-xl border border-border bg-surface-alt">
+          <div className="@container relative aspect-[360/146] w-full overflow-hidden rounded-lg border border-border bg-surface-alt">
             <svg
               aria-hidden="true"
               focusable="false"

@@ -30,20 +30,20 @@ export function AdminTable<T>({
   onRowClick,
 }: AdminTableProps<T>) {
   if (rows.length === 0 && emptyState) {
-    return <div className="rounded-md border border-border bg-surface">{emptyState}</div>;
+    return <div className="surface-paper rounded-lg">{emptyState}</div>;
   }
 
   return (
-    <div className="overflow-x-auto rounded-md border border-border bg-surface">
+    <div className="surface-paper overflow-x-auto rounded-lg">
       <table className="w-full border-collapse text-sm">
         <thead>
-          <tr className="border-b border-border bg-surface-elevated">
+          <tr className="border-b-2 border-border-strong bg-surface-alt">
             {columns.map((col, i) => (
               <th
                 key={i}
                 scope="col"
                 className={cn(
-                  "px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-subtle",
+                  "px-4 py-2.5 text-left font-mono text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-text-muted",
                   col.hideOnMobile && "hidden sm:table-cell",
                   col.className
                 )}
@@ -74,14 +74,14 @@ export function AdminTable<T>({
                 className={cn(
                   "border-b border-border last:border-0 transition-colors",
                   clickable &&
-                    "cursor-pointer hover:bg-surface-elevated focus:bg-surface-elevated focus:outline-none"
+                    "cursor-pointer hover:bg-surface-alt focus:bg-surface-alt focus:outline-none"
                 )}
               >
                 {columns.map((col, i) => (
                   <td
                     key={i}
                     className={cn(
-                      "px-4 py-3 align-middle text-fg",
+                      "px-4 py-3 align-middle text-[0.8125rem] text-fg",
                       col.hideOnMobile && "hidden sm:table-cell",
                       col.className
                     )}

@@ -74,9 +74,9 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
-      <div className="rounded-2xl border border-border bg-card p-6 shadow-lg sm:p-8">
+      <div className="surface-plate rounded-lg p-6 sm:p-8">
         <div className="mb-8">
-          <h1 className="font-heading text-2xl font-semibold text-fg">{isId ? "Masuk ke CultureBridge" : "Login to CultureBridge"}</h1>
+          <h1 className="display-lg text-[1.6rem] text-fg">{isId ? "Masuk ke CultureBridge" : "Login to CultureBridge"}</h1>
           <p className="mt-2 text-sm leading-relaxed text-text-muted">
             {isId ? "Lanjutkan perjalanan belajar lintas budaya Anda." : "Continue your cross-cultural learning journey."}
           </p>
@@ -110,7 +110,7 @@ export default function LoginPage() {
             error={errors.password}
           />
           <div className="flex justify-end">
-            <Link href="/forgot-password" className="text-xs font-medium text-primary hover:underline">
+            <Link href="/forgot-password" className="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-primary hover:underline">
               {isId ? "Lupa kata sandi?" : "Forgot password?"}
             </Link>
           </div>
@@ -120,7 +120,7 @@ export default function LoginPage() {
         </form>
 
         <div className="mt-6 border-t border-border pt-5">
-          <p className="mb-3 text-center text-xs font-medium text-text-subtle">
+          <p className="mb-3 text-center font-mono text-[0.625rem] uppercase tracking-[0.12em] text-text-muted">
             {isId ? "Masuk dengan Google" : "Sign in with Google"}
           </p>
           <GoogleAuthButton redirect={redirectTarget} />
@@ -128,7 +128,7 @@ export default function LoginPage() {
 
         <p className="mt-6 text-center text-sm text-text-muted">
           {isId ? "Belum memiliki akun?" : "Don't have an account?"}{" "}
-          <Link href="/register" className="font-medium text-primary hover:underline">
+          <Link href="/register" className="font-semibold text-primary underline decoration-primary/35 underline-offset-2 hover:decoration-primary">
             {isId ? "Daftar sekarang" : "Create one"}
           </Link>
         </p>

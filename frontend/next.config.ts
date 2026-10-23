@@ -47,6 +47,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The floating dev badge sits on top of the sidebar footer; keep the shell clean.
+  devIndicators: false,
   async headers() {
     return [
       {

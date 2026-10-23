@@ -37,7 +37,7 @@ export function RecommendedJourneys({ data, locale }: { data: LearningRecommenda
   return (
     <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {data.items.slice(0, 3).map(({ journey, reasons: codes, goal, actionUrl, action }) => (
-        <li key={journey.id} className="flex flex-col rounded-lg border border-border bg-surface p-5">
+        <li key={journey.id} className="flex flex-col surface-paper rounded-lg p-5">
           {journey.country && <p className="text-xs text-text-muted">{journey.country.flagEmoji} {tx(journey.country.name, locale)}</p>}
           <h3 className="mt-2 font-heading text-base font-semibold text-fg">{tx(journey.title, locale)}</h3>
           {journey.category && <p className="mt-1 text-xs text-text-muted">{txCat(journey.category.name, locale)}</p>}

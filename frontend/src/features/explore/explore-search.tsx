@@ -69,7 +69,7 @@ export function ExploreSearch({
         onChange={(e) => setValue(e.target.value)}
         placeholder={isId ? "Cari budaya…" : "Search cultures…"}
         autoComplete="off"
-        className="h-10 w-full rounded-md border border-border bg-surface pl-9 pr-3 text-sm text-fg placeholder:text-text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="h-10 w-full surface-paper rounded-md pl-9 pr-3 text-sm text-fg placeholder:text-text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       />
     </div>
   );

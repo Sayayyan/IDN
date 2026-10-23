@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Flag } from "@/components/ui/flag";
 import { Progress } from "@/components/ui/progress";
 import { tx } from "@/lib/content-id";
 import {
@@ -11,118 +12,82 @@ import {
 
 export type { CountryCardState };
 
-/** Rotating brand accents (fixed shares of the palette, not per-country logic). */
-const ACCENTS = [
-  {
-    key: "indigo",
-    header: "bg-primary/15",
-    chip: "bg-primary/10 text-primary border-primary/25",
-    ring: "hover:border-primary/50",
-    bar: "bg-primary",
-  },
-  {
-    key: "coral",
-    header: "bg-coral/15",
-    chip: "bg-coral/10 text-coral border-coral/25",
-    ring: "hover:border-coral/50",
-    bar: "bg-coral",
-  },
-  {
-    key: "violet",
-    header: "bg-lavender/15",
-    chip: "bg-lavender/10 text-lavender border-lavender/25",
-    ring: "hover:border-lavender/50",
-    bar: "bg-lavender",
-  },
-  {
-    key: "sky",
-    header: "bg-sky/15",
-    chip: "bg-sky/10 text-sky border-sky/25",
-    ring: "hover:border-sky/50",
-    bar: "bg-sky",
-  },
-] as const;
-
 /**
- * Explore country card with a flat colored identity header (rotating brand
- * accents), state badge, and progress. Color is decorative only — state is
- * always conveyed by text as well (WCAG).
+ * Explore entry. The identity band is a printed plate — flag, index number and
+ * journey count on ruled paper — instead of a tinted gradient header. State is
+ * carried by a stamped label and by text, never by colour alone.
  */
 export function CountryCard({
   item,
   isId,
   locale,
+  index = 0,
 }: {
   item: CountryCardState;
   isId: boolean;
   locale: "id" | "en";
+  index?: number;
 }) {
   const { country, total, completed, percent, state } = item;
-  const accent = ACCENTS[country.id % ACCENTS.length];
   const badge = STATE_BADGE[state];
   const intro = tx(country.introduction, locale);
-  const description = intro.length > 120 ? `${intro.slice(0, 120).trim()}…` : intro;
+  const description = intro.length > 132 ? `${intro.slice(0, 132).trim()}…` : intro;
   const completionLabel = journeyCompletionLabel(completed, total, isId);
 
   return (
-    <li
-      className={`group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${accent.ring}`}
-    >
-      {/* Flat colored identity header: solid tint + oversized flag. */}
-      <div
-        aria-hidden="true"
-        className={`relative flex h-24 items-end justify-between ${accent.header} px-5 pb-3`}
-      >
-        <span className="text-5xl drop-shadow-sm transition-transform duration-200 group-hover:scale-110">
-          {country.flagEmoji}
-        </span>
-        <span
-          className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${accent.chip}`}
-        >
-          {total} {isId ? "perjalanan" : total === 1 ? "Journey" : "Journeys"}
+    <li className="surface-paper group relative flex flex-col overflow-hidden rounded-lg transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-md)]">
+      <div className="flex items-center justify-between border-b border-border bg-surface-alt px-5 py-3">
+        <div className="flex items-center gap-3">
+          <Flag slug={country.slug} emoji={country.flagEmoji} size={34} />
+          <span className="num text-[0.625rem] uppercase tracking-[0.16em] text-text-subtle">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        </div>
+        <span className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-text-muted">
+          {total} {isId ? "perjalanan" : total === 1 ? "journey" : "journeys"}
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-5 pt-4">
+      <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-2">
-          <h2 className="font-heading text-lg font-semibold text-fg">
+          <h2 className="font-heading text-xl font-semibold leading-tight text-fg">
             {tx(country.name, locale)}
           </h2>
           <span
-            className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${badge.cls}`}
+            className={`shrink-0 rounded-xs border px-1.5 py-0.5 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] ${badge.cls}`}
           >
             {isId ? badge.id : badge.en}
           </span>
         </div>
-        <p className="mt-1.5 flex-1 text-sm leading-relaxed text-text-muted">
-          {description}
-        </p>
+
+        <p className="mt-2 flex-1 text-[0.8125rem] leading-[1.65] text-text-muted">{description}</p>
 
         {percent > 0 ? (
           <div className="mt-4">
-            <Progress
-              value={percent}
-              max={100}
-              label={isId ? `Progres ${percent}%` : `${percent}% complete`}
-            />
+            <Progress value={percent} max={100} label={isId ? "Progres" : "Progress"} />
           </div>
         ) : (
-          <p className="mt-4 text-xs font-medium text-text-subtle">
+          <p className="mt-4 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-text-subtle">
             {state === "in_progress"
-              ? (isId ? "Sudah dimulai" : "Started")
-              : (isId ? "Belum dijelajahi" : "Not explored yet")}
+              ? isId ? "Sudah dimulai" : "Started"
+              : isId ? "Belum dijelajahi" : "Not explored yet"}
           </p>
         )}
 
         {completionLabel && (
-          <p className="mt-2 text-xs font-medium text-success">✓ {completionLabel}</p>
+          <p className="mt-2 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-success">
+            ✓ {completionLabel}
+          </p>
         )}
 
         <Link
           href={`/explore/${country.slug}`}
-          className={`mt-4 inline-flex items-center gap-1.5 self-start rounded-full px-3 py-1.5 text-sm font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${accent.bar} group-hover:brightness-110`}
+          className="mt-4 inline-flex items-center gap-2 self-start rounded-sm border border-border-strong px-3 py-1.5 text-[0.8125rem] font-semibold text-fg transition-colors hover:border-fg hover:bg-fg hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
         >
           {isId ? `Jelajahi ${tx(country.name, locale)}` : `Explore ${country.name}`}
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <path d="M2 8h11M9 4l4 4-4 4" strokeLinecap="square" />
+          </svg>
         </Link>
       </div>
     </li>

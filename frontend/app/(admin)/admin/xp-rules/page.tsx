@@ -92,7 +92,7 @@ export default async function AdminXpRulesPage() {
         className="mb-8 grid gap-4 sm:grid-cols-3"
       >
         {highlightCards.map((c) => (
-          <div key={c.label} className="rounded-md border border-border bg-surface p-5">
+          <div key={c.label} className="surface-paper rounded-md p-5">
             <p className="text-xs font-semibold uppercase tracking-wide text-text-subtle">
               {c.label}
             </p>

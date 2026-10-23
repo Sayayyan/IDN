@@ -133,7 +133,7 @@ export function InsightManager({ lesson, isId }: InsightManagerProps) {
       </div>
 
       {insights.length === 0 ? (
-        <p className="rounded-md border border-border bg-surface px-4 py-6 text-sm text-text-muted">
+        <p className="surface-paper rounded-md px-4 py-6 text-sm text-text-muted">
           {isId
             ? "Belum ada wawasan budaya pada pelajaran ini."
             : "No culture insights in this lesson yet."}
@@ -143,7 +143,7 @@ export function InsightManager({ lesson, isId }: InsightManagerProps) {
           {insights.map((insight) => (
             <li
               key={insight.id}
-              className="flex items-start justify-between gap-4 rounded-md border border-border bg-surface px-4 py-3"
+              className="flex items-start justify-between gap-4 surface-paper rounded-md px-4 py-3"
             >
               <div className="min-w-0">
                 <p className="font-medium text-fg">{insight.title}</p>

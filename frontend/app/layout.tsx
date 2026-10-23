@@ -1,17 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { LocaleProvider } from "@/components/locale-provider";
 import { getLocale } from "@/services/locale";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  display: "swap",
+  axes: ["SOFT", "WONK", "opsz"],
+});
+
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const jetbrains = JetBrains_Mono({
+  variable: "--font-mono-stack",
   subsets: ["latin"],
   display: "swap",
 });
@@ -42,12 +49,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // Declares native dark support so browsers never force-recolor the page
-  // (forced darkening inverts brand blue into orange).
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f9fc" },
-    { media: "(prefers-color-scheme: dark)", color: "#11131f" },
+    { media: "(prefers-color-scheme: light)", color: "#f1eadd" },
+    { media: "(prefers-color-scheme: dark)", color: "#14110e" },
   ],
 };
 
@@ -73,7 +78,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${inter.variable} ${jakarta.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${instrument.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <head>
         <script

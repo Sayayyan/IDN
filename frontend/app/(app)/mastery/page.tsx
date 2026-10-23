@@ -81,7 +81,7 @@ const copy: Record<DimensionKey, {
 };
 
 const linkClass =
-  "inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-bg";
+  "inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg";
 
 export async function generateMetadata() {
   const isId = (await getLocale()) === "id";
@@ -109,7 +109,7 @@ export default async function MasteryPage() {
   return (
     <div className="mx-auto w-full max-w-5xl space-y-7">
       <header className="space-y-3">
-        <p className="text-sm font-medium text-indigo-700 dark:text-indigo-300">
+        <p className="text-sm font-medium text-primary dark:text-primary-light">
           {isId ? "Refleksi belajar" : "Learning reflection"}
         </p>
         <h1 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
@@ -126,7 +126,7 @@ export default async function MasteryPage() {
       </header>
 
       {failed ? (
-        <section aria-labelledby="mastery-error" className="rounded-xl border border-border bg-surface p-6">
+        <section aria-labelledby="mastery-error" className="surface-paper rounded-lg p-6">
           <h2 id="mastery-error" className="text-lg font-semibold text-fg">
             {isId ? "Indikator belum dapat dimuat" : "Could not load your indicators"}
           </h2>
@@ -137,7 +137,7 @@ export default async function MasteryPage() {
         </section>
       ) : response ? (
         <>
-          <aside aria-label={isId ? "Batasan indikator" : "Indicator limitations"} className="rounded-xl border border-border bg-surface-elevated p-4 text-sm leading-relaxed text-text-muted">
+          <aside aria-label={isId ? "Batasan indikator" : "Indicator limitations"} className="surface-paper rounded-lg-elevated p-4 text-sm leading-relaxed text-text-muted">
             {isId
               ? "Indikator ini menggambarkan cakupan belajar dan kinerja yang tercatat di aplikasi. Ini bukan ukuran ilmiah atau psikometrik kompetensi budaya. Bukti yang terbatas dan perbedaan konten membatasi perbandingan."
               : response.data.disclaimer}
@@ -149,7 +149,7 @@ export default async function MasteryPage() {
                 const text = copy[dimension.key];
                 const coverage = dimension.key === "learningFoundation" || dimension.key === "practiceCoverage";
                 return (
-                  <li key={dimension.key} className="min-w-0 rounded-xl border border-border bg-surface p-5 sm:p-6">
+                  <li key={dimension.key} className="min-w-0 surface-paper rounded-lg p-5 sm:p-6">
                     <h2 id={`title-${dimension.key}`} className="text-lg font-semibold text-fg">
                       {isId ? text.id : text.en}
                     </h2>
@@ -185,7 +185,7 @@ export default async function MasteryPage() {
                         : null}
                     </p>
                     <details className="mt-4 border-t border-border pt-3">
-                      <summary className="cursor-pointer rounded-sm text-sm font-medium text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-indigo-300">
+                      <summary className="cursor-pointer rounded-sm text-sm font-medium text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-primary-light">
                         {isId ? "Rumus dan bukti" : "Formula and evidence"}
                       </summary>
                       <div className="mt-3 space-y-3 text-xs leading-relaxed text-text-muted">
@@ -211,7 +211,7 @@ export default async function MasteryPage() {
           </section>
 
           {evidence && (
-            <section aria-labelledby="mastery-evidence" className="rounded-xl border border-border bg-surface p-5 sm:p-6">
+            <section aria-labelledby="mastery-evidence" className="surface-paper rounded-lg p-5 sm:p-6">
               <h2 id="mastery-evidence" className="text-base font-semibold text-fg">
                 {isId ? "Aktivitas pendukung" : "Supporting activity"}
               </h2>

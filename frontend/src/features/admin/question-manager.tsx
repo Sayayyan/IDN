@@ -70,7 +70,7 @@ export function QuestionManager({ quiz, isId }: QuestionManagerProps) {
           {questions.map((q, i) => (
             <li
               key={q.id}
-              className="rounded-md border border-border bg-surface p-4"
+              className="surface-paper rounded-md p-4"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0 flex-1">

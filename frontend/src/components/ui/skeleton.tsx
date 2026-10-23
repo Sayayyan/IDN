@@ -34,7 +34,7 @@ export function CountryCardSkeleton() {
 export async function LandingPageSkeleton() {
   const isId = (await getLocale()) === "id";
   return (
-    <div className="bg-white dark:bg-[#0c1220]" aria-busy="true" aria-live="polite">
+    <div className="bg-surface dark:bg-bg" aria-busy="true" aria-live="polite">
       <span className="sr-only">{isId ? "Memuat CultureBridge" : "Loading CultureBridge"}</span>
 
       <section className="border-b border-border py-16 sm:py-24 lg:py-28">
@@ -54,7 +54,7 @@ export async function LandingPageSkeleton() {
             </div>
           </div>
 
-          <div className="border border-border bg-white p-5 shadow-[0_18px_50px_rgba(15,23,42,0.08)] dark:bg-[#111827]">
+          <div className="border border-border bg-surface p-5 shadow-[0_18px_50px_rgba(15,23,42,0.08)] dark:bg-surface">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <Skeleton className="h-2.5 w-28 rounded-none" />
               <Skeleton className="h-2.5 w-10 rounded-none" />
@@ -116,8 +116,8 @@ export async function LandingPageSkeleton() {
                 {Array.from({ length: 4 }).map((_, index) => <Skeleton key={index} className="h-4 w-4/5 rounded-none" />)}
               </div>
             </div>
-            <div className="bg-slate-50 p-8 dark:bg-slate-900/50">
-              <div className="mx-auto max-w-lg border border-border bg-white p-7 dark:bg-[#111827]">
+            <div className="bg-surface-alt p-8 dark:bg-surface-alt">
+              <div className="mx-auto max-w-lg border border-border bg-surface p-7 dark:bg-surface">
                 <Skeleton className="h-4 w-44 rounded-none" />
                 <Skeleton className="mt-8 h-1 w-full rounded-none" />
                 <Skeleton className="mt-7 h-5 w-full rounded-none" />

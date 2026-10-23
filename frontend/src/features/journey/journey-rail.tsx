@@ -120,7 +120,7 @@ export function JourneyRail({
                         material.status === "completed"
                           ? "border-success bg-success/10 text-success"
                           : active
-                            ? "border-primary bg-primary text-white"
+                            ? "border-primary bg-primary text-primary-ink"
                             : "border-border text-text-subtle"
                       )}
                     >
@@ -153,7 +153,7 @@ export function JourneyRail({
             </p>
             <Link
               href={`/journeys/${journeySlug}/practice`}
-              className="mt-3 inline-flex min-h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="mt-3 inline-flex min-h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-ink transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               {isId ? "Mulai latihan" : "Start practice"}
             </Link>
@@ -172,7 +172,7 @@ export function JourneyRail({
 
 function RailCard({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="rounded-lg border border-border bg-surface p-5 shadow-sm">
+    <div className="surface-paper rounded-lg p-5">
       <h2 className="mb-3 font-heading text-sm font-semibold text-fg">{title}</h2>
       {children}
     </div>

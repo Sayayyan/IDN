@@ -201,7 +201,7 @@ export default async function AdminPage() {
               <Link
                 key={area.href}
                 href={area.href}
-                className="group flex flex-col gap-2 rounded-lg border border-border bg-surface-elevated/40 p-4 transition-colors hover:border-primary/40 hover:bg-surface-elevated"
+                className="group flex flex-col gap-2 surface-paper rounded-lg-elevated/40 p-4 transition-colors hover:border-primary/40 hover:bg-surface-elevated"
               >
                 <div className="flex items-center justify-between">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">

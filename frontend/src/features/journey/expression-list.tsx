@@ -54,7 +54,7 @@ function ExpressionCard({ expression, index }: { expression: Expression; index: 
         <div className="flex items-center gap-3">
           <span
             aria-hidden="true"
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-sm bg-primary/10 text-xs font-semibold text-primary"
           >
             {index}
           </span>

@@ -43,7 +43,7 @@ export default async function ContinuePage() {
       {/* Nothing to continue: the honest state, centred so the page reads as
           intentional instead of trailing off into empty space. */}
       <div className="flex flex-1 items-center justify-center">
-        <section className="w-full max-w-lg rounded-xl border border-border bg-surface p-6 text-center shadow-sm sm:p-8">
+        <section className="w-full max-w-lg surface-paper rounded-lg p-6 text-center sm:p-8">
           <p className="text-sm text-text-muted">
             {isId
               ? "Belum ada perjalanan yang dapat dilanjutkan. Pilih budaya untuk memulai perjalanan baru."
@@ -51,7 +51,7 @@ export default async function ContinuePage() {
           </p>
           <Link
             href="/explore"
-            className="mt-4 inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-dark"
+            className="mt-4 inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-ink hover:bg-primary-dark"
           >
             {isId ? "Jelajahi Budaya" : "Explore Cultures"}
           </Link>

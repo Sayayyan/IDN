@@ -85,9 +85,9 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
                 <span
                   className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold transition-colors ${
                     done
-                      ? "bg-success text-white"
+                      ? "bg-success text-primary-ink"
                       : current
-                        ? "bg-primary text-white ring-4 ring-primary/20"
+                        ? "bg-primary text-primary-ink ring-4 ring-primary/20"
                         : "border border-border-strong bg-surface text-text-subtle"
                   }`}
                   aria-current={current ? "step" : undefined}

@@ -16,99 +16,80 @@ export interface CountryCardData {
 }
 
 /**
- * Per-country accent in the brand's share (coral Japan, violet Korea,
- * green Indonesia, sky UK). Cards stay visually consistent.
+ * Each country keeps an ink of its own (coral Japan, plum Korea, olive
+ * Indonesia, slate-blue UK) but the card structure never changes.
  */
-const countryAccent: Record<string, { chip: string; ring: string; text: string }> = {
-  japan: {
-    chip: "bg-coral/10 text-coral",
-    ring: "hover:border-coral/40",
-    text: "text-coral",
-  },
-  "south-korea": {
-    chip: "bg-lavender/10 text-lavender",
-    ring: "hover:border-lavender/40",
-    text: "text-lavender",
-  },
-  indonesia: {
-    chip: "bg-success/10 text-success",
-    ring: "hover:border-success/40",
-    text: "text-success",
-  },
-  "united-kingdom": {
-    chip: "bg-sky/10 text-sky",
-    ring: "hover:border-sky/40",
-    text: "text-sky",
-  },
+const countryAccent: Record<string, { text: string; edge: string }> = {
+  japan: { text: "text-coral", edge: "group-hover:border-coral/60" },
+  "south-korea": { text: "text-lavender", edge: "group-hover:border-lavender/60" },
+  indonesia: { text: "text-success", edge: "group-hover:border-success/60" },
+  "united-kingdom": { text: "text-sky", edge: "group-hover:border-sky/60" },
 };
 
-const defaultAccent = {
-  chip: "bg-primary/10 text-primary",
-  ring: "hover:border-primary/40",
-  text: "text-primary",
-};
+const defaultAccent = { text: "text-primary", edge: "group-hover:border-primary/60" };
 
 export function CountryCard({ country, className }: { country: CountryCardData; className?: string }) {
   const { locale } = useLocale();
   const isId = locale === "id";
   const accent = countryAccent[country.slug] ?? defaultAccent;
-  const blurb = (() => {
-    const intro = tx(country.introduction, locale) || (isId ? "Jelajahi perjalanan budaya" : "Explore cultural journeys");
-    // Full text; wrapping is handled by CSS (min-h keeps card heights even).
-    return intro;
-  })();
+  const blurb =
+    tx(country.introduction, locale) ||
+    (isId ? "Jelajahi perjalanan budaya" : "Explore cultural journeys");
 
   return (
     <Link
       href={`/explore/${country.slug}`}
       className={cn(
-        "group flex h-full flex-col rounded-2xl border border-border bg-card p-6",
-        "transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-primary/20",
+        "surface-paper group flex h-full flex-col rounded-lg p-5",
+        "transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-md)]",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
-        accent.ring,
+        accent.edge,
         className
       )}
     >
-      {/* Icon chip — SkillMatch-style square with flag emoji */}
-      <div
-        className={cn(
-          "mb-4 flex h-14 w-14 items-center justify-center rounded-xl text-3xl transition-transform group-hover:scale-110",
-          accent.chip
-        )}
-        aria-hidden="true"
-      >
-        {country.flagEmoji}
+      {/* Flag plate — a squared stamp, not a rounded app icon. */}
+      <div className="mb-4 flex items-start justify-between">
+        <span
+          className="flex h-11 w-11 items-center justify-center rounded-xs border border-border bg-surface-alt text-2xl leading-none transition-transform duration-300 group-hover:-rotate-3"
+          aria-hidden="true"
+        >
+          {country.flagEmoji}
+        </span>
+        <span className={cn("font-mono text-[0.625rem] uppercase tracking-[0.14em]", accent.text)}>
+          {isId ? "Budaya" : "Culture"}
+        </span>
       </div>
 
-      <h3 className="font-heading text-lg font-semibold text-foreground">{tx(country.name, locale)}</h3>
+      <h3 className="font-heading text-xl font-semibold leading-tight text-fg">{tx(country.name, locale)}</h3>
 
-      <p className="mt-2 min-h-14 flex-1 text-sm leading-relaxed text-muted">{blurb}</p>
+      <p className="mt-2 min-h-14 flex-1 text-[0.8125rem] leading-relaxed text-text-muted">{blurb}</p>
 
-      {/* Footer row */}
-      <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
+      <div className="mt-4 flex items-baseline justify-between border-t border-border pt-3">
         {typeof country.journeyCount === "number" && country.journeyCount > 0 ? (
-          <span className="text-xs font-medium text-muted">
+          <span className="num text-[0.6875rem] uppercase tracking-[0.1em] text-text-subtle">
             {country.journeyCount} {isId ? "perjalanan" : country.journeyCount === 1 ? "journey" : "journeys"}
           </span>
         ) : (
-          <span className="text-xs text-text-subtle">{isId ? "Segera hadir" : "Coming soon"}</span>
+          <span className="num text-[0.6875rem] uppercase tracking-[0.1em] text-text-subtle">
+            {isId ? "Segera hadir" : "Coming soon"}
+          </span>
         )}
-        <span className={cn("text-sm font-medium transition-transform group-hover:translate-x-0.5", accent.text)}>
+        <span className={cn("inline-flex items-center gap-1 text-[0.8125rem] font-semibold transition-transform group-hover:translate-x-0.5", accent.text)}>
           {isId ? "Jelajahi" : "Explore"}
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <path d="M2 8h11M9 4l4 4-4 4" strokeLinecap="square" />
+          </svg>
         </span>
       </div>
 
       {typeof country.progress === "number" && country.progress > 0 && (
         <div className="mt-3">
-          <div className="mb-1 flex justify-between text-xs text-text-subtle">
+          <div className="mb-1 flex justify-between font-mono text-[0.625rem] uppercase tracking-[0.1em] text-text-subtle">
             <span>{isId ? "Progres Anda" : "Your progress"}</span>
             <span>{country.progress}%</span>
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-border">
-            <div
-              className="h-full rounded-full bg-primary transition-all"
-              style={{ width: `${country.progress}%` }}
-            />
+          <div className="h-1.5 w-full overflow-hidden rounded-xs border border-border bg-surface-alt">
+            <div className="h-full bg-primary transition-all" style={{ width: `${country.progress}%` }} />
           </div>
         </div>
       )}

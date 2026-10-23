@@ -129,7 +129,7 @@ export default async function MaterialReadingPage({ params }: PageProps) {
                         ? "border-primary/40 bg-primary/5"
                         : "border-gold/40 bg-gold/5";
                 return (
-                  <aside key={section.id} className={`rounded-xl border p-5 ${tone}`}>
+                  <aside key={section.id} className={`rounded-lg border p-5 ${tone}`}>
                     <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-subtle">
                       {section.type === "culture_note"
                         ? (isId ? "Catatan Budaya" : "Culture Note")

@@ -1,6 +1,7 @@
 ﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
+import { Flag } from "@/components/ui/flag";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { contentApi } from "@/services/content";
@@ -124,6 +125,14 @@ export default async function JourneyDetailPage({ params }: PageProps) {
         ? "border-primary bg-primary/10 text-primary"
         : "border-border bg-surface text-text-subtle";
   const nodeDotSafe = (state: string) => nodeDot(state as NodeState);
+  // The live stage gets a tinted band so the path reads as a state machine,
+  // not four identical rows.
+  const pathRow = (state: string) =>
+    state === "current"
+      ? "flex items-center gap-4 bg-primary/[0.05] p-4 shadow-[inset_3px_0_0_var(--primary)]"
+      : state === "locked"
+        ? "flex items-center gap-4 p-4 opacity-70"
+        : "flex items-center gap-4 p-4";
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-8 sm:px-6 lg:py-10">
@@ -139,8 +148,9 @@ export default async function JourneyDetailPage({ params }: PageProps) {
       <header className="mb-6">
         <div className="mb-2 flex flex-wrap items-center gap-2">
           {journey.country && (
-            <span className="text-sm text-text-muted">
-              {journey.country.flagEmoji} {tx(journey.country.name, locale)}
+            <span className="inline-flex items-center gap-2 rounded-xs border border-border-strong px-2 py-1 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-fg">
+              <Flag slug={journey.country.slug} emoji={journey.country.flagEmoji} size={20} />
+              {tx(journey.country.name, locale)}
             </span>
           )}
           <Badge variant="outline">{labelDifficulty(journey.difficulty, locale)}</Badge>
@@ -154,7 +164,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
         </div>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="min-w-0 flex-1 basis-64">
-            <h1 className="font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+            <h1 className="display-lg mt-1 text-[1.9rem] text-fg sm:text-[2.15rem]">
               {tx(journey.title, locale)}
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">
@@ -175,7 +185,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
           )}
         </div>
         {isLoggedIn && lessons.length > 0 && (
-          <div className="mt-4 max-w-md">
+          <div className="mt-4 max-w-xl">
             <Progress
               value={completedCount}
               max={lessons.length}
@@ -202,9 +212,9 @@ export default async function JourneyDetailPage({ params }: PageProps) {
         <h2 id="path-title" className="mb-3 font-heading text-lg font-semibold text-fg">
           {isId ? "Alur belajar" : "Learning path"}
         </h2>
-        <ol className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+        <ol className="flex flex-col overflow-hidden surface-paper rounded-lg">
           {/* Stage 1: Bahan Belajar. */}
-          <li className="flex items-center gap-4 p-4">
+          <li className={pathRow(sMaterials)}>
             <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDotSafe(sMaterials)}`}>
               {sMaterials === "done" ? "✓" : "01"}
             </span>
@@ -229,7 +239,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
           </li>
 
           {/* Stage 2: Latihan (Word Builder). */}
-          <li className="flex items-center gap-4 border-t border-border p-4">
+          <li className={"border-t border-border " + pathRow(sPractice)}>
             <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDotSafe(sPractice)}`}>
               {sPractice === "done" ? "✓" : "02"}
             </span>
@@ -263,7 +273,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
           </li>
 
           {/* Stage 3: Culture Mission (scenario). */}
-          <li className="flex items-center gap-4 border-t border-border p-4">
+          <li className={"border-t border-border " + pathRow(sScenario)}>
             <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDotSafe(sScenario)}`}>
               {sScenario === "done" ? "✓" : "03"}
             </span>
@@ -300,7 +310,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
           </li>
 
           {/* Stage 4: Kuis. */}
-          <li className="flex items-center gap-4 border-t border-border p-4">
+          <li className={"border-t border-border " + pathRow(sQuiz)}>
             <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDotSafe(sQuiz)}`}>
               {sQuiz === "done" ? "✓" : "04"}
             </span>
@@ -350,11 +360,11 @@ export default async function JourneyDetailPage({ params }: PageProps) {
         </div>
 
         {lessons.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-text-muted">
+          <p className="rounded-lg border border-dashed border-border p-6 text-center text-sm text-text-muted">
             {isId ? "Pelajaran untuk perjalanan ini segera hadir." : "Lessons for this journey are coming soon."}
           </p>
         ) : (
-          <ol className="flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+          <ol className="flex flex-col divide-y divide-border overflow-hidden surface-paper rounded-lg">
             {lessons.map((lesson, i) => {
               const isDone = completedSet.has(lesson.id);
               return (
@@ -403,7 +413,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
 
       {/* Slim footer CTA. */}
       {!isLoggedIn && (
-        <div className="flex flex-col gap-3 rounded-xl border border-dashed border-border p-5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+        <div className="flex flex-col gap-3 rounded-lg border border-dashed border-border p-5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
           <p className="text-sm text-text-muted">
             {isId ? "Buat akun gratis untuk mencatat progres dan mendapatkan XP." : "Create a free account to track progress and earn XP."}
           </p>

@@ -68,7 +68,7 @@ export default async function PracticePage({ params }: PageProps) {
     <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-4 py-8 sm:px-6 sm:py-10">
       {practice === null ? (
         frame(
-          <section className="rounded-xl border border-border bg-surface p-6 text-center shadow-sm">
+          <section className="surface-paper rounded-lg p-6 text-center">
             <h1 className="font-heading text-lg font-semibold text-fg">
               {isId ? "Latihan tidak dapat dimuat." : "The practice could not be loaded."}
             </h1>
@@ -80,7 +80,7 @@ export default async function PracticePage({ params }: PageProps) {
             <div className="mt-4 flex flex-wrap justify-center gap-3">
               <Link
                 href={`/journeys/${slug}/practice`}
-                className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-white hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-ink hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 {isId ? "Coba Lagi" : "Try again"}
               </Link>
@@ -95,7 +95,7 @@ export default async function PracticePage({ params }: PageProps) {
         )
       ) : practice.stages.stages.practice.status === "locked" ? (
         frame(
-          <section className="rounded-xl border border-border bg-surface p-6 text-center shadow-sm">
+          <section className="surface-paper rounded-lg p-6 text-center">
             <p aria-hidden="true" className="text-2xl">
               🔒
             </p>
@@ -110,7 +110,7 @@ export default async function PracticePage({ params }: PageProps) {
             <div className="mt-4">
               <Link
                 href={`/journeys/${slug}/materials`}
-                className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-white hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-ink hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 {isId ? "Lanjutkan Bahan Belajar" : "Continue Learning Materials"}
               </Link>
@@ -127,7 +127,7 @@ export default async function PracticePage({ params }: PageProps) {
               {isId ? "Kembali ke perjalanan" : "Back to journey"}
             </Link>
           </nav>
-          <div className="mx-auto w-full max-w-lg rounded-xl border border-dashed border-border bg-surface p-6 text-center">
+          <div className="mx-auto w-full max-w-lg rounded-lg border border-dashed border-border bg-surface p-6 text-center">
             <h1 className="font-heading text-lg font-semibold text-fg">
               {isId ? "Latihan belum tersedia" : "Practice is not available yet"}
             </h1>
@@ -137,7 +137,7 @@ export default async function PracticePage({ params }: PageProps) {
                 : "This journey does not have any word builder exercises yet. You can still mark this stage complete to continue."}
             </p>
           </div>
-          <div className="mx-auto flex w-full max-w-lg flex-col gap-3 rounded-xl border border-border bg-surface p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+          <div className="mx-auto flex w-full max-w-lg flex-col gap-3 surface-paper rounded-lg p-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-text-muted">
               {isId
                 ? "Sudah selesai membaca bahan belajar? Tandai untuk membuka Culture Mission."

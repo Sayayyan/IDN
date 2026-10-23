@@ -45,7 +45,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
       </header>
 
       {invalidPair ? (
-        <section role="alert" className="rounded-lg border border-border bg-surface p-6">
+        <section role="alert" className="surface-paper rounded-lg p-6">
           <h2 className="font-semibold text-fg">{isId ? "Pasangan budaya belum tersedia" : "This culture pair is unavailable"}</h2>
           <p className="mt-2 text-sm text-text-muted">{isId ? "Pilih dua budaya berbeda yang telah kamu pelajari dan memiliki konten perbandingan terpublikasi." : "Choose two different cultures you have learned about with published comparison content."}</p>
           <Link href="/compare" className="mt-4 inline-flex min-h-11 items-center rounded-sm font-medium text-primary hover:underline">{isId ? "Pilih ulang budaya" : "Choose cultures again"}</Link>
@@ -56,7 +56,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-muted">{data?.reason === "insufficient_content"
             ? (isId ? "Konten perbandingan untuk budaya yang kamu pelajari belum cukup tersedia. Lanjutkan belajar; konten akan muncul setelah diterbitkan melalui Admin CMS." : "There is not enough published comparison content for the cultures you have learned. Keep learning; content appears after it is published through the Admin CMS.")
             : (isId ? "Selesaikan setidaknya satu Bahan Belajar pada masing-masing dari dua budaya untuk membuka perbandingan. Membuka halaman atau memulai Journey saja tidak dihitung." : "Complete at least one Learning Material in each of two cultures to unlock comparison. Opening a page or starting a Journey alone does not count.")}</p>
-          <Link href="/explore" className="mt-5 inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-medium text-white hover:bg-primary-dark">{isId ? "Jelajahi budaya" : "Explore cultures"}</Link>
+          <Link href="/explore" className="mt-5 inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-ink hover:bg-primary-dark">{isId ? "Jelajahi budaya" : "Explore cultures"}</Link>
         </section>
       ) : (
         <>
@@ -74,7 +74,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
                 {data.countries.map(country => <option key={country.id} value={country.id}>{tx(country.name, locale)}</option>)}
               </select>
             </div>
-            <button type="submit" className="min-h-11 rounded-md bg-primary px-5 text-sm font-medium text-white hover:bg-primary-dark">{isId ? "Bandingkan" : "Compare"}</button>
+            <button type="submit" className="min-h-11 rounded-md bg-primary px-5 text-sm font-medium text-primary-ink hover:bg-primary-dark">{isId ? "Bandingkan" : "Compare"}</button>
           </form>
           {data.topics.length === 0 ? <p className="rounded-lg border border-border p-6 text-sm text-text-muted">{isId ? "Belum ada topik terpublikasi yang sama untuk pasangan ini. Coba pasangan budaya lain." : "No shared published topics for this pair yet. Try another culture pair."}</p> : (
             <div className="space-y-8">
@@ -83,7 +83,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
                 <div className="grid gap-5 md:grid-cols-2">
                   {topic.entries.map(entry => {
                     const country = data.countries.find(item => item.id === entry.countryId);
-                    return <article key={entry.countryId} className="min-w-0 rounded-lg border border-border bg-surface p-5">
+                    return <article key={entry.countryId} className="min-w-0 surface-paper rounded-lg p-5">
                       <h3 className="text-sm font-semibold text-primary">{country?.flagEmoji} {country ? tx(country.name, locale) : ""}</h3>
                       <p className="mt-3 whitespace-pre-line break-words text-sm leading-relaxed text-fg">{entry.content}</p>
                       {entry.contextNote && <p className="mt-4 whitespace-pre-line border-l-2 border-coral pl-3 text-sm leading-relaxed text-text-muted">{entry.contextNote}</p>}

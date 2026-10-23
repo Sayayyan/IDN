@@ -5,6 +5,8 @@ import { cn } from "@/lib/utils";
 export interface SectionCardProps {
   title: ReactNode;
   description?: ReactNode;
+  /** Small mono eyebrow above the title. */
+  kicker?: ReactNode;
   /** When set, renders a "view all" link to this href at the top right. */
   viewAllHref?: string;
   viewAllLabel?: string;
@@ -15,13 +17,13 @@ export interface SectionCardProps {
 }
 
 /**
- * A surface card with a consistent header (title + optional description +
- * optional "view all" link or custom action) and a body slot. Used for the
- * two-column content grids on the dashboards.
+ * A paper section with a ruled header. The header rule is what separates this
+ * from a generic bordered card — it mimics a chapter opening on a page.
  */
 export function SectionCard({
   title,
   description,
+  kicker,
   viewAllHref,
   viewAllLabel = "View all",
   action,
@@ -30,25 +32,19 @@ export function SectionCard({
   bodyClassName,
 }: SectionCardProps) {
   return (
-    <section
-      className={cn(
-        "flex flex-col rounded-lg border border-border bg-surface p-5 shadow-sm",
-        className
-      )}
-    >
-      <div className="mb-4 flex items-center justify-between gap-3">
+    <section className={cn("surface-paper flex flex-col rounded-lg p-5", className)}>
+      <div className="mb-4 flex items-start justify-between gap-3 border-b border-border pb-3">
         <div className="min-w-0">
-          <h3 className="font-heading text-base font-semibold text-fg">{title}</h3>
-          {description && (
-            <p className="mt-0.5 text-xs text-text-muted">{description}</p>
-          )}
+          {kicker && <p className="kicker mb-1">{kicker}</p>}
+          <h3 className="font-heading text-lg font-semibold leading-tight text-fg">{title}</h3>
+          {description && <p className="mt-1 text-xs leading-relaxed text-text-muted">{description}</p>}
         </div>
         {action ? (
-          <div className="shrink-0">{action}</div>
+          <div className="shrink-0 pt-0.5">{action}</div>
         ) : viewAllHref ? (
           <Link
             href={viewAllHref}
-            className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary transition-colors hover:text-primary-dark"
+            className="inline-flex shrink-0 items-center gap-1 border-b border-transparent pb-px text-[0.8125rem] font-semibold text-primary transition-colors hover:border-primary"
           >
             {viewAllLabel}
           </Link>
