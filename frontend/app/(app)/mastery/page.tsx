@@ -137,7 +137,7 @@ export default async function MasteryPage() {
         </section>
       ) : response ? (
         <>
-          <aside aria-label={isId ? "Batasan indikator" : "Indicator limitations"} className="surface-paper rounded-lg-elevated p-4 text-sm leading-relaxed text-text-muted">
+          <aside aria-label={isId ? "Batasan indikator" : "Indicator limitations"} className="surface-paper rounded-lg p-4 text-sm leading-relaxed text-text-muted">
             {isId
               ? "Indikator ini menggambarkan cakupan belajar dan kinerja yang tercatat di aplikasi. Ini bukan ukuran ilmiah atau psikometrik kompetensi budaya. Bukti yang terbatas dan perbedaan konten membatasi perbandingan."
               : response.data.disclaimer}

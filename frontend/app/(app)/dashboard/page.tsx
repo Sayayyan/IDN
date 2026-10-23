@@ -1,7 +1,6 @@
 ﻿import Link from "next/link";
 import { redirect } from "next/navigation";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
-import { StatCard } from "@/components/ui/stat-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -247,43 +246,49 @@ export default async function DashboardPage() {
             </section>
           )}
 
-          {/* 2. Progress summary. */}
+          {/* 2. Progress summary — one plate, four cells: fewer boxes, same data. */}
           <section
             aria-label={isId ? "Ringkasan progres" : "Progress summary"}
-            className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4"
+            className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4"
           >
-            <StatCard
-              label="XP"
-              value={<CountUp end={summary?.totalXp ?? user.xpTotal} />}
-              tone="amber"
-              icon={<ZapIcon className="h-5 w-5" />}
-            />
-            <StatCard
-              label={isId ? "Perjalanan Budaya Selesai" : "Culture journeys completed"}
-              value={<CountUp end={passport?.summary.culturePathsCompleted ?? 0} />}
-              tone="emerald"
-              icon={<CheckCircleIcon className="h-5 w-5" />}
-            />
-            <StatCard
-              label={isId ? "Budaya Dijelajahi" : "Cultures explored"}
-              value={
-                <CountUp
-                  end={
-                    passport?.summary.culturesExplored ??
-                    summary?.culturesExplored ??
-                    0
-                  }
-                />
-              }
-              tone="slate"
-              icon={<GlobeIcon className="h-5 w-5" />}
-            />
-            <StatCard
-              label={isId ? "Pencapaian" : "Achievements"}
-              value={<CountUp end={unlockedAchievements.length} />}
-              tone="amber"
-              icon={<AwardIcon className="h-5 w-5" />}
-            />
+            {[
+              {
+                label: "XP",
+                value: <CountUp end={summary?.totalXp ?? user.xpTotal} />,
+                icon: <ZapIcon className="h-4 w-4" />,
+              },
+              {
+                label: isId ? "Perjalanan budaya selesai" : "Culture journeys completed",
+                value: <CountUp end={passport?.summary.culturePathsCompleted ?? 0} />,
+                icon: <CheckCircleIcon className="h-4 w-4" />,
+              },
+              {
+                label: isId ? "Budaya dijelajahi" : "Cultures explored",
+                value: (
+                  <CountUp
+                    end={passport?.summary.culturesExplored ?? summary?.culturesExplored ?? 0}
+                  />
+                ),
+                icon: <GlobeIcon className="h-4 w-4" />,
+              },
+              {
+                label: isId ? "Pencapaian" : "Achievements",
+                value: <CountUp end={unlockedAchievements.length} />,
+                icon: <AwardIcon className="h-4 w-4" />,
+              },
+            ].map((metric) => (
+              <div key={metric.label} className="bg-card p-4 sm:p-5">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="kicker leading-none">{metric.label}</p>
+                  <span aria-hidden="true" className="shrink-0 text-primary/70">
+                    {metric.icon}
+                  </span>
+                </div>
+                <p className="num mt-3 text-[1.75rem] font-semibold leading-none tracking-[-0.04em] text-fg">
+                  {metric.value}
+                </p>
+              </div>
+            ))}
           </section>
 
           {/* 3. Culture progress + Learning activity. */}

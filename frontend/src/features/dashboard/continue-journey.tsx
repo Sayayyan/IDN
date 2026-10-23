@@ -146,7 +146,7 @@ export function ContinueJourney({
         {journey.country && (
           <aside
             aria-label={isId ? "Peta negara" : "Country map"}
-            className="flex flex-col surface-paper rounded-md-elevated/60 p-4"
+            className="flex flex-col surface-paper rounded-md p-4"
           >
             <div className="flex items-center justify-between gap-2">
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-text-subtle">

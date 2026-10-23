@@ -62,7 +62,7 @@ export function KnowledgeCheck({ materialId, sectionId, question, options, local
         </fieldset>
         <div role="status" aria-live="polite" aria-atomic="true">
           {result && (
-            <div className="mt-4 surface-paper rounded-lg-elevated p-4 text-sm">
+            <div className="mt-4 surface-paper rounded-lg p-4 text-sm">
               <p className="font-semibold text-fg">{result.correct ? (isId ? "Benar." : "Correct.") : (isId ? "Belum tepat. Mari tinjau penjelasannya." : "Not quite. Let’s review the explanation.")}</p>
               <p className="mt-2 whitespace-pre-line leading-relaxed text-fg-muted">{tx(result.explanation, locale)}</p>
             </div>

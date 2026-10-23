@@ -413,7 +413,7 @@ function ChoiceList({
             return (
               <li
                 key={c.id}
-                className="flex flex-col gap-2 surface-paper rounded-md-elevated p-3 sm:flex-row sm:items-start sm:justify-between"
+                className="flex flex-col gap-2 surface-paper rounded-md p-3 sm:flex-row sm:items-start sm:justify-between"
               >
                 <div className="flex flex-col gap-1">
                   <div className="flex items-center gap-2">
@@ -683,7 +683,7 @@ function ChoiceFormDialog({
           onChange={(e) => setFeedbackTitle(e.target.value)}
           required
         />
-        <p className="surface-paper rounded-md-elevated p-3 text-xs leading-relaxed text-text-muted">
+        <p className="surface-paper rounded-md p-3 text-xs leading-relaxed text-text-muted">
           {isId
             ? "Jelaskan mengapa pilihan ini sesuai atau kurang sesuai dalam situasi, hubungan, dan lingkungan ini. Gunakan bahasa seperti ‘dapat’ atau ‘sering’, bukan klaim bahwa semua orang dari suatu budaya selalu bertindak sama."
             : "Explain why this choice works or needs care in this setting and relationship. Use contextual language such as ‘can’ or ‘often’; avoid claims that everyone from a culture always behaves the same way."}
