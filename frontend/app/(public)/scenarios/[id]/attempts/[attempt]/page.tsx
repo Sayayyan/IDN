@@ -53,7 +53,7 @@ export default async function DecisionMapPage({ params }: { params: Promise<{ id
                 {data.decisions.map((decision, index) => (
                   <li key={decision.id} className="relative">
                     <span aria-hidden="true" className="absolute -left-[1.6rem] top-5 h-2 w-2 rounded-full bg-sky sm:-left-[2.1rem]" />
-                    <details className="group rounded-lg border border-border bg-surface">
+                    <details className="group surface-paper rounded-lg">
                       <summary className="min-h-14 cursor-pointer rounded-lg p-4 text-fg marker:text-sky sm:p-5">
                         <span className="ml-1 text-sm font-semibold">{String(index + 1).padStart(2, "0")} · {decision.characterName || (isId ? "Situasi" : "Situation")}</span>
                         <span className="mt-2 block pl-5 text-xs text-text-muted">{missionFeedbackLabel(decision.choice.feedbackCategory, isId)}</span>
@@ -78,7 +78,7 @@ export default async function DecisionMapPage({ params }: { params: Promise<{ id
           aria-label={isId ? "Ringkasan misi" : "Mission summary"}
           className="flex w-full flex-col gap-4 xl:sticky xl:top-16"
         >
-          <div className="rounded-lg border border-border bg-surface p-5 shadow-sm">
+          <div className="surface-paper rounded-lg p-5">
             <h2 className="mb-3 font-heading text-sm font-semibold text-fg">{isId ? "Ringkasan misi" : "Mission summary"}</h2>
             <Badge variant={data.isCompleted ? "success" : "outline"}>{data.isCompleted ? (isId ? "Misi selesai" : "Mission completed") : (isId ? "Misi belum selesai" : "Mission in progress")}</Badge>
             <p className="mt-3 text-xs leading-relaxed text-text-subtle">
@@ -97,11 +97,11 @@ export default async function DecisionMapPage({ params }: { params: Promise<{ id
             </p>
           </div>
 
-          <div className="rounded-lg border border-border bg-surface p-5 shadow-sm">
+          <div className="surface-paper rounded-lg p-5">
             <h2 className="font-heading text-sm font-semibold text-fg">{isId ? "Refleksi singkat" : "A moment to reflect"}</h2>
             <p className="mt-2 text-sm leading-relaxed text-text-muted">{isId ? "Keputusan mana yang ingin kamu pertahankan atau ubah? Bandingkan alasan di setiap langkah. Respons yang sesuai dapat berubah mengikuti hubungan, situasi, dan preferensi individu." : "Which decision would you keep or change? Compare the explanations at each step. An appropriate response can vary with relationships, situations, and individual preferences."}</p>
             <div className="mt-4 flex flex-col gap-2">
-              {data.journeySlug && <Link href={`/journeys/${data.journeySlug}`} className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-white hover:bg-primary-dark">{isId ? "Kembali ke Journey" : "Back to Journey"}</Link>}
+              {data.journeySlug && <Link href={`/journeys/${data.journeySlug}`} className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-ink hover:bg-primary-dark">{isId ? "Kembali ke Journey" : "Back to Journey"}</Link>}
               <Link href="/continue" className="inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong px-5 text-sm font-medium text-fg hover:bg-surface-elevated">{isId ? "Lanjutkan belajar" : "Continue learning"}</Link>
             </div>
           </div>

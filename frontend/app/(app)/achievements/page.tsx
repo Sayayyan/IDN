@@ -43,7 +43,7 @@ export default async function AchievementsPage() {
         </header>
         <div
           role="alert"
-          className="rounded-md border border-border bg-surface p-8 text-center"
+          className="surface-paper rounded-md p-8 text-center"
         >
           <p className="text-sm text-text-muted">
             {isId
@@ -85,7 +85,7 @@ export default async function AchievementsPage() {
 
       {achievements.length === 0 ? (
         <EmptyState
-          className="flex-1 rounded-md border border-border bg-surface"
+          className="flex-1 surface-paper rounded-md"
           title={isId ? "Pencapaian pertama Anda menanti" : "Your first achievement is waiting"}
           description={
             isId

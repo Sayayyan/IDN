@@ -268,7 +268,7 @@ function JourneyContext({
                   state === "done"
                     ? "border-primary/30 bg-primary/10 text-primary"
                     : state === "current"
-                      ? "border-primary bg-primary text-white"
+                      ? "border-primary bg-primary text-primary-ink"
                       : "border-border bg-surface text-text-subtle"
                 )}
               >
@@ -347,7 +347,7 @@ function ExerciseProgress({
   const isId = locale === "id";
 
   return (
-    <div className={cn("rounded-lg border border-border bg-surface px-4 py-3", className)}>
+    <div className={cn("surface-paper rounded-lg px-4 py-3", className)}>
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-xs font-semibold uppercase tracking-wide text-text-muted">
           {isId ? `Latihan ${index + 1} dari ${total}` : `Practice ${index + 1} of ${total}`}
@@ -427,7 +427,7 @@ function PracticeRail({
                     entry.completed
                       ? "border-primary/30 bg-primary/10 text-primary"
                       : isCurrent
-                        ? "border-primary bg-primary text-white"
+                        ? "border-primary bg-primary text-primary-ink"
                         : "border-border text-text-subtle"
                   )}
                 >
@@ -599,7 +599,7 @@ function PracticeExercise({
   }
 
   return (
-    <section className="flex flex-col gap-6 rounded-xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+    <section className="flex flex-col gap-6 surface-paper rounded-lg p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center rounded-full border border-secondary/25 bg-secondary/10 px-2.5 py-0.5 text-xs font-medium text-secondary">
           {typeLabels[item.type]}
@@ -830,7 +830,7 @@ function PracticeExercise({
               ) : (
                 <Link
                   href={`/journeys/${journeySlug}`}
-                  className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-white hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-ink hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   {isId ? "Kembali ke Perjalanan" : "Back to Journey"}
                 </Link>
@@ -887,7 +887,7 @@ function MissionLink({
   return (
     <Link
       href={mission.url}
-      className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-white hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+      className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-ink hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
     >
       {label}
     </Link>
@@ -912,7 +912,7 @@ function ExplanationPanel({ attempt, locale }: { attempt: PracticeAttemptResult;
   }
 
   return (
-    <div className="rounded-lg border border-border bg-surface p-4">
+    <div className="surface-paper rounded-lg p-4">
       <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
         {isId ? "Mengapa ini tepat" : "Why this works"}
       </p>

@@ -1,7 +1,6 @@
 ﻿import Link from "next/link";
 import { redirect } from "next/navigation";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
-import { StatCard } from "@/components/ui/stat-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -115,7 +114,7 @@ export default async function DashboardPage() {
         /* ---------- Progress service unreachable (user session is valid) ---------- */
         <section
           role="alert"
-          className="rounded-lg border border-border bg-surface p-8 text-center shadow-sm"
+          className="surface-paper rounded-lg p-8 text-center"
         >
           <h2 className="font-heading text-xl font-semibold text-fg">
             {isId ? "Progres belum dapat dimuat" : "Progress couldn't be loaded"}
@@ -136,7 +135,7 @@ export default async function DashboardPage() {
       ) : !hasAnyProgress ? (
         /* ---------- Empty state: new user ---------- */
         <>
-          <section className="mb-8 rounded-lg border border-border bg-surface p-8 text-center shadow-sm sm:p-12">
+          <section className="mb-8 surface-paper rounded-lg p-8 text-center sm:p-12">
             <span
               aria-hidden="true"
               className="mx-auto flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary"
@@ -202,7 +201,7 @@ export default async function DashboardPage() {
                     : "Check your understanding to finish the journey.",
                 },
               ].map((step, i) => (
-                <li key={step.title} className="rounded-lg border border-border bg-surface p-4 shadow-sm">
+                <li key={step.title} className="surface-paper rounded-lg p-4">
                   <div className="flex items-center gap-2">
                     <span
                       aria-hidden="true"
@@ -232,7 +231,7 @@ export default async function DashboardPage() {
               />
             </div>
           ) : (
-            <section className="mb-6 rounded-lg border border-border bg-surface p-6 shadow-sm">
+            <section className="mb-6 surface-paper rounded-lg p-6">
               <h2 className="font-heading text-lg font-semibold text-fg">
                 {isId
                   ? "Tidak ada perjalanan yang sedang berjalan."
@@ -247,50 +246,56 @@ export default async function DashboardPage() {
             </section>
           )}
 
-          {/* 2. Progress summary. */}
+          {/* 2. Progress summary — one plate, four cells: fewer boxes, same data. */}
           <section
             aria-label={isId ? "Ringkasan progres" : "Progress summary"}
-            className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4"
+            className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4"
           >
-            <StatCard
-              label="XP"
-              value={<CountUp end={summary?.totalXp ?? user.xpTotal} />}
-              tone="amber"
-              icon={<ZapIcon className="h-5 w-5" />}
-            />
-            <StatCard
-              label={isId ? "Perjalanan Budaya Selesai" : "Culture journeys completed"}
-              value={<CountUp end={passport?.summary.culturePathsCompleted ?? 0} />}
-              tone="emerald"
-              icon={<CheckCircleIcon className="h-5 w-5" />}
-            />
-            <StatCard
-              label={isId ? "Budaya Dijelajahi" : "Cultures explored"}
-              value={
-                <CountUp
-                  end={
-                    passport?.summary.culturesExplored ??
-                    summary?.culturesExplored ??
-                    0
-                  }
-                />
-              }
-              tone="slate"
-              icon={<GlobeIcon className="h-5 w-5" />}
-            />
-            <StatCard
-              label={isId ? "Pencapaian" : "Achievements"}
-              value={<CountUp end={unlockedAchievements.length} />}
-              tone="amber"
-              icon={<AwardIcon className="h-5 w-5" />}
-            />
+            {[
+              {
+                label: "XP",
+                value: <CountUp end={summary?.totalXp ?? user.xpTotal} />,
+                icon: <ZapIcon className="h-4 w-4" />,
+              },
+              {
+                label: isId ? "Perjalanan budaya selesai" : "Culture journeys completed",
+                value: <CountUp end={passport?.summary.culturePathsCompleted ?? 0} />,
+                icon: <CheckCircleIcon className="h-4 w-4" />,
+              },
+              {
+                label: isId ? "Budaya dijelajahi" : "Cultures explored",
+                value: (
+                  <CountUp
+                    end={passport?.summary.culturesExplored ?? summary?.culturesExplored ?? 0}
+                  />
+                ),
+                icon: <GlobeIcon className="h-4 w-4" />,
+              },
+              {
+                label: isId ? "Pencapaian" : "Achievements",
+                value: <CountUp end={unlockedAchievements.length} />,
+                icon: <AwardIcon className="h-4 w-4" />,
+              },
+            ].map((metric) => (
+              <div key={metric.label} className="bg-card p-4 sm:p-5">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="kicker leading-none">{metric.label}</p>
+                  <span aria-hidden="true" className="shrink-0 text-primary/70">
+                    {metric.icon}
+                  </span>
+                </div>
+                <p className="num mt-3 text-[1.75rem] font-semibold leading-none tracking-[-0.04em] text-fg">
+                  {metric.value}
+                </p>
+              </div>
+            ))}
           </section>
 
           {/* 3. Culture progress + Learning activity. */}
           <div className="mb-6 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
             <section
               aria-labelledby="culture-progress-title"
-              className="rounded-lg border border-border bg-surface p-6 shadow-sm"
+              className="surface-paper rounded-lg p-6"
             >
               <div className="flex items-center justify-between">
                 <h2 id="culture-progress-title" className="font-heading text-base font-semibold text-fg">
@@ -331,7 +336,7 @@ export default async function DashboardPage() {
 
             <section
               aria-labelledby="activity-title"
-              className="rounded-lg border border-border bg-surface p-6 shadow-sm"
+              className="surface-paper rounded-lg p-6"
             >
               <h2 id="activity-title" className="font-heading text-base font-semibold text-fg">
                 {isId ? "Aktivitas Belajar" : "Learning activity"}
@@ -375,7 +380,7 @@ export default async function DashboardPage() {
           <div className="grid gap-6 lg:grid-cols-2">
             <section
               aria-labelledby="recent-achievement-title"
-              className="rounded-lg border border-border bg-surface p-6 shadow-sm"
+              className="surface-paper rounded-lg p-6"
             >
               <h2 id="recent-achievement-title" className="font-heading text-base font-semibold text-fg">
                 {isId ? "Pencapaian Terbaru" : "Recent achievement"}
@@ -433,7 +438,7 @@ export default async function DashboardPage() {
 
             <section
               aria-labelledby="passport-preview-title"
-              className="rounded-lg border border-border bg-surface p-6 shadow-sm"
+              className="surface-paper rounded-lg p-6"
             >
               <h2 id="passport-preview-title" className="font-heading text-base font-semibold text-fg">
                 {isId ? "Stempel budayamu" : "Your culture stamps"}

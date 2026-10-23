@@ -158,7 +158,7 @@ export function ComparisonManager({ isId }: { isId: boolean }) {
 
       <section aria-labelledby="comparison-topics-heading" className="space-y-4">
         <h2 id="comparison-topics-heading" className="text-lg font-semibold text-fg">{text("Topics", "Topik")}</h2>
-        <form onSubmit={(event) => save("topic", event)} className="rounded-lg border border-border bg-surface p-4">
+        <form onSubmit={(event) => save("topic", event)} className="surface-paper rounded-lg p-4">
           <fieldset disabled={busy || loading} className="space-y-4">
             <legend className="mb-3 font-medium text-fg">{topicId ? text("Edit topic", "Sunting topik") : text("Add topic", "Tambah topik")}</legend>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -185,7 +185,7 @@ export function ComparisonManager({ isId }: { isId: boolean }) {
 
       <section aria-labelledby="comparison-entries-heading" className="space-y-4">
         <h2 id="comparison-entries-heading" className="text-lg font-semibold text-fg">{text("Country entries", "Entri negara")}</h2>
-        <form onSubmit={(event) => save("entry", event)} className="rounded-lg border border-border bg-surface p-4">
+        <form onSubmit={(event) => save("entry", event)} className="surface-paper rounded-lg p-4">
           <fieldset disabled={busy || loading || topics.length === 0 || countries.length === 0} className="space-y-4">
             <legend className="mb-3 font-medium text-fg">{entryId ? text("Edit entry", "Sunting entri") : text("Add entry", "Tambah entri")}</legend>
             <div className="grid gap-4 sm:grid-cols-2">

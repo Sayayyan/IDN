@@ -65,11 +65,11 @@ export function ProfileMenuButton({
         aria-haspopup="menu"
         aria-label={isId ? "Menu akun" : "Account menu"}
         className={cn(
-          "flex h-11 w-11 items-center justify-center rounded-full border text-xs font-bold transition-colors",
+          "flex h-11 w-11 items-center justify-center rounded-sm border text-xs font-bold transition-colors",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
           open
-            ? "border-primary bg-primary text-white"
-            : "border-border bg-primary/10 text-primary hover:bg-primary/20"
+            ? "border-primary bg-primary text-primary-ink"
+            : "border-border bg-primary/[0.07] text-primary hover:bg-primary/20"
         )}
       >
         {open ? <XIcon className="h-4 w-4" /> : initials(name) || <UserIcon className="h-4 w-4" />}
@@ -79,7 +79,7 @@ export function ProfileMenuButton({
         <div
           role="menu"
           aria-label={isId ? "Menu akun" : "Account menu"}
-          className="absolute right-0 top-12 w-56 rounded-xl border border-border bg-surface p-2 shadow-lg"
+          className="absolute right-0 top-12 w-56 surface-paper rounded-lg p-2 shadow-lg"
         >
           <div className="border-b border-border px-3 pb-2.5 pt-1.5">
             <p className="truncate text-sm font-semibold text-fg">{name}</p>
@@ -90,7 +90,7 @@ export function ProfileMenuButton({
               <Link
                 role="menuitem"
                 href="/profile"
-                className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium text-text-muted transition-colors hover:bg-surface-elevated hover:text-fg"
+                className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium text-text-muted transition-colors hover:bg-surface-alt hover:text-fg"
               >
                 <UserIcon className="h-4 w-4" />
                 {isId ? "Profil" : "Profile"}

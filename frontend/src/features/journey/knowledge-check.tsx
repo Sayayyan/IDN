@@ -42,7 +42,7 @@ export function KnowledgeCheck({ materialId, sectionId, question, options, local
   }
 
   return (
-    <section aria-labelledby={`${id}-heading`} className="rounded-xl border border-border bg-surface p-5">
+    <section aria-labelledby={`${id}-heading`} className="surface-paper rounded-lg p-5">
       <h2 id={`${id}-heading`} className="font-heading text-base font-semibold text-fg">{isId ? "Cek Pemahaman" : "Knowledge Check"}</h2>
       <p id={`${id}-help`} className="mt-2 text-xs leading-relaxed text-text-muted">
         {isId ? "Latihan opsional untuk memahami materi. Bebas mencoba lagi, tanpa XP dan tidak memengaruhi penyelesaian." : "Optional practice to check your understanding. Retry freely, with no XP or effect on completion."}
@@ -62,7 +62,7 @@ export function KnowledgeCheck({ materialId, sectionId, question, options, local
         </fieldset>
         <div role="status" aria-live="polite" aria-atomic="true">
           {result && (
-            <div className="mt-4 rounded-lg border border-border bg-surface-elevated p-4 text-sm">
+            <div className="mt-4 surface-paper rounded-lg p-4 text-sm">
               <p className="font-semibold text-fg">{result.correct ? (isId ? "Benar." : "Correct.") : (isId ? "Belum tepat. Mari tinjau penjelasannya." : "Not quite. Let’s review the explanation.")}</p>
               <p className="mt-2 whitespace-pre-line leading-relaxed text-fg-muted">{tx(result.explanation, locale)}</p>
             </div>
@@ -71,12 +71,12 @@ export function KnowledgeCheck({ materialId, sectionId, question, options, local
         {error && <p role="alert" className="mt-3 text-sm text-danger">{error}</p>}
         {result ? (
           <button type="button" onClick={() => { setResult(null); setSelected(""); setError(""); }}
-            className="mt-4 min-h-11 rounded-full border border-border-strong px-5 text-sm font-semibold text-fg hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            className="mt-4 min-h-11 rounded-sm border border-border-strong px-5 text-sm font-semibold text-fg hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
             {isId ? "Coba lagi" : "Try again"}
           </button>
         ) : (
           <button type="submit" disabled={!selected || pending} aria-busy={pending}
-            className="mt-4 min-h-11 rounded-full bg-primary px-5 text-sm font-semibold text-white hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:cursor-not-allowed disabled:opacity-50">
+            className="mt-4 min-h-11 rounded-sm bg-primary px-5 text-sm font-semibold text-primary-ink hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:cursor-not-allowed disabled:opacity-50">
             {pending ? (isId ? "Memeriksa…" : "Checking…") : (isId ? "Periksa jawaban" : "Check answer")}
           </button>
         )}

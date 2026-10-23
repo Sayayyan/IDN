@@ -36,7 +36,7 @@ export default async function ProfilePage() {
         />
         <div
           role="alert"
-          className="rounded-xl border border-border bg-surface p-8 text-center"
+          className="surface-paper rounded-lg p-8 text-center"
         >
           <p className="text-sm text-text-muted">
             {isId
@@ -73,7 +73,7 @@ export default async function ProfilePage() {
         {/* Account section. */}
         <section
           aria-labelledby="account-title"
-          className="rounded-xl border border-border bg-surface p-6"
+          className="surface-paper rounded-lg p-6"
         >
           <h2 id="account-title" className="font-heading text-base font-semibold text-fg">
             {isId ? "Akun" : "Account"}
@@ -101,7 +101,7 @@ export default async function ProfilePage() {
         {/* Learning preferences. */}
         <section
           aria-labelledby="prefs-title"
-          className="rounded-xl border border-border bg-surface p-6"
+          className="surface-paper rounded-lg p-6"
         >
           <h2 id="prefs-title" className="font-heading text-base font-semibold text-fg">
             {isId ? "Preferensi Belajar" : "Learning preferences"}

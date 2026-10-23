@@ -380,7 +380,7 @@ export function ChoiceBoard({
                     : isSelected && graded && !correct
                       ? "border-danger bg-danger/15 text-danger"
                       : isSelected
-                        ? "border-primary bg-primary text-white"
+                        ? "border-primary bg-primary text-primary-ink"
                         : "border-border text-text-subtle"
                 )}
               >

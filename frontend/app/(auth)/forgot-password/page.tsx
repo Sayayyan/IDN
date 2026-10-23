@@ -70,7 +70,7 @@ export default function ForgotPasswordPage() {
             : "Already have the link? Open the password reset page from that link."}
         </p>
         <p className="mt-6 text-center text-sm text-text-muted">
-          <Link href="/login" className="font-medium text-primary hover:underline">
+          <Link href="/login" className="font-semibold text-primary underline decoration-primary/35 underline-offset-2 hover:decoration-primary">
             {isId ? "Kembali ke login" : "Back to login"}
           </Link>
         </p>
@@ -81,7 +81,7 @@ export default function ForgotPasswordPage() {
   return (
     <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
       <div className="mb-8">
-        <h1 className="font-heading text-2xl font-semibold text-fg">{isId ? "Lupa kata sandi" : "Forgot password"}</h1>
+        <h1 className="display-lg text-[1.6rem] text-fg">{isId ? "Lupa kata sandi" : "Forgot password"}</h1>
         <p className="mt-1 text-sm text-text-muted">
           {isId ? "Masukkan email akun Anda dan kami akan mengirimkan tautan pengaturan ulang." : "Enter your account email and we will send a reset link."}
         </p>
@@ -108,7 +108,7 @@ export default function ForgotPasswordPage() {
       </form>
 
       <p className="mt-6 text-center text-sm text-text-muted">
-        <Link href="/login" className="font-medium text-primary hover:underline">
+        <Link href="/login" className="font-semibold text-primary underline decoration-primary/35 underline-offset-2 hover:decoration-primary">
           {isId ? "Kembali ke login" : "Back to login"}
         </Link>
       </p>

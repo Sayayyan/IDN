@@ -278,13 +278,13 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
               return (
                 <li
                   key={q.id}
-                  className="rounded-md border border-border bg-surface p-4"
+                  className="surface-paper rounded-md p-4"
                 >
                   <div className="mb-3 flex items-start gap-3">
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white",
+                        "mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-primary-ink",
                         item?.isCorrect ? "bg-success" : "bg-text-subtle"
                       )}
                     >

@@ -2,27 +2,23 @@ import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
-  /** Optional accent treatment. `accent` highlights the border/bg subtly. */
+  /** `accent` marks the card as the focal surface of a section. */
   variant?: "default" | "accent";
   /** Render as a different element — e.g. an `<a>` when the whole card is a link. */
   as?: "div" | "section" | "article";
 }
 
 /**
- * Surface card. White (light) / slate-800 (dark) background with a subtle
- * border and rounded corners. Matches the reference dashboard aesthetic.
+ * Paper surface. Three layers do the work flat cards usually skip: a warm
+ * tint, a hairline top highlight and a tinted shadow from the same light
+ * direction as every other surface in the app.
  */
-export function Card({
-  className,
-  variant = "default",
-  as: Tag = "div",
-  ...props
-}: CardProps) {
+export function Card({ className, variant = "default", as: Tag = "div", ...props }: CardProps) {
   return (
     <Tag
       className={cn(
-        "rounded-xl border bg-surface p-5 shadow-sm",
-        variant === "default" ? "border-border" : "border-primary/30 bg-primary/5",
+        "surface-paper rounded-lg p-5",
+        variant === "accent" && "border-primary/45 bg-primary/[0.045]",
         className
       )}
       {...props}
@@ -33,22 +29,23 @@ export function Card({
 export interface CardHeaderProps {
   title: ReactNode;
   description?: ReactNode;
+  /** Optional eyebrow above the title — set in mono small caps. */
+  kicker?: ReactNode;
   /** Right-aligned slot, usually a "view all" link. */
   action?: ReactNode;
   className?: string;
 }
 
-/** Card header with title + optional description + optional right-aligned action. */
-export function CardHeader({ title, description, action, className }: CardHeaderProps) {
+/** Card header: kicker, serif title, optional description and right action. */
+export function CardHeader({ title, description, kicker, action, className }: CardHeaderProps) {
   return (
-    <div className={cn("mb-4 flex items-center justify-between gap-3", className)}>
+    <div className={cn("mb-4 flex items-start justify-between gap-3", className)}>
       <div className="min-w-0">
-        <h3 className="font-heading text-base font-semibold text-fg">{title}</h3>
-        {description && (
-          <p className="mt-0.5 text-xs text-text-muted">{description}</p>
-        )}
+        {kicker && <p className="kicker mb-1">{kicker}</p>}
+        <h3 className="font-heading text-lg font-semibold leading-tight text-fg">{title}</h3>
+        {description && <p className="mt-1 text-xs leading-relaxed text-text-muted">{description}</p>}
       </div>
-      {action && <div className="shrink-0">{action}</div>}
+      {action && <div className="shrink-0 pt-0.5">{action}</div>}
     </div>
   );
 }

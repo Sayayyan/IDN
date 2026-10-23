@@ -23,7 +23,7 @@ export function AdminTopbar({ name, email }: AdminTopbarProps) {
   return (
     <div className="fixed right-3 top-3 z-30 flex items-center gap-2 sm:right-6">
       <LanguageSwitcher className="bg-surface" />
-      <ThemeToggle className="h-10 w-10 rounded-full border border-border bg-surface" />
+      <ThemeToggle className="h-10 w-10 rounded-sm border border-border bg-surface" />
       <ProfileMenuButton name={name} email={email} isId={isId} />
     </div>
   );

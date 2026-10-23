@@ -139,15 +139,15 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
           "group relative flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
           active
-            ? "bg-primary/10 font-semibold text-primary"
-            : "font-medium text-text-muted hover:bg-surface-elevated hover:text-fg"
+            ? "bg-primary/[0.07] font-semibold text-primary"
+            : "font-medium text-text-muted hover:bg-surface-alt hover:text-fg"
         )}
       >
         {/* Active indicator bar — works together with tint, not color alone. */}
         <span
           aria-hidden="true"
           className={cn(
-            "absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-primary transition-opacity",
+            "absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-sm bg-primary transition-opacity",
             active ? "opacity-100" : "opacity-0"
           )}
         />
@@ -168,7 +168,7 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
           persistent sidebar takes over. */}
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-surface px-4 shadow-sm lg:hidden",
+          "fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-surface px-4 shadow-[var(--shadow-xs)] lg:hidden",
           locked && "pointer-events-none"
         )}
         aria-hidden={locked || undefined}
@@ -180,7 +180,7 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
             onClick={() => setMobileOpen(true)}
             aria-label={isId ? "Buka menu navigasi" : "Open navigation menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface text-fg transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex h-11 w-11 items-center justify-center surface-paper rounded-md text-fg transition-colors hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <MenuIcon className="h-5 w-5" />
           </button>
@@ -188,7 +188,7 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
         {!locked && (
           <div className="flex items-center gap-2">
             <LanguageSwitcher />
-            <ThemeToggle className="h-11 w-11 rounded-full border border-border bg-surface" />
+            <ThemeToggle className="h-11 w-11 rounded-sm border border-border bg-surface" />
             <ProfileMenuButton name={name} email={email} isId={isId} />
           </div>
         )}
@@ -199,7 +199,7 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
         <div
           aria-hidden="true"
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-dark/60 lg:hidden"
+          className="fixed inset-0 z-40 bg-[#1c1813]/55 lg:hidden"
         />
       )}
 
@@ -221,19 +221,19 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
             type="button"
             onClick={() => { setMobileOpen(false); triggerRef.current?.focus(); }}
             aria-label={isId ? "Tutup menu" : "Close menu"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-fg hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-fg hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
           >
             <XIcon className="h-5 w-5" />
           </button>
         </div>
 
         <nav
-          className="flex flex-1 flex-col gap-6 overflow-y-auto px-3 py-5"
+          className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-3 pb-6 pt-5"
           aria-label={isId ? "Navigasi utama" : "Main navigation"}
         >
           {sections.map((section) => (
             <div key={section.key}>
-              <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-subtle">
+              <p className="px-3 pb-2 font-mono text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-text-muted">
                 {section.label}
               </p>
               <ul className="flex flex-col gap-1">
@@ -261,7 +261,7 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
         {/* Bottom: account section. The profile lives in the circular avatar
             menu of the top bar (mobile navbar / AppTopbar), not here. */}
         {!locked && (
-          <div className="border-t border-border px-3 py-3">
+          <div className="shrink-0 border-t border-border bg-card px-3 py-3">
             <LogoutButton isId={isId} />
           </div>
         )}

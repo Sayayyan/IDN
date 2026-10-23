@@ -3,11 +3,12 @@ import { cn } from "@/lib/utils";
 
 type Variant = "info" | "success" | "warning" | "danger";
 
+/** Notices are margin notes: a coloured rule on the left, tinted paper behind. */
 const variantClasses: Record<Variant, string> = {
-  info: "bg-primary/10 text-primary border-primary/20",
-  success: "bg-success/10 text-success border-success/20",
-  warning: "bg-warning/10 text-warning border-warning/20",
-  danger: "bg-danger/10 text-danger border-danger/20",
+  info: "border-l-primary bg-primary/[0.05] text-fg",
+  success: "border-l-success bg-success/[0.06] text-fg",
+  warning: "border-l-warning bg-warning/[0.07] text-fg",
+  danger: "border-l-danger bg-danger/[0.06] text-fg",
 };
 
 export interface AlertProps extends HTMLAttributes<HTMLDivElement> {
@@ -20,14 +21,14 @@ export function Alert({ className, variant = "info", title, children, ...props }
     <div
       role="alert"
       className={cn(
-        "flex flex-col gap-1 rounded-md border p-4 text-sm",
+        "flex flex-col gap-1 rounded-r-sm border border-border border-l-[3px] px-4 py-3 text-sm",
         variantClasses[variant],
         className
       )}
       {...props}
     >
-      {title && <p className="font-semibold">{title}</p>}
-      <div className="text-current/90">{children}</div>
+      {title && <p className="font-heading text-sm font-semibold">{title}</p>}
+      <div className="text-[0.8125rem] leading-relaxed text-text-muted">{children}</div>
     </div>
   );
 }

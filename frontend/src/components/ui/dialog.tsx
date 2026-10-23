@@ -82,7 +82,7 @@ export function Dialog({
           behind the card, sidebar included, is blurred. */}
       <div
         aria-hidden="true"
-        className={cn("fixed inset-0 z-[60] bg-dark/60", blurBackdrop && "backdrop-blur-sm")}
+        className={cn("fixed inset-0 z-[60] bg-[#1c1813]/55", blurBackdrop && "backdrop-blur-sm")}
       />
       <div
         role="dialog"
@@ -103,17 +103,17 @@ export function Dialog({
           <div
             ref={dialogRef}
             className={cn(
-              "relative w-full max-w-md rounded-lg border border-border bg-surface p-6 shadow-lg",
+              "surface-plate relative w-full max-w-md rounded-lg p-6",
               className
             )}
           >
             {title && (
-              <h2 id="dialog-title" className="text-lg font-semibold text-fg">
+              <h2 id="dialog-title" className="font-heading text-xl font-semibold leading-tight text-fg">
                 {title}
               </h2>
             )}
             {description && (
-              <p id="dialog-desc" className="mt-1 text-sm text-text-muted">
+              <p id="dialog-desc" className="mt-1.5 text-sm leading-relaxed text-text-muted">
                 {description}
               </p>
             )}

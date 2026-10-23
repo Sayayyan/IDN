@@ -124,9 +124,9 @@ export default async function PassportPage() {
     return (
       <div className="w-full">
         <DashboardHeader title={text.title} subtitle={text.subtitle} />
-        <div role="alert" className="rounded-2xl border border-border bg-surface p-8">
+        <div role="alert" className="surface-paper rounded-lg p-8">
           <p className="text-sm text-muted">{text.error}</p>
-          <Link href="/passport" className={`mt-5 inline-flex min-h-11 items-center rounded-full bg-primary px-6 text-sm font-semibold text-white ${focus}`}>{text.retry}</Link>
+          <Link href="/passport" className={`mt-5 inline-flex min-h-11 items-center rounded-sm bg-primary px-6 text-sm font-semibold text-primary-ink ${focus}`}>{text.retry}</Link>
         </div>
       </div>
     );
@@ -143,7 +143,7 @@ export default async function PassportPage() {
   return (
     <div className="w-full pb-10">
       <DashboardHeader title={text.title} subtitle={text.subtitle} />
-      <section aria-labelledby="passport-holder" className="relative overflow-hidden rounded-2xl border border-[#36415b] bg-[#15233d] p-6 text-[#f6f1e7] dark:border-[#465574] dark:bg-[#1b2a47] sm:p-9">
+      <section aria-labelledby="passport-holder" className="relative overflow-hidden rounded-lg border border-[#36415b] bg-[#15233d] p-6 text-[#f6f1e7] dark:border-[#465574] dark:bg-[#1b2a47] sm:p-9">
         <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full border border-[#b99a5c]/25 p-3">
           <div className="h-full rounded-full border border-dashed border-[#b99a5c]/30" />
         </div>
@@ -154,14 +154,14 @@ export default async function PassportPage() {
             <h2 id="passport-holder" className="mt-2 break-words font-heading text-2xl font-semibold sm:text-3xl">{name}</h2>
             <p className="mt-3 break-all text-xs text-[#d6dce6]">{user.email}</p>
           </div>
-          <div className="border-t border-white/15 pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+          <div className="border-t border-border pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-0">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#dcc28c]">{text.record}</p>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-[#e1e5ed]">{text.intro}</p>
           </div>
         </div>
       </section>
 
-      <dl aria-label={text.record} className="my-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3 xl:grid-cols-7">
+      <dl aria-label={text.record} className="my-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3 xl:grid-cols-7">
         {summaryKeys.map((key) => (
           <div key={key} className="bg-[#f7f4ee] p-4 dark:bg-surface-elevated sm:p-5">
             <dt className="text-xs leading-relaxed text-muted">{text[key]}</dt>
@@ -174,7 +174,7 @@ export default async function PassportPage() {
         <h2 id="culture-pages" className="font-heading text-xl font-semibold text-fg">{text.collection}</h2>
         <p className="mt-2 text-sm text-muted">{text.select}</p>
         {passport.countries.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-dashed border-border-strong p-8 text-sm text-muted">
+          <div className="mt-6 rounded-lg border border-dashed border-border-strong p-8 text-sm text-muted">
             <p>{text.empty}</p>
             <Link href="/explore" className={`mt-4 inline-flex min-h-11 items-center rounded-md px-2 font-semibold text-primary ${focus}`}>{text.explore}</Link>
           </div>
@@ -184,14 +184,14 @@ export default async function PassportPage() {
               const countryName = tx(entry.country.name, locale);
               const earnedAt = entry.stamp ? new Date(entry.stamp.earnedAt) : null;
               return (
-                <details key={entry.country.id} className="group overflow-hidden rounded-2xl border border-border bg-[#fbf9f4] dark:bg-surface-elevated">
-                  <summary aria-controls={`passport-country-${entry.country.id}`} className={`min-h-11 cursor-pointer list-none rounded-2xl p-5 [&::-webkit-details-marker]:hidden ${focus}`}>
+                <details key={entry.country.id} className="group overflow-hidden rounded-lg border border-border bg-[#fbf9f4] dark:bg-surface-elevated">
+                  <summary aria-controls={`passport-country-${entry.country.id}`} className={`min-h-11 cursor-pointer list-none rounded-lg p-5 [&::-webkit-details-marker]:hidden ${focus}`}>
                     <div className="flex items-start justify-between gap-3">
                       <span className="min-w-0">
                         <span className="block text-xs text-muted">{text[entry.status]}</span>
                         <span className="mt-1 block break-words font-heading text-lg font-semibold text-fg">{countryName}</span>
                       </span>
-                      {entry.isActive && <span className="shrink-0 rounded-full border border-border-strong px-2 py-1 text-[10px] font-semibold text-fg">{text.active}</span>}
+                      {entry.isActive && <span className="shrink-0 rounded-sm border border-border-strong px-2 py-1 text-[10px] font-semibold text-fg">{text.active}</span>}
                     </div>
                     <div className={`mx-auto my-6 flex h-36 w-36 flex-col items-center justify-center gap-2 rounded-full border-[3px] border-double text-center ${entry.stamp ? "border-[#9d792f] text-[#765818] dark:border-[#d5b46e] dark:text-[#e5ca90]" : "border-border-strong text-muted"}`}>
                       <span aria-hidden="true" className="text-3xl">{entry.country.flagEmoji || "◎"}</span>
@@ -222,7 +222,7 @@ export default async function PassportPage() {
                         </div>
                       ))}
                     </dl>
-                    <Link href={entry.reviewUrl} className={`mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-border-strong px-4 text-sm font-semibold text-fg transition-colors hover:bg-surface-elevated ${focus}`}>{text.review}</Link>
+                    <Link href={entry.reviewUrl} className={`mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-sm border border-border-strong px-4 text-sm font-semibold text-fg transition-colors hover:bg-surface-elevated ${focus}`}>{text.review}</Link>
                   </div>
                 </details>
               );
@@ -231,7 +231,7 @@ export default async function PassportPage() {
         )}
       </section>
 
-      <aside aria-labelledby="passport-legend" className="mt-8 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <aside aria-labelledby="passport-legend" className="mt-8 surface-paper rounded-lg p-5 sm:p-6">
         <h2 id="passport-legend" className="text-sm font-semibold text-fg">{text.legend}</h2>
         <ul className="mt-3 list-disc space-y-2 pl-4 text-xs leading-relaxed text-muted">
           <li>{text.legendStamp}</li>

@@ -5,6 +5,11 @@ export interface LogoProps {
   showText?: boolean;
 }
 
+/**
+ * The mark is a bridge, not a bloom: a single arch springing between two
+ * piers, with a dialogue dot on each bank. It reads at 16px because it is
+ * three strokes and two dots, and it shares the serif's curve.
+ */
 export function Logo({ className, showText = true }: LogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
@@ -16,14 +21,24 @@ export function Logo({ className, showText = true }: LogoProps) {
         aria-hidden="true"
         className="shrink-0"
       >
-        <rect width="32" height="32" rx="7" fill="var(--color-primary)" />
+        <rect width="32" height="32" rx="3" fill="var(--color-primary)" />
+        {/* deck */}
+        <path d="M4.5 20.5h23" stroke="var(--color-primary-ink)" strokeWidth="1.6" strokeLinecap="square" />
+        {/* arch */}
         <path
-          d="M16 7C11 7 7 11 7 16s4 9 9 9 9-4 9-9-4-9-9-9Zm0 2.5c1.4 0 2.7.4 3.8 1.1-1.2.9-2.5 1.7-3.8 2.3-1.3-.6-2.6-1.4-3.8-2.3 1.1-.7 2.4-1.1 3.8-1.1ZM9.6 12.1c1.4 1 2.9 1.9 4.4 2.6-1 .4-2 .9-2.9 1.5-.6-1.3-1.2-2.7-1.5-4.1Zm12.8 0c-.3 1.4-.9 2.8-1.5 4.1-.9-.6-1.9-1.1-2.9-1.5 1.5-.7 3-1.6 4.4-2.6ZM16 17.5c1.2.5 2.3 1.1 3.4 1.8-1 1.4-2.4 2.4-4 2.6v-4.8c.2 0 .4.2.6.4Zm-1.2-2.7v6.9c-1.6-.3-3-1.2-4-2.6 1.1-.7 2.2-1.3 3.4-1.8.2-.2.4-.4.6-.5Z"
-          fill="white"
+          d="M8 20.5c0-5 3.6-9 8-9s8 4 8 9"
+          stroke="var(--color-primary-ink)"
+          strokeWidth="1.8"
+          strokeLinecap="square"
         />
+        {/* piers */}
+        <path d="M8 20.5v3.2M24 20.5v3.2" stroke="var(--color-primary-ink)" strokeWidth="1.6" strokeLinecap="square" />
+        {/* dialogue dots on the deck */}
+        <circle cx="13" cy="24.4" r="1.15" fill="var(--color-primary-ink)" />
+        <circle cx="19" cy="24.4" r="1.15" fill="var(--color-primary-ink)" />
       </svg>
       {showText && (
-        <span className="font-heading text-base font-semibold tracking-tight text-fg">
+        <span className="font-heading text-[1.0625rem] font-semibold tracking-[-0.02em] text-fg">
           CultureBridge
         </span>
       )}

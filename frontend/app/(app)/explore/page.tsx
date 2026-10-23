@@ -155,7 +155,7 @@ export default async function ExplorePage({
                   aria-current={active ? "true" : undefined}
                   className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     active
-                      ? "bg-primary text-white"
+                      ? "bg-primary text-primary-ink"
                       : "border border-border bg-surface text-text-muted hover:text-fg"
                   }`}
                 >
@@ -197,7 +197,7 @@ export default async function ExplorePage({
       {loadError ? (
         <div
           role="alert"
-          className="rounded-xl border border-border bg-surface p-6 text-sm text-text-muted"
+          className="surface-paper rounded-lg p-6 text-sm text-text-muted"
         >
           {isId
             ? "Budaya belum dapat dimuat. Pastikan layanan backend aktif, lalu muat ulang halaman ini."
@@ -233,7 +233,7 @@ export default async function ExplorePage({
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2">
           {visibleItems.map((item) => (
-            <CountryCard key={item.country.id} item={item} isId={isId} locale={locale} />
+            <CountryCard key={item.country.id} item={item} isId={isId} locale={locale} index={visibleItems.indexOf(item)} />
           ))}
         </ul>
       )}

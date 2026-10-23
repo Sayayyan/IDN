@@ -62,7 +62,7 @@ export function MaterialList({ journeySlug, materials, locale }: {
                 onClick={() => setActive(topic)}
                 className={`inline-flex min-h-9 items-center rounded-full border px-3.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                   selected
-                    ? "border-primary bg-primary text-white"
+                    ? "border-primary bg-primary text-primary-ink"
                     : "border-border bg-surface text-text-muted hover:border-border-strong hover:text-fg"
                 }`}
               >
@@ -77,7 +77,7 @@ export function MaterialList({ journeySlug, materials, locale }: {
         {isId ? `${visible.length} bahan belajar ditampilkan.` : `${visible.length} learning materials shown.`}
       </p>
 
-      <ol className="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+      <ol className="overflow-hidden surface-paper rounded-lg">
         {visible.map((material, index) => {
           const position = materials.indexOf(material);
           return (

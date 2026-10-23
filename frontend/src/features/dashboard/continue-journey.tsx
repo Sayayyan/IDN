@@ -66,7 +66,7 @@ export function ContinueJourney({
   return (
     <section
       aria-labelledby="continue-learning-title"
-      className="rounded-lg border border-border bg-surface p-6 shadow-sm"
+      className="surface-paper rounded-lg p-6"
     >
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-stretch xl:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="flex min-w-0 flex-col">
@@ -129,7 +129,7 @@ export function ContinueJourney({
           <div className="mt-6 flex flex-wrap items-center gap-2 lg:mt-auto lg:pt-6">
             <Link
               href={continueHref}
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-ink transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             >
               <PlayCircleIcon className="h-4 w-4" />
               {isId ? "Lanjutkan Perjalanan" : "Continue Journey"}
@@ -146,7 +146,7 @@ export function ContinueJourney({
         {journey.country && (
           <aside
             aria-label={isId ? "Peta negara" : "Country map"}
-            className="flex flex-col rounded-md border border-border bg-surface-elevated/60 p-4"
+            className="flex flex-col surface-paper rounded-md p-4"
           >
             <div className="flex items-center justify-between gap-2">
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-text-subtle">

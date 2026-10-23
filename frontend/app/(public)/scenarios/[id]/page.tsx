@@ -111,7 +111,7 @@ export default async function ScenarioPage({ params }: PageProps) {
         <GuestScenarioPlayer scenario={scenario} isDemo />
       )}
       {pastAttempts.length > 0 && (
-        <section aria-labelledby="past-mission-attempts" className="mt-8 rounded-xl border border-border bg-surface p-5">
+        <section aria-labelledby="past-mission-attempts" className="mt-8 surface-paper rounded-lg p-5">
           <h2 id="past-mission-attempts" className="font-heading font-semibold text-fg">
             {isId ? "Kunjungi kembali keputusanmu" : "Revisit your decisions"}
           </h2>

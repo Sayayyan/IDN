@@ -47,7 +47,7 @@ export function LearningPreferences() {
     { name: "highContrast", label: isId ? "Kontras lebih tinggi" : "Higher contrast", hint: isId ? "Pertegas teks sekunder, garis, dan indikator fokus." : "Strengthen secondary text, borders, and focus indicators." },
   ];
   return (
-    <section aria-labelledby="reading-preferences-title" className="mt-6 rounded-xl border border-border bg-surface p-5 sm:p-6">
+    <section aria-labelledby="reading-preferences-title" className="mt-6 surface-paper rounded-lg p-5 sm:p-6">
       <h2 id="reading-preferences-title" className="font-heading text-lg font-semibold text-fg">{isId ? "Belajar dengan nyaman" : "Learn comfortably"}</h2>
       <p className="mt-2 text-sm leading-relaxed text-text-muted">{isId ? "Pengaturan tampilan disimpan di browser ini. Bahasa dan tema juga tersedia di navigasi utama." : "Display settings are saved in this browser. Language and theme are also available in the main navigation."}</p>
       <div className="mt-5 grid gap-5 sm:grid-cols-2">

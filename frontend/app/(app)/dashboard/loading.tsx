@@ -16,7 +16,7 @@ export default function DashboardLoading() {
       </div>
 
       {/* Continue Learning card. */}
-      <div className="mb-6 overflow-hidden rounded-xl border border-border bg-surface">
+      <div className="mb-6 overflow-hidden surface-paper rounded-lg">
         <Skeleton className="h-1 w-full rounded-none" />
         <div className="p-6">
           <Skeleton className="h-3 w-28" />
@@ -33,7 +33,7 @@ export default function DashboardLoading() {
       {/* Stat tiles. */}
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-5">
+          <div key={i} className="flex items-center gap-3 surface-paper rounded-lg p-5">
             <Skeleton className="h-10 w-10 rounded-lg" />
             <div className="flex-1">
               <Skeleton className="h-3.5 w-16" />
@@ -45,7 +45,7 @@ export default function DashboardLoading() {
 
       {/* Culture progress + activity. */}
       <div className="mb-6 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="rounded-xl border border-border bg-surface p-6">
+        <div className="surface-paper rounded-lg p-6">
           <Skeleton className="h-5 w-36" />
           <div className="mt-5 flex flex-col gap-5">
             {Array.from({ length: 3 }).map((_, i) => (
@@ -59,7 +59,7 @@ export default function DashboardLoading() {
             ))}
           </div>
         </div>
-        <div className="rounded-xl border border-border bg-surface p-6">
+        <div className="surface-paper rounded-lg p-6">
           <Skeleton className="h-5 w-32" />
           <div className="mt-5 flex h-36 items-end gap-2 sm:gap-3">
             {Array.from({ length: 7 }).map((_, i) => (
@@ -74,7 +74,7 @@ export default function DashboardLoading() {
         <Skeleton className="h-5 w-40" />
         <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="rounded-xl border border-border bg-surface p-5">
+            <div key={i} className="surface-paper rounded-lg p-5">
               <Skeleton className="h-3.5 w-20" />
               <Skeleton className="mt-2 h-5 w-36" />
               <Skeleton className="mt-3 h-3.5 w-full" />

@@ -150,7 +150,7 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
             <div className="mb-4 flex items-center gap-3">
               <div
                 aria-hidden="true"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary"
+                className="flex h-10 w-10 items-center justify-center rounded-sm bg-primary/10 text-sm font-semibold text-primary"
               >
                 {current.characterName.charAt(0)}
               </div>
@@ -233,7 +233,7 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
           </div>
 
           {isDemo && (
-            <div className="mt-8 max-w-md rounded-2xl border border-border bg-surface p-5">
+            <div className="mt-8 max-w-md surface-paper rounded-lg p-5">
               <p className="font-heading text-sm font-semibold text-fg">
                 {isId ? "Ingin menyimpan progres Anda?" : "Want to save your progress?"}
               </p>

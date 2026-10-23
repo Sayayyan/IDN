@@ -19,7 +19,7 @@ export default function PracticeLoading() {
           <Skeleton className="h-1.5 w-full" />
         </div>
 
-        <div className="flex flex-col gap-6 rounded-xl border border-border bg-surface p-6">
+        <div className="flex flex-col gap-6 surface-paper rounded-lg p-6">
           <Skeleton className="h-5 w-28 rounded-full" />
           <Skeleton className="h-3 w-20" />
           <Skeleton className="h-4 w-3/4" />

@@ -44,7 +44,7 @@ export function AdminSidebar() {
         type="button"
         onClick={() => setMobileOpen(true)}
         aria-label={isId ? "Buka sidebar admin" : "Open admin sidebar"}
-        className="fixed left-4 top-20 z-30 inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-surface text-fg hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
+        className="fixed left-4 top-20 z-30 inline-flex h-10 w-10 items-center justify-center surface-paper rounded-md text-fg hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <path d="M4 6h16M4 12h16M4 18h16" />
@@ -55,7 +55,7 @@ export function AdminSidebar() {
         <div
           aria-hidden="true"
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-dark/60 lg:hidden"
+          className="fixed inset-0 z-40 bg-[#1c1813]/55 lg:hidden"
         />
       )}
 
@@ -69,17 +69,17 @@ export function AdminSidebar() {
           <Link href="/admin" onClick={() => setMobileOpen(false)}>
             <Logo />
           </Link>
-          <span className="rounded-md bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">Admin</span>
+          <span className="stamp border-primary/60 text-primary">Admin</span>
         </div>
 
         {/* Navigation — vertically centered, with hover background on each item. */}
         <nav
-          className="flex flex-1 flex-col justify-center overflow-y-auto px-3 py-4"
+          className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto px-3 pb-6 pt-4"
           aria-label={isId ? "Navigasi admin" : "Admin navigation"}
         >
           {adminNav.map((section) => (
             <div key={section.section} className="mb-5 last:mb-0">
-              <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-text-subtle">
+              <p className="px-3 pb-2 font-mono text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-text-muted">
                 {sectionLabels[section.section] ?? section.section}
               </p>
               <ul className="flex flex-col gap-1">
@@ -90,10 +90,10 @@ export function AdminSidebar() {
                       onClick={() => setMobileOpen(false)}
                       aria-current={isActive(item.href) ? "page" : undefined}
                       className={cn(
-                        "flex items-center rounded-md px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                        "relative flex items-center rounded-sm px-3 py-2.5 text-[0.8125rem] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                         isActive(item.href)
-                          ? "bg-primary/10 text-primary"
-                          : "text-text-muted hover:bg-surface-elevated hover:text-fg"
+                          ? "bg-primary/[0.07] font-semibold text-primary shadow-[inset_2px_0_0_var(--primary)]"
+                          : "text-text-muted hover:bg-surface-alt hover:text-fg"
                       )}
                     >
                       {itemLabels[item.label] ?? item.label}
@@ -107,7 +107,7 @@ export function AdminSidebar() {
 
         {/* Bottom section: Logout. Language, theme and the profile menu live
             in the top-right bar (AdminTopbar). */}
-        <div className="border-t border-border px-3 py-3">
+        <div className="shrink-0 border-t border-border bg-card px-3 py-3">
           <LogoutButton isId={isId} />
         </div>
       </aside>

@@ -3,7 +3,6 @@ import { getLocale } from "@/services/locale";
 import { getCurrentUser, serverFetch } from "@/services/server";
 import { contentApi } from "@/services/content";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
-import { StatCard } from "@/components/ui/stat-card";
 import { SectionCard } from "@/components/ui/section-card";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -175,16 +174,20 @@ export default async function AdminPage() {
         }
       />
 
-      {/* Stats grid. */}
-      <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-6">
+      {/* Stats strip — one plate, six cells. */}
+      <div className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3 xl:grid-cols-6">
         {stats.map((s) => (
-          <StatCard
-            key={s.label}
-            label={s.label}
-            value={s.value}
-            icon={s.icon}
-            tone={s.tone}
-          />
+          <div key={s.label} className="bg-card p-4">
+            <div className="flex items-start justify-between gap-2">
+              <p className="kicker leading-none">{s.label}</p>
+              <span aria-hidden="true" className="shrink-0 text-primary/70">
+                {s.icon}
+              </span>
+            </div>
+            <p className="num mt-3 text-[1.6rem] font-semibold leading-none tracking-[-0.04em] text-fg">
+              {s.value}
+            </p>
+          </div>
         ))}
       </div>
 
@@ -201,7 +204,7 @@ export default async function AdminPage() {
               <Link
                 key={area.href}
                 href={area.href}
-                className="group flex flex-col gap-2 rounded-lg border border-border bg-surface-elevated/40 p-4 transition-colors hover:border-primary/40 hover:bg-surface-elevated"
+                className="group flex flex-col gap-2 rounded-lg border border-border bg-surface-alt/60 p-4 transition-colors hover:border-primary/40 hover:bg-surface-elevated"
               >
                 <div className="flex items-center justify-between">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">

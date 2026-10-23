@@ -74,7 +74,7 @@ function ResetPasswordForm() {
             : "All previous sessions have been ended. Please sign in with your new password."}
         </Alert>
         <p className="mt-6 text-center text-sm text-text-muted">
-          <Link href="/login" className="font-medium text-primary hover:underline">
+          <Link href="/login" className="font-semibold text-primary underline decoration-primary/35 underline-offset-2 hover:decoration-primary">
             {isId ? "Masuk sekarang" : "Sign in now"}
           </Link>
         </p>
@@ -91,7 +91,7 @@ function ResetPasswordForm() {
             : "This reset link is missing its token or email. Request a new link from the forgot-password page."}
         </Alert>
         <p className="mt-6 text-center text-sm text-text-muted">
-          <Link href="/forgot-password" className="font-medium text-primary hover:underline">
+          <Link href="/forgot-password" className="font-semibold text-primary underline decoration-primary/35 underline-offset-2 hover:decoration-primary">
             {isId ? "Minta tautan baru" : "Request a new link"}
           </Link>
         </p>
@@ -102,7 +102,7 @@ function ResetPasswordForm() {
   return (
     <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
       <div className="mb-8">
-        <h1 className="font-heading text-2xl font-semibold text-fg">{isId ? "Atur ulang kata sandi" : "Reset password"}</h1>
+        <h1 className="display-lg text-[1.6rem] text-fg">{isId ? "Atur ulang kata sandi" : "Reset password"}</h1>
         <p className="mt-1 text-sm text-text-muted">
           {isId
             ? `Masukkan kata sandi baru untuk ${email}.`
@@ -146,7 +146,7 @@ function ResetPasswordForm() {
       </form>
 
       <p className="mt-6 text-center text-sm text-text-muted">
-        <Link href="/login" className="font-medium text-primary hover:underline">
+        <Link href="/login" className="font-semibold text-primary underline decoration-primary/35 underline-offset-2 hover:decoration-primary">
           {isId ? "Kembali ke login" : "Back to login"}
         </Link>
       </p>

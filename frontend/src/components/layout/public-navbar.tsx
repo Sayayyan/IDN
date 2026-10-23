@@ -76,7 +76,7 @@ export function PublicNavbar() {
             aria-label={isId ? "Buka atau tutup menu" : "Toggle menu"}
             aria-expanded={isOpen}
             aria-controls="mobile-nav"
-            className="rounded-lg p-2 text-foreground hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:hidden"
+            className="rounded-lg p-2 text-foreground hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:hidden"
           >
             {isOpen ? (
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -102,7 +102,7 @@ export function PublicNavbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-surface-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-surface-alt hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 {navLabel[item.label] ?? item.label}
               </Link>
