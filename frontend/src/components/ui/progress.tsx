@@ -9,8 +9,7 @@ export interface ProgressProps {
 }
 
 /**
- * A measuring rule: squared track, brick fill, tick marks fading behind the
- * fill. No rounded candy bar.
+ * A measuring rule: squared track, solid brick fill. No rounded candy bar.
  */
 export function Progress({
   value,
@@ -42,20 +41,11 @@ export function Progress({
       >
         <div
           className={cn(
-            "relative h-full rounded-xs bg-primary transition-[width] duration-500 ease-out",
+            "h-full rounded-xs bg-primary transition-[width] duration-500 ease-out",
             indicatorClassName
           )}
           style={{ width: `${percent}%` }}
-        >
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 opacity-40"
-            style={{
-              backgroundImage:
-                "repeating-linear-gradient(to right, rgba(255,255,255,0.55) 0 1px, transparent 1px 5px)",
-            }}
-          />
-        </div>
+        />
       </div>
     </div>
   );

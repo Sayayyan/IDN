@@ -198,14 +198,6 @@ function FeaturedJourney({ journey, isId }: { journey: Journey; isId: boolean })
           </div>
 
           <div className="relative flex flex-col justify-center bg-surface-alt p-6 sm:p-10">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-60"
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(45deg, color-mix(in srgb, var(--border-strong) 22%, transparent) 0 1px, transparent 1px 14px)",
-              }}
-            />
             <div className="surface-plate relative mx-auto w-full max-w-lg rounded-sm p-5 sm:p-7">
               <div className="mb-5 flex items-center justify-between border-b border-border pb-3">
                 <div>
@@ -281,14 +273,6 @@ export default async function LandingPage() {
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 hidden w-[44%] border-l border-border bg-surface-alt/55 lg:block"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[44%] opacity-70 lg:block"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(-45deg, color-mix(in srgb, var(--border-strong) 26%, transparent) 0 1px, transparent 1px 16px)",
-          }}
         />
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
