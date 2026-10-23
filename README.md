@@ -447,7 +447,7 @@ npm run build
 | Nama | Peran | Kontak |
 |------|-------|--------|
 | **Sofian Bahtiar** | Full Stack Developer | [GitHub - Sayayyan](https://github.com/Sayayyan) |
-| *[Anggota 2]* | *[Peran]* | *-  -* |
+| *Hanif Maulana G* | *front-end,ui/ux* | *-saya tidak narsis-* |
 | *[Anggota 3]* | *[Peran]* | *-  -* |
 
 ### Lisensi
