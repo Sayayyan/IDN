@@ -156,6 +156,30 @@ class ComparisonContentSeederTest extends TestCase
         $this->assertDatabaseHas('comparison_entries', ['topic_id' => $topic->id, 'country_id' => $removedCountryId, 'is_published' => true]);
     }
 
+    public function test_it_adds_comparison_entries_for_korea_and_the_uk_when_available(): void
+    {
+        $this->seedPrerequisites();
+
+        $korea = $this->journey($this->country('south-korea'), 'school-social-life-south-korea');
+        $this->material($korea, 'greetings-honorifics', 'Greetings and Honorifics', 1);
+        $uk = $this->journey($this->country('united-kingdom'), 'everyday-communication-united-kingdom');
+        $this->material($uk, 'polite-small-talk', 'Polite Small Talk', 1);
+
+        $this->seed(ComparisonContentSeeder::class);
+
+        $this->assertSame(3, ComparisonTopic::count());
+        $this->assertSame(12, ComparisonEntry::count());
+        $this->assertCount(3, ComparisonEntry::where('country_id', $korea->country_id)->get());
+        $this->assertCount(3, ComparisonEntry::where('country_id', $uk->country_id)->get());
+
+        $koreanEntry = ComparisonEntry::where('country_id', $korea->country_id)->firstOrFail();
+        $ukEntry = ComparisonEntry::where('country_id', $uk->country_id)->firstOrFail();
+        $this->assertStringContainsString('annyeonghaseyo', $koreanEntry->content);
+        $this->assertStringContainsString('Hello', $ukEntry->content);
+        $this->assertNotNull($koreanEntry->materialUrl());
+        $this->assertNotNull($ukEntry->materialUrl());
+    }
+
     public function test_it_skips_quietly_when_prerequisites_are_missing(): void
     {
         $this->seed(ComparisonContentSeeder::class);

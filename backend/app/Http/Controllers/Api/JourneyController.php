@@ -49,7 +49,7 @@ class JourneyController extends Controller
     public function lesson(string $slug, int $lessonId): JsonResponse
     {
         $journey = Journey::where('slug', $slug)->published()->firstOrFail();
-        $lesson = $journey->lessons()->published()->with(['expressions', 'cultureInsights'])->findOrFail($lessonId);
+        $lesson = $journey->lessons()->published()->with(['sections', 'expressions', 'cultureInsights'])->findOrFail($lessonId);
 
         return response()->json([
             'data' => (new LessonResource($lesson))->toArray(request()),

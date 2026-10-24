@@ -3,10 +3,14 @@
 namespace Tests\Feature;
 
 use App\Models\Journey;
+use App\Models\Lesson;
 use Database\Seeders\CategorySeeder;
 use Database\Seeders\CompleteJourneyContentSeeder;
 use Database\Seeders\CountrySeeder;
+use Database\Seeders\IndonesiaJapanEnrichmentSeeder;
 use Database\Seeders\JourneySeeder;
+use Database\Seeders\KoreaUkRequiredContentSeeder;
+use Database\Seeders\LearningMaterialBackfillSeeder;
 use Database\Seeders\LearningMaterialSeeder;
 use Database\Seeders\QuizSeeder;
 use Database\Seeders\ScenarioSeeder;
@@ -31,7 +35,10 @@ class CatalogCompletionSeederTest extends TestCase
             ScenarioSeeder::class,
             QuizSeeder::class,
             LearningMaterialSeeder::class,
+            LearningMaterialBackfillSeeder::class,
+            KoreaUkRequiredContentSeeder::class,
             CompleteJourneyContentSeeder::class,
+            IndonesiaJapanEnrichmentSeeder::class,
         ]);
     }
 
@@ -58,12 +65,38 @@ class CatalogCompletionSeederTest extends TestCase
 
         $this->assertSame(4, Journey::where('is_published', true)->count());
         $this->assertSame(0, Journey::where('is_published', true)->whereDoesntHave('lessons')->count());
+
+        foreach (['visiting-someone-indonesia', 'school-life-japan', 'dining-japan'] as $slug) {
+            $draft = Journey::where('slug', $slug)->firstOrFail();
+            $this->assertFalse($draft->is_published, $slug);
+            $this->assertSame(0, $draft->lessons()->count(), $slug);
+        }
+
+        foreach (['meeting-new-people-japan', 'meeting-new-people-indonesia'] as $slug) {
+            $required = Journey::where('slug', $slug)->firstOrFail()
+                ->lessons()
+                ->where('is_required', true)
+                ->where('is_published', true)
+                ->get();
+
+            foreach ($required as $lesson) {
+                $this->assertGreaterThan(0, $lesson->expressions()->count(), $slug.' '.$lesson->slug);
+                $this->assertGreaterThan(0, $lesson->cultureInsights()->count(), $slug.' '.$lesson->slug);
+            }
+        }
+
+        foreach (['greetings-honorifics', 'polite-small-talk'] as $lessonSlug) {
+            $lesson = Lesson::where('slug', $lessonSlug)->firstOrFail();
+            $this->assertGreaterThanOrEqual(5, $lesson->sections()->count(), $lessonSlug);
+            $this->assertSame(5, $lesson->estimated_minutes, $lessonSlug);
+            $this->assertGreaterThan(1500, $lesson->sections()->get()->sum(fn ($section) => mb_strlen((string) $section->content)), $lessonSlug);
+        }
     }
 
     public function test_completion_seeder_is_idempotent(): void
     {
         $this->seedCatalog();
-        $this->seed(CompleteJourneyContentSeeder::class);
+        $this->seed([CompleteJourneyContentSeeder::class, IndonesiaJapanEnrichmentSeeder::class]);
 
         $this->assertSame(4, Journey::where('is_published', true)->count());
         $this->assertSame(1, Journey::where('slug', 'school-social-life-south-korea')->firstOrFail()->scenarios()->count());

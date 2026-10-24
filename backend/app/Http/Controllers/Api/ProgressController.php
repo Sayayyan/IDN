@@ -85,6 +85,202 @@ class ProgressController extends Controller
     }
 
     /**
+     * Learner-facing progress summary for the Perkembangan Belajar page.
+     *
+     * Completion is reported separately from quiz scores. Every number comes
+     * from the progression engine or the learner's own records; the frontend
+     * only presents it.
+     */
+    public function learningProgress(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $country = $this->progression->activeCountry($user);
+
+        if ($country === null) {
+            return response()->json([
+                'data' => [
+                    'activeCulture' => null,
+                    'journey' => null,
+                    'nextAction' => ['type' => 'choose_culture', 'url' => '/explore'],
+                ],
+            ]);
+        }
+
+        $culture = $this->progression->culturePathProgress($user, $country);
+        $journey = $culture['currentJourney'];
+
+        $activeCulture = [
+            'id' => $country->id,
+            'name' => $country->name,
+            'slug' => $country->slug,
+            'flagEmoji' => $country->flag_emoji,
+            'journeysTotal' => $culture['journeysTotal'],
+            'journeysCompleted' => $culture['journeysCompleted'],
+            'percent' => $culture['percent'],
+            'completed' => $culture['completed'],
+        ];
+
+        if ($journey === null) {
+            return response()->json([
+                'data' => [
+                    'activeCulture' => $activeCulture,
+                    'journey' => null,
+                    'nextAction' => ['type' => 'choose_next_culture', 'url' => '/explore'],
+                ],
+            ]);
+        }
+
+        $journey->loadMissing('country');
+        $materials = $this->progression->materialProgress($user, $journey);
+        $practice = $this->progression->practiceItemProgress($user, $journey);
+        $stages = $this->progression->journeyStages($user, $journey);
+        $access = $this->progression->stageAccess($user, $journey);
+
+        $publishedLessonIds = $journey->lessons()->published()->pluck('id');
+        $completedLessonIds = UserLessonProgress::where('user_id', $user->id)
+            ->whereIn('lesson_id', $publishedLessonIds)
+            ->whereNotNull('completed_at')
+            ->pluck('lesson_id')
+            ->all();
+        $materialsTotal = $publishedLessonIds->count();
+        $materialsCompleted = count($completedLessonIds);
+
+        $scenario = $this->scenarioProgress($user, $journey);
+        $quiz = $this->quizProgress($user, $journey);
+
+        return response()->json([
+            'data' => [
+                'activeCulture' => $activeCulture,
+                'journey' => [
+                    'id' => $journey->id,
+                    'slug' => $journey->slug,
+                    'title' => $journey->title,
+                    'countryName' => $journey->country?->name,
+                    'countrySlug' => $journey->country?->slug,
+                    'flagEmoji' => $journey->country?->flag_emoji,
+                    'currentStage' => $stages['current'],
+                    'materials' => [
+                        'completed' => $materialsCompleted,
+                        'total' => $materialsTotal,
+                        'requiredCompleted' => $materials['requiredCompleted'],
+                        'requiredTotal' => $materials['requiredTotal'],
+                        'percent' => $materialsTotal > 0
+                            ? (int) floor(($materialsCompleted / $materialsTotal) * 100)
+                            : 0,
+                        'status' => $this->completionStatus(
+                            $materials['requiredTotal'] > 0 && $materials['allRequiredCompleted'],
+                            true,
+                            $materialsCompleted,
+                        ),
+                    ],
+                    'practice' => [
+                        'completed' => $practice['completed'],
+                        'total' => $practice['total'],
+                        'percent' => $practice['percent'],
+                        'status' => $this->completionStatus(
+                            $this->progression->practiceCompleted($user, $journey),
+                            $access['practice'],
+                            $practice['completed'],
+                        ),
+                    ],
+                    'scenario' => $scenario,
+                    'quiz' => $quiz,
+                ],
+                'nextAction' => $this->nextAction($user, $culture),
+            ],
+        ]);
+    }
+
+    /** @return array{completed:int, total:int, status:string} */
+    private function scenarioProgress(User $user, Journey $journey): array
+    {
+        $scenarios = $journey->scenarios()
+            ->where('is_published', true)
+            ->withCount('situations')
+            ->get();
+        $scenarioIds = $scenarios->pluck('id');
+        $total = (int) $scenarios->sum('situations_count');
+
+        $attempt = UserScenarioAttempt::where('user_id', $user->id)
+            ->whereIn('scenario_id', $scenarioIds)
+            ->orderByDesc('started_at')
+            ->orderByDesc('id')
+            ->first();
+
+        $completed = 0;
+        if ($attempt !== null) {
+            $completed = $attempt->is_completed
+                ? $total
+                : $attempt->choices()->distinct()->count('situation_id');
+        }
+
+        $done = $this->progression->scenarioCompleted($user, $journey);
+        $access = $this->progression->stageAccess($user, $journey);
+
+        return [
+            'completed' => $done ? $total : $completed,
+            'total' => $total,
+            'status' => $this->completionStatus($done, $access['scenario'], $completed),
+        ];
+    }
+
+    /**
+     * @return array{
+     *     score:int|null, total:int|null, bestScore:int|null, bestTotal:int|null,
+     *     passed:bool, attempts:int, passThreshold:int, status:string
+     * }
+     */
+    private function quizProgress(User $user, Journey $journey): array
+    {
+        $quizzes = $journey->quizzes()->where('is_published', true)->get();
+        $quizIds = $quizzes->pluck('id');
+        $passThreshold = (int) ($quizzes->first()?->pass_threshold ?? 70);
+
+        $attempts = QuizAttempt::where('user_id', $user->id)
+            ->whereIn('quiz_id', $quizIds)
+            ->whereNotNull('completed_at')
+            ->orderByDesc('completed_at')
+            ->orderByDesc('id')
+            ->get();
+
+        $latest = $attempts->first();
+        $best = $attempts
+            ->sortByDesc(fn (QuizAttempt $attempt): float => $attempt->total > 0
+                ? $attempt->score / $attempt->total
+                : 0)
+            ->first();
+
+        $passed = $this->progression->quizPassed($user, $journey);
+        $access = $this->progression->stageAccess($user, $journey);
+
+        return [
+            'score' => $latest?->score,
+            'total' => $latest?->total,
+            'bestScore' => $best?->score,
+            'bestTotal' => $best?->total,
+            'passed' => $passed,
+            'attempts' => $attempts->count(),
+            'passThreshold' => $passThreshold,
+            'status' => $passed
+                ? 'done'
+                : (! $access['quiz'] ? 'locked' : ($latest === null ? 'not_started' : 'failed')),
+        ];
+    }
+
+    private function completionStatus(bool $done, bool $unlocked, int $completed): string
+    {
+        if ($done) {
+            return 'done';
+        }
+
+        if (! $unlocked) {
+            return 'locked';
+        }
+
+        return $completed > 0 ? 'in_progress' : 'not_started';
+    }
+
+    /**
      * Semantic next action derived from the stage engine: the first stage of
      * the current journey that is not yet done. Lets the dashboard, My
      * Learning, and journey pages share one authoritative "continue" target.

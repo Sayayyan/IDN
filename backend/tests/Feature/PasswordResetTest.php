@@ -30,8 +30,10 @@ class PasswordResetTest extends TestCase
         $known = $this->postJson('/api/auth/forgot-password', ['email' => $user->email]);
         $unknown = $this->postJson('/api/auth/forgot-password', ['email' => 'absent@example.test']);
 
-        $known->assertOk()->assertJsonPath('data.mailer', config('mail.default'));
-        $unknown->assertOk()->assertJsonPath('data.mailer', config('mail.default'));
+        $known->assertOk();
+        $unknown->assertOk();
+        $known->assertJsonMissingPath('data.mailer');
+        $unknown->assertJsonMissingPath('data.mailer');
         $this->assertSame($known->json('message'), $unknown->json('message'));
         Notification::assertSentTo($user, ResetPasswordNotification::class);
         $this->assertDatabaseCount('password_reset_tokens', 1);

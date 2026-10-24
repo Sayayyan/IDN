@@ -55,8 +55,6 @@ class AuthController extends Controller
     /**
      * Request a password reset link. The response is intentionally generic so
      * the endpoint cannot be used to discover which emails have accounts.
-     * The configured mailer is reported because it is environment-wide
-     * information, not account information.
      */
     public function forgotPassword(Request $request): JsonResponse
     {
@@ -68,7 +66,6 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'If an account exists for that email, a password reset link has been sent.',
-            'data' => ['mailer' => config('mail.default')],
         ]);
     }
 

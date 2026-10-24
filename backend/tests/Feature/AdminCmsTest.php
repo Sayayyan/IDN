@@ -8,6 +8,8 @@ use App\Models\Journey;
 use App\Models\Lesson;
 use App\Models\Quiz;
 use App\Models\QuizQuestion;
+use App\Models\Scenario;
+use App\Models\ScenarioSituation;
 use App\Models\User;
 use App\Models\UserJourneyProgress;
 use App\Models\UserLessonProgress;
@@ -138,7 +140,7 @@ class AdminCmsTest extends TestCase
             'description' => 'A journey.',
             'difficulty' => 'beginner',
             'xpReward' => 200,
-            'isPublished' => true,
+            'isPublished' => false,
         ]);
         $create->assertCreated()->assertJsonPath('data.country.name', 'Japan');
         $journeyId = $create->json('data.id');
@@ -149,6 +151,68 @@ class AdminCmsTest extends TestCase
 
         $this->actingAs($admin)->deleteJson("/api/admin/journeys/{$journeyId}")
             ->assertNoContent();
+    }
+
+    public function test_a_journey_cannot_be_published_until_it_is_playable(): void
+    {
+        $admin = $this->admin();
+        $country = $this->country();
+        $category = Category::firstOrFail();
+        $journey = Journey::create([
+            'country_id' => $country->id,
+            'category_id' => $category->id,
+            'title' => 'Empty draft',
+            'slug' => 'empty-draft-'.uniqid(),
+            'is_published' => false,
+            'xp_reward' => 100,
+        ]);
+
+        $payload = [
+            'countryId' => $country->id,
+            'categoryId' => $category->id,
+            'title' => 'Empty draft',
+            'isPublished' => true,
+        ];
+
+        $this->actingAs($admin)
+            ->putJson("/api/admin/journeys/{$journey->id}", $payload)
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['isPublished']);
+
+        Lesson::create([
+            'journey_id' => $journey->id,
+            'title' => 'Greetings',
+            'order' => 1,
+            'content' => 'Hello.',
+            'is_published' => true,
+        ]);
+        $scenario = Scenario::create([
+            'journey_id' => $journey->id,
+            'title' => 'First meeting',
+            'description' => 'Practice.',
+            'is_published' => true,
+        ]);
+        ScenarioSituation::create([
+            'scenario_id' => $scenario->id,
+            'order' => 1,
+            'story_text' => 'You meet a classmate.',
+            'is_entry' => true,
+        ]);
+        $quiz = Quiz::create([
+            'journey_id' => $journey->id,
+            'title' => 'Final quiz',
+            'is_published' => true,
+        ]);
+        QuizQuestion::create([
+            'quiz_id' => $quiz->id,
+            'question_text' => 'Which greeting is polite?',
+            'order' => 1,
+        ]);
+
+        $this->actingAs($admin)
+            ->putJson("/api/admin/journeys/{$journey->id}", $payload)
+            ->assertOk()
+            ->assertJsonPath('data.isPublished', true);
     }
 
     public function test_admin_can_manage_lesson_expressions_and_insights(): void

@@ -57,7 +57,9 @@ class CultureComparisonController extends Controller
                             'countryId' => $countryId,
                             'content' => $isId ? ($entry->content_id ?: $entry->content) : $entry->content,
                             'contextNote' => $isId ? ($entry->context_note_id ?: $entry->context_note) : $entry->context_note,
-                            'sourceNote' => $entry->source_note,
+                            'sourceNote' => $isId
+                                ? 'Materi belajar CultureBridge. Latihan ini diadaptasi dari materi terkait; bukan kutipan eksternal atau aturan budaya universal.'
+                                : $entry->source_note,
                             'materialUrl' => $entry->materialUrl(),
                         ];
                     })->all(),

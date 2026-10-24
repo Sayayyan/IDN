@@ -79,6 +79,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Learning progress — server-authoritative.
     Route::get('me/progress', [ProgressController::class, 'index']);
+    Route::get('me/learning-progress', [ProgressController::class, 'learningProgress']);
     Route::get('me/progress/journeys/{journey}', [ProgressController::class, 'journey']);
     Route::post('lessons/{lesson}/complete', [ProgressController::class, 'completeLesson']);
     Route::get('me/quiz-attempts', [ProgressController::class, 'quizAttempts']);
