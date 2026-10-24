@@ -63,8 +63,8 @@ export function CompleteLessonButton({
     } catch {
       setError(
         isId
-          ? "Gagal menandai pelajaran selesai. Silakan coba lagi."
-          : "Failed to mark the lesson complete. Please try again."
+          ? "Kami belum bisa menandai bahan belajar ini selesai. Coba lagi."
+          : "We could not mark this learning material complete. Please try again."
       );
     } finally {
       setLoading(false);
@@ -94,7 +94,7 @@ export function CompleteLessonButton({
           {journeyCompleted && (
             <p className="text-xs text-text-muted">
               {isId
-                ? "Anda menyelesaikan seluruh perjalanan ini."
+                ? "Kamu menyelesaikan seluruh perjalanan ini."
                 : "You completed this entire journey."}
             </p>
           )}

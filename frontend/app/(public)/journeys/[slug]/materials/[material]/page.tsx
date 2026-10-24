@@ -2,15 +2,16 @@ import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { CompleteMaterialButton } from "@/features/journey/complete-material-button";
+import { CultureInsightList } from "@/features/journey/culture-insight-list";
 import { ExpressionList } from "@/features/journey/expression-list";
 import { JourneyRail } from "@/features/journey/journey-rail";
-import { KnowledgeCheck } from "@/features/journey/knowledge-check";
+import { MaterialSections } from "@/features/journey/material-sections";
 import { contentApi } from "@/services/content";
 import { getAuthToken, serverFetch } from "@/services/server";
 import { ApiError } from "@/services/api";
 import { getLocale } from "@/services/locale";
 import { tx } from "@/lib/content-id";
-import type { JourneyMaterialsIndex, LessonSection } from "@/types";
+import type { JourneyMaterialsIndex } from "@/types";
 
 export const dynamic = "force-dynamic";
 
@@ -61,9 +62,26 @@ export default async function MaterialReadingPage({ params }: PageProps) {
     currentIndex >= 0 && currentIndex < siblings.length - 1
       ? siblings[currentIndex + 1].slug ?? String(siblings[currentIndex + 1].id)
       : null;
+  const nextHref = nextMaterialSlug
+    ? `/journeys/${slug}/materials/${nextMaterialSlug}`
+    : progress.allRequiredMaterialsCompleted
+      ? `/journeys/${slug}/practice`
+      : `/journeys/${slug}`;
+  const nextLabel = nextMaterialSlug
+    ? isId
+      ? "Bahan Belajar Berikutnya"
+      : "Next Learning Material"
+    : progress.allRequiredMaterialsCompleted
+      ? isId
+        ? "Lanjutkan ke Latihan"
+        : "Continue to Practice"
+      : isId
+        ? "Kembali ke Perjalanan"
+        : "Back to Journey";
 
   const sections = lesson.sections ?? [];
   const hasExpressions = (lesson.expressions?.length ?? 0) > 0;
+  const hasInsights = (lesson.cultureInsights?.length ?? 0) > 0;
 
   return (
     <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-4 py-8 sm:px-6 lg:py-10">
@@ -106,68 +124,7 @@ export default async function MaterialReadingPage({ params }: PageProps) {
               <p className="text-base leading-relaxed text-fg-muted">{tx(lesson.summary, locale)}</p>
             )}
 
-            {sections.map((section: LessonSection, i: number) => {
-              if (section.type === "knowledge_check") {
-                const options = Array.isArray(section.metadata?.options)
-                  ? section.metadata.options.filter((option): option is { id: string; text: string } =>
-                    typeof option === "object" && option !== null && typeof option.id === "string" && typeof option.text === "string"
-                  ).map(({ id, text }) => ({ id, text }))
-                  : [];
-                if (options.length < 2 || !section.content) return null;
-                return <KnowledgeCheck key={section.id} materialId={lesson.id} sectionId={section.id}
-                  question={section.content} options={options} locale={locale} />;
-              }
-
-              // Special blocks get card surfaces.
-              if (section.type === "culture_note" || section.type === "tip" || section.type === "warning" || section.type === "key_takeaway") {
-                const tone =
-                  section.type === "warning"
-                    ? "border-coral/40 bg-coral/5"
-                    : section.type === "culture_note"
-                      ? "border-sky/40 bg-sky/5"
-                      : section.type === "key_takeaway"
-                        ? "border-primary/40 bg-primary/5"
-                        : "border-gold/40 bg-gold/5";
-                return (
-                  <aside key={section.id} className={`rounded-lg border p-5 ${tone}`}>
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-subtle">
-                      {section.type === "culture_note"
-                        ? (isId ? "Catatan Budaya" : "Culture Note")
-                        : section.type === "tip"
-                          ? (isId ? "Tips" : "Tip")
-                          : section.type === "warning"
-                            ? (isId ? "Perhatian" : "Watch out")
-                            : (isId ? "Poin Utama" : "Key Takeaway")}
-                    </p>
-                    {section.title && (
-                      <h2 className="mb-1 font-heading text-base font-semibold text-fg">
-                        {tx(section.title, locale)}
-                      </h2>
-                    )}
-                    <p className="text-[15px] leading-relaxed text-fg-muted">
-                      {tx(section.content ?? "", locale)}
-                    </p>
-                  </aside>
-                );
-              }
-
-              // Plain text / example flow as article body.
-              return (
-                <section key={section.id} aria-label={section.title ?? undefined}>
-                  {section.title && (
-                    <h2 className="mb-3 font-heading text-lg font-semibold text-fg">
-                      <span className="mr-2 text-text-subtle">{String(i + 1).padStart(2, "0")}</span>
-                      {tx(section.title, locale)}
-                    </h2>
-                  )}
-                  {section.content && (
-                    <p className="text-[15px] leading-relaxed text-fg-muted whitespace-pre-line">
-                      {tx(section.content, locale)}
-                    </p>
-                  )}
-                </section>
-              );
-            })}
+            <MaterialSections sections={sections} locale={locale} materialId={lesson.id} />
 
             {hasExpressions && (
               <section aria-labelledby="material-expressions">
@@ -177,23 +134,34 @@ export default async function MaterialReadingPage({ params }: PageProps) {
                 <ExpressionList expressions={lesson.expressions ?? []} />
               </section>
             )}
+
+            {hasInsights && (
+              <CultureInsightList insights={lesson.cultureInsights ?? []} locale={locale} />
+            )}
           </article>
 
           <div className="mt-12 flex max-w-[72ch] flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-text-subtle" aria-live="polite">
               {progress.allRequiredMaterialsCompleted
-                ? (isId ? "Semua materi wajib selesai — Latihan terbuka!" : "All required materials done — Practice unlocked!")
+                ? (isId ? "Semua bahan belajar wajib selesai — Latihan terbuka!" : "All required learning materials complete — Practice unlocked!")
                 : (isId
-                  ? `${progress.requiredMaterialsCompleted} dari ${progress.requiredMaterialsTotal} materi wajib selesai`
-                  : `${progress.requiredMaterialsCompleted} of ${progress.requiredMaterialsTotal} required materials done`)}
+                  ? `${progress.requiredMaterialsCompleted} dari ${progress.requiredMaterialsTotal} bahan belajar wajib selesai`
+                  : `${progress.requiredMaterialsCompleted} of ${progress.requiredMaterialsTotal} required learning materials complete`)}
             </p>
-            {status !== "completed" && (
+            {status !== "completed" ? (
               <CompleteMaterialButton
                 materialId={lesson.id}
                 journeySlug={slug}
                 nextMaterialSlug={nextMaterialSlug}
                 locale={locale}
               />
+            ) : (
+              <Link
+                href={nextHref}
+                className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-ink transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              >
+                {nextLabel}
+              </Link>
             )}
           </div>
         </div>

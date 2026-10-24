@@ -1,15 +1,15 @@
 import type { JourneyProgress } from "@/types";
 
 /**
- * Journey learning stages, in order: Bahan Belajar → Latihan → Simulasi
- * Kuis. Completion is backend-authoritative (/me/progress journey detail
+ * Journey learning stages, in order: Bahan Belajar, Latihan, Simulasi Budaya,
+ * Kuis Akhir. Completion is backend-authoritative (/me/progress journey detail
  * `stages`); this module only maps server-reported signals onto display.
  */
 export const JOURNEY_STAGES = [
-  { key: "materials", id: "Bahan Belajar", en: "Materials" },
+  { key: "materials", id: "Bahan Belajar", en: "Learning Materials" },
   { key: "practice", id: "Latihan", en: "Practice" },
-  { key: "scenario", id: "Culture Mission", en: "Culture Mission" },
-  { key: "quiz", id: "Final Challenge", en: "Final Challenge" },
+  { key: "scenario", id: "Simulasi Budaya", en: "Culture Simulation" },
+  { key: "quiz", id: "Kuis Akhir", en: "Final Quiz" },
 ] as const;
 
 export type JourneyStageKey = (typeof JOURNEY_STAGES)[number]["key"];

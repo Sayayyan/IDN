@@ -13,7 +13,7 @@ export const apiConfig = {
 export const publicNav = [
   { label: "Explore", href: "/#cultures" },
   { label: "How It Works", href: "/#how-it-works" },
-  { label: "Scenario Demo", href: "/scenarios/1" },
+  { label: "Culture Simulation Demo", href: "/scenarios/1" },
 ] as const;
 
 /** Primary authenticated navigation (order matches the app shell). */
@@ -23,9 +23,9 @@ export const userNav = [
   { label: "Continue Journey", href: "/continue" },
   { label: "My Learning", href: "/my-learning" },
   { label: "Review Center", href: "/review" },
-  { label: "Cultural Progress", href: "/passport" },
+  { label: "Culture Passport", href: "/passport" },
   { label: "Compare Cultures", href: "/compare" },
-  { label: "Learning Mastery", href: "/mastery" },
+  { label: "Learning Progress", href: "/mastery" },
   { label: "Achievements", href: "/achievements" },
 ] as const;
 

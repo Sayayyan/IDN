@@ -53,8 +53,8 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
     } catch {
       setError(
         isId
-          ? "Gagal memulai Final Challenge. Silakan coba lagi."
-          : "Failed to start the Final Challenge. Please try again."
+          ? "Kami belum bisa memulai Kuis Akhir. Coba lagi."
+          : "We could not start the Final Quiz. Please try again."
       );
     } finally {
       setLoading(false);
@@ -93,8 +93,8 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
     } catch {
       setError(
         isId
-          ? "Gagal mengirim jawaban Anda. Silakan coba lagi."
-          : "Failed to submit your answers. Please try again."
+          ? "Kami belum bisa menyimpan jawabanmu. Coba lagi."
+          : "We could not save your answers. Please try again."
       );
     } finally {
       setLoading(false);
@@ -111,8 +111,8 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
     return (
       <Alert variant="warning">
         {isId
-          ? "Final Challenge ini belum memiliki pertanyaan."
-          : "This Final Challenge has no questions yet."}
+          ? "Kuis Akhir ini belum memiliki pertanyaan."
+          : "This Final Quiz has no questions yet."}
       </Alert>
     );
   }
@@ -131,15 +131,15 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
             {quiz.xpReward} XP · {isId ? "Lulus" : "Pass"} {quiz.passThreshold}%
           </Badge>
           <h2 className="font-heading text-2xl font-semibold text-fg">
-            {isId ? "Siap menguji pemahaman Anda?" : "Ready to check your understanding?"}
+            {isId ? "Siap memeriksa pemahamanmu?" : "Ready to check your understanding?"}
           </h2>
           <p className="max-w-md text-sm text-text-muted">
             {isId
-              ? `Final Challenge ini berisi ${total} pertanyaan tentang ${tx(journeyTitle, locale)}. Anda dapat mengulangnya, tetapi XP hanya diberikan sekali saat pertama kali lulus.`
-              : `This Final Challenge has ${total} questions about ${journeyTitle}. You can retake it, but XP is only awarded the first time you pass.`}
+              ? `Kuis Akhir ini berisi ${total} pertanyaan tentang ${tx(journeyTitle, locale)}. Kamu dapat mengulangnya, tetapi XP hanya diberikan sekali saat pertama kali lulus.`
+              : `This Final Quiz has ${total} questions about ${journeyTitle}. You can retake it, but XP is only awarded the first time you pass.`}
           </p>
           <Button size="lg" onClick={begin} isLoading={loading}>
-            {isId ? "Mulai Final Challenge" : "Start Final Challenge"}
+            {isId ? "Mulai Kuis Akhir" : "Start Final Quiz"}
           </Button>
         </section>
       )}
@@ -249,10 +249,10 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
             <p className="max-w-md text-sm text-text-muted">
               {result.passed
                 ? isId
-                  ? "Kerja bagus. Setiap pertanyaan di bawah menunjukkan alasan jawabannya, gunakan untuk memperkuat pemahaman Anda."
+                  ? "Kerja bagus. Setiap pertanyaan di bawah menjelaskan alasan jawabannya. Gunakan untuk memperkuat pemahamanmu."
                   : "Nice work. Each question below explains its reasoning, use it to reinforce your understanding."
                 : isId
-                  ? `Anda perlu ${quiz.passThreshold}% untuk lulus. Tinjau penjelasan di bawah dan coba lagi kapan saja.`
+                  ? `Kamu perlu ${quiz.passThreshold}% untuk lulus. Tinjau penjelasan di bawah dan coba lagi kapan saja.`
                   : `You need ${quiz.passThreshold}% to pass. Review the explanations below and try again whenever you like.`}
             </p>
             {result.xpAwarded > 0 && (
@@ -297,7 +297,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
                       <p className="mt-1 text-xs text-text-muted">
                         {item?.isCorrect
                           ? isId
-                            ? "Jawaban Anda tepat"
+                            ? "Jawabanmu tepat"
                             : "Your answer was correct"
                           : isId
                             ? "Mari tinjau ini"
@@ -329,7 +329,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
                             {tx(option.optionText, locale)}
                             {isChosen && !isCorrectOption && (
                               <span className="ml-1 text-xs">
-                                ({isId ? "pilihan Anda" : "your choice"})
+                                ({isId ? "pilihanmu" : "your choice"})
                               </span>
                             )}
                             {isCorrectOption && (
@@ -369,7 +369,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
                 setResult(null);
               }}
             >
-              {isId ? "Ulangi Final Challenge" : "Retake Final Challenge"}
+              {isId ? "Ulangi Kuis Akhir" : "Retake Final Quiz"}
             </Button>
           </div>
         </section>

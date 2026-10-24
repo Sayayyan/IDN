@@ -188,8 +188,8 @@ const STAGES: Array<{
 }> = [
   { key: "materials", id: "Bahan Belajar", en: "Learning Materials", Icon: BookOpenIcon },
   { key: "practice", id: "Latihan", en: "Practice", Icon: TargetIcon },
-  { key: "scenario", id: "Culture Mission", en: "Culture Mission", Icon: MessageSquareIcon },
-  { key: "quiz", id: "Final Challenge", en: "Final Challenge", Icon: ClipboardCheckIcon },
+  { key: "scenario", id: "Simulasi Budaya", en: "Culture Simulation", Icon: MessageSquareIcon },
+  { key: "quiz", id: "Kuis Akhir", en: "Final Quiz", Icon: ClipboardCheckIcon },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -742,7 +742,7 @@ function PracticeExercise({
                 </p>
                 {mission && (
                   <p className="mt-1 text-sm text-text-muted">
-                    {isId ? "Culture Mission telah terbuka." : "The Culture Mission is now unlocked."}
+                    {isId ? "Simulasi Budaya sudah terbuka." : "The Culture Simulation is now unlocked."}
                   </p>
                 )}
                 {attempt.stageXpAwarded > 0 && (
@@ -762,9 +762,9 @@ function PracticeExercise({
         {attempt && !attempt.correct && (
           <div className="flex flex-col gap-4">
             <div className="rounded-lg border border-warning/40 bg-warning/5 px-4 py-3">
-              <p className="text-sm font-semibold text-fg">{isId ? "COBA LAGI" : "TRY AGAIN"}</p>
+              <p className="text-sm font-semibold text-fg">{isId ? "BELUM TEPAT" : "NOT QUITE YET"}</p>
               <p className="mt-1 text-sm leading-relaxed text-text-muted">
-                {isId ? "Jawabanmu belum tepat." : "That answer is not right yet."}
+                {isId ? "Coba perhatikan lagi situasinya. Kamu masih bisa mencoba lagi." : "Look at the situation again. You can still try once more."}
               </p>
               {/* Authored retry copy wins; otherwise a hint that points at the
                   dimension the exercise is testing, never a misleading one. */}
@@ -871,7 +871,7 @@ function MissionLink({
   isId: boolean;
   variant?: "primary" | "ghost";
 }) {
-  const label = isId ? "Lanjutkan ke Culture Mission" : "Continue to Culture Mission";
+  const label = isId ? "Lanjutkan ke Simulasi Budaya" : "Continue to Culture Simulation";
 
   if (variant === "ghost") {
     return (

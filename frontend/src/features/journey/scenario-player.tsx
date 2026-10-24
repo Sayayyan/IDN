@@ -93,24 +93,24 @@ export function ScenarioPlayer({ scenario, attemptId, startAttempt, submitChoice
 
       {phase === "intro" && (
         <section className="flex flex-1 flex-col justify-center border-y border-border py-7">
-          <h2 className="font-heading text-xl font-semibold text-fg">{isId ? "Dari memahami ke menerapkan" : "From understanding to applying"}</h2>
+          <h2 className="font-heading text-xl font-semibold text-fg">{isId ? "Gunakan apa yang sudah kamu pelajari" : "Use what you have learned"}</h2>
           <p className="mt-3 text-sm leading-relaxed text-text-muted">
             {isId
-              ? "Terapkan materi yang telah dipelajari melalui situasi yang saling terhubung. Pilih respons sesuai konteks, pahami dampaknya, lalu refleksikan keputusanmu."
-              : "Apply what you learned in connected situations. Choose a response for the context, understand its impact, then reflect on your decisions."}
+              ? "Coba gunakan apa yang sudah kamu pelajari dalam situasi sehari-hari. Baca situasinya, lalu pilih respons yang menurutmu paling sesuai."
+              : "Try using what you have learned in everyday situations. Read the situation, then choose the response that fits best."}
           </p>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-text-muted">
             {scenario.estimatedDurationMinutes != null && <span>±{scenario.estimatedDurationMinutes} {isId ? "menit" : "minutes"}</span>}
             <span>{scenario.situations?.length ?? 0} {isId ? "situasi tersedia" : "available situations"}</span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-text-muted">{isId ? "Jalur dan jumlah langkah dapat berubah mengikuti keputusanmu. Umpan balik muncul setelah kamu memilih." : "Your path and number of steps can vary with your decisions. Feedback is revealed only after you choose."}</p>
-          <Button size="lg" className="mt-6 self-start" onClick={begin} isLoading={loading}>{isId ? "Mulai Misi" : "Start Mission"}</Button>
+          <Button size="lg" className="mt-6 self-start" onClick={begin} isLoading={loading}>{isId ? "Mulai Simulasi" : "Start Simulation"}</Button>
         </section>
       )}
 
       {phase === "story" && situation && (
         <section aria-labelledby="mission-step-title">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-sky">Culture Mission · {isId ? "Situasi" : "Situation"} {step}</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-sky">{isId ? "Simulasi Budaya" : "Culture Simulation"} · {isId ? "Situasi" : "Situation"} {step}</p>
           <h2 ref={heading} tabIndex={-1} id="mission-step-title" className="mb-5 rounded-sm font-heading text-lg font-semibold text-fg">
             {situation.characterName || (isId ? "Apa yang terjadi?" : "What is happening?")}
           </h2>
@@ -140,15 +140,15 @@ export function ScenarioPlayer({ scenario, attemptId, startAttempt, submitChoice
         <section aria-labelledby="mission-feedback-title" className="border-l-2 border-sky pl-5">
           <h2 id="mission-feedback-title" ref={heading} tabIndex={-1} className="mb-4 rounded-sm text-sm font-semibold text-text-muted">{isId ? "Keputusanmu dalam konteks" : "Your decision in context"}</h2>
           <MissionFeedback choice={feedback.choice} relatedMaterial={feedback.choice.relatedMaterial} locale={locale} />
-          <Button onClick={next} className="mt-6">{feedback.isLast ? (isId ? "Lihat hasil misi" : "View mission result") : (isId ? "Lanjutkan Misi" : "Continue Mission")}</Button>
+          <Button onClick={next} className="mt-6">{feedback.isLast ? (isId ? "Lihat Hasil Simulasi" : "View Simulation Results") : (isId ? "Lanjutkan Simulasi" : "Continue Simulation")}</Button>
         </section>
       )}
 
       {phase === "complete" && feedback && (
         <section aria-labelledby="mission-result-title">
-          <Badge variant="success">{isId ? "Misi selesai" : "Mission completed"}</Badge>
+          <Badge variant="success">{isId ? "Simulasi selesai" : "Simulation completed"}</Badge>
           <h2 ref={heading} tabIndex={-1} id="mission-result-title" className="mt-4 rounded-sm font-heading text-2xl font-semibold text-fg">{isId ? "Setiap keputusan punya konteks." : "Every decision has context."}</h2>
-          <p className="mt-3 text-sm leading-relaxed text-text-muted">{isId ? "Performa ini hanya menggambarkan aktivitas belajar di CultureBridge, bukan pengukuran ilmiah kemampuan atau kepribadian." : "These results describe performance in CultureBridge learning activities, not a scientific measure of ability or personality."}</p>
+          <p className="mt-3 text-sm leading-relaxed text-text-muted">{isId ? "Hasil ini menunjukkan aktivitas belajarmu di CultureBridge, bukan penilaian kemampuan atau kepribadianmu." : "These results show your learning activity in CultureBridge, not a judgment of your ability or personality."}</p>
           <dl className="my-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {feedback.scores && (Object.keys(dimensionLabels) as Array<keyof typeof dimensionLabels>).map((key) => (
               <div key={key} className="surface-paper rounded-lg p-3">
@@ -157,11 +157,11 @@ export function ScenarioPlayer({ scenario, attemptId, startAttempt, submitChoice
               </div>
             ))}
           </dl>
-          {typeof feedback.xpAwarded === "number" && <p className="mb-3 font-semibold text-fg">{feedback.xpAwarded > 0 ? `+${feedback.xpAwarded} XP` : (isId ? "XP misi ini sudah pernah diperoleh." : "XP for this mission was already earned.")}</p>}
+          {typeof feedback.xpAwarded === "number" && <p className="mb-3 font-semibold text-fg">{feedback.xpAwarded > 0 ? `+${feedback.xpAwarded} XP` : (isId ? "XP untuk simulasi ini sudah pernah diperoleh." : "XP for this simulation was already earned.")}</p>}
           {(feedback.unlockedAchievements ?? []).map((achievement) => <p key={achievement.id} className="mb-2 text-sm text-fg">{isId ? "Pencapaian baru: " : "Achievement unlocked: "}{tx(achievement.name, locale)}</p>)}
           <div className="mt-6 flex flex-wrap gap-3">
-            {attemptId && <Link href={`/scenarios/${scenario.id}/attempts/${attemptId}`} className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-ink hover:bg-primary-dark">{isId ? "Lihat Decision Map" : "View Decision Map"}</Link>}
-            {scenario.journeySlug && <Link href={`/journeys/${scenario.journeySlug}/quiz`} className="inline-flex min-h-11 items-center rounded-md border border-border-strong px-5 text-sm font-medium text-fg hover:bg-surface-elevated">Final Challenge</Link>}
+            {attemptId && <Link href={`/scenarios/${scenario.id}/attempts/${attemptId}`} className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-ink hover:bg-primary-dark">{isId ? "Lihat Jalur Keputusan" : "View Decision Path"}</Link>}
+            {scenario.journeySlug && <Link href={`/journeys/${scenario.journeySlug}/quiz`} className="inline-flex min-h-11 items-center rounded-md border border-border-strong px-5 text-sm font-medium text-fg hover:bg-surface-elevated">{isId ? "Kuis Akhir" : "Final Quiz"}</Link>}
           </div>
         </section>
       )}

@@ -6,8 +6,8 @@ import type { MissionDecision, ScenarioChoice, ScenarioFeedback } from "@/types"
 
 export function missionFeedbackLabel(category: ScenarioFeedback, isId: boolean) {
   const labels = isId
-    ? { great: "Pendekatan sangat baik", good: "Pendekatan baik", could_be_better: "Dapat ditingkatkan" }
-    : { great: "Great approach", good: "Good approach", could_be_better: "Could be better" };
+    ? { great: "Sangat sesuai", good: "Cukup sesuai", could_be_better: "Bisa lebih tepat" }
+    : { great: "Great fit", good: "Good fit", could_be_better: "Could be better" };
   return labels[category] ?? labels.could_be_better;
 }
 

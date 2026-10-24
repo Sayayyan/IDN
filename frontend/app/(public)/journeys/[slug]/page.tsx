@@ -207,7 +207,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
         )}
       </header>
 
-      {/* Single learning-path timeline: Bahan Belajar → Latihan → Culture Mission → Final Challenge. */}
+      {/* Single learning-path timeline: Bahan Belajar, Latihan, Simulasi Budaya, Kuis Akhir. */}
       <section aria-labelledby="path-title" className="mb-6">
         <h2 id="path-title" className="mb-3 font-heading text-lg font-semibold text-fg">
           {isId ? "Alur belajar" : "Learning path"}
@@ -224,8 +224,8 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                 {lessons.length === 0
                   ? (isId ? "Segera hadir" : "Coming soon")
                   : isLoggedIn
-                    ? `${completedCount}/${lessons.length} ${isId ? "materi selesai" : "materials done"}`
-                    : `${lessons.length} ${isId ? "materi" : "materials"}`}
+                    ? `${completedCount}/${lessons.length} ${isId ? "bahan belajar selesai" : "learning materials complete"}`
+                    : `${lessons.length} ${isId ? "bahan belajar" : "learning materials"}`}
               </p>
             </div>
             <Link
@@ -233,8 +233,8 @@ export default async function JourneyDetailPage({ params }: PageProps) {
               className="shrink-0 text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
             >
               {isLoggedIn
-                ? (completedCount > 0 ? (isId ? "Lanjut" : "Continue") : (isId ? "Mulai" : "Start"))
-                : (isId ? "Daftar" : "Sign up")}
+                ? (completedCount > 0 ? (isId ? "Lanjutkan Belajar" : "Continue Learning") : (isId ? "Mulai Belajar" : "Start Learning"))
+                : (isId ? "Daftar untuk Belajar" : "Sign up to Learn")}
             </Link>
           </li>
 
@@ -250,7 +250,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                   ? (isId ? "Selesaikan bahan belajar wajib untuk membuka" : "Complete required materials to unlock")
                   : sPractice === "done"
                     ? (isId ? "Latihan selesai" : "Practice complete")
-                    : (isId ? "Penyusun kata dari ekspresi" : "Word builder from expressions")}
+                    : (isId ? "Latihan singkat dari ekspresi" : "Short practice from expressions")}
               </p>
             </div>
             {sPractice === "locked" && isLoggedIn ? (
@@ -266,26 +266,26 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                 className="shrink-0 text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
               >
                 {sPractice === "done"
-                  ? (isId ? "Ulangi" : "Replay")
-                  : (isId ? "Mulai" : "Start")}
+                  ? (isId ? "Ulangi Latihan" : "Replay Practice")
+                  : (isId ? "Mulai Latihan" : "Start Practice")}
               </Link>
             )}
           </li>
 
-          {/* Stage 3: Culture Mission (scenario). */}
+          {/* Stage 3: Simulasi Budaya (scenario). */}
           <li className={"border-t border-border " + pathRow(sScenario)}>
             <span aria-hidden="true" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium ${nodeDotSafe(sScenario)}`}>
               {sScenario === "done" ? "✓" : "03"}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-medium text-fg">Culture Mission</p>
+              <p className="font-medium text-fg">{isId ? "Simulasi Budaya" : "Culture Simulation"}</p>
               <p className="truncate text-xs text-text-subtle">
                 {sScenario === "locked"
                   ? (isId ? "Selesaikan Latihan untuk membuka" : "Complete Practice to unlock")
                   : !demoScenario
                     ? (isId ? "Segera hadir" : "Coming soon")
                     : sScenario === "done"
-                      ? (isId ? "Misi selesai" : "Mission complete")
+                      ? (isId ? "Simulasi selesai" : "Simulation complete")
                       : tx(demoScenario.title, locale)}
               </p>
             </div>
@@ -295,15 +295,15 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                 className="shrink-0 text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
               >
                 {sScenario === "done"
-                  ? (isId ? "Ulangi" : "Replay")
+                  ? (isId ? "Ulangi Simulasi" : "Replay Simulation")
                   : !isLoggedIn
-                    ? (isId ? "Coba demo" : "Try demo")
-                    : (isId ? "Mainkan" : "Play")}
+                    ? (isId ? "Coba Demo" : "Try Demo")
+                    : (isId ? "Mulai Simulasi" : "Start Simulation")}
               </Link>
             ) : (
               <Badge variant="outline">
                 {sScenario === "locked"
-                  ? (isId ? "Terkunci" : "Locked")
+                  ? (isId ? "Belum Terbuka" : "Locked")
                   : (isId ? "Segera hadir" : "Coming soon")}
               </Badge>
             )}
@@ -315,14 +315,14 @@ export default async function JourneyDetailPage({ params }: PageProps) {
               {sQuiz === "done" ? "✓" : "04"}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-medium text-fg">Final Challenge</p>
+              <p className="font-medium text-fg">{isId ? "Kuis Akhir" : "Final Quiz"}</p>
               <p className="text-xs text-text-subtle">
                 {sQuiz === "locked"
-                  ? (isId ? "Selesaikan Culture Mission terlebih dahulu" : "Complete the Culture Mission first")
+                  ? (isId ? "Selesaikan Simulasi Budaya terlebih dahulu" : "Complete the Culture Simulation first")
                   : !quiz
                     ? (isId ? "Segera hadir" : "Coming soon")
                     : quizDone
-                      ? (isId ? "Final Challenge lulus" : "Final Challenge passed")
+                      ? (isId ? "Kuis Akhir lulus" : "Final Quiz passed")
                       : `${quizCount} ${isId ? "pertanyaan" : "questions"} · ${isId ? "lulus" : "pass"} ${quiz.passThreshold}% · +${quiz.xpReward} XP`}
               </p>
             </div>
@@ -331,14 +331,14 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                 href={`/journeys/${slug}/quiz`}
                 className="shrink-0 text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
               >
-                {quizDone ? (isId ? "Ulangi" : "Retake") : (isId ? "Kerjakan" : "Take")}
+                {quizDone ? (isId ? "Ulangi Kuis" : "Retake Quiz") : (isId ? "Mulai Kuis" : "Start Quiz")}
               </Link>
             ) : quiz && !isLoggedIn ? (
               <Badge variant="outline">{isId ? "Masuk untuk membuka" : "Login to unlock"}</Badge>
             ) : (
               <Badge variant="outline">
                 {sQuiz === "locked"
-                  ? (isId ? "Terkunci" : "Locked")
+                  ? (isId ? "Belum Terbuka" : "Locked")
                   : (isId ? "Segera hadir" : "Coming soon")}
               </Badge>
             )}
@@ -346,22 +346,22 @@ export default async function JourneyDetailPage({ params }: PageProps) {
         </ol>
       </section>
 
-      {/* Lessons list. */}
+      {/* Canonical reading list. */}
       <section aria-labelledby="lessons-title" className="mb-6">
         <div className="mb-3 flex items-center justify-between">
           <h2 id="lessons-title" className="font-heading text-lg font-semibold text-fg">
-            {isId ? "Pelajaran" : "Lessons"}
+            {isId ? "Bahan Belajar" : "Learning Materials"}
           </h2>
           <Badge variant="outline">
             {isLoggedIn
               ? `${completedCount}/${lessons.length} ${isId ? "selesai" : "complete"}`
-              : `${lessons.length} ${isId ? "pelajaran" : "lessons"}`}
+              : `${lessons.length} ${isId ? "bahan belajar" : "learning materials"}`}
           </Badge>
         </div>
 
         {lessons.length === 0 ? (
           <p className="rounded-lg border border-dashed border-border p-6 text-center text-sm text-text-muted">
-            {isId ? "Pelajaran untuk perjalanan ini segera hadir." : "Lessons for this journey are coming soon."}
+            {isId ? "Bahan belajar untuk perjalanan ini segera hadir." : "Learning materials for this journey are coming soon."}
           </p>
         ) : (
           <ol className="flex flex-col divide-y divide-border overflow-hidden surface-paper rounded-lg">
@@ -382,7 +382,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
                   <div className="min-w-0 flex-1">
                     {isLoggedIn ? (
                       <Link
-                        href={`/journeys/${journey.slug}/lessons/${lesson.id}`}
+                        href={`/journeys/${journey.slug}/materials/${lesson.slug ?? lesson.id}`}
                         className="block truncate font-medium text-fg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
                       >
                         {tx(lesson.title, locale)}

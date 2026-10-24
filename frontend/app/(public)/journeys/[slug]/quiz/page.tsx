@@ -18,9 +18,9 @@ export async function generateMetadata({ params }: PageProps) {
   const locale = await getLocale();
   try {
     const journey = await contentApi.journey(slug);
-    return { title: `${tx(journey.title, locale)} · Final Challenge` };
+    return { title: `${tx(journey.title, locale)} · ${locale === "id" ? "Kuis Akhir" : "Final Quiz"}` };
   } catch {
-    return { title: locale === "id" ? "Final Challenge tidak ditemukan" : "Final Challenge not found" };
+    return { title: locale === "id" ? "Kuis Akhir tidak ditemukan" : "Final Quiz not found" };
   }
 }
 
@@ -66,7 +66,7 @@ export default async function JourneyQuizPage({ params }: PageProps) {
           )}
         </div>
         <h1 className="font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-          {quiz ? tx(quiz.title, locale) : ("Final Challenge")}
+          {quiz ? tx(quiz.title, locale) : ("Kuis Akhir")}
         </h1>
         {quiz?.description && (
           <p className="mt-3 text-text-muted">{tx(quiz.description, locale)}</p>
@@ -82,8 +82,8 @@ export default async function JourneyQuizPage({ params }: PageProps) {
           </Badge>
           <p className="text-sm text-text-muted">
             {isId
-              ? "Final Challenge untuk perjalanan ini belum diterbitkan. Anda tetap dapat meninjau materi dan latihan yang tersedia."
-              : "The Final Challenge for this journey hasn't been published yet. You can still review the available materials and practice."}
+              ? "Kuis Akhir untuk perjalanan ini belum diterbitkan. Kamu tetap dapat meninjau bahan belajar dan latihan yang tersedia."
+              : "The Final Quiz for this journey has not been published yet. You can still review the available learning materials and practice."}
           </p>
         </div>
       )}

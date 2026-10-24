@@ -45,7 +45,7 @@ export function CompleteMaterialButton({
         router.refresh();
       });
     } catch {
-      setError(isId ? "Materi belum tersimpan. Periksa koneksi atau masuk kembali, lalu coba lagi." : "Your completion was not saved. Check your connection or sign in again, then retry.");
+      setError(isId ? "Bahan belajar belum tersimpan. Periksa koneksi atau masuk kembali, lalu coba lagi." : "Your completion was not saved. Check your connection or sign in again, then retry.");
     } finally {
       setSubmitting(false);
     }

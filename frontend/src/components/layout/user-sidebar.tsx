@@ -87,14 +87,14 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
   const { locale } = useLocale();
   const isId = locale === "id";
   const labels: Record<string, string> = {
-    Dashboard: "Dashboard",
-    Explore: isId ? "Jelajah" : "Explore",
+    Dashboard: isId ? "Beranda" : "Dashboard",
+    Explore: isId ? "Jelajahi Budaya" : "Explore",
     "My Learning": isId ? "Perjalanan Saya" : "My Learning",
-    "Continue Journey": isId ? "Lanjutkan Perjalanan" : "Continue Journey",
-    "Review Center": isId ? "Pusat Review" : "Review Center",
+    "Continue Journey": isId ? "Lanjutkan Belajar" : "Continue Journey",
+    "Review Center": isId ? "Ulasan Belajar" : "Review",
     "Compare Cultures": isId ? "Bandingkan Budaya" : "Compare Cultures",
-    "Learning Mastery": isId ? "Performa Belajar" : "Learning Mastery",
-    "Cultural Progress": isId ? "Jejak Budaya" : "Culture Passport",
+    "Learning Progress": isId ? "Perkembangan Belajar" : "Learning Progress",
+    "Culture Passport": isId ? "Paspor Budaya" : "Culture Passport",
     Achievements: isId ? "Pencapaian" : "Achievements",
     Profile: isId ? "Profil" : "Profile",
   };

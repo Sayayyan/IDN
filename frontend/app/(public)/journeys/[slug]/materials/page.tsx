@@ -65,8 +65,8 @@ export default async function MaterialsIndexPage({ params }: PageProps) {
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">
               {isId
-                ? "Pelajari bahasa dan konteks budaya yang kamu perlukan sebelum masuk ke latihan dan Misi Budaya."
-                : "Learn the language and cultural context you need before moving on to practice and the Culture Mission."}
+                ? "Pelajari bahasa dan konteks budaya yang kamu perlukan sebelum masuk ke Latihan dan Simulasi Budaya."
+                : "Learn the language and cultural context you need before moving on to Practice and the Culture Simulation."}
             </p>
             {materials.length > 0 && (
               <div className="mt-5 max-w-md">
@@ -75,8 +75,8 @@ export default async function MaterialsIndexPage({ params }: PageProps) {
                   max={Math.max(1, progress.requiredMaterialsTotal)}
                   label={
                     isId
-                      ? `${progress.requiredMaterialsCompleted} dari ${progress.requiredMaterialsTotal} materi wajib selesai`
-                      : `${progress.requiredMaterialsCompleted} of ${progress.requiredMaterialsTotal} required materials complete`
+                      ? `${progress.requiredMaterialsCompleted} dari ${progress.requiredMaterialsTotal} bahan belajar wajib selesai`
+                      : `${progress.requiredMaterialsCompleted} of ${progress.requiredMaterialsTotal} required learning materials complete`
                   }
                 />
               </div>

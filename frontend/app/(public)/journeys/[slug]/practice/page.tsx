@@ -70,7 +70,7 @@ export default async function PracticePage({ params }: PageProps) {
         frame(
           <section className="surface-paper rounded-lg p-6 text-center">
             <h1 className="font-heading text-lg font-semibold text-fg">
-              {isId ? "Latihan tidak dapat dimuat." : "The practice could not be loaded."}
+              {isId ? "Kami belum bisa memuat Latihan. Coba lagi." : "We could not load the Practice. Please try again."}
             </h1>
             <p className="mx-auto mt-2 max-w-md text-sm text-text-muted">
               {isId
@@ -100,7 +100,7 @@ export default async function PracticePage({ params }: PageProps) {
               🔒
             </p>
             <h1 className="mt-2 font-heading text-lg font-semibold text-fg">
-              {isId ? "Latihan Terkunci" : "Practice Locked"}
+              {isId ? "Latihan Belum Terbuka" : "Practice Not Open Yet"}
             </h1>
             <p className="mx-auto mt-1 max-w-md text-sm text-text-muted">
               {isId
@@ -140,8 +140,8 @@ export default async function PracticePage({ params }: PageProps) {
           <div className="mx-auto flex w-full max-w-lg flex-col gap-3 surface-paper rounded-lg p-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-text-muted">
               {isId
-                ? "Sudah selesai membaca bahan belajar? Tandai untuk membuka Culture Mission."
-                : "Finished the materials? Mark it to unlock the Culture Mission."}
+                ? "Sudah selesai membaca bahan belajar? Tandai selesai untuk membuka Simulasi Budaya."
+                : "Finished the learning materials? Mark them complete to unlock the Culture Simulation."}
             </p>
             <CompletePracticeButton journeyId={journey.id} locked={practice.practiceCompleted} locale={locale} />
           </div>

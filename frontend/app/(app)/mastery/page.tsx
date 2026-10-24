@@ -5,238 +5,539 @@ import { getLocale } from "@/services/locale";
 
 export const dynamic = "force-dynamic";
 
-type DimensionKey =
-  | "learningFoundation"
-  | "practiceCoverage"
-  | "missionApplication"
-  | "finalChallenge";
+type StageStatus = "done" | "locked" | "not_started" | "in_progress" | "failed";
 
-interface MasteryDimension {
-  key: DimensionKey;
-  score: number | null;
-  evidenceCount: number;
-  numerator: number;
-  denominator: number;
-  method: string;
+interface StageProgress {
+  completed: number;
+  total: number;
+  percent: number;
+  status: StageStatus;
 }
 
-interface MasteryResponse {
+interface MaterialsProgress extends StageProgress {
+  requiredCompleted: number;
+  requiredTotal: number;
+}
+
+interface ScenarioProgress {
+  completed: number;
+  total: number;
+  status: StageStatus;
+}
+
+interface QuizProgress {
+  score: number | null;
+  total: number | null;
+  bestScore: number | null;
+  bestTotal: number | null;
+  passed: boolean;
+  attempts: number;
+  passThreshold: number;
+  status: StageStatus;
+}
+
+interface LearningProgressResponse {
   data: {
-    disclaimer: string;
-    dimensions: MasteryDimension[];
-    evidence: {
-      materialsCompleted: number;
-      practiceJourneysCompleted: number;
-      missionsCompleted: number;
-      quizAttemptsCompleted: number;
-    };
+    activeCulture: {
+      id: number;
+      name: string;
+      slug: string;
+      flagEmoji: string | null;
+      journeysTotal: number;
+      journeysCompleted: number;
+      percent: number;
+      completed: boolean;
+    } | null;
+    journey: {
+      id: number;
+      slug: string;
+      title: string;
+      countryName: string | null;
+      countrySlug: string | null;
+      flagEmoji: string | null;
+      currentStage: string;
+      materials: MaterialsProgress;
+      practice: StageProgress;
+      scenario: ScenarioProgress;
+      quiz: QuizProgress;
+    } | null;
+    nextAction: {
+      type: string;
+      url: string;
+      journeySlug?: string;
+    } | null;
   };
 }
-
-const copy: Record<DimensionKey, {
-  id: string;
-  en: string;
-  descriptionId: string;
-  descriptionEn: string;
-  formulaId: string;
-  unitId: string;
-  unitEn: string;
-}> = {
-  learningFoundation: {
-    id: "Fondasi belajar",
-    en: "Learning foundation",
-    descriptionId: "Cakupan materi wajib yang ditandai selesai, bukan ukuran kemampuan.",
-    descriptionEn: "Coverage of required materials marked complete, not a measure of ability.",
-    formulaId: "100 × materi wajib terbit yang selesai / semua materi wajib terbit. Materi yang baru dibuka tidak dihitung selesai. Jika belum ada materi yang memenuhi syarat, skor tidak tersedia.",
-    unitId: "materi wajib selesai / materi wajib tersedia",
-    unitEn: "required materials completed / available",
-  },
-  practiceCoverage: {
-    id: "Cakupan latihan",
-    en: "Practice coverage",
-    descriptionId: "Cakupan perjalanan wajib dengan latihan selesai, bukan ketepatan latihan.",
-    descriptionEn: "Coverage of required journeys with completed practice, not practice accuracy.",
-    formulaId: "100 × perjalanan yang latihannya selesai / perjalanan yang memenuhi syarat. Syarat: perjalanan wajib terbit dengan setidaknya satu materi terbit. Jika tidak ada, skor tidak tersedia.",
-    unitId: "perjalanan dengan latihan selesai / perjalanan yang memenuhi syarat",
-    unitEn: "practice-completed journeys / eligible journeys",
-  },
-  missionApplication: {
-    id: "Penerapan dalam misi",
-    en: "Mission application",
-    descriptionId: "Poin umpan balik dari keputusan yang dipilih pada percobaan misi terakhir yang selesai.",
-    descriptionEn: "Feedback points for selected decisions in each mission’s latest completed attempt.",
-    formulaId: "Jumlah poin / keputusan valid: great = 100, good = 65, could_be_better = 30. Setiap keputusan berbobot sama, bukan total skor misi. Tanpa keputusan valid, skor tidak tersedia.",
-    unitId: "jumlah poin umpan balik / keputusan valid",
-    unitEn: "feedback point sum / valid decisions",
-  },
-  finalChallenge: {
-    id: "Tantangan akhir",
-    en: "Final challenge",
-    descriptionId: "Rata-rata persentase kuis dari percobaan terakhir yang selesai untuk setiap kuis.",
-    descriptionEn: "Mean quiz percentage from each quiz’s latest completed attempt.",
-    formulaId: "Rata-rata dari 100 × jawaban benar / jumlah soal pada percobaan terakhir yang selesai per kuis. Setiap kuis berbobot sama. Total nol atau skor di luar 0–total diabaikan setelah memilih percobaan terakhir; tanpa data valid, skor tidak tersedia.",
-    unitId: "jumlah persentase kuis / kuis dengan percobaan valid",
-    unitEn: "sum of quiz percentages / quizzes with valid attempts",
-  },
-};
 
 const linkClass =
   "inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg";
 
+const primaryLinkClass =
+  "inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-fg transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg";
+
 export async function generateMetadata() {
   const isId = (await getLocale()) === "id";
-  return { title: isId ? "Indikator Belajar" : "Learning Indicators" };
+  return { title: isId ? "Perkembangan Belajar" : "Learning Progress" };
 }
 
-export default async function MasteryPage() {
+export default async function LearningProgressPage() {
   const isId = (await getLocale()) === "id";
   if (!(await getAuthToken())) redirect("/login?redirect=/mastery");
 
-  let response: MasteryResponse | null = null;
+  let response: LearningProgressResponse | null = null;
   let failed = false;
   try {
-    response = await serverFetch<MasteryResponse>("/me/mastery");
+    response = await serverFetch<LearningProgressResponse>("/me/learning-progress");
   } catch {
     failed = true;
   }
   if (!failed && !response) redirect("/login?redirect=/mastery");
 
-  const format = new Intl.NumberFormat(isId ? "id-ID" : "en", {
-    maximumFractionDigits: 2,
-  });
-  const evidence = response?.data.evidence;
+  const data = response?.data;
+  const culture = data?.activeCulture;
+  const journey = data?.journey;
+  const nextAction = data?.nextAction;
 
   return (
     <div className="mx-auto w-full max-w-5xl space-y-7">
       <header className="space-y-3">
         <p className="text-sm font-medium text-primary dark:text-primary-light">
-          {isId ? "Refleksi belajar" : "Learning reflection"}
+          {isId ? "Perkembangan Belajar" : "Learning Progress"}
         </p>
         <h1 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-          {isId ? "Indikator Belajar" : "Learning Indicators"}
+          {isId ? "Perkembangan Belajar" : "Learning Progress"}
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-text-muted">
           {isId
-            ? "Ringkasan cakupan dan kinerja di aplikasi dari semua budaya yang saat ini terbit, bukan hanya budaya aktif. Empat indikator ini bukan dimensi psikometrik dan tidak digabung menjadi satu skor kemampuan."
-            : "A summary of in-app coverage and performance across all currently published cultures, not just your active culture. These four indicators are not psychometric dimensions and are not combined into an ability score."}
+            ? "Lihat apa yang sudah kamu selesaikan, apa yang masih tersisa, dan apa yang bisa kamu pelajari selanjutnya."
+            : "See what you have completed, what remains, and what you can learn next."}
         </p>
-        <Link href="/review" className={linkClass}>
-          {isId ? "Tinjau pembelajaran" : "Review your learning"}
-        </Link>
       </header>
 
       {failed ? (
-        <section aria-labelledby="mastery-error" className="surface-paper rounded-lg p-6">
-          <h2 id="mastery-error" className="text-lg font-semibold text-fg">
-            {isId ? "Indikator belum dapat dimuat" : "Could not load your indicators"}
+        <section aria-labelledby="progress-error" className="surface-paper rounded-lg p-6">
+          <h2 id="progress-error" className="text-lg font-semibold text-fg">
+            {isId ? "Kami belum bisa memuat perkembangan belajar." : "We could not load your learning progress."}
           </h2>
           <p className="mb-4 mt-2 text-sm text-text-muted">
-            {isId ? "Data belum tersedia karena gangguan. Coba lagi sebentar lagi." : "There was a problem fetching your data. Please try again shortly."}
-          </p>
-          <a href="/mastery" className={linkClass}>{isId ? "Coba lagi" : "Try again"}</a>
-        </section>
-      ) : response ? (
-        <>
-          <aside aria-label={isId ? "Batasan indikator" : "Indicator limitations"} className="surface-paper rounded-lg p-4 text-sm leading-relaxed text-text-muted">
             {isId
-              ? "Indikator ini menggambarkan cakupan belajar dan kinerja yang tercatat di aplikasi. Ini bukan ukuran ilmiah atau psikometrik kompetensi budaya. Bukti yang terbatas dan perbedaan konten membatasi perbandingan."
-              : response.data.disclaimer}
-          </aside>
-
-          <section aria-label={isId ? "Empat indikator belajar" : "Four learning indicators"}>
-            <ul className="grid gap-4 md:grid-cols-2">
-              {response.data.dimensions.map((dimension) => {
-                const text = copy[dimension.key];
-                const coverage = dimension.key === "learningFoundation" || dimension.key === "practiceCoverage";
-                return (
-                  <li key={dimension.key} className="min-w-0 surface-paper rounded-lg p-5 sm:p-6">
-                    <h2 id={`title-${dimension.key}`} className="text-lg font-semibold text-fg">
-                      {isId ? text.id : text.en}
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-text-muted">
-                      {isId ? text.descriptionId : text.descriptionEn}
-                    </p>
-                    {dimension.score === null ? (
-                      <p className="my-5 text-base font-medium text-text-muted">
-                        {coverage
-                          ? (isId ? "Belum ada konten yang memenuhi syarat" : "No eligible content yet")
-                          : (isId ? "Bukti belum cukup" : "Not enough evidence")}
-                      </p>
-                    ) : (
-                      <div className="my-5 space-y-2">
-                        <p className="text-3xl font-semibold tabular-nums text-fg">
-                          {format.format(dimension.score)}<span className="ml-1 text-sm font-normal text-text-muted">/ 100</span>
-                        </p>
-                        <meter
-                          aria-labelledby={`title-${dimension.key}`}
-                          min={0}
-                          max={100}
-                          value={dimension.score}
-                          className={`h-3 w-full ${coverage ? "accent-[#74794a]" : "accent-indigo-600"}`}
-                        >
-                          {format.format(dimension.score)} / 100
-                        </meter>
-                      </div>
-                    )}
-                    <p className="text-xs text-text-muted">
-                      {isId ? "Jumlah bukti" : "Evidence count"}: {format.format(dimension.evidenceCount)}
-                      {coverage && dimension.score === 0
-                        ? (isId ? " · Cakupan nol, bukan ketidakmampuan." : " · Zero coverage, not inability.")
-                        : null}
-                    </p>
-                    <details className="mt-4 border-t border-border pt-3">
-                      <summary className="cursor-pointer rounded-sm text-sm font-medium text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-primary-light">
-                        {isId ? "Rumus dan bukti" : "Formula and evidence"}
-                      </summary>
-                      <div className="mt-3 space-y-3 text-xs leading-relaxed text-text-muted">
-                        <p>{isId ? text.formulaId : dimension.method}</p>
-                        <p className="tabular-nums">
-                          {isId ? "Pembilang" : "Numerator"}: {format.format(dimension.numerator)}
-                          {" · "}{isId ? "Penyebut" : "Denominator"}: {format.format(dimension.denominator)}
-                          <br />{isId ? text.unitId : text.unitEn}
-                        </p>
-                        {!coverage && (
-                          <p>
-                            {isId
-                              ? "Percobaan selesai dipilih menurut waktu selesai terbaru, lalu ID terbesar. Percobaan belum selesai diabaikan. Data terbaru yang tidak valid tidak menghidupkan kembali skor lama."
-                              : "Completed attempts are selected by newest completion time, then highest ID. Unfinished attempts are ignored. Invalid latest evidence does not revive old scores."}
-                          </p>
-                        )}
-                      </div>
-                    </details>
-                  </li>
-                );
-              })}
-            </ul>
+              ? "Periksa koneksi internetmu, lalu coba lagi."
+              : "Check your internet connection, then try again."}
+          </p>
+          <a href="/mastery" className={linkClass}>
+            {isId ? "Coba Lagi" : "Try Again"}
+          </a>
+        </section>
+      ) : !culture ? (
+        <section aria-labelledby="no-culture" className="surface-paper rounded-lg p-6">
+          <h2 id="no-culture" className="text-lg font-semibold text-fg">
+            {isId ? "Belum ada perjalanan aktif" : "No active journey yet"}
+          </h2>
+          <p className="mb-5 mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">
+            {isId
+              ? "Pilih budaya yang ingin kamu pelajari untuk memulai perjalanan. Setelah itu, perkembangan belajarmu akan muncul di sini."
+              : "Choose a culture you want to learn to start a journey. Your learning progress will appear here afterwards."}
+          </p>
+          <Link href="/explore" className={primaryLinkClass}>
+            {isId ? "Jelajahi Budaya" : "Explore Cultures"}
+          </Link>
+        </section>
+      ) : (
+        <>
+          <section aria-labelledby="active-culture" className="surface-paper rounded-lg p-5 sm:p-6">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-text-subtle">
+                  {isId ? "Perjalanan saat ini" : "Current journey"}
+                </p>
+                <h2 id="active-culture" className="mt-1 text-xl font-semibold text-fg">
+                  {culture.flagEmoji ? `${culture.flagEmoji} ` : ""}
+                  {culture.name}
+                </h2>
+                {journey ? (
+                  <p className="mt-1 text-sm text-text-muted">
+                    {journey.title}
+                    {journey.flagEmoji ? ` · ${journey.countryName ?? culture.name}` : ""}
+                  </p>
+                ) : (
+                  <p className="mt-1 text-sm text-text-muted">
+                    {isId ? "Semua perjalanan wajib sudah selesai." : "All required journeys are complete."}
+                  </p>
+                )}
+              </div>
+              <div className="min-w-[9rem] rounded-md border border-border bg-surface-elevated px-4 py-3">
+                <p className="text-xs text-text-muted">{isId ? "Perjalanan budaya" : "Culture path"}</p>
+                <p className="mt-1 text-2xl font-semibold tabular-nums text-fg">{culture.percent}%</p>
+                <p className="mt-1 text-xs text-text-muted">
+                  {isId
+                    ? `${culture.journeysCompleted} dari ${culture.journeysTotal} perjalanan selesai`
+                    : `${culture.journeysCompleted} of ${culture.journeysTotal} journeys complete`}
+                </p>
+              </div>
+            </div>
           </section>
 
-          {evidence && (
-            <section aria-labelledby="mastery-evidence" className="surface-paper rounded-lg p-5 sm:p-6">
-              <h2 id="mastery-evidence" className="text-base font-semibold text-fg">
-                {isId ? "Aktivitas pendukung" : "Supporting activity"}
-              </h2>
-              <dl className="mt-4 grid grid-cols-2 gap-5 lg:grid-cols-4">
-                {[
-                  [isId ? "Materi terbit selesai (termasuk opsional)" : "Published materials completed (including optional)", evidence.materialsCompleted],
-                  [isId ? "Perjalanan yang latihannya selesai dan memenuhi syarat" : "Eligible journeys with practice completed", evidence.practiceJourneysCompleted],
-                  [isId ? "Misi dengan percobaan selesai" : "Missions with a completed attempt", evidence.missionsCompleted],
-                  [isId ? "Semua percobaan kuis selesai (termasuk pengulangan)" : "All completed quiz attempts (including retries)", evidence.quizAttemptsCompleted],
-                ].map(([label, value]) => (
-                  <div key={label} className="flex h-full flex-col justify-between gap-2">
-                    <dt className="text-xs leading-relaxed text-text-muted">{label}</dt>
-                    <dd className="text-xl font-semibold tabular-nums text-fg">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-5 text-xs leading-relaxed text-text-muted">
-                {isId
-                  ? "Jumlah aktivitas tidak sama dengan jumlah observasi valid. Misi dengan catatan keputusan kosong dan percobaan kuis tidak valid dapat tercatat di sini tanpa menyumbang skor. Skor dihitung ulang dari konten saat ini; perubahan katalog dapat mengubah hasil."
-                  : "Activity counts differ from valid observation counts. Missions with empty decision logs and invalid quiz attempts may appear here without contributing a score. Indicators are recomputed from current content; catalog changes can change the result."}
-              </p>
+          {journey ? (
+            <section aria-label={isId ? "Empat tahap belajar" : "Four learning stages"}>
+              <ul className="grid gap-4 md:grid-cols-2">
+                <ProgressCard
+                  title={isId ? "Bahan Belajar" : "Learning Materials"}
+                  description={
+                    isId
+                      ? "Kenali bahasa, kehidupan, dan budaya negara yang sedang kamu pelajari."
+                      : "Learn the language, daily life, and culture of the country you are studying."
+                  }
+                  status={journey.materials.status}
+                  isId={isId}
+                  primary={
+                    journey.materials.status === "done"
+                      ? isId
+                        ? "Selesai"
+                        : "Completed"
+                      : `${journey.materials.percent}%`
+                  }
+                  supporting={
+                    isId
+                      ? `${journey.materials.requiredCompleted} dari ${journey.materials.requiredTotal} bahan belajar wajib selesai`
+                      : `${journey.materials.requiredCompleted} of ${journey.materials.requiredTotal} required learning materials complete`
+                  }
+                  detail={
+                    journey.materials.status === "done"
+                      ? isId
+                        ? "Semua bahan belajar wajib sudah kamu selesaikan."
+                        : "You have completed all required learning materials."
+                      : isId
+                        ? `${Math.max(0, journey.materials.requiredTotal - journey.materials.requiredCompleted)} bahan belajar wajib lagi untuk diselesaikan.`
+                        : `${Math.max(0, journey.materials.requiredTotal - journey.materials.requiredCompleted)} required learning materials left to complete.`
+                  }
+                  action={{
+                    href: `/journeys/${journey.slug}/materials`,
+                    label:
+                      journey.materials.status === "done"
+                        ? isId
+                          ? "Lihat Bahan Belajar"
+                          : "View Learning Materials"
+                        : journey.materials.completed > 0
+                          ? isId
+                            ? "Lanjutkan Belajar"
+                            : "Continue Learning"
+                          : isId
+                            ? "Mulai Belajar"
+                            : "Start Learning",
+                  }}
+                />
+
+                <ProgressCard
+                  title={isId ? "Latihan" : "Practice"}
+                  description={
+                    isId
+                      ? "Gunakan apa yang baru kamu pelajari lewat latihan singkat."
+                      : "Apply what you just learned through short exercises."
+                  }
+                  status={journey.practice.status}
+                  isId={isId}
+                  primary={
+                    journey.practice.status === "done"
+                      ? isId
+                        ? "Selesai"
+                        : "Completed"
+                      : `${journey.practice.percent}%`
+                  }
+                  supporting={
+                    isId
+                      ? `${journey.practice.completed} dari ${journey.practice.total} latihan selesai`
+                      : `${journey.practice.completed} of ${journey.practice.total} exercises complete`
+                  }
+                  detail={
+                    journey.practice.status === "locked"
+                      ? isId
+                        ? "Selesaikan Bahan Belajar terlebih dahulu untuk membuka Latihan."
+                        : "Complete the Learning Materials first to unlock Practice."
+                      : journey.practice.status === "done"
+                        ? isId
+                          ? "Semua latihan sudah kamu selesaikan."
+                          : "You have completed all exercises."
+                        : isId
+                          ? `${Math.max(0, journey.practice.total - journey.practice.completed)} latihan lagi untuk diselesaikan.`
+                          : `${Math.max(0, journey.practice.total - journey.practice.completed)} exercises left to complete.`
+                  }
+                  action={
+                    journey.practice.status === "locked"
+                      ? {
+                          href: `/journeys/${journey.slug}/materials`,
+                          label: isId ? "Buka Bahan Belajar" : "Open Learning Materials",
+                        }
+                      : {
+                          href: `/journeys/${journey.slug}/practice`,
+                          label:
+                            journey.practice.status === "done"
+                              ? isId
+                                ? "Lihat Latihan"
+                                : "View Practice"
+                              : journey.practice.completed > 0
+                                ? isId
+                                  ? "Lanjutkan Latihan"
+                                  : "Continue Practice"
+                                : isId
+                                  ? "Mulai Latihan"
+                                  : "Start Practice",
+                        }
+                  }
+                />
+
+                <ProgressCard
+                  title={isId ? "Simulasi Budaya" : "Culture Simulation"}
+                  description={
+                    isId
+                      ? "Terapkan pemahamanmu dalam situasi sehari-hari."
+                      : "Apply your understanding in everyday situations."
+                  }
+                  status={journey.scenario.status}
+                  isId={isId}
+                  primary={
+                    journey.scenario.status === "done"
+                      ? isId
+                        ? "Selesai"
+                        : "Completed"
+                      : journey.scenario.status === "in_progress"
+                        ? isId
+                          ? "Sedang berjalan"
+                          : "In progress"
+                        : isId
+                          ? "Belum dimulai"
+                          : "Not started"
+                  }
+                  supporting={
+                    isId
+                      ? `${journey.scenario.completed} dari ${journey.scenario.total} situasi selesai`
+                      : `${journey.scenario.completed} of ${journey.scenario.total} situations complete`
+                  }
+                  detail={
+                    journey.scenario.status === "locked"
+                      ? isId
+                        ? "Selesaikan Latihan terlebih dahulu untuk membuka Simulasi Budaya."
+                        : "Complete Practice first to unlock the Culture Simulation."
+                      : journey.scenario.status === "done"
+                        ? isId
+                          ? "Kamu sudah menyelesaikan semua simulasi budaya."
+                          : "You have completed all culture simulations."
+                        : isId
+                          ? "Baca situasinya, lalu pilih respons yang menurutmu paling sesuai."
+                          : "Read each situation, then choose the response that fits best."
+                  }
+                  action={
+                    journey.scenario.status === "locked"
+                      ? {
+                          href: `/journeys/${journey.slug}/practice`,
+                          label: isId ? "Buka Latihan" : "Open Practice",
+                        }
+                      : {
+                          href: `/journeys/${journey.slug}`,
+                          label:
+                            journey.scenario.status === "done"
+                              ? isId
+                                ? "Lihat Hasil"
+                                : "View Results"
+                              : journey.scenario.status === "in_progress"
+                                ? isId
+                                  ? "Lanjutkan Simulasi"
+                                  : "Continue Simulation"
+                                : isId
+                                  ? "Mulai Simulasi"
+                                  : "Start Simulation",
+                        }
+                  }
+                />
+
+                <ProgressCard
+                  title={isId ? "Kuis Akhir" : "Final Quiz"}
+                  description={
+                    isId
+                      ? "Lihat hasil pemahamanmu setelah menyelesaikan perjalanan belajar."
+                      : "See how well you understood the journey."
+                  }
+                  status={journey.quiz.status}
+                  isId={isId}
+                  primary={
+                    journey.quiz.score !== null && journey.quiz.total !== null
+                      ? `${journey.quiz.score} / ${journey.quiz.total}`
+                      : isId
+                        ? "Belum ada nilai"
+                        : "No score yet"
+                  }
+                  supporting={
+                    journey.quiz.attempts > 0
+                      ? isId
+                        ? `Nilai terakhir · ${journey.quiz.attempts} percobaan`
+                        : `Latest score · ${journey.quiz.attempts} attempts`
+                      : isId
+                        ? "Belum ada percobaan kuis"
+                        : "No quiz attempts yet"
+                  }
+                  detail={
+                    journey.quiz.status === "locked"
+                      ? isId
+                        ? "Selesaikan Simulasi Budaya terlebih dahulu untuk membuka Kuis Akhir."
+                        : "Complete the Culture Simulation first to unlock the Final Quiz."
+                      : journey.quiz.status === "done"
+                        ? isId
+                          ? "Kamu sudah lulus Kuis Akhir."
+                          : "You have passed the Final Quiz."
+                        : journey.quiz.status === "failed"
+                          ? isId
+                            ? `Kamu membutuhkan nilai minimal ${journey.quiz.passThreshold}% untuk lulus. Pelajari kembali bagian yang masih sulit, lalu coba lagi.`
+                            : `You need at least ${journey.quiz.passThreshold}% to pass. Review the difficult parts, then try again.`
+                          : isId
+                            ? "Jawab beberapa pertanyaan untuk melihat pemahamanmu."
+                            : "Answer a few questions to check your understanding."
+                  }
+                  action={
+                    journey.quiz.status === "locked"
+                      ? {
+                          href: `/journeys/${journey.slug}`,
+                          label: isId ? "Buka Simulasi" : "Open Simulation",
+                        }
+                      : {
+                          href: `/journeys/${journey.slug}/quiz`,
+                          label:
+                            journey.quiz.status === "done"
+                              ? isId
+                                ? "Lihat Hasil Kuis"
+                                : "View Quiz Results"
+                              : journey.quiz.status === "failed"
+                                ? isId
+                                  ? "Coba Lagi"
+                                  : "Try Again"
+                                : isId
+                                  ? "Mulai Kuis"
+                                  : "Start Quiz",
+                        }
+                  }
+                />
+              </ul>
             </section>
-          )}
+          ) : null}
+
+          {nextAction ? (
+            <section aria-labelledby="next-action" className="surface-paper rounded-lg p-5 sm:p-6">
+              <p className="text-xs font-semibold uppercase tracking-widest text-text-subtle">
+                {isId ? "Selanjutnya" : "Next"}
+              </p>
+              <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <p id="next-action" className="max-w-2xl text-sm leading-relaxed text-text-muted">
+                  {nextActionLabel(nextAction.type, isId)}
+                </p>
+                <Link href={nextAction.url} className={primaryLinkClass}>
+                  {nextActionLabel(nextAction.type, isId, true)}
+                </Link>
+              </div>
+            </section>
+          ) : null}
         </>
-      ) : null}
+      )}
     </div>
+  );
+}
+
+function nextActionLabel(type: string, isId: boolean, action = false): string {
+  if (action) {
+    switch (type) {
+      case "learning_material":
+        return isId ? "Lanjutkan Belajar" : "Continue Learning";
+      case "practice":
+        return isId ? "Lanjutkan Latihan" : "Continue Practice";
+      case "scenario":
+        return isId ? "Mulai Simulasi" : "Start Simulation";
+      case "quiz":
+        return isId ? "Mulai Kuis" : "Start Quiz";
+      default:
+        return isId ? "Jelajahi Budaya" : "Explore Cultures";
+    }
+  }
+
+  switch (type) {
+    case "learning_material":
+      return isId
+        ? "Lanjutkan bahan belajar yang sedang kamu pelajari."
+        : "Continue the learning material you are studying.";
+    case "practice":
+      return isId
+        ? "Latihan sudah terbuka. Gunakan apa yang baru kamu pelajari."
+        : "Practice is unlocked. Apply what you just learned.";
+    case "scenario":
+      return isId
+        ? "Coba gunakan pemahamanmu dalam situasi sehari-hari."
+        : "Try using your understanding in an everyday situation.";
+    case "quiz":
+      return isId
+        ? "Kuis Akhir sudah terbuka. Periksa pemahamanmu."
+        : "The Final Quiz is unlocked. Check your understanding.";
+    default:
+      return isId
+        ? "Pilih budaya berikutnya yang ingin kamu pelajari."
+        : "Choose the next culture you want to learn.";
+  }
+}
+
+function statusLabel(status: StageStatus, isId: boolean): string {
+  switch (status) {
+    case "done":
+      return isId ? "SELESAI" : "COMPLETED";
+    case "locked":
+      return isId ? "BELUM TERBUKA" : "LOCKED";
+    case "in_progress":
+      return isId ? "SEDANG BERJALAN" : "IN PROGRESS";
+    case "failed":
+      return isId ? "BELUM LULUS" : "NOT PASSED";
+    default:
+      return isId ? "BELUM DIMULAI" : "NOT STARTED";
+  }
+}
+
+function statusClass(status: StageStatus): string {
+  if (status === "done") return "border-primary/40 bg-primary/5 text-primary";
+  if (status === "locked") return "border-border bg-surface-elevated text-text-muted";
+  if (status === "failed") return "border-coral/40 bg-coral/5 text-coral";
+  if (status === "in_progress") return "border-gold/40 bg-gold/5 text-fg";
+  return "border-border bg-surface-elevated text-text-muted";
+}
+
+function ProgressCard({
+  title,
+  description,
+  status,
+  isId,
+  primary,
+  supporting,
+  detail,
+  action,
+}: {
+  title: string;
+  description: string;
+  status: StageStatus;
+  isId: boolean;
+  primary: string;
+  supporting: string;
+  detail: string;
+  action: { href: string; label: string };
+}) {
+  return (
+    <li className="flex min-w-0 flex-col surface-paper rounded-lg p-5 sm:p-6">
+      <div className="flex items-start justify-between gap-3">
+        <h2 className="text-lg font-semibold text-fg">{title}</h2>
+        <span className={`shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${statusClass(status)}`}>
+          {statusLabel(status, isId)}
+        </span>
+      </div>
+      <p className="mt-2 text-sm leading-relaxed text-text-muted">{description}</p>
+      <p className="mt-5 text-2xl font-semibold tabular-nums text-fg">{primary}</p>
+      <p className="mt-1 text-xs text-text-muted">{supporting}</p>
+      <p className="mt-4 flex-1 text-sm leading-relaxed text-text-muted">{detail}</p>
+      <div className="mt-5">
+        <Link href={action.href} className={linkClass}>
+          {action.label}
+        </Link>
+      </div>
+    </li>
   );
 }
