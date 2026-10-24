@@ -17,9 +17,9 @@ export function PublicNavbar() {
   const { locale } = useLocale();
   const isId = locale === "id";
   const navLabel: Record<string, string> = {
-    Explore: isId ? "Jelajah" : "Explore",
+    Explore: isId ? "Jelajahi Budaya" : "Explore",
     "How It Works": isId ? "Cara Kerja" : "How It Works",
-    "Scenario Demo": isId ? "Demo Culture Mission" : "Culture Mission Demo",
+    "Culture Simulation Demo": isId ? "Demo Simulasi Budaya" : "Culture Simulation Demo",
   };
 
   return (

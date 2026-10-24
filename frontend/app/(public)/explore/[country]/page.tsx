@@ -132,7 +132,7 @@ export default async function CountryPage({ params }: PageProps) {
           <>
             <p className="text-sm text-text-muted">
               {isId
-                ? `Ingin mencatat progres Anda di ${tx(country.name, locale)}? Buka salah satu perjalanan di atas, atau lihat ringkasan di Jejak Budaya.`
+                ? `Ingin mencatat progres kamu di ${tx(country.name, locale)}? Buka salah satu perjalanan di atas, atau lihat ringkasan di Jejak Budaya.`
                 : `Want to track your progress across ${country.name}? Open one of the journeys above, or see the summary in your Culture Passport.`}
             </p>
             <div className="mt-3 flex justify-center gap-3">
@@ -147,7 +147,7 @@ export default async function CountryPage({ params }: PageProps) {
         ) : (
           <>
             <p className="text-sm text-text-muted">
-              {isId ? `Ingin mencatat progres Anda di ${tx(country.name, locale)}?` : `Want to track your progress across ${country.name}?`}
+              {isId ? `Ingin mencatat progres kamu di ${tx(country.name, locale)}?` : `Want to track your progress across ${country.name}?`}
             </p>
             <div className="mt-3 flex justify-center gap-3">
               <Link href="/register">

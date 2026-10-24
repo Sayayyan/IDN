@@ -18,7 +18,7 @@ const copy = {
       {
         title: "Layanan pembelajaran",
         body: [
-          "CultureBridge menyediakan materi bahasa dan budaya, latihan, Culture Mission, kuis, progres, XP, pencapaian, dan cap paspor.",
+          "CultureBridge menyediakan materi bahasa dan budaya, latihan, Simulasi Budaya, kuis, progres, XP, pencapaian, dan cap paspor.",
           "Konten budaya menjelaskan pola umum dan konteks. Individu, hubungan, daerah, dan situasi dapat berbeda. Jangan menganggap satu materi sebagai representasi seluruh masyarakat.",
           "Konten bukan nasihat profesional, hukum, medis, atau keamanan. Gunakan pertimbanganmu saat berkomunikasi di dunia nyata.",
         ],
@@ -48,7 +48,7 @@ const copy = {
       {
         title: "Konten dan ketersediaan",
         body: [
-          "Materi, perjalanan, skenario, dan kuis dapat diperbarui, ditambah, atau ditarik agar kualitas dan keakuratannya terjaga.",
+          "Materi, perjalanan, simulasi, dan kuis dapat diperbarui, ditambah, atau ditarik agar kualitas dan keakuratannya terjaga.",
           "Layanan dapat mengalami pemeliharaan atau gangguan. Kami berupaya menjaga ketersediaan, tetapi tidak menjamin layanan selalu bebas gangguan.",
         ],
       },
@@ -79,7 +79,7 @@ const copy = {
       {
         title: "Learning service",
         body: [
-          "CultureBridge provides language and culture materials, practice, Culture Missions, quizzes, progress, XP, achievements, and passport stamps.",
+          "CultureBridge provides language and culture materials, practice, Culture Simulations, quizzes, progress, XP, achievements, and passport stamps.",
           "Cultural content describes common patterns and context. Individuals, relationships, regions, and situations differ. Do not treat one material as a representation of an entire society.",
           "Content is not professional, legal, medical, or safety advice. Use your judgement when communicating in the real world.",
         ],

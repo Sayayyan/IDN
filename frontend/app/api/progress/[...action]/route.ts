@@ -57,7 +57,7 @@ async function proxy(
     });
   } catch {
     return badRequest(
-      "Learning service is unavailable. Please make sure the backend and database are running, then try again.",
+      "The learning service is unavailable right now. Please try again in a moment.",
       503
     );
   }

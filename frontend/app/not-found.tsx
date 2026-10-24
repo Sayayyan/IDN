@@ -29,7 +29,7 @@ export default async function NotFound() {
       <p className="font-heading text-6xl font-semibold text-primary">404</p>
       <h1 className="font-heading text-2xl font-semibold text-fg">{isId ? "Halaman tidak ditemukan" : "Page not found"}</h1>
       <p className="max-w-md text-text-muted">
-        {isId ? "Halaman yang Anda cari tidak tersedia atau mungkin telah dipindahkan." : "The page you're looking for doesn't exist or may have been moved."}
+        {isId ? "Halaman yang kamu cari tidak tersedia atau mungkin telah dipindahkan." : "The page you're looking for doesn't exist or may have been moved."}
       </p>
       <div className="mt-2 flex gap-3">
         <Link href={homeHref}>

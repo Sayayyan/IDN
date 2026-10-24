@@ -26,6 +26,7 @@ interface FieldErrors {
   description?: string;
   difficulty?: string;
   xpReward?: string;
+  isPublished?: string;
 }
 
 export function JourneyFormDialog({
@@ -97,6 +98,7 @@ export function JourneyFormDialog({
             description: err.errors.description?.[0],
             difficulty: err.errors.difficulty?.[0],
             xpReward: err.errors.xpReward?.[0],
+            isPublished: err.errors.isPublished?.[0],
           });
         }
         setFormError(err.message);
@@ -189,6 +191,11 @@ export function JourneyFormDialog({
           />
           {isId ? "Publikasikan" : "Publish"}
         </label>
+        {errors.isPublished && (
+          <p role="alert" className="text-sm text-danger">
+            {errors.isPublished}
+          </p>
+        )}
 
         {formError && (
           <p role="alert" className="text-sm text-danger">

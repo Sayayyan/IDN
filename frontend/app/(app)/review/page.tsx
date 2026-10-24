@@ -26,7 +26,7 @@ const actionClass =
 
 export async function generateMetadata() {
   const isId = (await getLocale()) === "id";
-  return { title: isId ? "Pusat Ulasan" : "Review Center" };
+  return { title: isId ? "Ulangi Materi" : "Review Center" };
 }
 
 export default async function ReviewPage() {
@@ -49,15 +49,15 @@ export default async function ReviewPage() {
     <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8">
       <header className="space-y-2">
         <p className="text-sm font-medium text-primary">
-          {isId ? "Belajar dengan refleksi" : "Learn through reflection"}
+          {isId ? "Ulangi materi yang sudah dipelajari" : "Revisit what you have learned"}
         </p>
         <h1 className="text-2xl font-bold tracking-tight text-fg sm:text-3xl">
-          {isId ? "Pusat Ulasan" : "Review Center"}
+          {isId ? "Ulangi Materi" : "Review Center"}
         </h1>
         <p className="max-w-2xl text-sm leading-relaxed text-text-muted">
           {isId
-            ? "Tinjau materi berdasarkan kuis dan Misi Budaya terakhir yang selesai. Jika tidak ada yang perlu diulas, lanjutkan materi yang sudah Anda mulai."
-            : "Revisit materials based on your latest completed quizzes and Culture Missions. When there is nothing to review, pick up materials you have already started."}
+            ? "Lihat kembali bahan belajar yang perlu kamu ulangi. Kamu juga bisa meLanjutkan Bahan Belajar yang sudah kamu mulai."
+            : "Revisit learning materials that are worth reviewing. You can also Continue Learning Materials you have already started."}
         </p>
       </header>
 
@@ -85,11 +85,11 @@ export default async function ReviewPage() {
             </h2>
             <p className="mb-5 mt-2 text-sm leading-relaxed text-text-muted">
               {isId
-                ? "Saat ini tidak ada rekomendasi dari aktivitas Anda. Lanjutkan belajar; ulasan dapat muncul setelah kuis atau Misi Budaya selesai, atau saat ada materi yang sudah dimulai tetapi belum selesai."
-                : "There are no recommendations from your activity right now. Keep learning; reviews may appear after completed quizzes or Culture Missions, or when you have started a material but not finished it."}
+                ? "Belum ada bahan belajar yang perlu diulang. Terus belajar; rekomendasi bisa muncul setelah Kuis Akhir atau Simulasi Budaya, atau saat kamu sudah mulai membaca tetapi belum menyelesaikannya."
+                : "There is nothing to review yet. Keep learning; recommendations can appear after a Final Quiz or Culture Simulation, or when you have started a material but not finished it."}
             </p>
             <Link href="/continue" className={actionClass}>
-              {isId ? "Lanjutkan" : "Continue"}
+              {isId ? "Lanjutkan Belajar" : "Continue Learning"}
             </Link>
           </section>
         </div>
@@ -97,7 +97,7 @@ export default async function ReviewPage() {
         <section aria-labelledby="review-items" className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="review-items" className="text-lg font-semibold text-fg">
-              {isId ? "Untuk Anda" : "For you"}
+              {isId ? "Untuk Kamu" : "For You"}
             </h2>
             <p className="text-xs text-text-muted">
               {isId
@@ -112,7 +112,7 @@ export default async function ReviewPage() {
                   {item.reason === "quiz_mistakes"
                     ? (isId ? "Ulasan kuis" : "Quiz review")
                     : item.reason === "mission_feedback"
-                      ? (isId ? "Refleksi Misi Budaya" : "Culture Mission reflection")
+                      ? (isId ? "Refleksi Simulasi Budaya" : "Culture Simulation reflection")
                       : (isId ? "Lanjutkan membaca" : "Continue reading")}
                 </p>
                 <h3 className="mt-2 break-words text-base font-semibold text-fg">
@@ -131,12 +131,12 @@ export default async function ReviewPage() {
                         ? `${item.weakCount} pilihan mendapat umpan balik untuk diperbaiki pada misi terakhir yang selesai. Tinjau materi sebagai bahan refleksi.`
                         : `${item.weakCount} ${item.weakCount === 1 ? "choice received" : "choices received"} feedback for improvement in your latest completed mission. Revisit the material to reflect.`)
                       : (isId
-                        ? "Anda sudah mulai membaca materi ini, tetapi belum menandainya selesai. Lanjutkan sesuai waktu Anda."
+                        ? "Kamu sudah mulai membaca bahan belajar ini, tetapi belum menandainya selesai. Lanjutkan saat kamu siap."
                         : "You started this material but have not marked it complete. Pick up where you left off, at your own pace.")}
                 </p>
                 <Link href={item.url} prefetch={false} className={`${actionClass} mt-auto self-start`}>
                   {item.reason === "unfinished_material"
-                    ? (isId ? "Lanjutkan materi" : "Continue material")
+                    ? (isId ? "Lanjutkan Bahan Belajar" : "Continue Learning Material")
                     : (isId ? "Tinjau materi" : "Review materials")}
                   <span className="sr-only">: {tx(item.title, locale)}</span>
                 </Link>

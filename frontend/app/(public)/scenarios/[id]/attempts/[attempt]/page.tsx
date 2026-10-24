@@ -9,7 +9,7 @@ import { tx } from "@/lib/content-id";
 import type { MissionAttempt } from "@/types";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Decision Map — Culture Mission" };
+export const metadata = { title: "Decision Path — Culture Simulation" };
 
 export default async function DecisionMapPage({ params }: { params: Promise<{ id: string; attempt: string }> }) {
   const { id, attempt } = await params;
@@ -31,20 +31,20 @@ export default async function DecisionMapPage({ params }: { params: Promise<{ id
 
   return (
     <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-4 py-8 sm:px-6 lg:py-10">
-      <Link href={`/scenarios/${id}`} className="inline-flex min-h-11 w-fit items-center rounded-sm text-sm text-primary hover:underline">Culture Mission</Link>
+      <Link href={`/scenarios/${id}`} className="inline-flex min-h-11 w-fit items-center rounded-sm text-sm text-primary hover:underline">{isId ? "Simulasi Budaya" : "Culture Simulation"}</Link>
 
       <div className="mt-3 grid flex-1 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_21rem] xl:gap-10">
         <div className="min-w-0">
           <header className="mb-8 max-w-[72ch]">
-            <p className="text-xs font-semibold uppercase tracking-wider text-sky">Culture Mission · {tx(data.scenarioTitle, locale)}</p>
-            <h1 className="mt-2 font-heading text-2xl font-semibold text-fg sm:text-3xl">Decision Map</h1>
+            <p className="text-xs font-semibold uppercase tracking-wider text-sky">{isId ? "Simulasi Budaya" : "Culture Simulation"} · {tx(data.scenarioTitle, locale)}</p>
+            <h1 className="mt-2 font-heading text-2xl font-semibold text-fg sm:text-3xl">{isId ? "Jalur Keputusan" : "Decision Path"}</h1>
             <p className="mt-3 text-sm leading-relaxed text-text-muted">{isId ? "Telusuri keputusan yang benar-benar kamu ambil. Buka setiap langkah untuk memahami konteks dan meninjau pembelajaran terkait." : "Explore the decisions you actually made. Open each step to understand the context and revisit related learning."}</p>
           </header>
 
           {data.decisions.length === 0 ? (
             <section className="rounded-lg border border-dashed border-border p-6">
               <h2 className="font-semibold text-fg">{isId ? "Belum ada keputusan tersimpan" : "No saved decisions yet"}</h2>
-              <p className="mt-2 text-sm text-text-muted">{isId ? "Selesaikan situasi pertama dalam Culture Mission untuk melihat jalur keputusanmu di sini." : "Complete the first situation in a Culture Mission to see your decision path here."}</p>
+              <p className="mt-2 text-sm text-text-muted">{isId ? "Selesaikan situasi pertama dalam Simulasi Budaya untuk melihat jalur keputusanmu di sini." : "Complete the first situation in a Culture Simulation to see your decision path here."}</p>
             </section>
           ) : (
             <section aria-label={isId ? "Riwayat keputusan berurutan" : "Ordered decision history"}>

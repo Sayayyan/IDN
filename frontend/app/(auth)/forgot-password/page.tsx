@@ -15,7 +15,6 @@ export default function ForgotPasswordPage() {
   const [fieldError, setFieldError] = useState("");
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [mailer, setMailer] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -40,10 +39,9 @@ export default function ForgotPasswordPage() {
         return;
       }
 
-      setMailer(typeof data.data?.mailer === "string" ? data.data.mailer : null);
       setSubmitted(true);
     } catch {
-      setFormError(isId ? "Terjadi masalah jaringan. Periksa koneksi Anda." : "Network error. Please check your connection.");
+      setFormError(isId ? "Koneksi internetmu bermasalah. Periksa koneksimu." : "Your internet connection had a problem. Please check it.");
     } finally {
       setLoading(false);
     }
@@ -52,18 +50,11 @@ export default function ForgotPasswordPage() {
   if (submitted) {
     return (
       <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
-        <Alert variant="success" title={isId ? "Periksa email Anda" : "Check your email"}>
+        <Alert variant="success" title={isId ? "Periksa emailmu" : "Check your email"}>
           {isId
             ? "Jika akun untuk email tersebut tersedia, tautan pengaturan ulang kata sandi sudah dikirim."
             : "If an account exists for that email, a password reset link has been sent."}
         </Alert>
-        {mailer === "log" && (
-          <p className="mt-4 text-sm leading-relaxed text-text-muted">
-            {isId
-              ? "Lingkungan demo ini memakai pengiriman email ke log server, bukan kotak masuk. Tautan reset tercatat di backend/storage/logs/laravel.log. Untuk pengiriman sungguhan, atur MAIL_MAILER yang sesuai."
-              : "This demo environment delivers mail to the server log instead of an inbox. The reset link is written to backend/storage/logs/laravel.log. Configure a real MAIL_MAILER for actual delivery."}
-          </p>
-        )}
         <p className="mt-4 text-sm leading-relaxed text-text-muted">
           {isId
             ? "Sudah punya tautan? Buka halaman pengaturan ulang kata sandi dari tautan tersebut."
@@ -83,7 +74,7 @@ export default function ForgotPasswordPage() {
       <div className="mb-8">
         <h1 className="display-lg text-[1.6rem] text-fg">{isId ? "Lupa kata sandi" : "Forgot password"}</h1>
         <p className="mt-1 text-sm text-text-muted">
-          {isId ? "Masukkan email akun Anda dan kami akan mengirimkan tautan pengaturan ulang." : "Enter your account email and we will send a reset link."}
+          {isId ? "Masukkan email akunmu dan kami akan mengirimkan tautan pengaturan ulang." : "Enter your account email and we will send a reset link."}
         </p>
       </div>
 

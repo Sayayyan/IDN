@@ -59,7 +59,7 @@ function ResetPasswordForm() {
       setDone(true);
       window.setTimeout(() => router.push("/login"), 1800);
     } catch {
-      setFormError(isId ? "Terjadi masalah jaringan. Periksa koneksi Anda." : "Network error. Please check your connection.");
+      setFormError(isId ? "Terjadi masalah jaringan. Periksa koneksi kamu." : "Network error. Please check your connection.");
     } finally {
       setLoading(false);
     }
@@ -70,7 +70,7 @@ function ResetPasswordForm() {
       <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
         <Alert variant="success" title={isId ? "Kata sandi diperbarui" : "Password updated"}>
           {isId
-            ? "Semua sesi lama telah diakhiri. Silakan masuk dengan kata sandi baru Anda."
+            ? "Semua sesi lama telah diakhiri. Silakan masuk dengan kata sandi baru kamu."
             : "All previous sessions have been ended. Please sign in with your new password."}
         </Alert>
         <p className="mt-6 text-center text-sm text-text-muted">
@@ -87,8 +87,8 @@ function ResetPasswordForm() {
       <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
         <Alert variant="warning" title={isId ? "Tautan tidak lengkap" : "Incomplete link"}>
           {isId
-            ? "Tautan pengaturan ulang tidak memuat token dan email. Minta tautan baru dari halaman lupa kata sandi."
-            : "This reset link is missing its token or email. Request a new link from the forgot-password page."}
+            ? "Tautan pengaturan ulang tidak lengkap. Minta tautan baru dari halaman lupa kata sandi."
+            : "This reset link is incomplete. Request a new link from the forgot-password page."}
         </Alert>
         <p className="mt-6 text-center text-sm text-text-muted">
           <Link href="/forgot-password" className="font-semibold text-primary underline decoration-primary/35 underline-offset-2 hover:decoration-primary">

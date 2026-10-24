@@ -78,7 +78,7 @@ export default function RegisterPage() {
     <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
       <div className="surface-plate rounded-lg p-6 sm:p-8">
         <div className="mb-8">
-          <h1 className="display-lg text-[1.6rem] text-fg">{isId ? "Buat akun Anda" : "Create your account"}</h1>
+          <h1 className="display-lg text-[1.6rem] text-fg">{isId ? "Buat akun kamu" : "Create your account"}</h1>
           <p className="mt-2 text-sm leading-relaxed text-text-muted">
             {isId ? "Mulai jelajahi bahasa dan budaya hari ini. Gratis." : "Start exploring languages and cultures today. It's free."}
           </p>

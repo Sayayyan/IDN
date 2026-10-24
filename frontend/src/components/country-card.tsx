@@ -85,7 +85,7 @@ export function CountryCard({ country, className }: { country: CountryCardData; 
       {typeof country.progress === "number" && country.progress > 0 && (
         <div className="mt-3">
           <div className="mb-1 flex justify-between font-mono text-[0.625rem] uppercase tracking-[0.1em] text-text-subtle">
-            <span>{isId ? "Progres Anda" : "Your progress"}</span>
+            <span>{isId ? "Progres kamu" : "Your progress"}</span>
             <span>{country.progress}%</span>
           </div>
           <div className="h-1.5 w-full overflow-hidden rounded-xs border border-border bg-surface-alt">

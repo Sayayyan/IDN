@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
 import { Badge } from "@/components/ui/badge";
@@ -147,8 +147,8 @@ export default async function DashboardPage() {
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-text-muted">
               {isId
-                ? "Jelajahi budaya pertamamu dan mulai Perjalanan Budaya, pelajari bahasanya, pahami konteksnya, hadapi Misi Budayanya."
-                : "Explore your first culture and start a Culture Journey, learn the language, understand the context, take on a Culture Mission."}
+                ? "Jelajahi budaya pertamamu, pelajari bahasanya, pahami konteksnya, lalu terapkan dalam Simulasi Budaya."
+                : "Explore your first culture, learn the language, understand the context, then apply it in a Culture Simulation."}
             </p>
             <div className="mt-6">
               <Link href="/explore">
@@ -189,16 +189,16 @@ export default async function DashboardPage() {
                     : "Build sentences from the expressions you learned.",
                 },
                 {
-                  title: "Culture Mission",
+                  title: isId ? "Simulasi Budaya" : "Culture Simulation",
                   body: isId
-                    ? "Terapkan pilihanmu dalam situasi yang saling terhubung."
-                    : "Apply your choices in connected situations.",
+                    ? "Gunakan pemahamanmu dalam situasi sehari-hari."
+                    : "Use your understanding in everyday situations.",
                 },
                 {
-                  title: "Final Challenge",
+                  title: isId ? "Kuis Akhir" : "Final Quiz",
                   body: isId
-                    ? "Uji pemahamanmu untuk menuntaskan perjalanan."
-                    : "Check your understanding to finish the journey.",
+                    ? "Periksa pemahamanmu untuk menyelesaikan perjalanan."
+                    : "Check your understanding to complete the journey.",
                 },
               ].map((step, i) => (
                 <li key={step.title} className="surface-paper rounded-lg p-4">

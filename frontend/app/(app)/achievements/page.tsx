@@ -71,7 +71,7 @@ export default async function AchievementsPage() {
         </h1>
         <p className="mt-1 text-sm text-text-muted">
           {isId
-            ? "Lihat pencapaian dalam perjalanan lintas budaya Anda."
+            ? "Lihat pencapaian dalam perjalanan lintas budaya kamu."
             : "Recognize milestones in your cross-cultural journey."}
         </p>
         {achievements.length > 0 && (
@@ -86,15 +86,15 @@ export default async function AchievementsPage() {
       {achievements.length === 0 ? (
         <EmptyState
           className="flex-1 surface-paper rounded-md"
-          title={isId ? "Pencapaian pertama Anda menanti" : "Your first achievement is waiting"}
+          title={isId ? "Pencapaian pertamamu menanti" : "Your first achievement is waiting"}
           description={
             isId
-              ? "Selesaikan perjalanan, Culture Mission, atau Final Challenge untuk mulai mendapatkan lencana."
-              : "Complete a journey, Culture Mission, or Final Challenge to start earning badges."
+              ? "Selesaikan bahan belajar, latihan, Simulasi Budaya, atau Kuis Akhir untuk mulai mendapatkan lencana."
+              : "Complete learning materials, practice, a Culture Simulation, or a Final Quiz to start earning badges."
           }
           action={
             <Link href="/explore">
-              <Button size="sm">{isId ? "Mulai perjalanan" : "Begin a journey"}</Button>
+              <Button size="sm">{isId ? "Jelajahi Budaya" : "Explore Cultures"}</Button>
             </Link>
           }
         />
@@ -130,7 +130,7 @@ export default async function AchievementsPage() {
                         ? "Terbuka"
                         : "Unlocked"
                       : isId
-                        ? "Terkunci"
+                        ? "Belum Terbuka"
                         : "Locked"}
                   </Badge>
                 </div>

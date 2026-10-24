@@ -40,14 +40,14 @@ export default async function ScenarioPage({ params }: PageProps) {
       <div className="mx-auto max-w-2xl px-4 py-16 text-center sm:px-6">
         <Badge variant="warning" className="mb-4">{isId ? "Harus masuk" : "Login required"}</Badge>
         <h1 className="font-heading text-2xl font-semibold text-fg">
-          {isId ? "Culture Mission ini khusus untuk pelajar terdaftar" : "This Culture Mission is for registered learners"}
+          {isId ? "Simulasi Budaya ini khusus untuk pelajar terdaftar" : "This Culture Simulation is for registered learners"}
         </h1>
         <p className="mt-3 text-text-muted">
-          {isId ? "Anda dapat mencoba skenario demo secara gratis atau membuat akun untuk membuka seluruh skenario budaya." : "You can try our demo scenario for free, or create an account to unlock all cultural scenarios."}
+          {isId ? "Kamu bisa mencoba simulasi demo secara gratis atau membuat akun untuk membuka semua simulasi budaya." : "You can try the demo simulation for free, or create an account to unlock all culture simulations."}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link href={`/scenarios/${DEMO_SCENARIO_ID}`} className="inline-block">
-            <Badge variant="primary">{isId ? "Coba demo gratis" : "Try the free demo"}</Badge>
+            <Badge variant="primary">{isId ? "Coba Demo Gratis" : "Try the Free Demo"}</Badge>
           </Link>
           <Link href="/register" className="inline-block">
             <Badge variant="outline">{isId ? "Buat akun gratis" : "Create free account"}</Badge>
@@ -94,7 +94,7 @@ export default async function ScenarioPage({ params }: PageProps) {
 
       <header className="mb-8">
         <div className="mb-2 flex flex-wrap items-center gap-2">
-          <Badge variant="outline">Culture Mission</Badge>
+          <Badge variant="outline">{isId ? "Simulasi Budaya" : "Culture Simulation"}</Badge>
           {isDemo && !isLoggedIn && <Badge variant="success">{isId ? "Demo gratis" : "Free demo"}</Badge>}
         </div>
         <h1 className="font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
@@ -116,13 +116,13 @@ export default async function ScenarioPage({ params }: PageProps) {
             {isId ? "Kunjungi kembali keputusanmu" : "Revisit your decisions"}
           </h2>
           <p className="mt-2 text-sm text-text-muted">
-            {isId ? "Lima percobaan terbaru yang memiliki keputusan tersimpan." : "Your five most recent attempts with saved decisions."}
+            {isId ? "Lima percobaan terbaru dengan keputusan yang tersimpan." : "Your five most recent attempts with saved decisions."}
           </p>
           <ol className="mt-3 divide-y divide-border">
             {pastAttempts.map(attempt => (
               <li key={attempt.attemptId}>
                 <Link href={`/scenarios/${scenarioId}/attempts/${attempt.attemptId}`} className="flex min-h-11 flex-wrap items-center justify-between gap-2 rounded-sm py-3 text-sm text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                  <span>Decision Map · {attempt.decisionCount} {isId ? "keputusan" : "decisions"}</span>
+                  <span>{isId ? "Jalur Keputusan" : "Decision Path"} · {attempt.decisionCount} {isId ? "keputusan" : "decisions"}</span>
                   <span className="text-xs text-text-muted">
                     {attempt.isCompleted ? (isId ? "Selesai" : "Completed") : (isId ? "Belum selesai" : "In progress")}
                     {attempt.startedAt && ` · ${new Date(attempt.startedAt).toLocaleDateString(isId ? "id-ID" : "en-GB", { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" })}`}

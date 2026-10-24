@@ -40,7 +40,7 @@ export default async function MyLearningPage() {
         >
           <p className="text-sm text-text-muted">
             {isId
-              ? "Progres belum dapat dimuat. Data Anda aman, silakan muat ulang halaman ini."
+              ? "Progres belum dapat dimuat. Data kamu aman, silakan muat ulang halaman ini."
               : "Progress couldn't be loaded. Your data is safe, please reload this page."}
           </p>
           <div className="mt-4">

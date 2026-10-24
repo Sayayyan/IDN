@@ -58,13 +58,13 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setError(data.message ?? (isId ? "Gagal menyimpan onboarding." : "Failed to save onboarding."));
+        setError(data.message ?? (isId ? "Kami belum bisa menyimpan pilihanmu. Coba lagi." : "We could not save your choices. Please try again."));
         return;
       }
       router.push("/dashboard");
       router.refresh();
     } catch {
-      setError(isId ? "Terjadi masalah jaringan. Silakan coba lagi." : "Network error. Please try again.");
+      setError(isId ? "Koneksi internetmu bermasalah. Coba lagi." : "Your internet connection had a problem. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -125,10 +125,10 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
         <section aria-labelledby="origin-title" className="flex flex-col gap-4">
           <div className="text-center">
             <h1 className="font-heading text-xl font-semibold text-fg sm:text-2xl">
-              {isId ? "Dari mana asal Anda?" : "Where are you from?"}
+              {isId ? "Dari mana asal kamu?" : "Where are you from?"}
             </h1>
             <p className="mt-1.5 text-sm text-text-muted">
-              {isId ? "Ini membantu mempersonalisasi pengalaman Anda. Bagian ini dapat dilewati." : "This helps personalize your experience. You can skip this."}
+              {isId ? "Ini membantu mempersonalisasi pengalaman kamu. Bagian ini dapat dilewati." : "This helps personalize your experience. You can skip this."}
             </p>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -163,10 +163,10 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
         <section aria-labelledby="interests-title" className="flex flex-col gap-4">
           <div className="text-center">
             <h1 className="font-heading text-xl font-semibold text-fg sm:text-2xl">
-              {isId ? "Budaya mana yang menarik bagi Anda?" : "Which cultures interest you?"}
+              {isId ? "Budaya mana yang menarik bagi kamu?" : "Which cultures interest you?"}
             </h1>
             <p className="mt-1.5 text-sm text-text-muted">
-              {isId ? "Pilih sebanyak yang Anda inginkan. Kami akan merekomendasikan perjalanan berdasarkan pilihan ini." : "Pick any number. We'll recommend journeys based on these."}
+              {isId ? "Pilih sebanyak yang kamu inginkan. Kami akan merekomendasikan perjalanan berdasarkan pilihan ini." : "Pick any number. We'll recommend journeys based on these."}
             </p>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -201,7 +201,7 @@ export function OnboardingForm({ countries }: { countries: Country[] }) {
         <section aria-labelledby="goal-title" className="flex flex-col gap-4">
           <div className="text-center">
             <h1 className="font-heading text-xl font-semibold text-fg sm:text-2xl">
-              {isId ? "Apa tujuan utama Anda?" : "What's your main goal?"}
+              {isId ? "Apa tujuan utama kamu?" : "What's your main goal?"}
             </h1>
             <p className="mt-1.5 text-sm text-text-muted">
               {isId ? "Pilihan ini membantu kami menentukan perjalanan yang direkomendasikan." : "This shapes the journeys we recommend to you."}

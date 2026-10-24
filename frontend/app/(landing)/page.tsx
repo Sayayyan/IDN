@@ -60,7 +60,7 @@ function HeroPreview({ isId }: { isId: boolean }) {
         <div className="mb-4 flex items-start justify-between gap-3">
           <span className="kicker kicker-ink pt-1">{isId ? "Contoh situasi" : "Example situation"}</span>
           <span className="shrink-0 -rotate-[3deg] rounded-xs border border-primary/70 px-2 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.18em] text-primary">
-            {isId ? "Misi budaya" : "Culture mission"}
+            {isId ? "Simulasi budaya" : "Culture simulation"}
           </span>
         </div>
         <div aria-hidden="true" className="mb-4 h-px w-full bg-border" />
@@ -135,7 +135,6 @@ function CountryItem({ country, isId }: { country: Country; isId: boolean }) {
         <span>
           {country.journeyCount ?? 0} {isId ? "perjalanan" : "journeys"}
         </span>
-        <span aria-hidden="true" className="text-primary opacity-0 transition-opacity group-hover:opacity-100">→</span>
       </p>
     </Link>
   );
@@ -179,7 +178,7 @@ function FeaturedJourney({ journey, isId }: { journey: Journey; isId: boolean })
               </div>
               <ul className="mt-4">
                 {(isId
-                  ? ["Sapaan dan perkenalan diri", "Formalitas dalam hubungan baru", "Bahasa tubuh dan gestur hormat", "Respons dalam skenario sekolah"]
+                  ? ["Sapaan dan perkenalan diri", "Formalitas dalam hubungan baru", "Bahasa tubuh dan gestur hormat", "Respons dalam simulasi sekolah"]
                   : ["Greetings and self-introductions", "Formality in new relationships", "Body language and respectful gestures", "Responses in a school scenario"]
                 ).map((item, index) => (
                   <li key={item} className="flex items-baseline gap-4 border-b border-border py-3 text-sm text-fg last:border-b-0">
@@ -206,7 +205,7 @@ function FeaturedJourney({ journey, isId }: { journey: Journey; isId: boolean })
                     {isId ? "Hari pertama di sekolah" : "First day at school"}
                   </p>
                 </div>
-                <span className="stamp">{isId ? "Skenario" : "Scenario"}</span>
+                <span className="stamp">{isId ? "Simulasi Budaya" : "Culture Simulation"}</span>
               </div>
               <p className="text-[0.9375rem] leading-relaxed text-fg">
                 {isId ? "Seorang teman sekelas menghampirimu. Bagaimana kamu membuka percakapan tanpa terdengar terlalu santai?" : "A classmate approaches you. How do you open the conversation without sounding too casual?"}
@@ -298,7 +297,7 @@ export default async function LandingPage() {
                 href="/scenarios/1"
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-border-strong px-5 py-3 text-sm font-semibold text-fg transition-colors hover:border-fg hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
               >
-                {isId ? "Coba skenario gratis" : "Try a free scenario"}
+                {isId ? "Coba simulasi gratis" : "Try a free scenario"}
               </Link>
             </div>
             <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-text-subtle">
@@ -453,7 +452,7 @@ export default async function LandingPage() {
                   {isId ? "Mulai dengan satu situasi hari ini" : "Start with one situation today"}
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-muted">
-                  {isId ? "Pilih sebuah budaya, coba skenario interaktif, dan mulai memahami cara manusia terhubung di balik kata-kata." : "Choose a culture, try an interactive scenario, and begin understanding how people connect beyond words."}
+                  {isId ? "Pilih sebuah budaya, coba simulasi interaktif, dan mulai memahami cara manusia terhubung di balik kata-kata." : "Choose a culture, try an interactive scenario, and begin understanding how people connect beyond words."}
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
@@ -491,7 +490,7 @@ export default async function LandingPage() {
                 <ul className="space-y-2 text-[0.8125rem] text-text-muted">
                   <li><Link href="/#cultures" className="transition-colors hover:text-primary">{isId ? "Budaya" : "Cultures"}</Link></li>
                   <li><Link href="/#how-it-works" className="transition-colors hover:text-primary">{isId ? "Cara Kerja" : "How It Works"}</Link></li>
-                  <li><Link href="/scenarios/1" className="transition-colors hover:text-primary">{isId ? "Demo Culture Mission" : "Culture Mission Demo"}</Link></li>
+                  <li><Link href="/scenarios/1" className="transition-colors hover:text-primary">{isId ? "Demo Simulasi Budaya" : "Culture Simulation Demo"}</Link></li>
                   {featuredJourney && (
                     <li><Link href={`/journeys/${featuredJourney.slug}`} className="transition-colors hover:text-primary">{isId ? "Perjalanan Pilihan" : "Featured Journey"}</Link></li>
                   )}
@@ -513,8 +512,8 @@ export default async function LandingPage() {
                 <ul className="space-y-2 text-[0.8125rem] text-text-muted">
                   <li><Link href="/login" className="transition-colors hover:text-primary">{isId ? "Masuk" : "Login"}</Link></li>
                   <li><Link href="/register" className="transition-colors hover:text-primary">{isId ? "Mulai" : "Get Started"}</Link></li>
-                  <li><Link href="/dashboard" className="transition-colors hover:text-primary">Dashboard</Link></li>
-                  <li><Link href="/passport" className="transition-colors hover:text-primary">{isId ? "Jejak Budaya" : "Cultural Passport"}</Link></li>
+                  <li><Link href="/dashboard" className="transition-colors hover:text-primary">{isId ? "Beranda" : "Dashboard"}</Link></li>
+                  <li><Link href="/passport" className="transition-colors hover:text-primary">{isId ? "Paspor Budaya" : "Culture Passport"}</Link></li>
                 </ul>
               </div>
 

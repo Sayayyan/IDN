@@ -50,7 +50,7 @@ export default function Error({
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center">
       <h1 className="font-heading text-2xl font-semibold text-fg">{isId ? "Terjadi kesalahan" : "Something went wrong"}</h1>
       <p className="max-w-md text-text-muted">
-        {isId ? "Terjadi kesalahan yang tidak terduga. Anda dapat mencoba lagi atau kembali ke beranda." : "An unexpected error occurred. You can try again, or return to the home page."}
+        {isId ? "Terjadi kesalahan yang tidak terduga. Kamu dapat mencoba lagi atau kembali ke beranda." : "An unexpected error occurred. You can try again, or return to the home page."}
       </p>
       <div className="mt-2 flex gap-3">
         <Button onClick={reset}>{isId ? "Coba lagi" : "Try again"}</Button>

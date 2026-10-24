@@ -66,7 +66,7 @@ export default function LoginPage() {
       router.push(destination);
       router.refresh();
     } catch {
-      setFormError(isId ? "Terjadi masalah jaringan. Periksa koneksi Anda." : "Network error. Please check your connection.");
+      setFormError(isId ? "Terjadi masalah jaringan. Periksa koneksi kamu." : "Network error. Please check your connection.");
     } finally {
       setLoading(false);
     }
@@ -78,7 +78,7 @@ export default function LoginPage() {
         <div className="mb-8">
           <h1 className="display-lg text-[1.6rem] text-fg">{isId ? "Masuk ke CultureBridge" : "Login to CultureBridge"}</h1>
           <p className="mt-2 text-sm leading-relaxed text-text-muted">
-            {isId ? "Lanjutkan perjalanan belajar lintas budaya Anda." : "Continue your cross-cultural learning journey."}
+            {isId ? "Lanjutkan perjalanan belajar lintas budaya kamu." : "Continue your cross-cultural learning journey."}
           </p>
         </div>
 

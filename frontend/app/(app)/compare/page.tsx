@@ -54,8 +54,8 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
         <section className="rounded-lg border border-dashed border-border bg-surface p-6 sm:p-8">
           <h2 className="font-heading text-lg font-semibold text-fg">{isId ? "Bangun dasar sebelum membandingkan" : "Build a foundation before comparing"}</h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-muted">{data?.reason === "insufficient_content"
-            ? (isId ? "Konten perbandingan untuk budaya yang kamu pelajari belum cukup tersedia. Lanjutkan belajar; konten akan muncul setelah diterbitkan melalui Admin CMS." : "There is not enough published comparison content for the cultures you have learned. Keep learning; content appears after it is published through the Admin CMS.")
-            : (isId ? "Selesaikan setidaknya satu Bahan Belajar pada masing-masing dari dua budaya untuk membuka perbandingan. Membuka halaman atau memulai Journey saja tidak dihitung." : "Complete at least one Learning Material in each of two cultures to unlock comparison. Opening a page or starting a Journey alone does not count.")}</p>
+            ? (isId ? "Konten perbandingan untuk budaya yang kamu pelajari belum cukup tersedia. Lanjutkan belajar; konten akan muncul setelah tersedia." : "There is not enough published comparison content for the cultures you have learned. Keep learning; content appears when it is ready.")
+            : (isId ? "Selesaikan setidaknya satu Bahan Belajar pada masing-masing dari dua budaya untuk membuka perbandingan. Membuka halaman atau memulai Perjalanan saja tidak dihitung." : "Complete at least one Learning Material in each of two cultures to unlock comparison. Opening a page or starting a Journey alone does not count.")}</p>
           <Link href="/explore" className="mt-5 inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-ink hover:bg-primary-dark">{isId ? "Jelajahi budaya" : "Explore cultures"}</Link>
         </section>
       ) : (
