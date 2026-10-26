@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { DashboardHeader } from "@/components/layout/dashboard-header";
+import { buttonLinkClasses } from "@/components/ui/button";
 import { getAuthToken, serverFetch } from "@/services/server";
 import { getLocale } from "@/services/locale";
+import { tx } from "@/lib/content-id";
 
 export const dynamic = "force-dynamic";
 
@@ -69,11 +72,17 @@ interface LearningProgressResponse {
   };
 }
 
-const linkClass =
-  "inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg";
+interface PassportCountrySummary {
+  country: { id: number; name: string; slug: string; flagEmoji: string | null };
+  status: "not_started" | "in_progress" | "completed";
+  stamp: { earnedAt: string } | null;
+  startedAt: string | null;
+  progress: { journeysTotal: number; journeysCompleted: number; percent: number; completed: boolean };
+}
 
-const primaryLinkClass =
-  "inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-fg transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg";
+const linkClass = buttonLinkClasses.outline;
+
+const primaryLinkClass = buttonLinkClasses.primary;
 
 export async function generateMetadata() {
   const isId = (await getLocale()) === "id";
@@ -81,13 +90,18 @@ export async function generateMetadata() {
 }
 
 export default async function LearningProgressPage() {
-  const isId = (await getLocale()) === "id";
+  const locale = await getLocale();
+  const isId = locale === "id";
   if (!(await getAuthToken())) redirect("/login?redirect=/mastery");
 
   let response: LearningProgressResponse | null = null;
+  let passportResponse: { data: { countries: PassportCountrySummary[] } } | null = null;
   let failed = false;
   try {
-    response = await serverFetch<LearningProgressResponse>("/me/learning-progress");
+    [response, passportResponse] = await Promise.all([
+      serverFetch<LearningProgressResponse>("/me/learning-progress"),
+      serverFetch<{ data: { countries: PassportCountrySummary[] } }>("/me/passport").catch(() => null),
+    ]);
   } catch {
     failed = true;
   }
@@ -98,21 +112,33 @@ export default async function LearningProgressPage() {
   const journey = data?.journey;
   const nextAction = data?.nextAction;
 
+  // Culture completions, newest first. Each stamp is a culture whose required
+  // journeys have all been finished — the record the learner asked to see.
+  const completedCultures = (passportResponse?.data.countries ?? [])
+    .filter((entry): entry is PassportCountrySummary & { stamp: { earnedAt: string } } =>
+      entry.stamp !== null
+    )
+    .sort(
+      (a, b) => new Date(b.stamp.earnedAt).getTime() - new Date(a.stamp.earnedAt).getTime()
+    );
+  const dateTime = new Intl.DateTimeFormat(isId ? "id-ID" : "en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
   return (
     <div className="mx-auto w-full max-w-5xl space-y-7">
-      <header className="space-y-3">
-        <p className="text-sm font-medium text-primary dark:text-primary-light">
-          {isId ? "Perkembangan Belajar" : "Learning Progress"}
-        </p>
-        <h1 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-          {isId ? "Perkembangan Belajar" : "Learning Progress"}
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-text-muted">
-          {isId
+      <DashboardHeader
+        title={isId ? "Perkembangan Belajar" : "Learning Progress"}
+        subtitle={
+          isId
             ? "Lihat apa yang sudah kamu selesaikan, apa yang masih tersisa, dan apa yang bisa kamu pelajari selanjutnya."
-            : "See what you have completed, what remains, and what you can learn next."}
-        </p>
-      </header>
+            : "See what you have completed, what remains, and what you can learn next."
+        }
+      />
 
       {failed ? (
         <section aria-labelledby="progress-error" className="surface-paper rounded-lg p-6">
@@ -129,19 +155,77 @@ export default async function LearningProgressPage() {
           </a>
         </section>
       ) : !culture ? (
-        <section aria-labelledby="no-culture" className="surface-paper rounded-lg p-6">
-          <h2 id="no-culture" className="text-lg font-semibold text-fg">
-            {isId ? "Belum ada perjalanan aktif" : "No active journey yet"}
-          </h2>
-          <p className="mb-5 mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">
-            {isId
-              ? "Pilih budaya yang ingin kamu pelajari untuk memulai perjalanan. Setelah itu, perkembangan belajarmu akan muncul di sini."
-              : "Choose a culture you want to learn to start a journey. Your learning progress will appear here afterwards."}
-          </p>
-          <Link href="/explore" className={primaryLinkClass}>
-            {isId ? "Jelajahi Budaya" : "Explore Cultures"}
-          </Link>
-        </section>
+        <>
+          <section aria-labelledby="no-culture" className="surface-paper rounded-lg p-6">
+            <h2 id="no-culture" className="text-lg font-semibold text-fg">
+              {isId ? "Belum ada perjalanan aktif" : "No active journey yet"}
+            </h2>
+            <p className="mb-5 mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">
+              {isId
+                ? "Pilih budaya yang ingin kamu pelajari untuk memulai perjalanan. Setelah itu, perkembangan belajarmu akan muncul di sini."
+                : "Choose a culture you want to learn to start a journey. Your learning progress will appear here afterwards."}
+            </p>
+            <Link href="/explore" className={primaryLinkClass}>
+              {isId ? "Jelajahi Budaya" : "Explore Cultures"}
+            </Link>
+          </section>
+
+          {completedCultures.length > 0 && (
+            <section
+              aria-labelledby="completed-cultures-empty-title"
+              className="surface-paper rounded-lg p-5 sm:p-6"
+            >
+              <h2
+                id="completed-cultures-empty-title"
+                className="text-lg font-semibold text-fg"
+              >
+                {isId ? "Budaya yang Sudah Selesai" : "Cultures You Have Completed"}
+              </h2>
+              <ul className="mt-4 flex flex-col divide-y divide-border">
+                {completedCultures.map((entry) => {
+                  const earnedAt = new Date(entry.stamp.earnedAt);
+                  const countryName = tx(entry.country.name, locale);
+                  return (
+                    <li
+                      key={entry.country.id}
+                      className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span aria-hidden="true" className="text-xl">
+                          {entry.country.flagEmoji ?? "◎"}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate font-medium text-fg">{countryName}</p>
+                          <p className="mt-0.5 text-xs text-text-muted">
+                            {isId
+                              ? `${entry.progress.journeysCompleted} dari ${entry.progress.journeysTotal} perjalanan wajib`
+                              : `${entry.progress.journeysCompleted} of ${entry.progress.journeysTotal} required journeys`}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex flex-col gap-1 sm:items-end">
+                        <time
+                          dateTime={entry.stamp.earnedAt}
+                          className="text-xs tabular-nums text-text-muted"
+                        >
+                          {dateTime.format(earnedAt)}
+                        </time>
+                        {entry.startedAt && (
+                          <p className="text-xs text-text-muted">
+                            {isId ? "Selesai dalam " : "Completed in "}
+                            <span className="font-medium text-fg">
+                              {formatDuration(entry.startedAt, entry.stamp.earnedAt, isId)}
+                            </span>
+                          </p>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+        </>
       ) : (
         <>
           <section aria-labelledby="active-culture" className="surface-paper rounded-lg p-5 sm:p-6">
@@ -418,6 +502,87 @@ export default async function LearningProgressPage() {
             </section>
           ) : null}
 
+          <section
+            aria-labelledby="completed-cultures-title"
+            className="surface-paper rounded-lg p-5 sm:p-6"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-text-subtle">
+                  {isId ? "Pembelajaran selesai" : "Completed learning"}
+                </p>
+                <h2
+                  id="completed-cultures-title"
+                  className="mt-1 text-lg font-semibold text-fg"
+                >
+                  {isId ? "Budaya yang Sudah Selesai" : "Cultures You Have Completed"}
+                </h2>
+              </div>
+              <Link
+                href="/passport"
+                className="text-xs font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                {isId ? "Paspor" : "Passport"}
+              </Link>
+            </div>
+            {completedCultures.length === 0 ? (
+              <p className="mt-4 text-sm leading-relaxed text-text-muted">
+                {isId
+                  ? "Belum ada budaya yang selesai. Setiap budaya yang kamu tuntaskan akan tercatat di sini beserta waktu penyelesaiannya."
+                  : "No cultures completed yet. Every culture you finish will appear here with its completion time."}
+              </p>
+            ) : (
+              <ul className="mt-4 flex flex-col divide-y divide-border">
+                {completedCultures.map((entry) => {
+                  const earnedAt = new Date(entry.stamp.earnedAt);
+                  const countryName = tx(entry.country.name, locale);
+                  return (
+                    <li
+                      key={entry.country.id}
+                      className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span aria-hidden="true" className="text-xl">
+                          {entry.country.flagEmoji ?? "◎"}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate font-medium text-fg">{countryName}</p>
+                          <p className="mt-0.5 text-xs text-text-muted">
+                            {isId
+                              ? `${entry.progress.journeysCompleted} dari ${entry.progress.journeysTotal} perjalanan wajib`
+                              : `${entry.progress.journeysCompleted} of ${entry.progress.journeysTotal} required journeys`}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex flex-col gap-1 sm:items-end">
+                        <time
+                          dateTime={entry.stamp.earnedAt}
+                          className="text-xs tabular-nums text-text-muted"
+                        >
+                          {dateTime.format(earnedAt)}
+                        </time>
+                        {entry.startedAt && (
+                          <p className="text-xs text-text-muted">
+                            {isId ? "Selesai dalam " : "Completed in "}
+                            <span className="font-medium text-fg">
+                              {formatDuration(entry.startedAt, entry.stamp.earnedAt, isId)}
+                            </span>
+                          </p>
+                        )}
+                        <Link
+                          href={`/explore/${entry.country.slug}`}
+                          className="text-xs font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                          {isId ? "Buka" : "Open"}
+                        </Link>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+
           {nextAction ? (
             <section aria-labelledby="next-action" className="surface-paper rounded-lg p-5 sm:p-6">
               <p className="text-xs font-semibold uppercase tracking-widest text-text-subtle">
@@ -437,6 +602,30 @@ export default async function LearningProgressPage() {
       )}
     </div>
   );
+}
+
+/**
+ * Human-readable elapsed time between starting and finishing a culture path.
+ * Keeps the two largest units so "3 days 4 hours" reads better than
+ * "3 days 4 hours 12 minutes 6 seconds".
+ */
+function formatDuration(startIso: string, endIso: string, isId: boolean): string {
+  const start = new Date(startIso).getTime();
+  const end = new Date(endIso).getTime();
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) {
+    return isId ? "kurang dari 1 menit" : "less than a minute";
+  }
+  const totalMinutes = Math.max(1, Math.round((end - start) / 60000));
+  const days = Math.floor(totalMinutes / 1440);
+  const hours = Math.floor((totalMinutes % 1440) / 60);
+  const minutes = totalMinutes % 60;
+
+  const parts: string[] = [];
+  if (days > 0) parts.push(isId ? `${days} hari` : `${days} ${days === 1 ? "day" : "days"}`);
+  if (hours > 0 && parts.length < 2) parts.push(isId ? `${hours} jam` : `${hours} ${hours === 1 ? "hour" : "hours"}`);
+  if (minutes > 0 && parts.length < 2) parts.push(isId ? `${minutes} menit` : `${minutes} ${minutes === 1 ? "minute" : "minutes"}`);
+  if (parts.length === 0) return isId ? "kurang dari 1 menit" : "less than a minute";
+  return parts.join(" ");
 }
 
 function nextActionLabel(type: string, isId: boolean, action = false): string {

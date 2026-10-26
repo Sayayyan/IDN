@@ -42,12 +42,12 @@ export function LearningActivityChart({ points, isId }: LearningActivityChartPro
           : `${weekTotal} XP total over ${points.length} days, active on ${activeDays} days.`}
       </p>
 
-      <div className="flex items-end gap-2 sm:gap-3" style={{ height: "9rem" }}>
+      <div className="flex items-stretch gap-2 sm:gap-3" style={{ height: "9rem" }}>
         {points.map((p, i) => {
           const h = Math.max(4, Math.round((p.total / max) * 100));
           const isActive = active === i;
           return (
-            <div key={p.date} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
+            <div key={p.date} className="flex h-full min-w-0 flex-1 flex-col items-center gap-1.5">
               <span
                 className={cn(
                   "text-[10px] font-semibold tabular-nums transition-opacity",

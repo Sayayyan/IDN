@@ -86,7 +86,7 @@ final class ContextMaterialContent
                 'topic' => 'community',
                 'required' => false,
                 'sections' => [
-                    ['text', 'Introduction', 'Community life in Japan often runs on small, shared expectations: keeping noise low, sorting rubbish carefully, and looking after common areas. These are not usually enforced through conversation; people simply notice and adjust.'],
+                    ['text', 'Introduction', 'Community life in Japan often runs on small, shared expectations: keeping noise low, sorting rubbish carefully, and looking after common areas. These are not usually enforced through conversation. People simply notice and adjust.'],
                     ['text', 'Public space', 'On trains, phone calls are commonly avoided and conversations are kept quiet. Queues form where marked, and priority seats are left free. At neighbourhood level, local associations (chonaikai) organise clean-ups, festivals, and disaster drills.'],
                     ['culture_note', 'Waste and shared areas', 'Rubbish is usually sorted into categories such as burnable, non-burnable, and recyclable, then put out on set days. Bicycles are parked in designated spots. These details vary by municipality, so check the local rules rather than assuming.'],
                     ['tip', 'Joining in', 'Greet neighbours briefly, follow the local sorting rules, and take your rubbish home when a bin is not provided. Helping at a local event is often the quickest way to be welcomed.'],
@@ -122,7 +122,7 @@ final class ContextMaterialContent
                 'sections' => [
                     ['text', 'Introduction', 'Some of Japan’s most distinctive features are ordinary things done carefully: convenience stores that work like small service hubs, trains that run to the minute, and a habit of packaging even small purchases neatly.'],
                     ['text', 'Everyday surprises', 'Vending machines are everywhere and sell both hot and cold drinks. Convenience stores (konbini) offer bill payment, parcel delivery, and printing alongside food. Many shops wrap purchases carefully, and cash is still widely accepted even in large cities.'],
-                    ['culture_note', 'Why these details', 'These habits often come from dense cities, high service expectations, and a preference for reliability. They are not a judgement about other places; they are one way this society has organised shared life.'],
+                    ['culture_note', 'Why these details', 'These habits often come from dense cities, high service expectations, and a preference for reliability. They are not a judgement about other places. They are one way this society has organised shared life.'],
                     ['tip', 'Reading the signs', 'Small details are often explained by signs: where to stand, where to put a tray, which bin to use. Taking an extra second to look is usually appreciated.'],
                     ['key_takeaway', 'Key takeaway', 'Japan’s distinctiveness often lives in small, practical details. Notice them, use them, and avoid treating them as exotic.'],
                 ],
@@ -158,7 +158,7 @@ final class ContextMaterialContent
                 'sections' => [
                     ['text', 'Introduction', 'An Indonesian home is often a social place, with relatives and neighbours dropping by. Daily life tends to be flexible, but a few habits are common across many households.'],
                     ['text', 'Coming in and eating', 'Shoes are commonly left at the door, especially in homes with a tiled floor. Meals are often shared, and a host may encourage you to eat more. It is common to wait to be invited to start, and to use the right hand when eating or passing food.'],
-                    ['culture_note', 'Family and guests', 'Older relatives are treated with particular respect. A guest may be offered the best seat or the first drink. Refusing food outright can feel abrupt; taking a little is often a polite middle ground.'],
+                    ['culture_note', 'Family and guests', 'Older relatives are treated with particular respect. A guest may be offered the best seat or the first drink. Refusing food outright can feel abrupt. Taking a little is often a polite middle ground.'],
                     ['tip', 'Being a good guest', 'Greet the oldest person first, accept something small when offered, and ask before entering a closed room. Saying that the food is good is always welcome.'],
                     ['key_takeaway', 'Key takeaway', 'At home, warmth is shown through sharing. Greet with respect, accept hospitality gracefully, and use your right hand.'],
                 ],
@@ -210,7 +210,7 @@ final class ContextMaterialContent
                     ['text', 'Introduction', 'Indonesia is the world’s largest archipelago, with more than 17,000 islands and hundreds of local languages. National life shares a common language, Bahasa Indonesia, while local traditions remain strong.'],
                     ['text', 'Everyday variety', 'Food, architecture, and greetings change noticeably between regions. Motorbikes are a common way to get around, and roadside food stalls are central to daily eating. The country also sits on the Pacific Ring of Fire, so earthquakes and volcanic activity are part of life in many areas.'],
                     ['culture_note', 'Unity in diversity', 'The national motto, Bhinneka Tunggal Ika, means unity in diversity. Many Indonesians are used to switching between a local language and Indonesian, and religious and cultural calendars vary by region.'],
-                    ['tip', 'Reading the context', 'Ask which island or city someone is from; “Indonesia” covers very different places. Local customs, food, and even greetings can change from one province to the next.'],
+                    ['tip', 'Reading the context', 'Ask which island or city someone is from. “Indonesia” covers very different places. Local customs, food, and even greetings can change from one province to the next.'],
                     ['key_takeaway', 'Key takeaway', 'Indonesia is plural by nature. Avoid treating one region’s habits as the whole country, and stay curious about local differences.'],
                 ],
             ],

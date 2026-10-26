@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { ScriptText } from "@/components/ui/script-text";
 import { tx } from "@/lib/content-id";
 import type { Locale } from "@/lib/locale";
 
@@ -49,13 +50,17 @@ export function KnowledgeCheck({ materialId, sectionId, question, options, local
       </p>
       <form onSubmit={submit} className="mt-4">
         <fieldset disabled={pending || result !== null} aria-describedby={`${id}-help`}>
-          <legend className="mb-3 text-[15px] font-medium leading-relaxed text-fg">{tx(question, locale)}</legend>
+          <legend className="mb-3 text-[15px] font-medium leading-relaxed text-fg">
+            <ScriptText text={tx(question, locale)} locale={locale} />
+          </legend>
           <div className="space-y-2">
             {options.map((option) => (
               <label key={option.id} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-border p-3 text-sm text-fg focus-within:ring-2 focus-within:ring-primary">
                 <input type="radio" name={`${id}-choice`} value={option.id} checked={selected === option.id}
                   onChange={() => setSelected(option.id)} required className="h-4 w-4 shrink-0 accent-primary" />
-                <span>{tx(option.text, locale)}</span>
+                <span>
+                  <ScriptText text={tx(option.text, locale)} locale={locale} />
+                </span>
               </label>
             ))}
           </div>
@@ -64,7 +69,9 @@ export function KnowledgeCheck({ materialId, sectionId, question, options, local
           {result && (
             <div className="mt-4 surface-paper rounded-lg p-4 text-sm">
               <p className="font-semibold text-fg">{result.correct ? (isId ? "Benar." : "Correct.") : (isId ? "Belum tepat. Mari tinjau penjelasannya." : "Not quite. Let’s review the explanation.")}</p>
-              <p className="mt-2 whitespace-pre-line leading-relaxed text-fg-muted">{tx(result.explanation, locale)}</p>
+              <p className="mt-2 whitespace-pre-line leading-relaxed text-fg-muted">
+                <ScriptText text={tx(result.explanation, locale)} locale={locale} />
+              </p>
             </div>
           )}
         </div>

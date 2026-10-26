@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { PlayCircleIcon } from "@/components/ui/icons";
 import { CountryShape } from "@/features/explore/country-shape";
-import { CancelCultureButton } from "@/features/culture/cancel-culture-button";
+import { StopJourneyButton } from "@/features/journey/stop-journey-button";
 import { cn } from "@/lib/utils";
 import type { Journey, JourneyProgress } from "@/types";
 import { JOURNEY_STAGES, completedStageCount, journeyStagePercent } from "./journey-stages";
@@ -13,12 +13,6 @@ interface ContinueJourneyProps {
   journey: Journey;
   progress: JourneyProgress;
   isId: boolean;
-  /** Active culture, when it matches this journey's country. */
-  activeCulture?: {
-    slug: string;
-    name: string;
-    completed: boolean;
-  } | null;
 }
 
 /** Stage accent colors — fixed brand shares per learning stage. */
@@ -39,14 +33,9 @@ export function ContinueJourney({
   journey,
   progress,
   isId,
-  activeCulture = null,
 }: ContinueJourneyProps) {
   const locale = isId ? "id" : "en";
   const stagesDone = completedStageCount(progress);
-  const canCancelCulture =
-    activeCulture !== null &&
-    !activeCulture.completed &&
-    journey.country?.slug === activeCulture.slug;
   // The bar and the "n of 4 stages" label share one source: finished stages.
   const percent = journeyStagePercent(progress);
 
@@ -134,12 +123,11 @@ export function ContinueJourney({
               <PlayCircleIcon className="h-4 w-4" />
               {isId ? "Lanjutkan Perjalanan" : "Continue Journey"}
             </Link>
-            {canCancelCulture && (
-              <CancelCultureButton
-                isId={isId}
-                countryName={tx(activeCulture.name, locale)}
-              />
-            )}
+            <StopJourneyButton
+              isId={isId}
+              journeyId={journey.id}
+              journeyTitle={tx(journey.title, locale)}
+            />
           </div>
         </div>
 

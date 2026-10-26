@@ -266,7 +266,7 @@ final class LessonEnrichmentContent
                 'insights' => [
                     [
                         'title' => 'Polite forms are a baseline',
-                        'body' => 'The -desu/-masu style is the safest starting point with people you do not know well. It is not stiff in most everyday situations; it simply keeps the relationship comfortable while you learn the setting.',
+                        'body' => 'The -desu/-masu style is the safest starting point with people you do not know well. It is not stiff in most everyday situations. It simply keeps the relationship comfortable while you learn the setting.',
                         'sort_order' => 1,
                     ],
                     [

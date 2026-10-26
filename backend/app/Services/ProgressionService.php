@@ -418,7 +418,7 @@ class ProgressionService
             $progress->started_at = now();
         }
 
-        if ($progress->status === UserJourneyProgress::STATUS_NOT_STARTED) {
+        if ($progress->status !== UserJourneyProgress::STATUS_COMPLETED) {
             $progress->status = UserJourneyProgress::STATUS_IN_PROGRESS;
         }
 
@@ -534,6 +534,64 @@ class ProgressionService
         }
 
         return ['started' => true, 'alreadyActive' => $currentId === $country->id];
+    }
+
+    /**
+     * Stop a journey without deleting learning history.
+     *
+     * The progress row becomes `paused`, so the dashboard no longer treats it
+     * as the active journey. Every lesson, practice, simulation, and quiz
+     * result remains, and the next touch (opening a material or completing a
+     * stage) resumes the journey. If this journey belongs to the active
+     * culture, the active pointer is cleared so another culture can start.
+     *
+     * @return array{stopped:bool, alreadyCompleted:bool, journeyId:int, status:?string, activeCultureCleared:bool}
+     */
+    public function stopJourney(User $user, Journey $journey): array
+    {
+        $progress = UserJourneyProgress::where('user_id', $user->id)
+            ->where('journey_id', $journey->id)
+            ->first();
+
+        if ($progress === null) {
+            return [
+                'stopped' => false,
+                'alreadyCompleted' => false,
+                'journeyId' => $journey->id,
+                'status' => null,
+                'activeCultureCleared' => false,
+            ];
+        }
+
+        if ($progress->status === UserJourneyProgress::STATUS_COMPLETED) {
+            return [
+                'stopped' => false,
+                'alreadyCompleted' => true,
+                'journeyId' => $journey->id,
+                'status' => $progress->status,
+                'activeCultureCleared' => false,
+            ];
+        }
+
+        $progress->status = UserJourneyProgress::STATUS_PAUSED;
+        $progress->save();
+
+        $activeCultureCleared = false;
+        $profile = $user->profile()->first();
+        if ($profile?->active_country_id !== null
+            && (int) $profile->active_country_id === (int) $journey->country_id) {
+            $profile->forceFill(['active_country_id' => null])->save();
+            $user->setRelation('profile', $profile);
+            $activeCultureCleared = true;
+        }
+
+        return [
+            'stopped' => true,
+            'alreadyCompleted' => false,
+            'journeyId' => $journey->id,
+            'status' => $progress->status,
+            'activeCultureCleared' => $activeCultureCleared,
+        ];
     }
 
     /**

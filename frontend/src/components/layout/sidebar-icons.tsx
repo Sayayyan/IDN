@@ -10,6 +10,12 @@ export {
   AwardIcon,
   UserIcon,
   SettingsIcon,
+  BookOpenIcon,
+  ClipboardCheckIcon,
+  TrendingUpIcon,
+  RefreshIcon,
+  ScaleIcon,
+  TrophyIcon,
 } from "@/components/ui/icons";
 
 export const MenuIcon = (p: SVGProps<SVGSVGElement>) => (

@@ -16,17 +16,19 @@ export const publicNav = [
   { label: "Culture Simulation Demo", href: "/scenarios/1" },
 ] as const;
 
-/** Primary authenticated navigation (order matches the app shell). */
+/** Primary authenticated navigation (order matches the app shell groups). */
 export const userNav = [
   { label: "Dashboard", href: "/dashboard" },
-  { label: "Explore", href: "/explore" },
   { label: "Continue Journey", href: "/continue" },
   { label: "My Learning", href: "/my-learning" },
+  { label: "Explore", href: "/explore" },
+  { label: "Learning Materials", href: "/materials" },
+  { label: "Practice", href: "/practice" },
   { label: "Review Center", href: "/review" },
   { label: "Culture Passport", href: "/passport" },
-  { label: "Compare Cultures", href: "/compare" },
   { label: "Learning Progress", href: "/mastery" },
   { label: "Achievements", href: "/achievements" },
+  { label: "Compare Cultures", href: "/compare" },
 ] as const;
 
 /** Secondary authenticated navigation (bottom of the sidebar / "More" menu). */

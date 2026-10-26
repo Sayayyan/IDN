@@ -64,7 +64,7 @@ class PracticeSeeder extends Seeder
                 // Cultural context, kept separate from the "why this works"
                 // explanation: the why answers "why this answer", the note
                 // answers "what should I understand about the culture".
-                'culture_note' => 'In Indonesian conversation, "Apa kabar?" can work as a greeting and as a real question about how someone is doing. The reply is not fixed: a short answer is common, and it can be adjusted to the situation and to how well you know the person.',
+                'culture_note' => 'In Indonesian conversation, "Apa kabar?" can work as a greeting and as a real question about how someone is doing. The reply is not fixed. A short answer is common, and it can be adjusted to the situation and to how well you know the person.',
             ],
             [
                 'expression' => 'Senang bertemu dengan Anda',
@@ -72,6 +72,7 @@ class PracticeSeeder extends Seeder
                 'situation' => 'You are being introduced to a teacher in a formal setting.',
                 'prompt' => 'Which opening fits this situation best?',
                 'distractors' => ['Halo'],
+                'culture_note' => '"Senang bertemu dengan Anda" is a polite first-meeting phrase. "Anda" keeps the tone formal, while "kamu" or "Senang kenal" is more natural with friends and classmates.',
             ],
             [
                 'expression' => 'Selamat pagi',
@@ -79,6 +80,7 @@ class PracticeSeeder extends Seeder
                 'situation' => 'You arrive at school in the morning and greet your teacher.',
                 'prompt' => 'Which greeting fits this moment?',
                 'distractors' => ['Apa kabar?', 'Terima kasih'],
+                'culture_note' => '"Selamat pagi" is used in the morning. Later in the day, "Selamat siang" or "Selamat sore" fits better. A friendly "Halo" works in many informal situations.',
             ],
             [
                 'expression' => 'Selamat sore',
@@ -86,6 +88,7 @@ class PracticeSeeder extends Seeder
                 'situation' => 'You arrive at a friend\'s home in the late afternoon.',
                 'prompt' => 'Which greeting fits this time of day?',
                 'distractors' => ['Selamat siang', 'Selamat malam'],
+                'culture_note' => '"Selamat sore" is a late-afternoon greeting, roughly from mid-afternoon until the sky begins to darken. If you are unsure about the time, "Halo" is a safe, friendly choice.',
             ],
             [
                 'expression' => 'Sampai jumpa',
@@ -93,6 +96,7 @@ class PracticeSeeder extends Seeder
                 'situation' => 'You are leaving a classmate after school.',
                 'prompt' => 'Which goodbye fits a friendly, informal departure?',
                 'distractors' => ['Permisi', 'Sama-sama'],
+                'culture_note' => '"Sampai jumpa" means "see you later" and works in many friendly goodbyes. When leaving someone\'s home, "Permisi dulu" is another polite way to announce that you are going.',
             ],
         ],
         'meeting-new-people-japan' => [
@@ -102,6 +106,7 @@ class PracticeSeeder extends Seeder
                 'situation' => 'You are introduced to someone for the first time.',
                 'prompt' => 'Which expression fits a first meeting?',
                 'distractors' => ['こんにちは', 'すみません'],
+                'culture_note' => '"はじめまして" (hajimemashite) is used when you meet someone for the first time. A light bow and your name usually follow, and "よろしくお願いします" can close the introduction.',
             ],
             [
                 'expression' => 'すみません',
@@ -109,6 +114,7 @@ class PracticeSeeder extends Seeder
                 'situation' => 'You need a stranger\'s attention to ask for directions.',
                 'prompt' => 'Which expression fits this situation?',
                 'distractors' => ['こんにちは', 'おはようございます'],
+                'culture_note' => '"すみません" (sumimasen) can get someone\'s attention, offer a light apology, or thank someone for a favor. The situation and your tone decide which meaning is heard.',
             ],
             [
                 'expression' => 'おはよう',
@@ -116,6 +122,7 @@ class PracticeSeeder extends Seeder
                 'situation' => 'You greet a close classmate before the first lesson.',
                 'prompt' => 'Which greeting fits a casual morning moment?',
                 'distractors' => ['こんばんは', 'またね'],
+                'culture_note' => '"おはよう" is a casual morning greeting for friends, family, and classmates you know well. With a teacher or someone older, use the polite form "おはようございます".',
             ],
             [
                 'expression' => 'こんばんは',
@@ -123,6 +130,7 @@ class PracticeSeeder extends Seeder
                 'situation' => 'You meet a neighbour after dark.',
                 'prompt' => 'Which greeting fits this time of day?',
                 'distractors' => ['おはよう', 'さようなら'],
+                'culture_note' => '"こんばんは" is an evening greeting used after dark. It is not a goodbye, so use it when you meet someone rather than when you leave.',
             ],
             [
                 'expression' => 'またね',
@@ -130,6 +138,7 @@ class PracticeSeeder extends Seeder
                 'situation' => 'You leave your friends after school.',
                 'prompt' => 'Which goodbye fits close friends?',
                 'distractors' => ['さようなら', 'おやすみなさい'],
+                'culture_note' => '"またね" is a casual goodbye between friends and classmates. "さようなら" can sound more formal or final, so it is less common in everyday chats among close friends.',
             ],
             [
                 'expression' => '失礼します',
@@ -137,6 +146,7 @@ class PracticeSeeder extends Seeder
                 'situation' => 'You leave the classroom while the teacher is still there.',
                 'prompt' => 'Which phrase politely excuses your departure?',
                 'distractors' => ['お願いします', 'ごめんなさい'],
+                'culture_note' => '"失礼します" (shitsurei shimasu) is often said when entering or leaving a room, especially when others are still there. It politely acknowledges the people you are passing or leaving.',
             ],
             [
                 'expression' => 'お願いします',
@@ -144,6 +154,7 @@ class PracticeSeeder extends Seeder
                 'situation' => 'You ask a teacher for help after class.',
                 'prompt' => 'Which phrase makes a polite request?',
                 'distractors' => ['ごめんなさい', '失礼します'],
+                'culture_note' => '"お願いします" (onegaishimasu) is a polite way to make a request or ask for help. It can stand alone or follow what you need, and it softens the request.',
             ],
             [
                 'expression' => 'お名前は何ですか',
@@ -151,6 +162,7 @@ class PracticeSeeder extends Seeder
                 'situation' => 'You have just met a classmate and want to know their name.',
                 'prompt' => 'Which question asks for a name politely?',
                 'distractors' => ['お会いできてうれしいです', 'どうぞよろしく'],
+                'culture_note' => '"お名前は何ですか" (onamae wa nan desu ka) asks for someone\'s name politely. In many situations, using a family name plus "-san" is a safe way to address them until they invite you to use something else.',
             ],
             [
                 'expression' => 'お会いできてうれしいです',
@@ -158,6 +170,7 @@ class PracticeSeeder extends Seeder
                 'situation' => 'You meet a host family for the first time.',
                 'prompt' => 'Which phrase warmly says you are glad to meet them?',
                 'distractors' => ['お名前は何ですか', 'お世話になります'],
+                'culture_note' => '"お会いできてうれしいです" (oai dekite ureshii desu) means you are glad to meet someone. It fits a first meeting or a formal introduction, and a light bow often accompanies it.',
             ],
         ],
         'school-social-life-south-korea' => [
@@ -167,6 +180,7 @@ class PracticeSeeder extends Seeder
                 'situation' => 'You are introduced to someone for the first time.',
                 'prompt' => 'Which expression fits a first meeting?',
                 'distractors' => ['안녕하세요', '감사합니다'],
+                'culture_note' => '"처음 뵙겠습니다" (cheoeum boepgesseumnida) is a formal first-meeting greeting. A slight bow and a clear introduction help, and it is a safe choice with teachers, elders, or new adults.',
             ],
             [
                 'expression' => '안녕하세요',
@@ -174,8 +188,37 @@ class PracticeSeeder extends Seeder
                 'situation' => 'You greet your teacher at school.',
                 'prompt' => 'Which greeting fits this situation?',
                 'distractors' => ['안녕'],
+                'culture_note' => '"안녕하세요" (annyeonghaseyo) is the polite everyday greeting. Use it with teachers, older students, and people you have just met. "안녕" is casual and better saved for close friends.',
             ],
         ],
+    ];
+
+    /**
+     * A few lessons repeat an expression that also appears in a newer material.
+     * These lesson-specific notes keep every question distinct while staying
+     * relevant to the lesson the learner is reading.
+     */
+    private const LESSON_CULTURE_NOTES = [
+        'meeting-new-people-japan|greetings-self-introduction|はじめまして|situation_response' => '"はじめまして" is the first line of a self-introduction. In a school setting, say it clearly, give your name, and finish with "よろしくお願いします" so the other person knows how to continue.',
+        'meeting-new-people-japan|greetings-self-introduction|すみません|situation_response' => '"すみません" is a useful word to have ready in class. It can call a teacher\'s attention, excuse a small mistake, or thank someone for helping you.',
+        'meeting-new-people-indonesia|greetings-introductions|Apa kabar?|situation_response' => '"Apa kabar?" is a friendly opener in many Indonesian conversations. It can be a real question or a light greeting, so a short answer and a return question usually keep the exchange comfortable.',
+        'meeting-new-people-indonesia|greetings-introductions|Senang bertemu dengan Anda|formality' => '"Senang bertemu dengan Anda" is a formal way to say you are pleased to meet someone. In a classroom or office, it pairs well with a clear name and a polite tone.',
+        'meeting-new-people-indonesia|greetings-introductions|Selamat pagi|situation_response' => '"Selamat pagi" is a morning greeting. If you meet the same person later, "Selamat siang" or "Selamat sore" shows that you noticed the time of day.',
+        'meeting-new-people-indonesia|greetings-introductions|Senang bertemu dengan Anda|translation' => 'A polite first meeting often includes a smile, a clear name, and this phrase. The exact gesture can vary, so follow the other person\'s lead.',
+    ];
+
+    /**
+     * Culture notes for exercises generated from the catalog rather than
+     * authored one by one. Keyed by journey slug, expression text, and type so
+     * every generated question still gets its own note.
+     */
+    private const DERIVED_CULTURE_NOTES = [
+        'meeting-new-people-indonesia|Permisi|situation_response' => '"Permisi" is a flexible polite word. It can mean "excuse me" when passing someone, "may I come in?" at a door, or "goodbye, I am leaving" when you step away. The situation makes the meaning clear.',
+        'meeting-new-people-indonesia|Senang bertemu dengan Anda|translation' => 'When you say this phrase, a smile and a light nod are usually enough. A handshake is welcome in many settings, but follow the other person\'s cue rather than assuming.',
+        'meeting-new-people-indonesia|Senang berkenalan dengan Anda|translation' => '"Senang berkenalan dengan Anda" is a warm, polite way to close an introduction. With classmates or new friends, "Senang kenal!" sounds more relaxed and is often enough.',
+        'everyday-communication-united-kingdom|How do you do?|situation_response' => '"How do you do?" is a formal greeting used at introductions. It is not really a question about your health, and the traditional reply is simply "How do you do?" back.',
+        'everyday-communication-united-kingdom|How do you do?|translation' => 'This phrase can sound quite formal and is less common among younger people. "Nice to meet you" is a friendly, modern choice for most introductions.',
+        'everyday-communication-united-kingdom|Lovely weather we\'re having|translation' => 'Weather comments are a low-pressure way to start a conversation. The exact weather matters less than the friendly signal, and a short reply such as "It\'s lovely, isn\'t it?" keeps it going.',
     ];
 
     public function run(): void
@@ -394,7 +437,7 @@ class PracticeSeeder extends Seeder
                 prompt: $spec['prompt'] ?? null,
                 optionIds: $optionIds,
                 correctOptionId: $expression->id,
-                cultureNote: $spec['culture_note'] ?? null,
+                cultureNote: $this->cultureNoteFor($lesson, $expression, $spec['type'], $spec['culture_note'] ?? null),
             );
         }
 
@@ -420,6 +463,7 @@ class PracticeSeeder extends Seeder
                 prompt: null,
                 optionIds: $optionIds,
                 correctOptionId: $flagship->id,
+                cultureNote: $this->cultureNoteFor($lesson, $flagship, LessonPractice::TYPE_SITUATION_RESPONSE),
             );
         }
 
@@ -474,10 +518,27 @@ class PracticeSeeder extends Seeder
                 correctOptionId: null,
                 expected: $expected,
                 tokens: $tokens,
+                cultureNote: $this->cultureNoteFor($lesson, $expression, LessonPractice::TYPE_TRANSLATION),
             );
         }
 
         return $builders;
+    }
+
+    private function cultureNoteFor(Lesson $lesson, $expression, string $type, ?string $fallback = null): ?string
+    {
+        $key = ($lesson->journey?->slug ?? '').'|'.($lesson->slug ?? '').'|'.(string) $expression->original_text.'|'.$type;
+
+        return self::LESSON_CULTURE_NOTES[$key]
+            ?? $fallback
+            ?? $this->derivedCultureNote($lesson, $expression, $type);
+    }
+
+    private function derivedCultureNote(Lesson $lesson, $expression, string $type): ?string
+    {
+        $key = ($lesson->journey?->slug ?? '').'|'.(string) $expression->original_text.'|'.$type;
+
+        return self::DERIVED_CULTURE_NOTES[$key] ?? null;
     }
 
     /**

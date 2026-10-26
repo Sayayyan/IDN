@@ -10,7 +10,10 @@ import type { User, Country } from "@/types";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Profil" };
+export async function generateMetadata() {
+  const isId = (await getLocale()) === "id";
+  return { title: isId ? "Profil" : "Profile" };
+}
 
 const goalLabels: Record<string, { id: string; en: string }> = {
   study: { id: "Studi", en: "Study" },

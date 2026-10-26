@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
+import { ScriptText } from "@/components/ui/script-text";
 import { MissionFeedback, missionFeedbackLabel } from "@/features/journey/mission-feedback";
 import { ApiError } from "@/services/api";
 import { getAuthToken, serverFetch } from "@/services/server";
@@ -9,7 +10,10 @@ import { tx } from "@/lib/content-id";
 import type { MissionAttempt } from "@/types";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Decision Path — Culture Simulation" };
+export async function generateMetadata() {
+  const isId = (await getLocale()) === "id";
+  return { title: isId ? "Jalur Keputusan — Simulasi Budaya" : "Decision Path — Culture Simulation" };
+}
 
 export default async function DecisionMapPage({ params }: { params: Promise<{ id: string; attempt: string }> }) {
   const { id, attempt } = await params;
@@ -59,10 +63,14 @@ export default async function DecisionMapPage({ params }: { params: Promise<{ id
                         <span className="mt-2 block pl-5 text-xs text-text-muted">{missionFeedbackLabel(decision.choice.feedbackCategory, isId)}</span>
                       </summary>
                       <div className="space-y-5 border-t border-border p-4 sm:p-5">
-                        <p className="whitespace-pre-line text-sm leading-relaxed text-fg">{tx(decision.storyText, locale)}</p>
+                        <p className="whitespace-pre-line text-sm leading-relaxed text-fg">
+                          <ScriptText text={tx(decision.storyText, locale)} locale={locale} />
+                        </p>
                         <div>
                           <h2 className="text-xs font-semibold uppercase tracking-wide text-text-muted">{isId ? "Pilihanmu" : "Your choice"}</h2>
-                          <p className="mt-2 text-sm leading-relaxed text-fg">“{tx(decision.choice.choiceText, locale)}”</p>
+                          <p className="mt-2 text-sm leading-relaxed text-fg">
+                            “<ScriptText text={tx(decision.choice.choiceText, locale)} locale={locale} showMeaning />”
+                          </p>
                         </div>
                         <MissionFeedback choice={decision.choice} relatedMaterial={decision.relatedMaterial} locale={locale} />
                       </div>

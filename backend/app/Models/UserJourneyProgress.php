@@ -16,6 +16,9 @@ class UserJourneyProgress extends Model
 
     public const STATUS_IN_PROGRESS = 'in_progress';
 
+    /** Learner stopped the journey; progress is kept and can be resumed. */
+    public const STATUS_PAUSED = 'paused';
+
     public const STATUS_COMPLETED = 'completed';
 
     protected $casts = [

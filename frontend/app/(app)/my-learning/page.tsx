@@ -15,13 +15,25 @@ import type { Journey, LearnerProgress, User } from "@/types";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Perjalanan Saya" };
+export async function generateMetadata() {
+  const isId = (await getLocale()) === "id";
+  return { title: isId ? "Perjalanan Saya" : "My Learning" };
+}
 
-export default async function MyLearningPage() {
+export default async function MyLearningPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string }>;
+}) {
   const locale = await getLocale();
   const isId = locale === "id";
   const token = await getAuthToken();
   if (!token) redirect("/login");
+  const { view } = await searchParams;
+  // Dashboard links here with ?view=paused when it wants a focused list of
+  // stopped journeys. In that mode we hide the active and completed sections
+  // so the page matches the link's promise.
+  const pausedOnly = view === "paused";
 
   const progress = await serverFetch<{ data: LearnerProgress }>(`/me/progress`).catch(
     () => null
@@ -62,6 +74,7 @@ export default async function MyLearningPage() {
 
   const journeyProgress = progress.data.journeys;
   const inProgress = journeyProgress.filter((p) => p.status === "in_progress");
+  const paused = journeyProgress.filter((p) => p.status === "paused");
   const completed = journeyProgress.filter((p) => p.status === "completed");
 
   const rows = (list: typeof journeyProgress) =>
@@ -70,20 +83,41 @@ export default async function MyLearningPage() {
       .filter((r): r is { p: typeof journeyProgress[number]; journey: Journey } => !!r.journey);
 
   const inProgressRows = rows(inProgress);
+  const pausedRows = rows(paused);
   const completedRows = rows(completed);
 
   return (
     <div className="flex w-full flex-1 flex-col">
       <DashboardHeader
-        title={isId ? "Perjalanan Saya" : "My Learning"}
+        title={
+          pausedOnly
+            ? (isId ? "Perjalanan yang Dihentikan" : "Stopped Journeys")
+            : (isId ? "Perjalanan Saya" : "My Learning")
+        }
         subtitle={
-          isId
-            ? "Semua perjalanan yang sedang dan sudah kamu ikuti."
-            : "Journeys you are currently taking and have completed."
+          pausedOnly
+            ? (isId
+              ? "Progresmu tetap tersimpan. Buka salah satu untuk melanjutkannya lagi."
+              : "Your progress is saved. Open one to continue it again.")
+            : (isId
+              ? "Perjalanan yang sedang berjalan, dihentikan, dan sudah selesai."
+              : "Journeys in progress, stopped, and completed.")
         }
       />
 
+      {pausedOnly && (
+        <div className="mb-6">
+          <Link
+            href="/my-learning"
+            className="text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            {isId ? "Lihat semua perjalanan" : "View all journeys"}
+          </Link>
+        </div>
+      )}
+
       {/* In progress. */}
+      {!pausedOnly && (
       <section aria-labelledby="in-progress-title" className="mb-10 flex flex-1 flex-col">
         <h2 id="in-progress-title" className="mb-4 font-heading text-lg font-semibold text-fg">
           {isId ? "Sedang Dipelajari" : "In progress"}
@@ -151,8 +185,82 @@ export default async function MyLearningPage() {
           </ul>
         )}
       </section>
+      )}
+
+      {/* Stopped journeys stay here so they are easy to resume later. */}
+      {pausedOnly && pausedRows.length === 0 && (
+        <EmptyState
+          className="mb-10 flex-1 surface-paper rounded-lg"
+          title={isId ? "Tidak ada perjalanan yang dihentikan" : "No stopped journeys"}
+          description={
+            isId
+              ? "Perjalanan yang kamu hentikan akan muncul di sini agar mudah dilanjutkan lagi."
+              : "Journeys you stop will appear here so they are easy to resume."
+          }
+          action={
+            <Link href="/my-learning">
+              <Button size="sm" variant="outline">
+                {isId ? "Lihat semua perjalanan" : "View all journeys"}
+              </Button>
+            </Link>
+          }
+        />
+      )}
+      {pausedRows.length > 0 && (
+        <section aria-labelledby="paused-title" className="mb-10 flex flex-1 flex-col">
+          <h2 id="paused-title" className="mb-1 font-heading text-lg font-semibold text-fg">
+            {isId ? "Dihentikan" : "Stopped"}
+            <span className="ml-2 text-sm font-normal text-text-muted">
+              ({pausedRows.length})
+            </span>
+          </h2>
+          <p className="mb-4 text-sm text-text-muted">
+            {isId
+              ? "Progresmu tetap tersimpan. Buka perjalanan ini untuk melanjutkannya lagi kapan saja."
+              : "Your progress is saved. Open a journey to continue it again whenever you like."}
+          </p>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {pausedRows.map(({ p, journey }) => (
+              <li key={p.journeyId} className="flex flex-col surface-paper rounded-lg p-5">
+                {journey.country && (
+                  <p className="text-xs text-text-subtle">
+                    {journey.country.flagEmoji} {tx(journey.country.name, locale)}
+                  </p>
+                )}
+                <Link
+                  href={`/journeys/${journey.slug}`}
+                  className="mt-1 font-heading text-base font-semibold text-fg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  {tx(journey.title, locale)}
+                </Link>
+                <div className="mt-3">
+                  <Progress
+                    value={journeyPercent(p)}
+                    max={100}
+                    label={
+                      isId
+                        ? `${journeyPercent(p)}% pelajaran selesai · ${labelDifficulty(journey.difficulty, locale)}`
+                        : `${journeyPercent(p)}% lessons complete · ${labelDifficulty(journey.difficulty, locale)}`
+                    }
+                  />
+                </div>
+                <div className="mt-4 flex items-center justify-between">
+                  <Badge variant="outline">{isId ? "Dihentikan" : "Stopped"}</Badge>
+                  <Link
+                    href={`/journeys/${journey.slug}`}
+                    className="text-sm font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    {isId ? "Lanjutkan" : "Continue"}
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Completed. */}
+      {!pausedOnly && (
       <section aria-labelledby="completed-title" className="flex flex-1 flex-col">
         <h2 id="completed-title" className="mb-4 font-heading text-lg font-semibold text-fg">
           {isId ? "Selesai" : "Completed"}
@@ -202,6 +310,7 @@ export default async function MyLearningPage() {
           </ul>
         )}
       </section>
+      )}
     </div>
   );
 }

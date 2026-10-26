@@ -35,7 +35,7 @@ export function PublicNavbar() {
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden items-center gap-6 md:flex">
+          <div className="hidden items-center gap-6 lg:flex">
             {publicNav.map((item) => {
               const active = pathname === item.href;
               return (
@@ -56,7 +56,7 @@ export function PublicNavbar() {
           </div>
 
           {/* Desktop actions */}
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-3 lg:flex">
             <LanguageSwitcher />
             <ThemeToggle />
             <Link href="/login">
@@ -76,7 +76,7 @@ export function PublicNavbar() {
             aria-label={isId ? "Buka atau tutup menu" : "Toggle menu"}
             aria-expanded={isOpen}
             aria-controls="mobile-nav"
-            className="rounded-lg p-2 text-foreground hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:hidden"
+            className="rounded-lg p-2 text-foreground hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
           >
             {isOpen ? (
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -93,7 +93,7 @@ export function PublicNavbar() {
         {/* Mobile menu */}
         <div
           id="mobile-nav"
-          className="overflow-hidden transition-all duration-300 ease-in-out md:hidden"
+          className="overflow-hidden transition-all duration-300 ease-in-out lg:hidden"
           style={{ maxHeight: isOpen ? "480px" : "0px", opacity: isOpen ? 1 : 0 }}
         >
           <div className="flex flex-col gap-1 pb-4 pt-2">

@@ -10,7 +10,7 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <header className="border-b border-border">
+      <header className="sticky top-0 z-40 border-b border-border bg-background">
         <div className="relative mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
@@ -31,7 +31,7 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
         </div>
       </header>
 
-      <main id="main-content" className="flex flex-1 items-center justify-center">
+      <main id="main-content" className="flex flex-1 items-center justify-center overflow-y-auto">
         {children}
       </main>
     </div>

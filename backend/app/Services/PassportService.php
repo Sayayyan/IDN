@@ -19,6 +19,15 @@ class PassportService
 {
     public function __construct(private readonly ProgressionService $progression) {}
 
+    /**
+     * Cross-cultural stamps and connections, derived from the challenge
+     * completion ledger so they stay backend-authoritative.
+     */
+    private function crossCulturalSection(User $user): array
+    {
+        return app(CrossCulturalChallengeService::class)->passportSection($user);
+    }
+
     public function awardForCompletion(User $user, Country $country): void
     {
         if (! Country::published()->whereKey($country->id)->exists()
@@ -119,6 +128,24 @@ class PassportService
             ->groupBy('j.country_id')
             ->selectRaw('j.country_id, COUNT(DISTINCT CASE WHEN a.is_passed = ? THEN a.quiz_id END) as completed', [true])
             ->get()->keyBy('country_id');
+        // Earliest recorded start per country, so the client can show how long a
+        // culture path took instead of only the completion moment. We take the
+        // first of any stage: journey start, material open, mission, or quiz.
+        $journeyStarts = DB::table('user_journey_progress as p')->join('journeys as j', 'j.id', '=', 'p.journey_id')
+            ->where('p.user_id', $user->id)->whereNotNull('p.started_at')->groupBy('j.country_id')
+            ->selectRaw('j.country_id, MIN(p.started_at) as started_at')->get()->keyBy('country_id');
+        $materialStarts = DB::table('user_lesson_progress as p')->join('lessons as l', 'l.id', '=', 'p.lesson_id')
+            ->join('journeys as j', 'j.id', '=', 'l.journey_id')->where('p.user_id', $user->id)
+            ->whereNotNull('p.started_at')->groupBy('j.country_id')
+            ->selectRaw('j.country_id, MIN(p.started_at) as started_at')->get()->keyBy('country_id');
+        $missionStarts = DB::table('user_scenario_attempts as a')->join('scenarios as s', 's.id', '=', 'a.scenario_id')
+            ->join('journeys as j', 'j.id', '=', 's.journey_id')->where('a.user_id', $user->id)
+            ->whereNotNull('a.started_at')->groupBy('j.country_id')
+            ->selectRaw('j.country_id, MIN(a.started_at) as started_at')->get()->keyBy('country_id');
+        $quizStarts = DB::table('quiz_attempts as a')->join('quizzes as q', 'q.id', '=', 'a.quiz_id')
+            ->join('journeys as j', 'j.id', '=', 'q.journey_id')->where('a.user_id', $user->id)
+            ->whereNotNull('a.started_at')->groupBy('j.country_id')
+            ->selectRaw('j.country_id, MIN(a.started_at) as started_at')->get()->keyBy('country_id');
         $activityCountries = $journeys->where('started', '>', 0)->keys()
             ->merge($materials->keys())->merge($missions->keys())
             ->merge($quizzes->keys())->merge($stamps->keys());
@@ -136,11 +163,18 @@ class PassportService
             if (! $stamps->has($country->id) && $progress['completed']) {
                 $this->reconcile($user, $country);
             }
+            $starts = collect([
+                $journeyStarts->get($country->id)?->started_at,
+                $materialStarts->get($country->id)?->started_at,
+                $missionStarts->get($country->id)?->started_at,
+                $quizStarts->get($country->id)?->started_at,
+            ])->filter()->map(fn ($date) => Carbon::parse($date));
             $items[] = [
                 'country' => ['id' => $country->id, 'name' => $country->name, 'slug' => $country->slug, 'flagEmoji' => $country->flag_emoji],
                 'status' => $progress['completed'] ? 'completed' : ($hasActivity ? 'in_progress' : 'not_started'),
                 'isActive' => $user->profile?->active_country_id === $country->id,
                 'stamp' => null,
+                'startedAt' => $starts->isEmpty() ? null : $starts->sort()->first()->toIso8601String(),
                 'progress' => array_intersect_key($progress, array_flip(['journeysTotal', 'journeysCompleted', 'percent', 'completed'])),
                 'counts' => [
                     'journeysCompleted' => (int) ($journeys->get($country->id)?->completed ?? 0),
@@ -170,6 +204,7 @@ class PassportService
                 'totalXp' => max(0, (int) XpTransaction::where('user_id', $user->id)->sum('amount')),
             ],
             'countries' => $items,
+            'crossCultural' => $this->crossCulturalSection($user),
         ];
     }
 }

@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ScriptText } from "@/components/ui/script-text";
 import type { Expression } from "@/types";
 import { useLocale } from "@/components/locale-provider";
 import { labelFormality } from "@/lib/labels";
 import { tx } from "@/lib/content-id";
+import { scriptLang, hasScript, splitExpression } from "@/lib/script-text";
 
 const formalityVariant: Record<string, "primary" | "success" | "warning" | "outline"> = {
   formal: "primary",
@@ -32,6 +34,8 @@ function ExpressionCard({ expression, index }: { expression: Expression; index: 
   const isId = locale === "id";
   const [audioError, setAudioError] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const reading = splitExpression(expression.originalText);
+  const roman = expression.transliteration || reading.roman;
 
   function play() {
     if (!expression.audioUrl || audioError) return;
@@ -59,11 +63,29 @@ function ExpressionCard({ expression, index }: { expression: Expression; index: 
             {index}
           </span>
           <div>
-            <p className="font-heading text-lg font-semibold text-fg">
-              {expression.originalText}
-            </p>
-            {expression.transliteration && (
-              <p className="text-sm italic text-text-muted">{expression.transliteration}</p>
+            {reading.block ? (
+              <>
+                <p
+                  className="font-heading text-lg font-semibold text-fg"
+                  lang={scriptLang(reading.script)}
+                >
+                  {reading.script}
+                </p>
+                {roman && (
+                  <p className="text-sm italic text-text-muted" lang={`${scriptLang(reading.script)}-Latn`}>
+                    {roman}
+                  </p>
+                )}
+              </>
+            ) : (
+              <>
+                <p className="font-heading text-lg font-semibold text-fg">
+                  <ScriptText text={expression.originalText} locale={locale} />
+                </p>
+                {!hasScript(expression.originalText) && expression.transliteration && (
+                  <p className="text-sm italic text-text-muted">{expression.transliteration}</p>
+                )}
+              </>
             )}
           </div>
         </div>
@@ -75,13 +97,15 @@ function ExpressionCard({ expression, index }: { expression: Expression; index: 
       <p className="text-base font-medium text-fg">{tx(expression.translation, locale)}</p>
 
       {expression.usageExplanation && (
-        <p className="text-sm text-text-muted">{tx(expression.usageExplanation, locale)}</p>
+        <p className="text-sm text-text-muted">
+          <ScriptText text={tx(expression.usageExplanation, locale)} locale={locale} />
+        </p>
       )}
 
       {expression.exampleSituation && (
         <p className="border-l-2 border-primary/30 pl-3 text-sm text-text-muted">
           <span className="font-medium text-fg">{isId ? "Contoh: " : "Example: "}</span>
-          {tx(expression.exampleSituation, locale)}
+          <ScriptText text={tx(expression.exampleSituation, locale)} locale={locale} />
         </p>
       )}
 

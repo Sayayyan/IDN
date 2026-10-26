@@ -17,7 +17,9 @@ import {
 } from "@/components/ui/icons";
 import { ApiError } from "@/services/api";
 import { contentApi } from "@/services/content";
+import { ScriptText } from "@/components/ui/script-text";
 import { tx } from "@/lib/content-id";
+import { hasScript } from "@/lib/script-text";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/locale";
 import type {
@@ -627,16 +629,20 @@ function PracticeExercise({
           <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
             {isId ? "Situasi" : "Situation"}
           </p>
-          <p className="mt-1 text-sm leading-relaxed text-fg">{tx(item.situation, locale)}</p>
+          <p className="mt-1 text-sm leading-relaxed text-fg">
+            <ScriptText text={tx(item.situation, locale)} locale={locale} />
+          </p>
         </div>
       )}
 
       <div>
         <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">{isId ? "Tugas" : "Task"}</p>
-        <h2 className="mt-1 font-heading text-lg font-semibold leading-snug text-fg">{taskText}</h2>
+        <h2 className="mt-1 font-heading text-lg font-semibold leading-snug text-fg">
+          <ScriptText text={taskText} locale={locale} />
+        </h2>
         {item.sourceText && (
           <p className="mt-2 rounded-md border border-border bg-surface-alt px-3 py-2 text-sm text-fg">
-            {tx(item.sourceText, locale)}
+            <ScriptText text={tx(item.sourceText, locale)} locale={locale} />
           </p>
         )}
       </div>
@@ -722,7 +728,9 @@ function PracticeExercise({
                 )}
               </div>
               {attempt.revealedAnswer && (
-                <p className="mt-1 font-heading text-base text-fg">{attempt.revealedAnswer}</p>
+                <p className="mt-1 font-heading text-base text-fg">
+                  <ScriptText text={tx(attempt.revealedAnswer, locale)} locale={locale} showMeaning />
+                </p>
               )}
               <p className="mt-1 text-sm text-text-muted">
                 {isId ? "Jawabanmu telah tersimpan." : "Your answer has been saved."}
@@ -769,7 +777,11 @@ function PracticeExercise({
               {/* Authored retry copy wins; otherwise a hint that points at the
                   dimension the exercise is testing, never a misleading one. */}
               <p className="mt-1 text-sm leading-relaxed text-text-muted">
-                {attempt.feedback ? tx(attempt.feedback, locale) : retryHint(item, isId)}
+                {attempt.feedback ? (
+                  <ScriptText text={tx(attempt.feedback, locale)} locale={locale} />
+                ) : (
+                  retryHint(item, isId)
+                )}
               </p>
             </div>
 
@@ -778,7 +790,9 @@ function PracticeExercise({
                 <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
                   {isId ? "Jawaban yang tepat" : "The correct answer"}
                 </p>
-                <p className="mt-1 font-heading text-base text-fg">{attempt.revealedAnswer}</p>
+                <p className="mt-1 font-heading text-base text-fg">
+                  <ScriptText text={tx(attempt.revealedAnswer, locale)} locale={locale} showMeaning />
+                </p>
               </div>
             )}
 
@@ -921,11 +935,11 @@ function ExplanationPanel({ attempt, locale }: { attempt: PracticeAttemptResult;
         <div className="mt-2">
           <p className="text-xs text-text-subtle">{isId ? "Ungkapan" : "Expression"}</p>
           <p className="font-heading text-base text-fg">
-            {explanation.original}
-            {explanation.transliteration && (
-              <span className="ml-2 text-sm text-text-muted">{explanation.transliteration}</span>
-            )}
+            <ScriptText text={tx(explanation.original, locale)} locale={locale} />
           </p>
+          {explanation.transliteration && !hasScript(explanation.original) && (
+            <p className="mt-1 text-sm text-text-muted">{explanation.transliteration}</p>
+          )}
         </div>
       )}
 
@@ -934,7 +948,9 @@ function ExplanationPanel({ attempt, locale }: { attempt: PracticeAttemptResult;
           {rows.map((row) => (
             <div key={row.label}>
               <dt className="text-xs text-text-subtle">{row.label}</dt>
-              <dd className="text-sm text-fg">{row.value}</dd>
+              <dd className="text-sm text-fg">
+                <ScriptText text={row.value} locale={locale} />
+              </dd>
             </div>
           ))}
         </dl>
@@ -942,7 +958,7 @@ function ExplanationPanel({ attempt, locale }: { attempt: PracticeAttemptResult;
 
       {explanation.why && (
         <p className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-text-muted">
-          {tx(explanation.why, locale)}
+          <ScriptText text={tx(explanation.why, locale)} locale={locale} />
         </p>
       )}
     </div>
@@ -963,8 +979,14 @@ function CultureNotePanel({
       <p className="text-xs font-semibold uppercase tracking-wide text-coral">
         💡 {isId ? "Catatan Budaya" : "Culture Note"}
       </p>
-      {note.title && <p className="mt-2 text-sm font-medium text-fg">{tx(note.title, locale)}</p>}
-      <p className="mt-1 text-sm leading-relaxed text-text-muted">{tx(note.body, locale)}</p>
+      {note.title && (
+        <p className="mt-2 text-sm font-medium text-fg">
+          <ScriptText text={tx(note.title, locale)} locale={locale} />
+        </p>
+      )}
+      <p className="mt-1 text-sm leading-relaxed text-text-muted">
+        <ScriptText text={tx(note.body, locale)} locale={locale} />
+      </p>
     </div>
   );
 }

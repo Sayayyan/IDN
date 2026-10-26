@@ -91,4 +91,14 @@ export const contentApi = {
         } | null;
       }>
     >("/api/progress/cultures/active"),
+  stopJourney: (journeyId: number) =>
+    api.delete<
+      ApiResponse<{
+        stopped: boolean;
+        alreadyCompleted: boolean;
+        journeyId: number;
+        status: string | null;
+        activeCultureCleared: boolean;
+      }>
+    >(`/api/progress/journeys/${journeyId}/stop`),
 };

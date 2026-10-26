@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { DashboardHeader } from "@/components/layout/dashboard-header";
+import { buttonLinkClasses } from "@/components/ui/button";
 import { getAuthToken, serverFetch } from "@/services/server";
 import { getLocale } from "@/services/locale";
 import { tx } from "@/lib/content-id";
@@ -21,8 +23,7 @@ interface ReviewResponse {
   data: { items: ReviewItem[]; total: number };
 }
 
-const actionClass =
-  "inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-ink transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg";
+const actionClass = buttonLinkClasses.primary;
 
 export async function generateMetadata() {
   const isId = (await getLocale()) === "id";
@@ -47,19 +48,15 @@ export default async function ReviewPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8">
-      <header className="space-y-2">
-        <p className="text-sm font-medium text-primary">
-          {isId ? "Ulangi materi yang sudah dipelajari" : "Revisit what you have learned"}
-        </p>
-        <h1 className="text-2xl font-bold tracking-tight text-fg sm:text-3xl">
-          {isId ? "Ulangi Materi" : "Review Center"}
-        </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-text-muted">
-          {isId
-            ? "Lihat kembali bahan belajar yang perlu kamu ulangi. Kamu juga bisa meLanjutkan Bahan Belajar yang sudah kamu mulai."
-            : "Revisit learning materials that are worth reviewing. You can also Continue Learning Materials you have already started."}
-        </p>
-      </header>
+      <DashboardHeader
+        kicker={isId ? "Ulangi materi yang sudah dipelajari" : "Revisit what you have learned"}
+        title={isId ? "Ulangi Materi" : "Review Center"}
+        subtitle={
+          isId
+            ? "Lihat kembali bahan belajar yang perlu kamu ulangi. Kamu juga bisa melanjutkan bahan belajar yang sudah kamu mulai."
+            : "Revisit learning materials that are worth reviewing. You can also continue learning materials you have already started."
+        }
+      />
 
       {failed ? (
         <div className="flex flex-1 items-center justify-center">
@@ -85,8 +82,8 @@ export default async function ReviewPage() {
             </h2>
             <p className="mb-5 mt-2 text-sm leading-relaxed text-text-muted">
               {isId
-                ? "Belum ada bahan belajar yang perlu diulang. Terus belajar; rekomendasi bisa muncul setelah Kuis Akhir atau Simulasi Budaya, atau saat kamu sudah mulai membaca tetapi belum menyelesaikannya."
-                : "There is nothing to review yet. Keep learning; recommendations can appear after a Final Quiz or Culture Simulation, or when you have started a material but not finished it."}
+                ? "Belum ada bahan belajar yang perlu diulang. Terus belajar. Rekomendasi bisa muncul setelah Kuis Akhir atau Simulasi Budaya, atau saat kamu sudah mulai membaca tetapi belum menyelesaikannya."
+                : "There is nothing to review yet. Keep learning. Recommendations can appear after a Final Quiz or Culture Simulation, or when you have started a material but not finished it."}
             </p>
             <Link href="/continue" className={actionClass}>
               {isId ? "Lanjutkan Belajar" : "Continue Learning"}

@@ -74,7 +74,7 @@ export default async function PracticePage({ params }: PageProps) {
             </h1>
             <p className="mx-auto mt-2 max-w-md text-sm text-text-muted">
               {isId
-                ? "Koneksi ke server mungkin terganggu. Kamu masih masuk; coba muat ulang halaman ini."
+                ? "Koneksi ke server mungkin terganggu. Kamu masih masuk. Coba muat ulang halaman ini."
                 : "The connection to the server may have been interrupted. You are still signed in — try loading this page again."}
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-3">

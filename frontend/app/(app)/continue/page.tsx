@@ -1,13 +1,17 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
+import { buttonLinkClasses } from "@/components/ui/button";
 import { getAuthToken, serverFetch } from "@/services/server";
 import { getLocale } from "@/services/locale";
 import { contentApi } from "@/services/content";
 import type { LearnerProgress } from "@/types";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Lanjutkan Perjalanan" };
+export async function generateMetadata() {
+  const isId = (await getLocale()) === "id";
+  return { title: isId ? "Lanjutkan Perjalanan" : "Continue Journey" };
+}
 
 export default async function ContinuePage() {
   const token = await getAuthToken();
@@ -23,16 +27,19 @@ export default async function ContinuePage() {
   // dashboard names on its "continue" card — so every "Continue Journey"
   // entry point opens the journey the learner last touched. `nextAction`
   // belongs to the active culture's path and may name a different journey,
-  // so it is only the fallback when nothing is in progress.
+  // so it is only the last resort when nothing is in progress or paused.
   const catalog = await contentApi.journeys();
-  const latest = progress.journeys
-    .filter((row) => row.status === "in_progress")
-    .sort((a, b) =>
-      new Date(b.lastActivityAt ?? b.startedAt ?? 0).getTime() -
-      new Date(a.lastActivityAt ?? a.startedAt ?? 0).getTime()
-    )
-    .map((row) => catalog.find((journey) => journey.id === row.journeyId))
-    .find((journey) => !!journey);
+  const latestJourney = (rows: typeof progress.journeys) =>
+    rows
+      .sort((a, b) =>
+        new Date(b.lastActivityAt ?? b.startedAt ?? 0).getTime() -
+        new Date(a.lastActivityAt ?? a.startedAt ?? 0).getTime()
+      )
+      .map((row) => catalog.find((journey) => journey.id === row.journeyId))
+      .find((journey) => !!journey);
+  const latest =
+    latestJourney(progress.journeys.filter((row) => row.status === "in_progress")) ??
+    latestJourney(progress.journeys.filter((row) => row.status === "paused"));
   if (latest) redirect(`/journeys/${latest.slug}`);
 
   if (progress.nextAction) redirect(progress.nextAction.url);
@@ -51,7 +58,7 @@ export default async function ContinuePage() {
           </p>
           <Link
             href="/explore"
-            className="mt-4 inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-ink hover:bg-primary-dark"
+            className={`mt-4 ${buttonLinkClasses.primary}`}
           >
             {isId ? "Jelajahi Budaya" : "Explore Cultures"}
           </Link>

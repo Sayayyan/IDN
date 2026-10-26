@@ -100,7 +100,7 @@ class JourneySeeder extends Seeder
                             ['original_text' => 'Sama-sama', 'transliteration' => null, 'translation' => 'You\'re welcome', 'usage_explanation' => 'The standard response to "terima kasih".', 'formality' => 'neutral', 'example_situation' => 'After someone thanks you.', 'sort_order' => 3],
                         ],
                         'insights' => [
-                            ['title' => 'Gotong royong: mutual help', 'body' => 'The idea of gotong royong, communal mutual assistance, shapes how people offer and accept help. Refusing help can sometimes read as cold; accepting it gracefully is part of building trust.', 'sort_order' => 1],
+                            ['title' => 'Gotong royong: mutual help', 'body' => 'The idea of gotong royong, communal mutual assistance, shapes how people offer and accept help. Refusing help can sometimes read as cold. Accepting it gracefully is part of building trust.', 'sort_order' => 1],
                         ],
                     ],
                 ],
@@ -153,7 +153,7 @@ class JourneySeeder extends Seeder
                     [
                         'title' => 'Polite Small Talk',
                         'order' => 1,
-                        'content' => 'British conversation leans heavily on understatement, indirectness, and the weather. "Not bad" can mean "excellent"; "a bit of a problem" can mean "a serious problem".',
+                        'content' => 'British conversation leans heavily on understatement, indirectness, and the weather. "Not bad" can mean "excellent". "A bit of a problem" can mean "a serious problem".',
                         'expressions' => [
                             ['original_text' => 'How do you do?', 'transliteration' => null, 'translation' => 'A formal first-meeting greeting (not a real question)', 'usage_explanation' => 'Traditionally replied to with the same phrase, not with an actual report on how you are.', 'formality' => 'formal', 'example_situation' => 'Being introduced at a formal event.', 'sort_order' => 1],
                             ['original_text' => 'You alright?', 'transliteration' => null, 'translation' => 'Hello / How are you? (casual)', 'usage_explanation' => 'A very common informal greeting. It is not a question about your health, just say "Yeah, you?"', 'formality' => 'casual', 'example_situation' => 'Meeting a friend on the street.', 'sort_order' => 2],
@@ -162,7 +162,7 @@ class JourneySeeder extends Seeder
                             ['original_text' => 'Sorry', 'transliteration' => null, 'translation' => 'Apology / excuse me / what did you say?', 'usage_explanation' => 'Used to apologize, to get attention, or to ask someone to repeat themselves. Britain apologizes frequently as a social lubricant.', 'formality' => 'neutral', 'example_situation' => 'Bumping into someone or not hearing what was said.', 'sort_order' => 5],
                         ],
                         'insights' => [
-                            ['title' => 'Understatement is a virtue', 'body' => 'Saying something is "quite good" may be high praise; "not terrible" can be a compliment. Bragging or overstatement can read as boastful. Reading the gap between words and meaning is a key skill.', 'sort_order' => 1],
+                            ['title' => 'Understatement is a virtue', 'body' => 'Saying something is "quite good" may be high praise. "Not terrible" can be a compliment. Bragging or overstatement can read as boastful. Reading the gap between words and meaning is a key skill.', 'sort_order' => 1],
                             ['title' => 'Humor as connection', 'body' => 'Self-deprecation, irony, and dry humor are common ways to build rapport. Being the butt of your own joke is often a sign of friendliness, not low self-esteem.', 'sort_order' => 2],
                         ],
                     ],

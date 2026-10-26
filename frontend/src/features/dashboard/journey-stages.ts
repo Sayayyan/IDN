@@ -66,6 +66,6 @@ export function journeyStagePercent(progress: JourneyProgress): number {
 /** Materials-based share of progress; completion always reports 100%. */
 export function journeyPercent(progress: JourneyProgress): number {
   if (progress.status === "completed") return 100;
-  if (progress.status !== "in_progress") return 0;
+  if (progress.status === "not_started") return 0;
   return Math.round(lessonRatio(progress) * 100);
 }

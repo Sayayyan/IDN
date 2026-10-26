@@ -144,6 +144,13 @@ export async function POST(
     return proxy(request, "POST", `/quizzes/attempts/${segments[1]}/submit`);
   }
 
+  if (
+    segments.length === 3 && segments[0] === "cross-cultural-challenges" &&
+    /^[a-z0-9-]+$/.test(segments[1]) && segments[2] === "complete"
+  ) {
+    return proxy(request, "POST", `/cross-cultural/${segments[1]}/complete`);
+  }
+
   return badRequest("Not found.", 404);
 }
 
@@ -156,6 +163,13 @@ export async function DELETE(
 
   if (segments.length === 2 && segments[0] === "cultures" && segments[1] === "active") {
     return proxy(request, "DELETE", "/cultures/active");
+  }
+
+  if (
+    segments.length === 3 && segments[0] === "journeys" &&
+    /^\d+$/.test(segments[1]) && segments[2] === "stop"
+  ) {
+    return proxy(request, "DELETE", `/journeys/${segments[1]}/stop`);
   }
 
   return badRequest("Not found.", 404);

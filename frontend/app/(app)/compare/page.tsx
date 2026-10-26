@@ -1,12 +1,18 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { DashboardHeader } from "@/components/layout/dashboard-header";
+import { buttonLinkClasses } from "@/components/ui/button";
 import { serverFetch, getAuthToken } from "@/services/server";
 import { getLocale } from "@/services/locale";
 import { ApiError } from "@/services/api";
 import { tx } from "@/lib/content-id";
+import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Compare Cultures" };
+export async function generateMetadata() {
+  const isId = (await getLocale()) === "id";
+  return { title: isId ? "Bandingkan Budaya" : "Compare Cultures" };
+}
 
 interface ComparisonData {
   eligible: boolean;
@@ -38,11 +44,15 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
   const selectClass = "h-11 w-full rounded-md border border-border-strong bg-surface px-3 text-sm text-fg";
   return (
     <div className="mx-auto w-full max-w-5xl">
-      <header className="mb-8">
-        <p className="text-xs font-semibold uppercase tracking-wider text-coral">{isId ? "Hubungkan pemahamanmu" : "Connect what you learned"}</p>
-        <h1 className="mt-2 font-heading text-2xl font-semibold text-fg sm:text-3xl">{isId ? "Bandingkan Budaya" : "Compare Cultures"}</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-muted">{isId ? "Lihat bagaimana situasi serupa dapat dipahami dalam konteks budaya yang berbeda. Perbandingan bukan aturan universal tentang suatu negara." : "Explore how similar situations may be understood in different cultural contexts. These comparisons are not universal rules about a country."}</p>
-      </header>
+      <DashboardHeader
+        kicker={isId ? "Hubungkan pemahamanmu" : "Connect what you learned"}
+        title={isId ? "Bandingkan Budaya" : "Compare Cultures"}
+        subtitle={
+          isId
+            ? "Lihat bagaimana situasi serupa dapat dipahami dalam konteks budaya yang berbeda. Perbandingan bukan aturan universal tentang suatu negara."
+            : "Explore how similar situations may be understood in different cultural contexts. These comparisons are not universal rules about a country."
+        }
+      />
 
       {invalidPair ? (
         <section role="alert" className="surface-paper rounded-lg p-6">
@@ -54,9 +64,9 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
         <section className="rounded-lg border border-dashed border-border bg-surface p-6 sm:p-8">
           <h2 className="font-heading text-lg font-semibold text-fg">{isId ? "Bangun dasar sebelum membandingkan" : "Build a foundation before comparing"}</h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-muted">{data?.reason === "insufficient_content"
-            ? (isId ? "Konten perbandingan untuk budaya yang kamu pelajari belum cukup tersedia. Lanjutkan belajar; konten akan muncul setelah tersedia." : "There is not enough published comparison content for the cultures you have learned. Keep learning; content appears when it is ready.")
+            ? (isId ? "Konten perbandingan untuk budaya yang kamu pelajari belum cukup tersedia. Lanjutkan belajar. Konten akan muncul setelah tersedia." : "There is not enough published comparison content for the cultures you have learned. Keep learning. Content appears when it is ready.")
             : (isId ? "Selesaikan setidaknya satu Bahan Belajar pada masing-masing dari dua budaya untuk membuka perbandingan. Membuka halaman atau memulai Perjalanan saja tidak dihitung." : "Complete at least one Learning Material in each of two cultures to unlock comparison. Opening a page or starting a Journey alone does not count.")}</p>
-          <Link href="/explore" className="mt-5 inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-ink hover:bg-primary-dark">{isId ? "Jelajahi budaya" : "Explore cultures"}</Link>
+          <Link href="/explore" className={cn(buttonLinkClasses.primary, "mt-5 px-5")}>{isId ? "Jelajahi budaya" : "Explore cultures"}</Link>
         </section>
       ) : (
         <>
@@ -74,7 +84,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
                 {data.countries.map(country => <option key={country.id} value={country.id}>{tx(country.name, locale)}</option>)}
               </select>
             </div>
-            <button type="submit" className="min-h-11 rounded-md bg-primary px-5 text-sm font-medium text-primary-ink hover:bg-primary-dark">{isId ? "Bandingkan" : "Compare"}</button>
+            <button type="submit" className={cn(buttonLinkClasses.primary, "px-5")}>{isId ? "Bandingkan" : "Compare"}</button>
           </form>
           {data.topics.length === 0 ? <p className="rounded-lg border border-border p-6 text-sm text-text-muted">{isId ? "Belum ada topik terpublikasi yang sama untuk pasangan ini. Coba pasangan budaya lain." : "No shared published topics for this pair yet. Try another culture pair."}</p> : (
             <div className="space-y-8">

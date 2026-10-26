@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Achievement;
+use App\Models\CrossCulturalCompletion;
 use App\Models\QuizAttempt;
 use App\Models\User;
 use App\Models\UserJourneyProgress;
@@ -71,9 +72,26 @@ class AchievementService
             'quizzes_passed' => QuizAttempt::where('user_id', $user->id)
                 ->where('is_passed', true)
                 ->count() >= $value,
+            // Cross-cultural challenges count only their published instances.
+            'cross_cultural_challenges_completed' => CrossCulturalCompletion::where('user_id', $user->id)
+                ->whereHas('challenge', fn ($query) => $query->where('is_published', true))
+                ->count() >= $value,
+            // Same count logic as the passport country stamp: every published
+            // required journey of the country completed. Stays dynamic when a
+            // new country is published later.
+            'countries_completed' => $this->completedCountryCount($user) >= $value,
             'xp_total' => $user->xp_total >= $value,
             'level_reached' => $user->level >= $value,
             default => false,
         };
+    }
+
+    /**
+     * Countries whose published required journeys are all completed,
+     * mirroring ProgressionService::culturePathProgress()->completed.
+     */
+    private function completedCountryCount(User $user): int
+    {
+        return app(CrossCulturalChallengeService::class)->completedCountries($user)->count();
     }
 }

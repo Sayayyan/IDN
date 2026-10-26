@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type Variant = "info" | "success" | "warning" | "danger";
@@ -11,9 +11,9 @@ const variantClasses: Record<Variant, string> = {
   danger: "border-l-danger bg-danger/[0.06] text-fg",
 };
 
-export interface AlertProps extends HTMLAttributes<HTMLDivElement> {
+export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   variant?: Variant;
-  title?: string;
+  title?: ReactNode;
 }
 
 export function Alert({ className, variant = "info", title, children, ...props }: AlertProps) {

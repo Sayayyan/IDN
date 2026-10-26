@@ -31,6 +31,11 @@
   --success: #3c6b3a;
   --warning: #b07a1c;
   --danger: #a3312a;
+  /* Filled destructive buttons stay a true red with white ink in both themes,
+     so "red button" always reads as white text rather than inheriting a
+     theme ink that can turn dark. `--danger` itself stays a text colour. */
+  --danger-fill: #a3312a;
+  --danger-ink: #ffffff;
   --coral: #bd5843;
   --lavender: #6a4a63;
   --lime: #6d7c3a;
@@ -82,6 +87,10 @@
   --success: #7d9d62;
   --warning: #d9a45a;
   --danger: #e0705e;
+  /* Darker red for filled buttons so white ink keeps AA contrast on the
+     lighter dark-theme surface. `--danger` stays the readable text tone. */
+  --danger-fill: #b8432f;
+  --danger-ink: #ffffff;
   --coral: #d97b62;
   --lavender: #a98ba3;
   --lime: #9aa869;
@@ -133,6 +142,9 @@
   --color-primary-light: var(--primary-light);
   --color-primary-dark: var(--primary-dark);
   --color-primary-ink: var(--primary-ink);
+  /* Alias kept so `text-primary-fg` resolves to the same readable ink instead
+     of silently falling back to the inherited page colour. */
+  --color-primary-fg: var(--primary-ink);
   --color-secondary: var(--secondary);
   --color-lavender: var(--lavender);
   --color-coral: var(--coral);
@@ -142,6 +154,8 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
+  --color-danger-fill: var(--danger-fill);
+  --color-danger-ink: var(--danger-ink);
   --color-card: var(--card);
   --color-input: var(--input-bg);
   --color-rule: var(--rule-ink);

@@ -26,6 +26,17 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Cross-Cultural Challenge ("Tantangan Lintas Budaya")
+    |--------------------------------------------------------------------------
+    |
+    | Granted once per published challenge, on the first authoritative
+    | completion. Replays and refreshes are no-ops (see CrossCulturalService).
+    */
+
+    'cross_cultural_xp' => (int) env('GAMIFICATION_CROSS_CULTURAL_XP', 150),
+
+    /*
+    |--------------------------------------------------------------------------
     | Explorer titles
     |--------------------------------------------------------------------------
     |

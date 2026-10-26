@@ -45,7 +45,7 @@ class KoreaUkRequiredContent
                     [
                         'type' => 'key_takeaway',
                         'title' => 'Start polite, then adjust',
-                        'content' => 'Use 안녕하세요 as your default greeting. Listen for how others address you, and ask if you are unsure. Respectful language is not about being perfect; it is about showing that you are paying attention to the relationship.',
+                        'content' => 'Use 안녕하세요 as your default greeting. Listen for how others address you, and ask if you are unsure. Respectful language is not about being perfect. It is about showing that you are paying attention to the relationship.',
                     ],
                 ],
             ],
@@ -57,17 +57,17 @@ class KoreaUkRequiredContent
                     [
                         'type' => 'text',
                         'title' => 'What small talk does',
-                        'content' => 'Small talk is a short, friendly conversation about everyday things. It can help people feel comfortable before a longer conversation begins. In the UK, small talk often happens when people meet, wait, or share a space. It is usually light and easy to join. You do not need a clever answer; a short reply and a question back are often enough.',
+                        'content' => 'Small talk is a short, friendly conversation about everyday things. It can help people feel comfortable before a longer conversation begins. In the UK, small talk often happens when people meet, wait, or share a space. It is usually light and easy to join. You do not need a clever answer. A short reply and a question back are often enough.',
                     ],
                     [
                         'type' => 'text',
                         'title' => 'Common small-talk situations',
-                        'content' => 'People may make small talk while waiting for a bus, in a queue, at school, at work, or with a neighbour. Common openers include "How are you?", "You alright?", and comments about the weather or the day. A simple reply such as "Not bad, thanks. You?" keeps the conversation going. Small talk can be brief; it does not always need to become a long conversation.',
+                        'content' => 'People may make small talk while waiting for a bus, in a queue, at school, at work, or with a neighbour. Common openers include "How are you?", "You alright?", and comments about the weather or the day. A simple reply such as "Not bad, thanks. You?" keeps the conversation going. Small talk can be brief. It does not always need to become a long conversation.',
                     ],
                     [
                         'type' => 'text',
                         'title' => 'Softened and indirect language',
-                        'content' => 'Some speakers soften what they say to sound friendly or less direct. "Not bad" can mean "good", and "a bit of a problem" can describe something serious. This is a common tendency, not a rule for everyone. Tone, relationship, and context matter. If you are unsure, ask a short follow-up question instead of guessing. Directness is not rude by itself; it is the situation that shapes how it lands.',
+                        'content' => 'Some speakers soften what they say to sound friendly or less direct. "Not bad" can mean "good", and "a bit of a problem" can describe something serious. This is a common tendency, not a rule for everyone. Tone, relationship, and context matter. If you are unsure, ask a short follow-up question instead of guessing. Directness is not rude by itself. It is the situation that shapes how it lands.',
                     ],
                     [
                         'type' => 'example',

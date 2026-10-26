@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
+import { ScriptText } from "@/components/ui/script-text";
 import { tx } from "@/lib/content-id";
 import type { Locale } from "@/lib/locale";
 import type { MissionDecision, ScenarioChoice, ScenarioFeedback } from "@/types";
@@ -22,8 +23,12 @@ export function MissionFeedback({ choice, relatedMaterial, locale }: {
       <Badge variant={choice.feedbackCategory === "great" ? "success" : choice.feedbackCategory === "good" ? "primary" : "warning"}>
         {missionFeedbackLabel(choice.feedbackCategory, isId)}
       </Badge>
-      <h3 className="font-heading text-lg font-semibold text-fg">{tx(choice.feedbackTitle, locale)}</h3>
-      <p className="whitespace-pre-line text-sm leading-relaxed text-text-muted">{tx(choice.feedbackBody, locale)}</p>
+      <h3 className="font-heading text-lg font-semibold text-fg">
+        <ScriptText text={tx(choice.feedbackTitle, locale)} locale={locale} />
+      </h3>
+      <p className="whitespace-pre-line text-sm leading-relaxed text-text-muted">
+        <ScriptText text={tx(choice.feedbackBody, locale)} locale={locale} />
+      </p>
       {relatedMaterial && (
         <div className="border-t border-border pt-3">
           <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">{isId ? "Pembelajaran terkait" : "Related learning"}</p>

@@ -31,6 +31,8 @@ class XpService
 
     public const REASON_SCENARIO_COMPLETED = 'scenario_completed';
 
+    public const REASON_CROSS_CULTURAL_COMPLETED = 'cross_cultural_completed';
+
     public const REASON_PRACTICE_ITEM_COMPLETED = 'practice_item_completed';
 
     public const REASON_ACHIEVEMENT = 'achievement';

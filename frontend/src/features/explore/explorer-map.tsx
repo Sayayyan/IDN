@@ -20,9 +20,9 @@ import { WORLD_LAND_PATH, WORLD_VIEW_BOX } from "./world-land";
  */
 
 /**
- * Callout labels are hidden on phones (the list directly below names every
- * culture there) and, from `sm` up, flip above/below their dot so close
- * neighbours such as Korea and Japan keep separate labels.
+ * Callout labels stay visible at every width and flip above/below their dot so
+ * close neighbours such as Korea and Japan keep separate labels. The text list
+ * below repeats every culture, so the map is never the only way in.
  */
 const LABEL_EDGE_TOP = 22;
 const LABEL_EDGE_BOTTOM = 78;
@@ -161,24 +161,25 @@ export function ExplorerMap({
                   aria-label={`${name} — ${statusLabel}, ${percent}% ${
                     isId ? "selesai" : "complete"
                   }, ${total} ${journeyWord(total)}`}
-                  className="group absolute z-10 h-0 w-0 rounded-full focus-visible:outline-none"
+                  className="group absolute z-10 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt"
                   style={{ left: `${xPercent}%`, top: `${yPercent}%` }}
                 >
                   {/* The dot marks the real coordinate and scales with the map,
-                      so close neighbours never merge into one blob. */}
+                      so close neighbours never merge into one blob. The link box
+                      around it is 44px so the marker stays tappable on phones. */}
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "absolute left-1/2 top-1/2 h-[max(7px,1.5cqw)] w-[max(7px,1.5cqw)] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-surface shadow-sm transition-transform duration-200 group-hover:scale-150 group-focus-visible:scale-150 motion-reduce:transition-none",
+                      "h-[max(9px,1.5cqw)] w-[max(9px,1.5cqw)] rounded-full border-2 border-surface shadow-sm transition-transform duration-200 group-hover:scale-150 group-focus-visible:scale-150 motion-reduce:transition-none",
                       badge.dot
                     )}
                   />
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "absolute hidden items-center gap-1 whitespace-nowrap rounded-full border border-border bg-surface px-2 py-0.5 text-[11px] font-medium text-fg shadow-sm transition-shadow group-focus-visible:ring-2 group-focus-visible:ring-primary sm:flex motion-reduce:transition-none",
+                      "absolute flex items-center gap-1 whitespace-nowrap rounded-full border border-border bg-surface px-1.5 py-0.5 text-[10px] font-medium text-fg shadow-sm transition-shadow group-focus-visible:ring-2 group-focus-visible:ring-primary sm:px-2 sm:text-[11px] motion-reduce:transition-none",
                       horizontal,
-                      labelAbove ? "bottom-3.5" : "top-3.5"
+                      labelAbove ? "bottom-1/2 mb-1.5" : "top-1/2 mt-1.5"
                     )}
                   >
                     <span className="text-sm leading-none">{country.flagEmoji}</span>

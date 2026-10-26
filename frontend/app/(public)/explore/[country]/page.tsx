@@ -126,40 +126,23 @@ export default async function CountryPage({ params }: PageProps) {
         )}
       </section>
 
-      {/* Progress CTA for guests; direct links for signed-in users. */}
-      <div className="mt-12 rounded-md border border-dashed border-border p-6 text-center">
-        {isLoggedIn ? (
-          <>
-            <p className="text-sm text-text-muted">
-              {isId
-                ? `Ingin mencatat progres kamu di ${tx(country.name, locale)}? Buka salah satu perjalanan di atas, atau lihat ringkasan di Jejak Budaya.`
-                : `Want to track your progress across ${country.name}? Open one of the journeys above, or see the summary in your Culture Passport.`}
-            </p>
-            <div className="mt-3 flex justify-center gap-3">
-              <Link href="/passport">
-                <Button size="sm">{isId ? "Buka Jejak Budaya" : "Open Culture Passport"}</Button>
-              </Link>
-              <Link href="/my-learning">
-                <Button variant="outline" size="sm">{isId ? "Perjalanan Saya" : "My Learning"}</Button>
-              </Link>
-            </div>
-          </>
-        ) : (
-          <>
-            <p className="text-sm text-text-muted">
-              {isId ? `Ingin mencatat progres kamu di ${tx(country.name, locale)}?` : `Want to track your progress across ${country.name}?`}
-            </p>
-            <div className="mt-3 flex justify-center gap-3">
-              <Link href="/register">
-                <Button size="sm">{isId ? "Buat akun gratis" : "Create free account"}</Button>
-              </Link>
-              <Link href="/login">
-                <Button variant="outline" size="sm">{isId ? "Masuk" : "Login"}</Button>
-              </Link>
-            </div>
-          </>
-        )}
-      </div>
+      {/* Guests still need a reason to sign up. Signed-in learners get no
+          extra navigation here so choosing a journey stays the only step. */}
+      {!isLoggedIn && (
+        <div className="mt-12 rounded-md border border-dashed border-border p-6 text-center">
+          <p className="text-sm text-text-muted">
+            {isId ? `Ingin mencatat progres kamu di ${tx(country.name, locale)}?` : `Want to track your progress across ${country.name}?`}
+          </p>
+          <div className="mt-3 flex justify-center gap-3">
+            <Link href="/register">
+              <Button size="sm">{isId ? "Buat akun gratis" : "Create free account"}</Button>
+            </Link>
+            <Link href="/login">
+              <Button variant="outline" size="sm">{isId ? "Masuk" : "Login"}</Button>
+            </Link>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

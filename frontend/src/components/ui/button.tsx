@@ -19,7 +19,7 @@ const variantClasses: Record<Variant, string> = {
   ghost:
     "border border-transparent bg-transparent text-fg hover:bg-surface-alt active:translate-y-px",
   danger:
-    "bg-danger text-primary-ink border border-danger/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] hover:brightness-92 hover:-translate-y-px active:translate-y-0",
+    "bg-danger-fill text-danger-ink border border-danger/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] hover:brightness-92 hover:-translate-y-px active:translate-y-0",
   gold: "bg-accent text-primary-ink border border-accent/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] hover:brightness-95 hover:-translate-y-px active:translate-y-0",
   subtle:
     "bg-surface-alt text-fg border border-border hover:border-primary/50 hover:text-primary active:translate-y-px",
@@ -31,6 +31,18 @@ const sizeClasses: Record<Size, string> = {
   lg: "h-12 px-6 text-[0.9375rem] gap-2.5",
   icon: "h-9 w-9",
 };
+
+/**
+ * A link that looks like a button. Kept next to `Button` so a change to the
+ * primary ink/background is never applied to one and forgotten in the other.
+ * Uses `min-h-11` so the target stays 44px tall even with short labels.
+ */
+export const buttonLinkClasses = {
+  primary:
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-ink transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+  outline:
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-border-strong px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+} as const;
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;

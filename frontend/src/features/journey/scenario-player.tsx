@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
+import { ScriptText } from "@/components/ui/script-text";
 import { useLocale } from "@/components/locale-provider";
 import { tx } from "@/lib/content-id";
 import { cn } from "@/lib/utils";
@@ -63,7 +64,7 @@ export function ScenarioPlayer({ scenario, attemptId, startAttempt, submitChoice
       setFeedback(data);
       setPhase("feedback");
     } catch {
-      setError(isId ? "Respons belum diterima. Coba kirim ulang pilihan yang sama; keputusan tidak akan dihitung dua kali." : "No response received. Retry the same choice; your decision will not be counted twice.");
+      setError(isId ? "Respons belum diterima. Coba kirim ulang pilihan yang sama. Keputusan tidak akan dihitung dua kali." : "No response received. Retry the same choice. Your decision will not be counted twice.");
     } finally {
       busy.current = false;
       setLoading(false);
@@ -114,7 +115,9 @@ export function ScenarioPlayer({ scenario, attemptId, startAttempt, submitChoice
           <h2 ref={heading} tabIndex={-1} id="mission-step-title" className="mb-5 rounded-sm font-heading text-lg font-semibold text-fg">
             {situation.characterName || (isId ? "Apa yang terjadi?" : "What is happening?")}
           </h2>
-          <p className="mb-7 whitespace-pre-line text-base leading-relaxed text-fg sm:text-lg">{tx(situation.storyText, locale)}</p>
+          <p className="mb-7 whitespace-pre-line text-base leading-relaxed text-fg sm:text-lg">
+            <ScriptText text={tx(situation.storyText, locale)} locale={locale} />
+          </p>
           <fieldset disabled={loading}>
             <legend className="mb-3 text-sm font-semibold text-fg">{isId ? "Bagaimana kamu merespons dalam situasi ini?" : "How would you respond in this situation?"}</legend>
             <ul className="space-y-3">
@@ -125,7 +128,9 @@ export function ScenarioPlayer({ scenario, attemptId, startAttempt, submitChoice
                     aria-pressed={selectedChoiceId === choice.id}
                     className={cn("flex min-h-14 w-full items-start gap-3 rounded-lg border p-4 text-left transition-colors motion-reduce:transition-none disabled:opacity-60", selectedChoiceId === choice.id ? "border-primary bg-primary/5" : "border-border bg-surface hover:border-primary/50 hover:bg-surface-elevated")}>
                     <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border text-xs font-semibold text-text-muted">{String.fromCharCode(65 + index)}</span>
-                    <span className="break-words text-sm leading-relaxed text-fg">{tx(choice.choiceText, locale)}</span>
+                    <span className="break-words text-sm leading-relaxed text-fg">
+                      <ScriptText text={tx(choice.choiceText, locale)} locale={locale} showMeaning />
+                    </span>
                   </button>
                 </li>
               ))}

@@ -48,10 +48,10 @@ export default async function MaterialReadingPage({ params }: PageProps) {
   }
 
   const { material: lesson, status, progress } = data;
-  const journey = await contentApi.journey(slug).catch(() => null);
-  const materialsResponse = await serverFetch<{ data: JourneyMaterialsIndex }>(
-    `/journeys/${slug}/materials`
-  );
+  const [journey, materialsResponse] = await Promise.all([
+    contentApi.journey(slug).catch(() => null),
+    serverFetch<{ data: JourneyMaterialsIndex }>(`/journeys/${slug}/materials`),
+  ]);
   const materialsIndex = materialsResponse?.data;
   // Sibling navigation.
   const siblings = materialsIndex?.materials ?? [];

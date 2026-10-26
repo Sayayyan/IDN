@@ -55,6 +55,7 @@ export function LandingNavbar() {
         <div className="hidden items-center gap-2 justify-self-end lg:flex">
           <LanguageSwitcher />
           <ThemeToggle className="h-8 w-8 rounded-sm" />
+          <span aria-hidden="true" className="mx-1 h-5 w-px bg-border" />
           <Link
             href="/login"
             className="px-2 text-[0.8125rem] font-semibold text-fg transition-colors hover:text-primary"
@@ -95,18 +96,27 @@ export function LandingNavbar() {
                 {link.label}
               </Link>
             ))}
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <LanguageSwitcher />
-              <ThemeToggle className="h-8 w-8 rounded-sm" />
-              <Link href="/login" className="px-1 text-sm font-semibold text-fg">
-                {isId ? "Masuk" : "Login"}
-              </Link>
-              <Link
-                href="/register"
-                className="ml-auto inline-flex min-h-10 items-center justify-center rounded-sm border border-fg bg-fg px-4 text-sm font-semibold text-bg"
-              >
-                {isId ? "Daftar" : "Sign up"}
-              </Link>
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <LanguageSwitcher />
+                <ThemeToggle className="h-8 w-8 rounded-sm" />
+              </div>
+              <div className="flex items-center gap-2">
+                <Link
+                  href="/login"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex min-h-10 items-center justify-center rounded-sm border border-border px-4 text-sm font-semibold text-fg transition-colors hover:bg-surface-alt active:bg-surface-alt"
+                >
+                  {isId ? "Masuk" : "Login"}
+                </Link>
+                <Link
+                  href="/register"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex min-h-10 items-center justify-center rounded-sm border border-fg bg-fg px-4 text-sm font-semibold text-bg transition-colors hover:bg-primary hover:border-primary hover:text-primary-ink"
+                >
+                  {isId ? "Daftar" : "Sign up"}
+                </Link>
+              </div>
             </div>
           </div>
         </div>

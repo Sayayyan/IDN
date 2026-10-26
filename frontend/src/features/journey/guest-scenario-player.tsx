@@ -4,6 +4,7 @@ import { useState, useCallback, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Alert } from "@/components/ui/alert";
+import { ScriptText } from "@/components/ui/script-text";
 import { cn } from "@/lib/utils";
 import type { Scenario, ScenarioChoice, ScenarioSituation } from "@/types";
 import { useLocale } from "@/components/locale-provider";
@@ -139,7 +140,9 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
           )}
 
           <h2 id="situation-title" className="sr-only">{isId ? "Situasi" : "Situation"} {visitedCount}</h2>
-          <p className="mb-6 text-lg leading-relaxed text-fg">{tx(current.storyText, locale)}</p>
+          <p className="mb-6 text-lg leading-relaxed text-fg">
+            <ScriptText text={tx(current.storyText, locale)} locale={locale} />
+          </p>
 
           <fieldset>
             <legend className="mb-3 text-sm font-semibold text-fg">{isId ? "Apa yang akan kamu lakukan?" : "What would you do?"}</legend>
@@ -166,7 +169,9 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
                       >
                         {letter}
                       </span>
-                      <span className="text-sm text-fg">{tx(choice.choiceText, locale)}</span>
+                      <span className="text-sm text-fg">
+                        <ScriptText text={tx(choice.choiceText, locale)} locale={locale} showMeaning />
+                      </span>
                     </button>
                   </li>
                 );
@@ -228,8 +233,21 @@ function FeedbackCard({ choice, locale }: { choice: ScenarioChoice; locale: Loca
   };
 
   return (
-    <Alert variant="info" title={tx(fb.feedbackTitle, locale) || (isId ? "Umpan balik" : "Feedback")}>
-      <p>{tx(fb.feedbackBody, locale) || (isId ? "Umpan balik belum tersedia." : "No feedback available.")}</p>
+    <Alert
+      variant="info"
+      title={
+        <ScriptText
+          text={tx(fb.feedbackTitle, locale) || (isId ? "Umpan balik" : "Feedback")}
+          locale={locale}
+        />
+      }
+    >
+      <p>
+        <ScriptText
+          text={tx(fb.feedbackBody, locale) || (isId ? "Umpan balik belum tersedia." : "No feedback available.")}
+          locale={locale}
+        />
+      </p>
     </Alert>
   );
 }

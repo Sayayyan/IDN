@@ -95,7 +95,11 @@ class LearningMaterialController extends Controller
             ->where(function ($q) use ($material) {
                 $q->where('slug', $material)->orWhere('id', $material);
             })
-            ->with(['sections', 'expressions', 'cultureInsights'])
+            ->with([
+                'sections',
+                'expressions' => fn ($query) => $query->where('is_published', true),
+                'cultureInsights',
+            ])
             ->firstOrFail();
 
         $user = $request->user();

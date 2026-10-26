@@ -15,7 +15,10 @@ import type { Country, Journey, LearnerProgress } from "@/types";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Jelajah Budaya" };
+export async function generateMetadata() {
+  const isId = (await getLocale()) === "id";
+  return { title: isId ? "Jelajah Budaya" : "Explore Cultures" };
+}
 
 export default async function ExplorePage({
   searchParams,
@@ -52,7 +55,7 @@ export default async function ExplorePage({
   );
   const startedIds = new Set(
     journeyProgress
-      .filter((p) => p.status === "in_progress")
+      .filter((p) => p.status === "in_progress" || p.status === "paused")
       .map((p) => p.journeyId)
   );
 
@@ -80,16 +83,26 @@ export default async function ExplorePage({
       const haystack = `${country.name} ${tx(country.name, locale)} ${country.introduction} ${tx(country.introduction, locale)}`.toLowerCase();
       if (!haystack.includes(query)) return false;
     }
-    if (status !== "all" && countryState(country) !== status) return false;
+    const state = countryState(country);
+    // Finished cultures leave the default jelajah so starting a new journey
+    // only shows fresh options; they stay reachable through the "Selesai" tab.
+    if (status === "all" && state === "completed") return false;
+    if (status !== "all" && state !== status) return false;
     return true;
   });
 
   const statusTabs = [
-    { key: "all", id: "Semua", en: "All" },
+    { key: "all", id: "Tersedia", en: "Available" },
     { key: "in_progress", id: "Diproses", en: "In progress" },
     { key: "not_started", id: "Belum dimulai", en: "Not started" },
     { key: "completed", id: "Selesai", en: "Completed" },
   ];
+
+  // The default tab intentionally hides finished cultures, so it needs its own
+  // empty state instead of claiming the catalogue is empty.
+  const completedCount = countries.filter((country) => countryState(country) === "completed").length;
+  const hiddenByCompletion =
+    !query && status === "all" && visibleCountries.length === 0 && completedCount > 0;
 
   const viewTabs = [
     { key: "cards" as const, id: "Kartu", en: "Cards", Icon: LayoutGridIcon },
@@ -204,7 +217,24 @@ export default async function ExplorePage({
             : "Cultures could not be loaded. Make sure the backend is running, then refresh."}
         </div>
       ) : visibleCountries.length === 0 ? (
-        query || status !== "all" ? (
+        hiddenByCompletion ? (
+          <EmptyState
+            title={isId ? "Semua budaya sudah selesai" : "Every culture is complete"}
+            description={
+              isId
+                ? "Budaya yang sudah kamu tuntaskan tidak ditampilkan di sini agar kamu fokus ke pilihan baru. Lihat kembali di tab Selesai."
+                : "Cultures you have finished are hidden here so you can focus on new ones. Review them in the Completed tab."
+            }
+            action={
+              <Link
+                href="/explore?status=completed"
+                className="text-sm font-medium text-primary hover:text-primary-dark"
+              >
+                {isId ? "Lihat budaya selesai" : "View completed cultures"}
+              </Link>
+            }
+          />
+        ) : query || status !== "all" ? (
           <EmptyState
             title={isId ? "Tidak ada hasil" : "No results"}
             description={

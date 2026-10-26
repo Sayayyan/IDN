@@ -26,5 +26,7 @@ class DatabaseSeeder extends Seeder
         $this->call(IndonesiaJapanEnrichmentSeeder::class);
         $this->call(ComparisonContentSeeder::class);
         $this->call(PracticeSeeder::class);
+        $this->call(ModuleContentSeeder::class);
+        $this->call(CrossCulturalContentSeeder::class);
     }
 }

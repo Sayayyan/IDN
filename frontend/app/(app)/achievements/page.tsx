@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { DashboardHeader } from "@/components/layout/dashboard-header";
 import { getAuthToken, serverFetch } from "@/services/server";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
@@ -36,11 +37,9 @@ export default async function AchievementsPage() {
     if (!me) redirect("/login");
     return (
       <div className="flex min-h-[calc(100vh-8rem)] w-full flex-col">
-        <header className="mb-8">
-          <h1 className="font-heading text-2xl font-semibold text-fg">
-            {isId ? "Pencapaian" : "Achievements"}
-          </h1>
-        </header>
+        <DashboardHeader
+          title={isId ? "Pencapaian" : "Achievements"}
+        />
         <div
           role="alert"
           className="surface-paper rounded-md p-8 text-center"
@@ -65,23 +64,23 @@ export default async function AchievementsPage() {
 
   return (
     <div className="flex min-h-[calc(100vh-8rem)] w-full flex-col">
-      <header className="mb-8">
-        <h1 className="font-heading text-2xl font-semibold text-fg">
-          {isId ? "Pencapaian" : "Achievements"}
-        </h1>
-        <p className="mt-1 text-sm text-text-muted">
-          {isId
-            ? "Lihat pencapaian dalam perjalanan lintas budaya kamu."
-            : "Recognize milestones in your cross-cultural journey."}
-        </p>
-        {achievements.length > 0 && (
-          <p className="mt-3 text-sm font-medium text-fg">
+      <DashboardHeader
+        title={isId ? "Pencapaian" : "Achievements"}
+        subtitle={
+          <>
             {isId
-              ? `${unlocked.length} dari ${achievements.length} terbuka`
-              : `${unlocked.length} of ${achievements.length} unlocked`}
-          </p>
-        )}
-      </header>
+              ? "Lihat pencapaian dalam perjalanan lintas budaya kamu."
+              : "Recognize milestones in your cross-cultural journey."}
+            {achievements.length > 0 && (
+              <span className="mt-1 block font-medium text-fg">
+                {isId
+                  ? `${unlocked.length} dari ${achievements.length} terbuka`
+                  : `${unlocked.length} of ${achievements.length} unlocked`}
+              </span>
+            )}
+          </>
+        }
+      />
 
       {achievements.length === 0 ? (
         <EmptyState

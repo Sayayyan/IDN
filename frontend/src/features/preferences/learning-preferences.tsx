@@ -70,7 +70,7 @@ export function LearningPreferences() {
           <span><span className="block text-sm font-medium text-fg">{label}</span><span className="mt-1 block text-xs leading-relaxed text-text-muted">{hint}</span></span>
         </label>)}
       </div>
-      <p className="mt-4 border-t border-border pt-4 text-sm leading-relaxed text-text-muted">{isId ? "Audio tidak diputar otomatis. Gunakan tombol putar ketika rekaman tersedia; ekspresi dan penjelasan tetap dapat dibaca tanpa audio. Word Builder dapat digunakan dengan klik, sentuh, atau keyboard tanpa perlu menyeret." : "Audio never autoplays. Use the play control when a recording is available; expressions and explanations remain readable without audio. Word Builder works with click, touch, or keyboard without dragging."}</p>
+      <p className="mt-4 border-t border-border pt-4 text-sm leading-relaxed text-text-muted">{isId ? "Audio tidak diputar otomatis. Gunakan tombol putar ketika rekaman tersedia. Ekspresi dan penjelasan tetap dapat dibaca tanpa audio. Word Builder dapat digunakan dengan klik, sentuh, atau keyboard tanpa perlu menyeret." : "Audio never autoplays. Use the play control when a recording is available. Expressions and explanations remain readable without audio. Word Builder works with click, touch, or keyboard without dragging."}</p>
     </section>
   );
 }

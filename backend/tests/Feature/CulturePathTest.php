@@ -14,6 +14,7 @@ use App\Models\QuizQuestion;
 use App\Models\Scenario;
 use App\Models\User;
 use App\Models\UserJourneyProgress;
+use App\Models\UserLessonProgress;
 use App\Models\UserScenarioAttempt;
 use App\Services\ProgressionService;
 use App\Services\ProgressService;
@@ -199,6 +200,53 @@ class CulturePathTest extends TestCase
         $this->actingAs($this->user)
             ->postJson("/api/cultures/{$korea->id}/start")
             ->assertOk();
+    }
+
+    public function test_stopping_a_journey_pauses_it_and_preserves_progress(): void
+    {
+        $japan = $this->country('Japan');
+        $korea = $this->country('South Korea');
+        $japanJourney = $this->journey($japan, 1);
+        $this->journey($korea, 1);
+
+        $this->actingAs($this->user)->postJson("/api/cultures/{$japan->id}/start")->assertOk();
+
+        $lesson = Lesson::create([
+            'journey_id' => $japanJourney->id, 'title' => 'M', 'order' => 1,
+            'is_published' => true, 'is_required' => true,
+        ]);
+        app(ProgressService::class)->completeLesson($this->user, $lesson);
+
+        $this->actingAs($this->user)
+            ->deleteJson("/api/journeys/{$japanJourney->id}/stop")
+            ->assertOk()
+            ->assertJsonPath('data.stopped', true)
+            ->assertJsonPath('data.status', UserJourneyProgress::STATUS_PAUSED)
+            ->assertJsonPath('data.activeCultureCleared', true);
+
+        $progress = UserJourneyProgress::where('user_id', $this->user->id)
+            ->where('journey_id', $japanJourney->id)
+            ->firstOrFail();
+
+        $this->assertSame(UserJourneyProgress::STATUS_PAUSED, $progress->status);
+        $this->assertNotNull($progress->started_at);
+        $this->assertSame(1, UserLessonProgress::where('user_id', $this->user->id)
+            ->where('lesson_id', $lesson->id)
+            ->whereNotNull('completed_at')
+            ->count());
+        $this->assertNull($this->user->profile()->firstOrFail()->active_country_id);
+
+        // A stopped journey does not block a new culture.
+        $this->actingAs($this->user)
+            ->postJson("/api/cultures/{$korea->id}/start")
+            ->assertOk();
+
+        // Opening the journey again resumes it without losing the old progress.
+        app(ProgressionService::class)->touchJourney($this->user, $japanJourney->id);
+        $this->assertSame(
+            UserJourneyProgress::STATUS_IN_PROGRESS,
+            $progress->fresh()->status
+        );
     }
 
     public function test_cancelling_when_no_culture_is_active_is_safe(): void

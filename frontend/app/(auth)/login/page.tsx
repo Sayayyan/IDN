@@ -73,9 +73,9 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
-      <div className="surface-plate rounded-lg p-6 sm:p-8">
-        <div className="mb-8">
+    <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-6 sm:px-6 sm:py-8">
+      <div className="surface-plate rounded-lg p-6 sm:p-7">
+        <div className="mb-6">
           <h1 className="display-lg text-[1.6rem] text-fg">{isId ? "Masuk ke CultureBridge" : "Login to CultureBridge"}</h1>
           <p className="mt-2 text-sm leading-relaxed text-text-muted">
             {isId ? "Lanjutkan perjalanan belajar lintas budaya kamu." : "Continue your cross-cultural learning journey."}
@@ -88,7 +88,7 @@ export default function LoginPage() {
           </Alert>
         )}
 
-        <form onSubmit={handleSubmit} method="post" className="flex flex-col gap-4" noValidate>
+        <form onSubmit={handleSubmit} method="post" className="flex flex-col gap-3" noValidate>
           <Input
             label={isId ? "Email" : "Email"}
             type="email"
@@ -119,14 +119,14 @@ export default function LoginPage() {
           </Button>
         </form>
 
-        <div className="mt-6 border-t border-border pt-5">
+        <div className="mt-5 border-t border-border pt-4">
           <p className="mb-3 text-center font-mono text-[0.625rem] uppercase tracking-[0.12em] text-text-muted">
             {isId ? "Masuk dengan Google" : "Sign in with Google"}
           </p>
           <GoogleAuthButton redirect={redirectTarget} />
         </div>
 
-        <p className="mt-6 text-center text-sm text-text-muted">
+        <p className="mt-5 text-center text-sm text-text-muted">
           {isId ? "Belum memiliki akun?" : "Don't have an account?"}{" "}
           <Link href="/register" className="font-semibold text-primary underline decoration-primary/35 underline-offset-2 hover:decoration-primary">
             {isId ? "Daftar sekarang" : "Create one"}

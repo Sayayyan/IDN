@@ -79,7 +79,7 @@ class ProgressService
             $progress->started_at = now();
         }
 
-        if ($progress->status === UserJourneyProgress::STATUS_NOT_STARTED) {
+        if ($progress->status !== UserJourneyProgress::STATUS_COMPLETED) {
             $progress->status = UserJourneyProgress::STATUS_IN_PROGRESS;
         }
 

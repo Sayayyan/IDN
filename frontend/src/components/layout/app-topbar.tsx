@@ -20,7 +20,7 @@ export function AppTopbar({ name, email, locked = false }: AppTopbarProps) {
   const { locale } = useLocale();
   const isId = locale === "id";
   return (
-    <div className="fixed right-4 top-3 z-30 hidden items-center gap-2 sm:right-6 lg:flex">
+    <div className="fixed right-4 top-3 z-30 hidden items-center gap-2 rounded-lg bg-bg/85 p-1 backdrop-blur-sm sm:right-6 lg:flex">
       <LanguageSwitcher className="bg-surface" />
       <ThemeToggle className="h-9 w-9 rounded-sm border border-border bg-surface" />
       {!locked && <ProfileMenuButton name={name} email={email} isId={isId} />}

@@ -368,6 +368,20 @@ class ProgressController extends Controller
         ]);
     }
 
+    /**
+     * Stop a journey without resetting its progress.
+     *
+     * The journey disappears from the dashboard's active card but remains in
+     * My Learning and can be resumed later. Stopping a journey in the active
+     * culture also frees the learner to choose another culture.
+     */
+    public function stopJourney(Request $request, Journey $journey): JsonResponse
+    {
+        return response()->json([
+            'data' => $this->progression->stopJourney($request->user(), $journey),
+        ]);
+    }
+
     /** Recent quiz attempts for the signed-in learner. */
     public function quizAttempts(Request $request): JsonResponse
     {

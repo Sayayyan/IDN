@@ -20,19 +20,27 @@ import {
   UserIcon,
   MenuIcon,
   XIcon,
+  BookOpenIcon,
+  ClipboardCheckIcon,
+  TrendingUpIcon,
+  RefreshIcon,
+  ScaleIcon,
+  TrophyIcon,
   type IconComponent,
 } from "./sidebar-icons";
 
 const navIcons: Record<string, IconComponent> = {
   "/dashboard": LayoutDashboardIcon,
+  "/materials": BookOpenIcon,
+  "/practice": ClipboardCheckIcon,
   "/explore": GlobeIcon,
   "/my-learning": MapIcon,
   "/continue": PlayCircleIcon,
-  "/review": MapIcon,
-  "/compare": GlobeIcon,
-  "/mastery": MapIcon,
+  "/review": RefreshIcon,
+  "/compare": ScaleIcon,
+  "/mastery": TrendingUpIcon,
   "/passport": AwardIcon,
-  "/achievements": AwardIcon,
+  "/achievements": TrophyIcon,
   "/profile": UserIcon,
 };
 
@@ -88,6 +96,8 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
   const isId = locale === "id";
   const labels: Record<string, string> = {
     Dashboard: isId ? "Beranda" : "Dashboard",
+    "Learning Materials": isId ? "Bahan Belajar" : "Learning Materials",
+    Practice: isId ? "Latihan" : "Practice",
     Explore: isId ? "Jelajahi Budaya" : "Explore",
     "My Learning": isId ? "Perjalanan Saya" : "My Learning",
     "Continue Journey": isId ? "Lanjutkan Belajar" : "Continue Journey",
@@ -99,22 +109,54 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
     Profile: isId ? "Profil" : "Profile",
   };
 
-  const sections = [
-    {
-      key: "main",
-      label: isId ? "Utama" : "Main",
-      items: userNav.filter((item) => item.href !== "/passport" && item.href !== "/achievements"),
-    },
-    {
-      key: "progress",
-      label: isId ? "Progres" : "Progress",
-      items: userNav.filter((item) => item.href === "/passport" || item.href === "/achievements"),
-    },
-  ];
+  // Three short groups instead of one long list: what to do next, the practice
+  // tools, then the record of what has been earned.
+  const groupOf: Record<string, "learn" | "practice" | "progress"> = {
+    "/dashboard": "learn",
+    "/continue": "learn",
+    "/my-learning": "learn",
+    "/explore": "learn",
+    "/materials": "practice",
+    "/practice": "practice",
+    "/review": "practice",
+    "/passport": "progress",
+    "/mastery": "progress",
+    "/achievements": "progress",
+    "/compare": "progress",
+  };
+  const sections = (
+    [
+      { key: "learn", label: isId ? "Belajar" : "Learn" },
+      { key: "practice", label: isId ? "Materi & Latihan" : "Materials & practice" },
+      { key: "progress", label: isId ? "Progres" : "Progress" },
+    ] as const
+  ).map((section) => ({
+    ...section,
+    items: userNav.filter((item) => groupOf[item.href] === section.key),
+  }));
 
   // Prefix matching so nested routes (e.g. /explore/japan) keep the parent active.
-  const isActive = (href: string) =>
-    href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(href);
+  // The sidebar shortcuts also stay highlighted on their journey-specific pages.
+  const isActive = (href: string) => {
+    if (href === "/dashboard") return pathname === "/dashboard";
+    if (href === "/materials") {
+      return pathname === "/materials" || /^\/journeys\/[^/]+\/materials(?:\/|$)/.test(pathname);
+    }
+    if (href === "/practice") {
+      return pathname === "/practice" || /^\/journeys\/[^/]+\/practice(?:\/|$)/.test(pathname);
+    }
+    return pathname.startsWith(href);
+  };
+
+  // When a learner is already inside a journey, the shortcuts should open that
+  // journey instead of the generic "latest journey" redirect.
+  const journeySlug = pathname.match(/^\/journeys\/([^/]+)/)?.[1];
+  const resolveHref = (href: string) => {
+    if (!journeySlug) return href;
+    if (href === "/materials") return `/journeys/${journeySlug}/materials`;
+    if (href === "/practice") return `/journeys/${journeySlug}/practice`;
+    return href;
+  };
 
   const renderItem = (href: string, label: string, onNavigate?: () => void) => {
     const Icon = navIcons[href];
@@ -132,7 +174,7 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
     }
     return (
       <Link
-        href={href}
+        href={resolveHref(href)}
         onClick={onNavigate}
         aria-current={active ? "page" : undefined}
         className={cn(

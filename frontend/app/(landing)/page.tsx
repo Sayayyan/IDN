@@ -325,7 +325,7 @@ export default async function LandingPage() {
                   {isId ? "Budaya mana yang ingin kamu pahami?" : "Which culture do you want to understand?"}
                 </h2>
               </div>
-              <Link href="/#cultures" className="hidden items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-fg hover:text-primary sm:inline-flex">
+              <Link href="/register" className="hidden items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-fg hover:text-primary sm:inline-flex">
                 {isId ? "Lihat semua budaya" : "View all cultures"}
               </Link>
             </div>

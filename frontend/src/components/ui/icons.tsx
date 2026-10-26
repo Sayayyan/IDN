@@ -69,6 +69,33 @@ export const TargetIcon = (p: IconProps) => (
   </svg>
 );
 
+export const RefreshIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+    <polyline points="21 3 21 9 15 9" />
+  </svg>
+);
+
+export const ScaleIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M12 3v18" />
+    <path d="M5 7h14" />
+    <path d="m5 7-3 7a3 3 0 0 0 6 0Z" />
+    <path d="m19 7-3 7a3 3 0 0 0 6 0Z" />
+    <path d="M8 21h8" />
+  </svg>
+);
+
+export const TrophyIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M8 21h8" />
+    <path d="M12 17v4" />
+    <path d="M7 4h10v4a5 5 0 0 1-10 0Z" />
+    <path d="M7 5H4a3 3 0 0 0 3 5" />
+    <path d="M17 5h3a3 3 0 0 1-3 5" />
+  </svg>
+);
+
 export const BookOpenIcon = (p: IconProps) => (
   <svg {...base} {...p}>
     <path d="M12 7v14" />

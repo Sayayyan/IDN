@@ -5,7 +5,7 @@ import { Flag } from "@/components/ui/flag";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { contentApi } from "@/services/content";
-import { CancelCultureButton } from "@/features/culture/cancel-culture-button";
+import { StopJourneyButton } from "@/features/journey/stop-journey-button";
 import { getAuthToken } from "@/services/server";
 import { serverFetch } from "@/services/server";
 import { getLocale } from "@/services/locale";
@@ -37,26 +37,30 @@ export default async function JourneyDetailPage({ params }: PageProps) {
   const token = await getAuthToken();
   const isLoggedIn = !!token;
 
-  let journey;
-  try {
-    journey = await contentApi.journey(slug);
-  } catch {
-    notFound();
-  }
+  const [journeyResult, lessonsResult] = await Promise.all([
+    contentApi.journey(slug).catch(() => null),
+    contentApi
+      .journeyLessons(slug)
+      .catch(() => [] as Awaited<ReturnType<typeof contentApi.journeyLessons>>),
+  ]);
+  if (!journeyResult) notFound();
+  const journey = journeyResult;
+  const lessons = lessonsResult;
 
-  let lessons: Awaited<ReturnType<typeof contentApi.journeyLessons>> = [];
-  try {
-    lessons = await contentApi.journeyLessons(slug);
-  } catch {
-    lessons = [];
-  }
-
-  // Server-authoritative progress + quiz availability.
-  const [progress, quiz] = await Promise.all([
+  // Server-authoritative progress, quiz availability and stage detail are
+  // independent of each other, so they share one round trip.
+  const [progress, quiz, stageDetail] = await Promise.all([
     isLoggedIn
       ? serverFetch<{ data: LearnerProgress }>(`/me/progress`).catch(() => null)
       : Promise.resolve(null),
     contentApi.journeyQuiz(slug).catch(() => null),
+    isLoggedIn
+      ? serverFetch<{
+          data: {
+            stages?: { current: string; stages: Record<string, { status: string; detail: string | null }> };
+          };
+        }>(`/me/progress/journeys/${journey.id}`).catch(() => null)
+      : Promise.resolve(null),
   ]);
 
   const completedLessonIds = progress?.data.completedLessonIds ?? [];
@@ -66,25 +70,10 @@ export default async function JourneyDetailPage({ params }: PageProps) {
     (p) => p.journeyId === journey.id
   );
   const journeyStatus = journeyProgress?.status ?? "not_started";
-  const activeCulture = progress?.data.activeCulture ?? null;
-  const canCancelCulture =
-    isLoggedIn &&
-    activeCulture !== null &&
-    !activeCulture.completed &&
-    journey.country?.slug === activeCulture.slug;
 
   // Authoritative stage states from the progression engine (fallback:
   // derive from legacy signals when the endpoint has no stage data yet).
-  let stageState: {
-    current: string;
-    stages: Record<string, { status: string; detail: string | null }>;
-  } | null = null;
-  if (isLoggedIn) {
-    const detail = await serverFetch<{
-      data: { stages?: { current: string; stages: Record<string, { status: string; detail: string | null }> } };
-    }>(`/me/progress/journeys/${journey.id}`).catch(() => null);
-    stageState = detail?.data.stages ?? null;
-  }
+  const stageState = stageDetail?.data.stages ?? null;
 
   const stageStatus = (key: string, fallbackDone: boolean, fallbackUnlocked: boolean) =>
     stageState
@@ -161,6 +150,9 @@ export default async function JourneyDetailPage({ params }: PageProps) {
           {isLoggedIn && journeyStatus === "in_progress" && (
             <Badge variant="primary">{isId ? "Sedang berjalan" : "In progress"}</Badge>
           )}
+          {isLoggedIn && journeyStatus === "paused" && (
+            <Badge variant="outline">{isId ? "Dihentikan" : "Stopped"}</Badge>
+          )}
         </div>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="min-w-0 flex-1 basis-64">
@@ -177,7 +169,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
               className="shrink-0"
             >
               <Button>
-                {journeyStatus === "in_progress"
+                {journeyStatus === "in_progress" || journeyStatus === "paused"
                   ? (isId ? "Lanjutkan perjalanan" : "Continue journey")
                   : (isId ? "Mulai perjalanan" : "Begin journey")}
               </Button>
@@ -197,11 +189,12 @@ export default async function JourneyDetailPage({ params }: PageProps) {
             />
           </div>
         )}
-        {canCancelCulture && (
+        {isLoggedIn && journeyStatus === "in_progress" && (
           <div className="mt-3">
-            <CancelCultureButton
+            <StopJourneyButton
               isId={isId}
-              countryName={tx(activeCulture.name, locale)}
+              journeyId={journey.id}
+              journeyTitle={tx(journey.title, locale)}
             />
           </div>
         )}

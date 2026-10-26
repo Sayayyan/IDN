@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Alert } from "@/components/ui/alert";
+import { ScriptText } from "@/components/ui/script-text";
 import { cn } from "@/lib/utils";
 import type { Quiz, QuizAttemptResult } from "@/types";
 import { useLocale } from "@/components/locale-provider";
@@ -36,6 +37,8 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
   const total = questions.length;
   const current = questions[currentIndex];
   const selectedOptionId = current ? answers[current.id] ?? null : null;
+  const answeredCount = questions.filter((question) => answers[question.id] !== undefined).length;
+  const allAnswered = total > 0 && answeredCount === total;
 
   const begin = useCallback(async () => {
     setLoading(true);
@@ -146,7 +149,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
 
       {phase === "playing" && current && (
         <section aria-labelledby="quiz-question-title">
-          <div className="mb-6">
+          <div className="mb-4">
             <Progress
               value={currentIndex + 1}
               max={total}
@@ -158,12 +161,53 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
             />
           </div>
 
+          {/* Question navigator: jump back to any question and see at a glance
+              which ones are still unanswered before submitting. */}
+          <nav aria-label={isId ? "Navigasi soal" : "Question navigation"} className="mb-6">
+            <ol className="flex flex-wrap gap-1.5">
+              {questions.map((question, i) => {
+                const answered = answers[question.id] !== undefined;
+                const active = i === currentIndex;
+                return (
+                  <li key={question.id}>
+                    <button
+                      type="button"
+                      onClick={() => setCurrentIndex(i)}
+                      aria-current={active ? "step" : undefined}
+                      aria-label={
+                        isId
+                          ? `Soal ${i + 1}, ${answered ? "sudah dijawab" : "belum dijawab"}`
+                          : `Question ${i + 1}, ${answered ? "answered" : "not answered"}`
+                      }
+                      className={cn(
+                        "inline-flex h-11 w-11 items-center justify-center rounded-md border text-xs font-semibold transition-colors",
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+                        active
+                          ? "border-primary bg-primary text-primary-ink"
+                          : answered
+                            ? "border-success/50 bg-success/10 text-success"
+                            : "border-border text-text-muted hover:bg-surface-elevated"
+                      )}
+                    >
+                      {i + 1}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+            <p className="mt-2 text-xs text-text-muted" aria-live="polite">
+              {isId
+                ? `${answeredCount} dari ${total} soal sudah dijawab`
+                : `${answeredCount} of ${total} questions answered`}
+            </p>
+          </nav>
+
           <fieldset>
             <legend
               id="quiz-question-title"
               className="mb-4 font-heading text-lg font-semibold leading-snug text-fg"
             >
-              {tx(current.questionText, locale)}
+              <ScriptText text={tx(current.questionText, locale)} locale={locale} />
             </legend>
 
             <ul className="flex flex-col gap-2">
@@ -190,13 +234,23 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
                       >
                         {letter}
                       </span>
-                      <span className="text-sm text-fg">{tx(option.optionText, locale)}</span>
+                      <span className="text-sm text-fg">
+                        <ScriptText text={tx(option.optionText, locale)} locale={locale} />
+                      </span>
                     </button>
                   </li>
                 );
               })}
             </ul>
           </fieldset>
+
+          {currentIndex === total - 1 && !allAnswered ? (
+            <p className="mt-5 text-xs font-medium text-warning">
+              {isId
+                ? "Masih ada soal yang belum dijawab. Gunakan nomor di atas untuk melengkapinya."
+                : "Some questions are still unanswered. Use the numbers above to complete them."}
+            </p>
+          ) : null}
 
           <div className="mt-6 flex items-center justify-between">
             <Button
@@ -210,16 +264,12 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
             {currentIndex < total - 1 ? (
               <Button
                 onClick={() => setCurrentIndex((i) => Math.min(total - 1, i + 1))}
-                disabled={selectedOptionId === null || loading}
+                disabled={loading}
               >
                 {isId ? "Berikutnya" : "Next"}
               </Button>
             ) : (
-              <Button
-                onClick={submit}
-                isLoading={loading}
-                disabled={selectedOptionId === null}
-              >
+              <Button onClick={submit} isLoading={loading} disabled={!allAnswered}>
                 {isId ? "Kirim jawaban" : "Submit answers"}
               </Button>
             )}
@@ -292,7 +342,8 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
                     </span>
                     <div>
                       <p className="text-sm font-medium text-fg">
-                        {i + 1}. {tx(q.questionText, locale)}
+                        {i + 1}.{" "}
+                        <ScriptText text={tx(q.questionText, locale)} locale={locale} />
                       </p>
                       <p className="mt-1 text-xs text-text-muted">
                         {item?.isCorrect
@@ -326,7 +377,11 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
                             {isCorrectOption ? "✓" : isChosen ? "•" : ""}
                           </span>
                           <span>
-                            {tx(option.optionText, locale)}
+                            <ScriptText
+                              text={tx(option.optionText, locale)}
+                              locale={locale}
+                              showMeaning
+                            />
                             {isChosen && !isCorrectOption && (
                               <span className="ml-1 text-xs">
                                 ({isId ? "pilihanmu" : "your choice"})
@@ -345,7 +400,7 @@ export function QuizPlayer({ quiz, journeySlug, journeyTitle }: QuizPlayerProps)
 
                   {item?.explanation && (
                     <p className="mt-3 border-t border-border pt-3 text-xs leading-relaxed text-text-muted">
-                      {tx(item.explanation, locale)}
+                      <ScriptText text={tx(item.explanation, locale)} locale={locale} />
                     </p>
                   )}
                 </li>

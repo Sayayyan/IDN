@@ -1,6 +1,10 @@
 "use client";
 
 import { useCallback, useReducer } from "react";
+import { useLocale } from "@/components/locale-provider";
+import { ScriptText } from "@/components/ui/script-text";
+import { tx } from "@/lib/content-id";
+import { hasScript } from "@/lib/script-text";
 import { cn } from "@/lib/utils";
 import type { PracticeInteraction, PracticeOption, PracticeType } from "@/types";
 
@@ -339,6 +343,8 @@ export function ChoiceBoard({
   correct?: boolean;
   labels: ChoiceLabels;
 }) {
+  const { locale } = useLocale();
+
   return (
     <div className="flex flex-col gap-2">
       <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">{labels.answerLabel}</p>
@@ -347,6 +353,7 @@ export function ChoiceBoard({
           const isSelected = selectedId === option.id;
           const isCorrectOption = correctId === option.id;
           const graded = readOnly || correctId !== null;
+          const label = tx(option.label, locale);
 
           return (
             <button
@@ -355,7 +362,7 @@ export function ChoiceBoard({
               onClick={() => onSelect(option.id)}
               disabled={readOnly}
               aria-pressed={isSelected}
-              aria-label={labels.pickAria(option.label)}
+              aria-label={hasScript(label) ? undefined : labels.pickAria(label)}
               className={cn(
                 "flex w-full items-center gap-3 rounded-lg border px-4 py-3 text-left transition-colors",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
@@ -388,8 +395,10 @@ export function ChoiceBoard({
               </span>
 
               <span className="min-w-0 flex-1">
-                <span className="block font-heading text-base text-fg">{option.label}</span>
-                {option.transliteration && (
+                <span className="block font-heading text-base text-fg">
+                  <ScriptText text={label} locale={locale} showMeaning={graded} />
+                </span>
+                {!hasScript(label) && option.transliteration && (
                   <span className="block text-xs text-text-muted">{option.transliteration}</span>
                 )}
               </span>

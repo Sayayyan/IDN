@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\Admin\AdminCategoryController;
 use App\Http\Controllers\Api\Admin\AdminComparisonEntryController;
 use App\Http\Controllers\Api\Admin\AdminComparisonTopicController;
 use App\Http\Controllers\Api\Admin\AdminCountryController;
+use App\Http\Controllers\Api\Admin\AdminCrossCulturalController;
 use App\Http\Controllers\Api\Admin\AdminJourneyController;
 use App\Http\Controllers\Api\Admin\AdminLessonController;
 use App\Http\Controllers\Api\Admin\AdminQuizController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\Api\Admin\AdminUserController;
 use App\Http\Controllers\Api\Admin\AdminXpRulesController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CountryController;
+use App\Http\Controllers\Api\CrossCulturalController;
 use App\Http\Controllers\Api\CultureComparisonController;
 use App\Http\Controllers\Api\CulturePathController;
 use App\Http\Controllers\Api\GoogleAuthController;
@@ -65,6 +67,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('me/mission-attempts', [MissionHistoryController::class, 'index']);
     Route::get('culture-comparison', [CultureComparisonController::class, 'index']);
+
+    // Cross-Cultural Challenge — backend-authoritative unlock and rewards.
+    Route::get('cross-cultural', [CrossCulturalController::class, 'index']);
+    Route::get('cross-cultural/{slug}', [CrossCulturalController::class, 'show']);
+    Route::post('cross-cultural/{slug}/complete', [CrossCulturalController::class, 'complete']);
     Route::get('me/passport', [PassportController::class, 'index']);
     Route::get('me/profile', [MeController::class, 'profile']);
     Route::get('me/activity', [MeController::class, 'activity']);
@@ -81,6 +88,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('me/progress', [ProgressController::class, 'index']);
     Route::get('me/learning-progress', [ProgressController::class, 'learningProgress']);
     Route::get('me/progress/journeys/{journey}', [ProgressController::class, 'journey']);
+    Route::delete('journeys/{journey}/stop', [ProgressController::class, 'stopJourney']);
     Route::post('lessons/{lesson}/complete', [ProgressController::class, 'completeLesson']);
     Route::get('me/quiz-attempts', [ProgressController::class, 'quizAttempts']);
 
@@ -120,6 +128,14 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->name('admin.')->g
     Route::apiResource('categories', AdminCategoryController::class)->except(['show']);
     Route::apiResource('comparison-topics', AdminComparisonTopicController::class);
     Route::apiResource('comparison-entries', AdminComparisonEntryController::class);
+    Route::apiResource('cross-cultural-challenges', AdminCrossCulturalController::class)
+        ->parameters(['cross-cultural-challenges' => 'challenge']);
+    Route::post('cross-cultural-challenges/{challenge}/situations', [AdminCrossCulturalController::class, 'storeSituation']);
+    Route::put('cross-cultural-challenges/{challenge}/situations/{situation}', [AdminCrossCulturalController::class, 'updateSituation']);
+    Route::delete('cross-cultural-challenges/{challenge}/situations/{situation}', [AdminCrossCulturalController::class, 'destroySituation']);
+    Route::post('cross-cultural-challenges/{challenge}/situations/{situation}/choices', [AdminCrossCulturalController::class, 'storeChoice']);
+    Route::put('cross-cultural-challenges/{challenge}/situations/{situation}/choices/{choice}', [AdminCrossCulturalController::class, 'updateChoice']);
+    Route::delete('cross-cultural-challenges/{challenge}/situations/{situation}/choices/{choice}', [AdminCrossCulturalController::class, 'destroyChoice']);
     Route::apiResource('journeys', AdminJourneyController::class);
     Route::apiResource('lessons', AdminLessonController::class);
     Route::put('lessons/{lesson}/sections', [AdminLessonController::class, 'syncSections']);

@@ -1,5 +1,7 @@
 import type { Locale } from "./locale";
 import { idExtra } from "./content-id-extra";
+import { moduleId } from "./content-module-id";
+import { idFeeds } from "./content-id-feeds";
 
 /**
  * Indonesian translations for the bundled catalog content (countries,
@@ -16,11 +18,11 @@ const baseId: Record<string, string> = {
   "An archipelago of over 17,000 islands, Indonesia is home to hundreds of ethnic groups. Communication here often emphasizes harmony, respect for elders, and indirectness in sensitive situations.":
     "Indonesia adalah negara kepulauan dengan lebih dari 17.000 pulau dan ratusan kelompok etnis. Komunikasi di sini sering menekankan keharmonisan, hormat kepada yang lebih tua, dan penyampaian yang tidak langsung dalam situasi sensitif.",
   "Japan blends deep tradition with modern precision. Communication is shaped by formality, hierarchy, and reading between the lines, what is left unsaid often matters as much as what is spoken.":
-    "Jepang memadukan tradisi yang kental dengan ketepatan khas masa kini. Komunikasinya dibentuk oleh formalitas, hierarki, dan kemampuan membaca maksud tersirat; hal yang tidak diucapkan sering sama pentingnya dengan yang diucapkan.",
+    "Jepang memadukan tradisi yang kental dengan ketepatan khas masa kini. Komunikasinya dibentuk oleh formalitas, hierarki, dan kemampuan membaca maksud tersirat. Hal yang tidak diucapkan sering sama pentingnya dengan yang diucapkan.",
   "South Korean communication is shaped by age, status, and relationship. Honorifics and titles carry real meaning, and the line between formal and informal speech marks social distance.":
     "Komunikasi Korea Selatan dibentuk oleh usia, status, dan hubungan. Sebutan hormat dan gelar memiliki makna yang nyata, dan batas antara tuturan formal dan informal menandai jarak sosial.",
   "British communication favors politeness, understatement, and humor. Directness is often softened, and what sounds like a small remark may carry strong feeling.":
-    "Komunikasi masyarakat Inggris mengutamakan kesopanan, sikap merendah, dan humor. Hal yang langsung sering disampaikan dengan lembut, dan komentar kecil bisa menyimpan perasaan yang kuat.",
+    "Komunikasi masyarakat Inggris mengutamakan kesopanan, cara bicara yang tidak berlebihan, dan humor. Hal yang langsung sering disampaikan dengan lembut, dan komentar kecil bisa menyimpan perasaan yang kuat.",
   Hospitality: "Keramahan",
   "Respect for elders": "Hormat kepada yang lebih tua",
   "Indirect communication": "Komunikasi tidak langsung",
@@ -34,7 +36,7 @@ const baseId: Record<string, string> = {
   Nunchi: "Nunchi",
   "Social etiquette": "Etika sosial",
   Politeness: "Kesopanan",
-  Understatement: "Merendah",
+  Understatement: "Cara bicara tidak berlebihan",
   Irony: "Ironi",
   "Queueing etiquette": "Etika antre",
 
@@ -68,7 +70,7 @@ const baseId: Record<string, string> = {
     "Pahami sebutan hormat, dinamika senior-junior, dan cara menyapa teman sekelas.",
   "Everyday Communication": "Komunikasi Sehari-hari",
   "Learn how politeness, understatement, and humor shape everyday British conversation.":
-    "Pelajari bagaimana kesopanan, sikap merendah, dan humor membentuk percakapan sehari-hari di Inggris.",
+    "Pelajari bagaimana kesopanan, cara bicara yang tidak berlebihan, dan humor membentuk percakapan sehari-hari di Inggris.",
 
   // -- Lessons (Japan) -----------------------------------------------------
   "Greetings & Self-Introduction": "Sapaan & Perkenalan Diri",
@@ -94,7 +96,7 @@ const baseId: Record<string, string> = {
   "Approaching a stranger to ask for directions.": "Menghampiri orang asing untuk menanyakan arah.",
   "Formality shapes everything": "Formalitas membentuk segalanya",
   "In many situations, the relationship between speakers (age, status, closeness) determines which form of a word to use. When unsure, the more formal option is commonly the safer choice. This is not about being cold, it is about showing respect until closeness is established.":
-    "Dalam banyak situasi, hubungan antar penutur (usia, status, kedekatan) menentukan bentuk kata yang digunakan. Jika ragu, pilihan yang lebih formal biasanya lebih aman. Ini bukan tentang bersikap dingin, melainkan menunjukkan hormat sampai kedekatan terjalin.",
+    "Dalam banyak situasi, hubungan antar penutur (usia, status, kedekatan) menentukan bentuk kata yang digunakan. Jika ragu, pilihan yang lebih formal biasanya lebih aman. Ini bukan berarti bersikap kaku, melainkan menunjukkan hormat sampai kedekatan terjalin.",
   "Yoroshiku onegaishimasu has no equivalent": "Yoroshiku onegaishimasu tidak ada padanannya",
   'This phrase acknowledges that a relationship is beginning and asks for goodwill. Depending on context, it can mean "please take care of me," "let us work well together," or simply "pleased to meet you." It is one of the most culturally loaded phrases in Japanese.':
     'Ungkapan ini mengakui bahwa sebuah hubungan dimulai dan memohon niat baik. Tergantung konteks, bisa berarti "mohon jaga saya," "mari bekerja sama dengan baik," atau sekadar "senang bertemu denganmu." Ini salah satu ungkapan Jepang yang paling sarat budaya.',
@@ -142,8 +144,8 @@ const baseId: Record<string, string> = {
   'The standard response to "terima kasih".': 'Respons standar untuk "terima kasih".',
   "After someone thanks you.": "Setelah seseorang berterima kasih kepada kamu.",
   "Gotong royong: mutual help": "Gotong royong: tolong-menolong",
-  "The idea of gotong royong, communal mutual assistance, shapes how people offer and accept help. Refusing help can sometimes read as cold; accepting it gracefully is part of building trust.":
-    "Gagasan gotong royong, bantuan timbal balik komunal, membentuk cara orang menawarkan dan menerima bantuan. Menolak bantuan kadang terbaca dingin; menerimanya dengan lapang adalah bagian membangun kepercayaan.",
+  "The idea of gotong royong, communal mutual assistance, shapes how people offer and accept help. Refusing help can sometimes read as cold. Accepting it gracefully is part of building trust.":
+    "Gagasan gotong royong, bantuan timbal balik komunal, membentuk cara orang menawarkan dan menerima bantuan. Menolak bantuan kadang bisa terasa kurang hangat. Menerimanya dengan lapang adalah bagian membangun kepercayaan.",
 
   // -- Lessons (Korea) ------------------------------------------------------
   "Greetings & Honorifics": "Sapaan & Sebutan Hormat",
@@ -167,15 +169,27 @@ const baseId: Record<string, string> = {
   "Receiving a gift or help from an elder.": "Menerima hadiah atau bantuan dari yang lebih tua.",
   "Age shapes the language": "Usia membentuk bahasa",
   "In Korea, asking someone's age early in a relationship is commonly not considered impolite: it is how people work out which speech level and titles to use. Hierarchy by age shapes much of everyday speech.":
-    "Di Korea, menanyakan usia seseorang di awal hubungan umumnya tidak dianggap tidak sopan: begitulah cara orang menentukan tingkat tuturan dan gelar yang digunakan. Hierarki usia membentuk banyak bagian tuturan sehari-hari.",
+    "Di Korea, menanyakan usia seseorang di awal hubungan umumnya dianggap wajar: begitulah cara orang menentukan tingkat tuturan dan gelar yang digunakan. Hierarki usia membentuk banyak bagian tuturan sehari-hari.",
   "Sunbae and hoobae": "Sunbae dan hoobae",
   "A sunbae (senior) is someone who started before you, at school, work, or a club. A hoobae (junior) came after. The sunbae-hoobae relationship carries expectations of guidance and respect that last for years.":
     "Sunbae (senior) adalah seseorang yang mulai lebih dulu dari kamu, di sekolah, tempat kerja, atau klub. Hoobae (junior) datang setelahnya. Hubungan sunbae-hoobae membawa harapan bimbingan dan hormat yang bertahan bertahun-tahun.",
 
+  // Existing installs may keep the earlier em-dash versions of these notes.
+  "In many situations, the relationship between speakers (age, status, closeness) determines which form of a word to use. When unsure, the more formal option is commonly the safer choice. This is not about being cold — it is about showing respect until closeness is established.":
+    "Dalam banyak situasi, hubungan antar penutur (usia, status, kedekatan) menentukan bentuk kata yang digunakan. Jika ragu, pilihan yang lebih formal biasanya lebih aman. Ini bukan berarti bersikap kaku, melainkan menunjukkan hormat sampai kedekatan terjalin.",
+  "In Indonesia a smile is not only happiness — it can signal empathy, apology, shyness, or soften a difficult moment. Reading the context matters more than reading the smile itself.":
+    "Di Indonesia senyuman bukan hanya kebahagiaan, bisa menandakan empati, permintaan maaf, rasa malu, atau melembutkan momen sulit. Membaca konteks lebih penting daripada membaca senyuman itu sendiri.",
+  "The idea of gotong royong — communal mutual assistance — shapes how people offer and accept help. Refusing help can sometimes read as cold. Accepting it gracefully is part of building trust.":
+    "Gagasan gotong royong, bantuan timbal balik komunal, membentuk cara orang menawarkan dan menerima bantuan. Menolak bantuan kadang bisa terasa kurang hangat. Menerimanya dengan lapang adalah bagian membangun kepercayaan.",
+  "In Korea, asking someone's age early in a relationship is not impolite — it is how people figure out which speech level and titles to use. Hierarchy by age is woven into everyday speech.":
+    "Di Korea, menanyakan usia seseorang di awal hubungan bukan hal yang tidak sopan. Begitulah cara orang menentukan tingkat tuturan dan gelar yang digunakan. Hierarki usia terjalin dalam tuturan sehari-hari.",
+  "A sunbae (senior) is someone who started before you — at school, work, or a club. A hoobae (junior) came after. The sunbae-hoobae relationship carries expectations of guidance and respect that last for years.":
+    "Sunbae (senior) adalah seseorang yang mulai lebih dulu dari kamu, di sekolah, tempat kerja, atau klub. Hoobae (junior) datang setelahnya. Hubungan sunbae-hoobae membawa harapan bimbingan dan hormat yang bertahan bertahun-tahun.",
+
   // -- Lessons (UK) ---------------------------------------------------------
   "Polite Small Talk": "Obrolan Ringan yang Sopan",
-  'British conversation leans heavily on understatement, indirectness, and the weather. "Not bad" can mean "excellent"; "a bit of a problem" can mean "a serious problem".':
-    'Percakapan Inggris sangat bertumpu pada merendah, ketidaklangsungan, dan cuaca. "Not bad" bisa berarti "sangat bagus"; "a bit of a problem" bisa berarti "masalah serius".',
+  'British conversation leans heavily on understatement, indirectness, and the weather. "Not bad" can mean "excellent". "A bit of a problem" can mean "a serious problem".':
+    'Percakapan Inggris sangat bertumpu pada cara bicara yang tidak berlebihan, penyampaian tidak langsung, dan cuaca. "Not bad" bisa berarti "sangat bagus". "A bit of a problem" bisa berarti "masalah serius".',
   "A formal first-meeting greeting (not a real question)": "Sapaan formal pertemuan pertama (bukan pertanyaan sebenarnya)",
   "Traditionally replied to with the same phrase, not with an actual report on how you are.":
     "Biasanya dibalas dengan ungkapan yang sama, bukan dengan kabar keadaan kamu yang sebenarnya.",
@@ -196,12 +210,12 @@ const baseId: Record<string, string> = {
   "Used to apologize, to get attention, or to ask someone to repeat themselves. Britain apologizes frequently as a social lubricant.":
     "Digunakan untuk meminta maaf, menarik perhatian, atau meminta seseorang mengulangi ucapannya. Orang Inggris sering meminta maaf sebagai pelumas sosial.",
   "Bumping into someone or not hearing what was said.": "Menabrak seseorang atau tidak mendengar yang diucapkan.",
-  "Understatement is a virtue": "Merendah adalah kebajikan",
-  'Saying something is "quite good" may be high praise; "not terrible" can be a compliment. Bragging or overstatement can read as boastful. Reading the gap between words and meaning is a key skill.':
-    'Mengatakan sesuatu "quite good" bisa jadi pujian tinggi; "not terrible" bisa jadi pujian. Membual atau melebih-lebihkan bisa terbaca sombong. Membaca celah antara kata dan makna adalah keterampilan kunci.',
+  "Understatement is a virtue": "Berbicara tidak berlebihan adalah kebajikan",
+  'Saying something is "quite good" may be high praise. "Not terrible" can be a compliment. Bragging or overstatement can read as boastful. Reading the gap between words and meaning is a key skill.':
+    'Mengatakan sesuatu "quite good" bisa jadi pujian tinggi. "Not terrible" bisa jadi pujian. Berbicara terlalu membanggakan diri atau melebih-lebihkan bisa terasa kurang santai. Membaca celah antara kata dan makna adalah keterampilan kunci.',
   "Humor as connection": "Humor sebagai penghubung",
   "Self-deprecation, irony, and dry humor are common ways to build rapport. Being the butt of your own joke is often a sign of friendliness, not low self-esteem.":
-    "Merendahkan diri sendiri, ironi, dan humor datar adalah cara umum membangun kedekatan. Menjadikan diri sendiri bahan lelucon sering menjadi tanda keramahan, bukan rendah diri.",
+    "Menertawakan diri sendiri, ironi, dan humor kering adalah cara umum membangun kedekatan. Menjadikan diri sendiri bahan lelucon sering menjadi tanda keramahan, bukan berarti kurang percaya diri.",
 
   // -- Learning materials (Bahan Belajar) ------------------------------------
   // English is the source language (database/seeders/LearningMaterialContent.php);
@@ -236,25 +250,25 @@ const baseId: Record<string, string> = {
   "Greetings and bowing": "Sapaan dan membungkuk",
   "Exchanging business cards": "Pertukaran kartu nama",
   "Safe opening topics": "Topik pembuka yang aman",
-  "Self-effacing language": "Bahasa yang merendahkan diri",
+  "Self-effacing language": "Bahasa yang tidak menonjolkan diri",
   "Everyday Indonesian": "Bahasa Indonesia yang santai",
   "Pak, Bu, and Kak": "Pak, Bu, dan Kak",
   "Introducing yourself": "Perkenalan diri",
   "Handshakes and the right hand": "Salaman dan tangan kanan",
   "Communication in Japan is often described as high-context: what is left unsaid can matter as much as what is spoken. This does not mean people are secretive, rather that shared understanding is commonly assumed, especially among people who know each other well.\n\nAs a learner you are not expected to master these patterns immediately. Most people will make allowances for outsiders. What helps is awareness: noticing when a conversation relies on context, and adjusting gradually.":
-    "Komunikasi di Jepang sering digambarkan sebagai komunikasi konteks tinggi: hal yang tidak diucapkan bisa sama pentingnya dengan yang diucapkan. Ini bukan berarti orang bersikap tertutup, melainkan pemahaman bersama umumnya sudah diandaikan, terutama di antara orang yang sudah saling mengenal.\n\nSebagai pembelajar, kamu tidak dituntut langsung menguasai pola-pola ini. Sebagian besar orang akan memaklumi pendatang. Yang membantu adalah kesadaran: memperhatikan kapan sebuah percakapan bergantung pada konteks, lalu menyesuaikan diri secara bertahap.",
+    "Komunikasi di Jepang sering digambarkan sebagai komunikasi konteks tinggi: hal yang tidak diucapkan bisa sama pentingnya dengan yang diucapkan. Ini bukan berarti orang bersikap kaku, melainkan pemahaman bersama umumnya sudah diandaikan, terutama di antara orang yang sudah saling mengenal.\n\nSebagai pembelajar, kamu tidak dituntut langsung menguasai pola-pola ini. Sebagian besar orang akan memaklumi pendatang. Yang membantu adalah kesadaran: memperhatikan kapan sebuah percakapan bergantung pada konteks, lalu menyesuaikan diri secara bertahap.",
   "In many situations, silence is comfortable rather than awkward. A pause before answering can signal that a question is being taken seriously. Rushing to fill silence may read as impatient, depending on context.":
-    "Dalam banyak situasi, diam terasa nyaman, bukan canggung. Jeda sebelum menjawab bisa menandakan bahwa sebuah pertanyaan dipertimbangkan dengan sungguh-sungguh. Terburu-buru mengisi keheningan bisa terbaca sebagai tidak sabar, tergantung konteksnya.",
-  "Body language tends to be reserved. A slight bow often accompanies greetings, and pointing is commonly replaced with an open-handed gesture. Eye contact is frequently softer and shorter than in Western conversation; this is commonly a sign of respect rather than disinterest.":
-    "Bahasa tubuh cenderung terkendali. Membungkuk sedikit sering menyertai sapaan, dan menunjuk umumnya diganti dengan gestur telapak tangan terbuka. Kontak mata sering lebih lembut dan singkat dibandingkan percakapan Barat; ini umumnya tanda hormat, bukan tidak tertarik.",
+    "Dalam banyak situasi, diam terasa nyaman, bukan canggung. Jeda sebelum menjawab bisa menandakan bahwa sebuah pertanyaan dipertimbangkan dengan sungguh-sungguh. Terlalu cepat mengisi keheningan bisa terasa tergesa-gesa, tergantung konteksnya.",
+  "Body language tends to be reserved. A slight bow often accompanies greetings, and pointing is commonly replaced with an open-handed gesture. Eye contact is frequently softer and shorter than in Western conversation. This is commonly a sign of respect rather than disinterest.":
+    "Bahasa tubuh cenderung terkendali. Membungkuk sedikit sering menyertai sapaan, dan menunjuk umumnya diganti dengan gestur telapak tangan terbuka. Kontak mata sering lebih lembut dan singkat dibandingkan percakapan Barat. Ini umumnya tanda hormat, bukan berarti kurang berminat.",
   "High-context communication rewards patience and observation. Listen for what is implied, keep your body language calm, and remember that in many situations less is more.":
     "Komunikasi konteks tinggi menghargai kesabaran dan pengamatan. Dengarkan hal yang tersirat, jaga bahasa tubuh tetap tenang, dan ingat bahwa dalam banyak situasi, sedikit bicara justru lebih baik.",
   "Greetings set the tone for every relationship. The greeting you choose commonly signals how formal the interaction is, so it is worth learning a small set of reliable phrases before relying on improvisation.":
     "Sapaan menentukan nada setiap hubungan. Sapaan yang kamu pilih umumnya menandakan seberapa formal interaksinya, jadi ada baiknya mempelajari beberapa ungkapan yang bisa diandalkan sebelum mengandalkan improvisasi.",
   "Konnichiwa works as a daytime greeting in most everyday situations. Ohayou gozaimasu is the polite morning form. Hajimemashite is used specifically the first time you meet someone, followed by your introduction.":
     "Konnichiwa berfungsi sebagai sapaan siang hari di sebagian besar situasi sehari-hari. Ohayou gozaimasu adalah bentuk sopan untuk pagi. Hajimemashite khusus dipakai saat pertama kali bertemu seseorang, lalu dilanjutkan dengan perkenalan diri.",
-  'A common self-introduction pattern: name, affiliation, then yoroshiku onegaishimasu to close. For example: "Watashi wa Sofian desu. Indonesia kara kimashita. Yoroshiku onegaishimasu." The closing phrase politely asks for goodwill as the relationship begins, and has no direct English equivalent.':
-    'Pola perkenalan diri yang umum: nama, afiliasi, lalu yoroshiku onegaishimasu sebagai penutup. Contohnya: "Watashi wa Sofian desu. Indonesia kara kimashita. Yoroshiku onegaishimasu." Ungkapan penutup ini dengan sopan memohon niat baik saat hubungan dimulai, dan tidak memiliki padanan langsung dalam bahasa Indonesia.',
+  'A common self-introduction pattern: name, affiliation, then yoroshiku onegaishimasu to close. For example: "Watashi wa [nama] desu. Indonesia kara kimashita. Yoroshiku onegaishimasu." The closing phrase politely asks for goodwill as the relationship begins, and has no direct English equivalent.':
+    'Pola perkenalan diri yang umum: nama, afiliasi, lalu yoroshiku onegaishimasu sebagai penutup. Contohnya: "Watashi wa [nama] desu. Indonesia kara kimashita. Yoroshiku onegaishimasu." Ungkapan penutup ini dengan sopan memohon niat baik saat hubungan dimulai, dan tidak memiliki padanan langsung dalam bahasa Indonesia.',
   "Using someone's family name plus a title such as -san is the safe default in most situations. First names are commonly reserved for close friends, and switching to them usually happens only when invited.":
     "Menggunakan nama keluarga ditambah sebutan seperti -san adalah pilihan aman dalam sebagian besar situasi. Nama depan umumnya untuk teman dekat, dan beralih ke nama depan biasanya hanya terjadi setelah dipersilakan.",
   "Match your greeting to the time of day and the setting. When unsure, the more formal option is commonly the safer choice, and yoroshiku onegaishimasu is the polite way to close a first introduction.":
@@ -263,16 +277,16 @@ const baseId: Record<string, string> = {
     "Bahasa Jepang memiliki tingkat tutur bawaan: kalimat yang sama berubah bentuk tergantung kepada siapa kamu berbicara. Kamu tidak perlu tata bahasa sempurna untuk menunjukkan hormat, tetapi mengenali tingkat tutur yang dipakai sebuah percakapan akan membantu kamu mengikuti dan merespons dengan tepat.",
   "Speech can range from casual (friends, family) to polite -desu/-masu forms (most everyday interactions) to keigo, the honorific language used in formal service and business settings. As a visitor, polite -desu/-masu form covers nearly every situation you will encounter.":
     "Tuturan bisa berkisar dari kasual (teman, keluarga), bentuk sopan -desu/-masu (sebagian besar interaksi sehari-hari), hingga keigo, bahasa hormat yang dipakai dalam layanan formal dan dunia usaha. Sebagai pendatang, bentuk sopan -desu/-masu sudah mencakup hampir semua situasi yang akan kamu temui.",
-  "Seniority and role commonly shape expectations. A classmate, a teacher, and a shop assistant may each hear a different version of the same sentence from you. This is not about flattery; it is a shared map of the relationship. In many situations the safest strategy is to start polite and let the other person set the informal tone.":
-    "Senioritas dan peran umumnya membentuk harapan. Teman sekelas, guru, dan pramuniaga bisa mendengar versi berbeda dari kalimat yang sama. Ini bukan soal menjilat; ini peta hubungan yang dipahami bersama. Dalam banyak situasi, strategi paling aman adalah memulai dengan sopan dan membiarkan lawan bicara menentukan nada santainya.",
+  "Seniority and role commonly shape expectations. A classmate, a teacher, and a shop assistant may each hear a different version of the same sentence from you. This is not about flattery. It is a shared map of the relationship. In many situations the safest strategy is to start polite and let the other person set the informal tone.":
+    "Senioritas dan peran umumnya membentuk harapan. Teman sekelas, guru, dan pramuniaga bisa mendengar versi berbeda dari kalimat yang sama. Ini bukan soal menjilat. Ini peta hubungan yang dipahami bersama. Dalam banyak situasi, strategi paling aman adalah memulai dengan sopan dan membiarkan lawan bicara menentukan nada santainya.",
   "Being overly casual too early can come across as presumptuous, and mixed registers in one sentence can confuse the listener. If someone offers a more casual style, mirroring it is usually welcome.":
-    "Terlalu santai terlalu cepat bisa terkesan lancang, dan mencampur tingkat tutur dalam satu kalimat bisa membingungkan lawan bicara. Jika seseorang menawarkan gaya yang lebih santai, menirunya biasanya diterima.",
+    "Terlalu santai terlalu cepat bisa terasa terlalu akrab, dan mencampur tingkat tutur dalam satu kalimat bisa membingungkan lawan bicara. Jika seseorang menawarkan gaya yang lebih santai, menirunya biasanya diterima.",
   "Politeness is contextual, not fixed. Start formal, observe how the other person speaks, and adjust. That adjustment itself communicates respect.":
     "Kesopanan bergantung konteks, bukan tetap. Mulailah dengan formal, amati cara lawan bicara berbicara, lalu sesuaikan. Penyesuaian itu sendiri sudah menyampaikan rasa hormat.",
   "Etiquette around first meetings is mostly about small, learnable signals: how you greet, where you look, how you exchange items, and when you speak.":
     "Etika pertemuan pertama sebagian besar berkaitan dengan sinyal kecil yang bisa dipelajari: cara kamu menyapa, ke mana kamu memandang, bagaimana kamu menerima dan memberi benda, serta kapan kamu berbicara.",
-  "A light bow commonly accompanies a greeting; the depth depends on formality and setting. In casual student contexts a nod is often enough. A handshake may be offered to visitors, and following the other person's lead is usually a safe choice.":
-    "Membungkuk ringan sering menyertai sapaan; dalamnya tergantung formalitas dan situasinya. Dalam suasana santai di kalangan pelajar, anggukan sering sudah cukup. Jabat tangan kadang ditawarkan kepada tamu, dan mengikuti arahan lawan bicara biasanya pilihan aman.",
+  "A light bow commonly accompanies a greeting. The depth depends on formality and setting. In casual student contexts a nod is often enough. A handshake may be offered to visitors, and following the other person's lead is usually a safe choice.":
+    "Membungkuk ringan sering menyertai sapaan. Dalamnya tergantung formalitas dan situasinya. Dalam suasana santai di kalangan pelajar, anggukan sering sudah cukup. Jabat tangan kadang ditawarkan kepada tamu, dan mengikuti arahan lawan bicara biasanya pilihan aman.",
   "In business settings, cards are given and received with both hands, and a brief moment is taken to read the card rather than pocketing it immediately. Students rarely exchange cards, but the underlying principle of treating the exchange with care applies broadly.":
     "Dalam lingkungan bisnis, kartu nama diberikan dan diterima dengan kedua tangan, lalu dibaca sejenak sebelum disimpan. Pelajar jarang bertukar kartu nama, tetapi prinsip dasarnya, memperlakukan pertukaran itu dengan penuh perhatian, berlaku luas.",
   "Safe opening topics commonly include where you are from, how long you have been in Japan, and light questions about the shared setting. Personal questions about income or relationships are usually avoided in first meetings, though curiosity about your home country is often genuinely welcomed.":
@@ -280,9 +294,9 @@ const baseId: Record<string, string> = {
   "Small gestures carry weight: a light bow, two hands, a measured pace. When unsure, mirror the other person's formality and let the conversation develop gradually.":
     "Gestur kecil punya bobot: membungkuk ringan, dua tangan, langkah yang terukur. Jika ragu, tiru tingkat formalitas lawan bicara dan biarkan percakapan berkembang bertahap.",
   "Indonesian communication commonly blends warmth with indirectness. A smile is the default social signal: it can express welcome, ease an awkward moment, or gently soften a refusal. Reading which one applies depends heavily on context.":
-    "Komunikasi Indonesia umumnya memadukan kehangatan dengan penyampaian yang tidak langsung. Senyuman adalah sinyal sosial yang lazim: bisa berarti sambutan, meredakan kecanggungan, atau melembutkan penolakan. Untuk membaca maknanya, konteks sangat menentukan.",
+    "Komunikasi Indonesia umumnya memadukan kehangatan dengan penyampaian yang tidak langsung. Senyuman adalah sinyal sosial yang lazim: bisa berarti sambutan, membuat suasana lebih nyaman, atau melembutkan penolakan. Untuk membaca maknanya, konteks sangat menentukan.",
   'In many situations people avoid blunt refusals. "Nanti dulu" (later) or "Insya Allah" can be polite ways of declining without saying no directly. This is intended to protect the mood of the conversation, not to confuse you.':
-    'Dalam banyak situasi, orang menghindari penolakan yang blak-blakan. "Nanti dulu" atau "Insya Allah" bisa menjadi cara sopan menolak tanpa mengatakan tidak secara langsung. Ini dimaksudkan untuk menjaga suasana percakapan, bukan untuk membingungkan kamu.',
+    'Dalam banyak situasi, orang menghindari penolakan yang terlalu langsung. "Nanti dulu" atau "Insya Allah" bisa menjadi cara sopan menolak tanpa mengatakan tidak secara langsung. Ini dimaksudkan untuk menjaga suasana percakapan, bukan untuk membingungkan kamu.',
   "Bahasa Indonesia is notably approachable: pronunciation is consistent, and locals frequently appreciate learners trying even a few words. Casual speech among peers uses a relaxed register quite different from formal news or classroom Indonesian.":
     "Bahasa Indonesia terbilang mudah didekati: pelafalannya konsisten, dan orang lokal sering menghargai pembelajar yang mencoba walau hanya beberapa kata. Tuturan santai di antara teman sebaya memakai ragam yang cukup berbeda dari bahasa Indonesia formal di berita atau kelas.",
   "Warmth first, precision later. A friendly tone, a smile, and simple greetings carry you further than perfect grammar in most first meetings.":
@@ -291,10 +305,10 @@ const baseId: Record<string, string> = {
     'Sapaan berbeda menurut waktu (selamat pagi/siang/sore/malam), dan "Halo" yang santai bisa dipakai di banyak situasi. Yang lebih penting adalah cara kamu menyapa orang di depan kamu.',
   "Adding Pak (Mr.), Bu (Mrs.), or the neutral Kak before or after a name politely acknowledges seniority or service roles. In many situations this small gesture matters more than the formality of the words themselves.":
     "Menambahkan Pak, Bu, atau Kak yang netral sebelum atau sesudah nama secara sopan mengakui senioritas atau peran pelayanan. Dalam banyak situasi, gestur kecil ini lebih penting daripada tingkat formalitas kata-katanya sendiri.",
-  'A simple introduction: "Nama saya Sofian, dari Indonesia. Senang berkenalan dengan kamu." Among peers, "Senang kenal!" is the natural casual form. A handshake (salam) commonly follows, sometimes touching the handshake lightly to the chest as a sign of respect for elders.':
-    'Perkenalan sederhana: "Nama saya Sofian, dari Indonesia. Senang berkenalan dengan kamu." Di antara teman sebaya, "Senang kenal!" adalah bentuk santai yang natural. Jabat tangan (salam) sering menyusul, kadang dengan menyentuhkan tangan ke dada sebagai tanda hormat kepada yang lebih tua.',
-  "Greetings are commonly made with the right hand, or both hands for elders. Between same-age friends the salam is light and quick; with older people a slight bow often accompanies it.":
-    "Sapaan umumnya dilakukan dengan tangan kanan, atau kedua tangan untuk yang lebih tua. Di antara teman seusia, salam ringan dan cepat; dengan orang yang lebih tua, sering disertai sedikit membungkuk.",
+  'A simple introduction: "Nama saya [nama], dari Indonesia. Senang berkenalan dengan Anda." Among peers, "Senang kenal!" is the natural casual form. A handshake (salam) commonly follows, sometimes touching the handshake lightly to the chest as a sign of respect for elders.':
+    'Perkenalan sederhana: "Nama saya [nama], dari Indonesia. Senang berkenalan dengan Anda." Di antara teman sebaya, "Senang kenal!" adalah bentuk santai yang natural. Jabat tangan (salam) sering menyusul, kadang dengan menyentuhkan tangan ke dada sebagai tanda hormat kepada yang lebih tua.',
+  "Greetings are commonly made with the right hand, or both hands for elders. Between same-age friends the salam is light and quick. With older people a slight bow often accompanies it.":
+    "Sapaan umumnya dilakukan dengan tangan kanan, atau kedua tangan untuk yang lebih tua. Di antara teman seusia, salam ringan dan cepat. Dengan orang yang lebih tua, sering disertai sedikit membungkuk.",
 
   // -- Practice (Latihan) situations, prompts and culture notes --------------
   // Situations are authored on the exercise; the correct answer stays a
@@ -303,8 +317,8 @@ const baseId: Record<string, string> = {
     "Kamu bertemu teman sekelas yang sudah beberapa hari tidak kamu temui.",
   "Which expression fits to ask how they are doing?":
     "Ungkapan mana yang sesuai untuk menanyakan keadaannya?",
-  'In Indonesian conversation, "Apa kabar?" can work as a greeting and as a real question about how someone is doing. The reply is not fixed: a short answer is common, and it can be adjusted to the situation and to how well you know the person.':
-    'Dalam percakapan bahasa Indonesia, "Apa kabar?" dapat berfungsi sebagai sapaan sekaligus pertanyaan sungguhan tentang keadaan seseorang. Jawabannya tidak tetap: jawaban singkat adalah hal yang umum, dan bisa disesuaikan dengan situasi serta seberapa dekat kamu dengan orang itu.',
+  'In Indonesian conversation, "Apa kabar?" can work as a greeting and as a real question about how someone is doing. The reply is not fixed. A short answer is common, and it can be adjusted to the situation and to how well you know the person.':
+    'Dalam percakapan bahasa Indonesia, "Apa kabar?" dapat berfungsi sebagai sapaan sekaligus pertanyaan sungguhan tentang keadaan seseorang. Jawabannya tidak tetap. Jawaban singkat adalah hal yang umum, dan bisa disesuaikan dengan situasi serta seberapa dekat kamu dengan orang itu.',
   "You are being introduced to a teacher in a formal setting.":
     "Kamu diperkenalkan kepada seorang guru dalam situasi resmi.",
   "Which opening fits this situation best?":
@@ -320,6 +334,61 @@ const baseId: Record<string, string> = {
   "Which expression fits this situation?": "Ungkapan mana yang sesuai untuk situasi ini?",
   "You greet your teacher at school.": "Kamu menyapa gurumu di sekolah.",
   "Which greeting fits this situation?": "Sapaan mana yang sesuai untuk situasi ini?",
+
+  '"Permisi" is a flexible polite word. It can mean "excuse me" when passing someone, "may I come in?" at a door, or "goodbye, I am leaving" when you step away. The situation makes the meaning clear.':
+    '"Permisi" adalah kata sopan yang fleksibel. Bisa berarti "permisi" saat melewati orang, "boleh saya masuk?" di depan pintu, atau "selamat tinggal, saya pergi" saat berpamitan. Situasinya membuat makna itu jelas.',
+  '"はじめまして" is the first line of a self-introduction. In a school setting, say it clearly, give your name, and finish with "よろしくお願いします" so the other person knows how to continue.':
+    '"はじめまして" adalah kalimat pertama dalam perkenalan diri. Di sekolah, ucapkan dengan jelas, sebutkan namamu, lalu tutup dengan "よろしくお願いします" agar lawan bicara tahu cara melanjutkannya.',
+  '"すみません" is a useful word to have ready in class. It can call a teacher\'s attention, excuse a small mistake, or thank someone for helping you.':
+    '"すみません" adalah kata yang berguna untuk disiapkan di kelas. Bisa dipakai untuk memanggil guru, meminta maaf atas kesalahan kecil, atau berterima kasih karena sudah dibantu.',
+  '"Apa kabar?" is a friendly opener in many Indonesian conversations. It can be a real question or a light greeting, so a short answer and a return question usually keep the exchange comfortable.':
+    '"Apa kabar?" adalah pembuka yang ramah dalam banyak percakapan Indonesia. Bisa menjadi pertanyaan sungguhan atau sapaan ringan, jadi jawaban singkat dan pertanyaan balik biasanya membuat obrolan tetap nyaman.',
+  '"Senang bertemu dengan Anda" is a formal way to say you are pleased to meet someone. In a classroom or office, it pairs well with a clear name and a polite tone.':
+    '"Senang bertemu dengan Anda" adalah cara formal untuk mengatakan bahwa kamu senang berjumpa dengan seseorang. Di kelas atau kantor, ungkapan ini cocok dipadukan dengan nama yang jelas dan nada yang sopan.',
+  '"Selamat pagi" is a morning greeting. If you meet the same person later, "Selamat siang" or "Selamat sore" shows that you noticed the time of day.':
+    '"Selamat pagi" adalah sapaan pagi. Jika bertemu orang yang sama nanti, "Selamat siang" atau "Selamat sore" menunjukkan bahwa kamu memperhatikan waktu hari itu.',
+  'A polite first meeting often includes a smile, a clear name, and this phrase. The exact gesture can vary, so follow the other person\'s lead.':
+    'Pertemuan pertama yang sopan sering mencakup senyum, nama yang jelas, dan ungkapan ini. Gesturnya bisa berbeda-beda, jadi ikuti isyarat lawan bicara.',
+  '"Senang bertemu dengan Anda" is a polite first-meeting phrase. "Anda" keeps the tone formal, while "kamu" or "Senang kenal" is more natural with friends and classmates.':
+    '"Senang bertemu dengan Anda" adalah ungkapan sopan untuk pertemuan pertama. "Anda" menjaga nada formal, sedangkan "kamu" atau "Senang kenal" lebih natural bersama teman dan teman sekelas.',
+  '"Selamat pagi" is used in the morning. Later in the day, "Selamat siang" or "Selamat sore" fits better. A friendly "Halo" works in many informal situations.':
+    '"Selamat pagi" dipakai pada pagi hari. Saat hari semakin siang, "Selamat siang" atau "Selamat sore" lebih sesuai. "Halo" yang ramah bisa dipakai dalam banyak situasi santai.',
+  "When you say this phrase, a smile and a light nod are usually enough. A handshake is welcome in many settings, but follow the other person's cue rather than assuming.":
+    "Saat mengucapkan ungkapan ini, senyum dan anggukan ringan biasanya sudah cukup. Jabat tangan diterima di banyak situasi, tetapi ikuti isyarat lawan bicara daripada menganggapnya selalu diinginkan.",
+  '"Selamat sore" is a late-afternoon greeting, roughly from mid-afternoon until the sky begins to darken. If you are unsure about the time, "Halo" is a safe, friendly choice.':
+    '"Selamat sore" adalah sapaan sore hari, kira-kira dari tengah sore sampai langit mulai gelap. Jika kamu ragu tentang waktunya, "Halo" adalah pilihan yang aman dan ramah.',
+  '"Sampai jumpa" means "see you later" and works in many friendly goodbyes. When leaving someone\'s home, "Permisi dulu" is another polite way to announce that you are going.':
+    '"Sampai jumpa" berarti "sampai bertemu lagi" dan cocok untuk banyak perpisahan yang ramah. Saat meninggalkan rumah seseorang, "Permisi dulu" adalah cara sopan lain untuk memberi tahu bahwa kamu akan pergi.',
+  '"Senang berkenalan dengan Anda" is a warm, polite way to close an introduction. With classmates or new friends, "Senang kenal!" sounds more relaxed and is often enough.':
+    '"Senang berkenalan dengan Anda" adalah cara yang hangat dan sopan untuk menutup perkenalan. Dengan teman sekelas atau teman baru, "Senang kenal!" terdengar lebih santai dan sering sudah cukup.',
+  '"はじめまして" (hajimemashite) is used when you meet someone for the first time. A light bow and your name usually follow, and "よろしくお願いします" can close the introduction.':
+    '"はじめまして" (hajimemashite) dipakai saat bertemu seseorang untuk pertama kali. Biasanya dilanjutkan dengan membungkuk ringan dan menyebut nama, lalu "よろしくお願いします" untuk menutup perkenalan.',
+  '"すみません" (sumimasen) can get someone\'s attention, offer a light apology, or thank someone for a favor. The situation and your tone decide which meaning is heard.':
+    '"すみません" (sumimasen) bisa dipakai untuk menarik perhatian, meminta maaf ringan, atau berterima kasih atas bantuan. Situasi dan nada bicaramu menentukan makna yang diterima.',
+  '"おはよう" is a casual morning greeting for friends, family, and classmates you know well. With a teacher or someone older, use the polite form "おはようございます".':
+    '"おはよう" adalah sapaan pagi santai untuk teman, keluarga, dan teman sekelas yang sudah akrab. Kepada guru atau orang yang lebih tua, gunakan bentuk sopan "おはようございます".',
+  '"こんばんは" is an evening greeting used after dark. It is not a goodbye, so use it when you meet someone rather than when you leave.':
+    '"こんばんは" adalah sapaan malam yang dipakai setelah gelap. Ini bukan ucapan perpisahan, jadi pakailah saat bertemu seseorang, bukan saat pergi.',
+  '"またね" is a casual goodbye between friends and classmates. "さようなら" can sound more formal or final, so it is less common in everyday chats among close friends.':
+    '"またね" adalah ucapan perpisahan santai di antara teman dan teman sekelas. "さようなら" bisa terdengar lebih formal atau final, jadi lebih jarang dipakai dalam obrolan sehari-hari bersama teman dekat.',
+  '"失礼します" (shitsurei shimasu) is often said when entering or leaving a room, especially when others are still there. It politely acknowledges the people you are passing or leaving.':
+    '"失礼します" (shitsurei shimasu) sering diucapkan saat masuk atau keluar ruangan, terutama jika masih ada orang lain di sana. Ungkapan ini secara sopan mengakui keberadaan orang yang kamu lewati atau tinggalkan.',
+  '"お願いします" (onegaishimasu) is a polite way to make a request or ask for help. It can stand alone or follow what you need, and it softens the request.':
+    '"お願いします" (onegaishimasu) adalah cara sopan untuk menyampaikan permintaan atau meminta bantuan. Ungkapan ini bisa berdiri sendiri atau mengikuti apa yang kamu butuhkan, dan membuat permintaan terasa lebih halus.',
+  '"お名前は何ですか" (onamae wa nan desu ka) asks for someone\'s name politely. In many situations, using a family name plus "-san" is a safe way to address them until they invite you to use something else.':
+    '"お名前は何ですか" (onamae wa nan desu ka) adalah cara sopan menanyakan nama seseorang. Dalam banyak situasi, memakai nama keluarga ditambah "-san" adalah cara aman untuk menyapa sampai mereka mempersilakan kamu memakai panggilan lain.',
+  '"お会いできてうれしいです" (oai dekite ureshii desu) means you are glad to meet someone. It fits a first meeting or a formal introduction, and a light bow often accompanies it.':
+    '"お会いできてうれしいです" (oai dekite ureshii desu) berarti kamu senang bisa bertemu seseorang. Ungkapan ini cocok untuk pertemuan pertama atau perkenalan formal, dan sering disertai anggukan atau membungkuk ringan.',
+  '"처음 뵙겠습니다" (cheoeum boepgesseumnida) is a formal first-meeting greeting. A slight bow and a clear introduction help, and it is a safe choice with teachers, elders, or new adults.':
+    '"처음 뵙겠습니다" (cheoeum boepgesseumnida) adalah sapaan formal untuk pertemuan pertama. Membungkuk sedikit dan memperkenalkan diri dengan jelas akan membantu, dan ungkapan ini aman dipakai kepada guru, orang yang lebih tua, atau orang dewasa yang baru dikenal.',
+  '"안녕하세요" (annyeonghaseyo) is the polite everyday greeting. Use it with teachers, older students, and people you have just met. "안녕" is casual and better saved for close friends.':
+    '"안녕하세요" (annyeonghaseyo) adalah sapaan sopan untuk sehari-hari. Pakailah kepada guru, siswa yang lebih senior, dan orang yang baru dikenal. "안녕" bersifat santai dan lebih cocok untuk teman dekat.',
+  '"How do you do?" is a formal greeting used at introductions. It is not really a question about your health, and the traditional reply is simply "How do you do?" back.':
+    '"How do you do?" adalah sapaan formal yang dipakai saat perkenalan. Ini bukan pertanyaan sungguhan tentang kesehatanmu, dan jawaban tradisionalnya cukup "How do you do?" kembali.',
+  'This phrase can sound quite formal and is less common among younger people. "Nice to meet you" is a friendly, modern choice for most introductions.':
+    'Ungkapan ini bisa terdengar cukup formal dan lebih jarang dipakai di kalangan orang muda. "Nice to meet you" adalah pilihan yang ramah dan modern untuk sebagian besar perkenalan.',
+  'Weather comments are a low-pressure way to start a conversation. The exact weather matters less than the friendly signal, and a short reply such as "It\'s lovely, isn\'t it?" keeps it going.':
+    'Komentar tentang cuaca adalah cara ringan untuk memulai percakapan. Cuaca persisnya tidak sepenting sinyal ramahnya, dan balasan singkat seperti "It\'s lovely, isn\'t it?" membuat percakapan tetap berjalan.',
 
   // -- Practice (Latihan) metadata: formality register -----------------------
   neutral: "Netral",
@@ -364,7 +433,7 @@ const baseId: Record<string, string> = {
   "At home, small separations such as shoes, slippers, and shared surfaces keep daily life smooth. Watch what your host does and follow it.": "Di rumah, pemisahan kecil seperti alas kaki, sandal, dan permukaan bersama membuat kehidupan sehari-hari berjalan lancar. Perhatikan apa yang dilakukan tuan rumah dan ikuti.",
   "Everyday Life in the Community": "Kehidupan Sehari-hari di Masyarakat",
   "Neighbourhood routines, public manners, and the quiet rules that keep shared spaces working.": "Rutinitas lingkungan, sopan santun di ruang publik, dan aturan tenang yang menjaga ruang bersama.",
-  "Community life in Japan often runs on small, shared expectations: keeping noise low, sorting rubbish carefully, and looking after common areas. These are not usually enforced through conversation; people simply notice and adjust.": "Kehidupan masyarakat di Jepang sering berjalan di atas harapan kecil yang dibagi bersama: menjaga suara tetap pelan, memilah sampah dengan cermat, dan merawat area bersama. Hal ini biasanya tidak ditegakkan lewat percakapan; orang cukup memperhatikan lalu menyesuaikan diri.",
+  "Community life in Japan often runs on small, shared expectations: keeping noise low, sorting rubbish carefully, and looking after common areas. These are not usually enforced through conversation. People simply notice and adjust.": "Kehidupan masyarakat di Jepang sering berjalan di atas harapan kecil yang dibagi bersama: menjaga suara tetap pelan, memilah sampah dengan cermat, dan merawat area bersama. Hal ini biasanya tidak ditegakkan lewat percakapan. Orang cukup memperhatikan lalu menyesuaikan diri.",
   "Public space": "Ruang publik",
   "On trains, phone calls are commonly avoided and conversations are kept quiet. Queues form where marked, and priority seats are left free. At neighbourhood level, local associations (chonaikai) organise clean-ups, festivals, and disaster drills.": "Di kereta, panggilan telepon biasanya dihindari dan percakapan dibuat pelan. Antrean terbentuk di tempat yang ditandai, dan kursi prioritas dibiarkan kosong. Di tingkat lingkungan, perkumpulan setempat (chonaikai) mengorganisasi kerja bakti, festival, dan latihan bencana.",
   "Waste and shared areas": "Sampah dan area bersama",
@@ -383,12 +452,12 @@ const baseId: Record<string, string> = {
   "Layers work in spring and autumn, breathable clothing in summer, and a warm coat with shoes that grip in winter if you travel north. An umbrella is useful in almost every season.": "Pakaian berlapis cocok untuk musim semi dan gugur, pakaian berbahan adem untuk musim panas, serta mantel hangat dan sepatu beralas kuat di musim dingin bila kamu ke utara. Payung berguna hampir di semua musim.",
   "Japan’s weather is seasonal and regional. Check the forecast for the place you are in, not just for the country as a whole.": "Cuaca Jepang bersifat musiman dan regional. Periksa ramalan untuk tempat kamu berada, bukan hanya untuk seluruh negara.",
   "What Makes Japan Distinct": "Hal Unik dari Jepang",
-  "A few everyday details that often surprise first-time visitors, and why they exist.": "Beberapa detail sehari-hari yang sering mengejutkan pendatang baru, dan mengapa itu ada.",
+  "A few everyday details that often surprise first-time visitors, and why they exist.": "Beberapa detail sehari-hari yang sering menarik perhatian pendatang baru, dan mengapa itu ada.",
   "Some of Japan’s most distinctive features are ordinary things done carefully: convenience stores that work like small service hubs, trains that run to the minute, and a habit of packaging even small purchases neatly.": "Beberapa ciri paling khas Jepang justru hal biasa yang dilakukan dengan cermat: toko serba ada yang berfungsi seperti pusat layanan kecil, kereta yang berangkat tepat menit, dan kebiasaan mengemas bahkan pembelian kecil dengan rapi.",
   "Everyday surprises": "Kejutan sehari-hari",
   "Vending machines are everywhere and sell both hot and cold drinks. Convenience stores (konbini) offer bill payment, parcel delivery, and printing alongside food. Many shops wrap purchases carefully, and cash is still widely accepted even in large cities.": "Mesin penjual otomatis ada di mana-mana dan menjual minuman panas maupun dingin. Toko serba ada (konbini) menyediakan pembayaran tagihan, pengiriman paket, dan cetak dokumen selain makanan. Banyak toko mengemas belanjaan dengan rapi, dan uang tunai masih diterima luas bahkan di kota besar.",
   "Why these details": "Mengapa detail ini ada",
-  "These habits often come from dense cities, high service expectations, and a preference for reliability. They are not a judgement about other places; they are one way this society has organised shared life.": "Kebiasaan ini sering muncul dari kota yang padat, harapan layanan yang tinggi, dan kecenderungan mengutamakan keandalan. Ini bukan penilaian terhadap tempat lain; ini salah satu cara masyarakat ini menata kehidupan bersama.",
+  "These habits often come from dense cities, high service expectations, and a preference for reliability. They are not a judgement about other places. They are one way this society has organised shared life.": "Kebiasaan ini sering muncul dari kota yang padat, harapan layanan yang tinggi, dan kecenderungan mengutamakan keandalan. Ini bukan penilaian terhadap tempat lain. Ini salah satu cara masyarakat ini menata kehidupan bersama.",
   "Reading the signs": "Membaca tanda",
   "Small details are often explained by signs: where to stand, where to put a tray, which bin to use. Taking an extra second to look is usually appreciated.": "Detail kecil sering dijelaskan lewat tanda: di mana berdiri, di mana meletakkan nampan, tempat sampah mana yang dipakai. Meluangkan sedikit waktu untuk melihat biasanya dihargai.",
   "Japan’s distinctiveness often lives in small, practical details. Notice them, use them, and avoid treating them as exotic.": "Keunikan Jepang sering hidup dalam detail kecil yang praktis. Perhatikan, gunakan, dan hindari menganggapnya sebagai sesuatu yang eksotis.",
@@ -406,7 +475,7 @@ const baseId: Record<string, string> = {
   "Coming in and eating": "Masuk dan makan",
   "Shoes are commonly left at the door, especially in homes with a tiled floor. Meals are often shared, and a host may encourage you to eat more. It is common to wait to be invited to start, and to use the right hand when eating or passing food.": "Alas kaki biasanya ditinggalkan di pintu, terutama di rumah berlantai keramik. Makan sering dilakukan bersama, dan tuan rumah mungkin mendorongmu makan lebih banyak. Umumnya kita menunggu dipersilakan untuk mulai, dan menggunakan tangan kanan saat makan atau memberikan makanan.",
   "Family and guests": "Keluarga dan tamu",
-  "Older relatives are treated with particular respect. A guest may be offered the best seat or the first drink. Refusing food outright can feel abrupt; taking a little is often a polite middle ground.": "Kerabat yang lebih tua diperlakukan dengan hormat khusus. Tamu bisa ditawari kursi terbaik atau minuman pertama. Menolak makanan secara mentah-mentah bisa terasa kurang halus; mengambil sedikit sering menjadi jalan tengah yang sopan.",
+  "Older relatives are treated with particular respect. A guest may be offered the best seat or the first drink. Refusing food outright can feel abrupt. Taking a little is often a polite middle ground.": "Kerabat yang lebih tua diperlakukan dengan hormat khusus. Tamu bisa ditawari kursi terbaik atau minuman pertama. Menolak makanan secara langsung bisa terasa kurang halus. Mengambil sedikit sering menjadi jalan tengah yang sopan.",
   "Greet the oldest person first, accept something small when offered, and ask before entering a closed room. Saying that the food is good is always welcome.": "Sapa orang yang paling tua lebih dulu, terima sesuatu yang kecil saat ditawari, dan minta izin sebelum masuk kamar yang tertutup. Mengatakan bahwa makanannya enak selalu diterima dengan senang.",
   "At home, warmth is shown through sharing. Greet with respect, accept hospitality gracefully, and use your right hand.": "Di rumah, kehangatan ditunjukkan melalui berbagi. Sapa dengan hormat, terima keramahan dengan lapang, dan gunakan tangan kanan.",
   "Neighbourhood life in Indonesia, from gotong royong to the rhythm of the local warung.": "Kehidupan lingkungan di Indonesia, dari gotong royong hingga irama warung setempat.",
@@ -414,7 +483,7 @@ const baseId: Record<string, string> = {
   "Neighbourhood rhythms": "Irama lingkungan",
   "Many neighbourhoods have a local leader (RT or RW) who coordinates events and information. Gotong royong, working together on shared tasks such as cleaning or building, is a common idea. Small shops and food stalls (warung) often act as meeting points.": "Banyak lingkungan memiliki ketua setempat (RT atau RW) yang mengoordinasi acara dan informasi. Gotong royong, bekerja bersama untuk tugas bersama seperti bersih-bersih atau membangun, adalah gagasan yang umum. Toko kecil dan warung makan sering menjadi titik berkumpul.",
   "Tone and harmony": "Nada dan keharmonisan",
-  "Direct confrontation is often avoided in favour of keeping the mood calm. A smile or a light joke can ease tension. Discussions may be indirect, and decisions can take time because the comfort of the group matters.": "Konfrontasi langsung sering dihindari demi menjaga suasana tetap tenang. Senyum atau lelucon ringan dapat meredakan ketegangan. Pembicaraan bisa bersifat tidak langsung, dan keputusan bisa memakan waktu karena kenyamanan kelompok penting.",
+  "Direct confrontation is often avoided in favour of keeping the mood calm. A smile or a light joke can ease tension. Discussions may be indirect, and decisions can take time because the comfort of the group matters.": "Perbedaan pendapat yang terbuka sering dihindari demi menjaga suasana tetap tenang. Senyum atau lelucon ringan dapat meredakan ketegangan. Pembicaraan bisa bersifat tidak langsung, dan keputusan bisa memakan waktu karena kenyamanan kelompok penting.",
   "Greet people when you pass, accept an invitation to sit for a moment, and offer to help at a neighbourhood event. Small gestures build familiarity quickly.": "Sapa orang saat berpapasan, terima ajakan duduk sebentar, dan tawarkan bantuan di acara lingkungan. Gestur kecil cepat membangun keakraban.",
   "Community life runs on relationships. Be present, be friendly, and help when you can.": "Kehidupan masyarakat berjalan di atas relasi. Hadir, bersikap ramah, dan bantu bila bisa.",
   "Weather and Seasons in Indonesia": "Cuaca dan Musim di Indonesia",
@@ -434,7 +503,7 @@ const baseId: Record<string, string> = {
   "Unity in diversity": "Bersatu dalam keberagaman",
   "The national motto, Bhinneka Tunggal Ika, means unity in diversity. Many Indonesians are used to switching between a local language and Indonesian, and religious and cultural calendars vary by region.": "Semboyan nasional, Bhinneka Tunggal Ika, berarti berbeda-beda tetapi tetap satu. Banyak orang Indonesia terbiasa berpindah antara bahasa daerah dan Bahasa Indonesia, dan kalender keagamaan serta budaya berbeda antardaerah.",
   "Reading the context": "Membaca konteks",
-  "Ask which island or city someone is from; “Indonesia” covers very different places. Local customs, food, and even greetings can change from one province to the next.": "Tanyakan dari pulau atau kota mana seseorang berasal; “Indonesia” mencakup tempat-tempat yang sangat berbeda. Adat setempat, makanan, bahkan sapaan bisa berubah dari satu provinsi ke provinsi lain.",
+  "Ask which island or city someone is from. “Indonesia” covers very different places. Local customs, food, and even greetings can change from one province to the next.": "Tanyakan dari pulau atau kota mana seseorang berasal. “Indonesia” mencakup tempat-tempat yang sangat berbeda. Adat setempat, makanan, bahkan sapaan bisa berubah dari satu provinsi ke provinsi lain.",
   "Indonesia is plural by nature. Avoid treating one region’s habits as the whole country, and stay curious about local differences.": "Indonesia memang beragam sejak awal. Hindari menganggap kebiasaan satu daerah sebagai gambaran seluruh negara, dan tetap penasaran dengan perbedaan lokal.",
 
   // -- Scenario (demo) --------------------------------------------------------
@@ -461,11 +530,13 @@ const baseId: Record<string, string> = {
   "Look at your phone and pretend not to notice him.": "Melihat ponsel dan berpura-pura tidak menyadarinya.",
   "Could be better": "Bisa lebih baik",
   "Ignoring someone who approaches you directly may come across as dismissive. Even a brief acknowledgment shows respect and helps avoid misunderstanding.":
-    "Mengabaikan seseorang yang menghampiri kamu langsung bisa terkesan meremehkan. Bahkan pengakuan singkat menunjukkan hormat dan membantu menghindari kesalahpahaman.",
+    "Mengabaikan seseorang yang menyapa kamu langsung bisa membuat mereka merasa tidak dihargai. Bahkan balasan singkat menunjukkan hormat dan membantu menghindari kesalahpahaman.",
   'Say "Yoroshiku onegaishimasu" and ask about the class.':
     'Berkata "Yoroshiku onegaishimasu" dan bertanya tentang kelas.',
   "Using \"yoroshiku onegaishimasu\" here shows cultural awareness. It signals you understand the relationship is beginning and you ask for goodwill, a phrase with no real English equivalent.":
     "Menggunakan \"yoroshiku onegaishimasu\" di sini menunjukkan kesadaran budaya. Ini menandakan kamu memahami hubungan baru dimulai dan kamu memohon niat baik, ungkapan yang tidak ada padanannya dalam bahasa Inggris.",
+  "Using \"yoroshiku onegaishimasu\" here shows cultural awareness. It signals you understand the relationship is beginning and you ask for goodwill — a phrase with no real English equivalent.":
+    "Menggunakan \"yoroshiku onegaishimasu\" di sini menunjukkan kesadaran budaya. Ini menandakan kamu memahami hubungan baru dimulai dan kamu memohon niat baik. Ungkapan ini tidak memiliki padanan langsung dalam bahasa Inggris.",
   'Ask "What\'s your name?" directly.': 'Bertanya "Siapa namamu?" secara langsung.',
   "Good approach": "Pendekatan yang baik",
   "Asking directly is fine and clear. In many situations, leading with yoroshiku first softens the exchange, but curiosity is still welcomed.":
@@ -512,10 +583,10 @@ const baseId: Record<string, string> = {
     "Memilih ragam yang lebih formal menunjukkan hormat dan bisa dilembutkan kemudian.",
   "Use the most casual option to seem friendly": "Gunakan pilihan paling santai agar terlihat ramah",
   "Being overly casual too early can come across as presumptuous.":
-    "Terlalu santai di awal bisa terkesan lancang.",
+    "Terlalu santai di awal bisa terasa terlalu akrab.",
   "Avoid speaking until the other person does": "Hindari berbicara sampai lawan bicara berbicara",
   "Silence may be read as disinterest rather than politeness.":
-    "Diam bisa dibaca sebagai tidak tertarik, bukan sopan.",
+    "Diam bisa disalahartikan sebagai kurang berminat, bukan sebagai kesopanan.",
   "Mix formal and casual randomly": "Campur formal dan santai secara acak",
   "Inconsistent register can confuse the listener.": "Ragam yang tidak konsisten bisa membingungkan lawan bicara.",
   "Which phrase is described as having no direct English equivalent?":
@@ -550,7 +621,7 @@ const baseId: Record<string, string> = {
   "Pak before his name": "Pak sebelum namanya",
   "Pak (Bapak) is the respectful term for an older man.": "Pak (Bapak) adalah sebutan hormat untuk laki-laki yang lebih tua.",
   "Only his first name": "Hanya nama depannya",
-  "Using only a first name with an elder can be impolite.": "Menggunakan hanya nama depan kepada yang lebih tua bisa tidak sopan.",
+  "Using only a first name with an elder can be impolite.": "Menggunakan hanya nama depan kepada yang lebih tua bisa terasa kurang sopan.",
   "Bu before his name": "Bu sebelum namanya",
   "Bu (Ibu) is used for older women, not men.": "Bu (Ibu) digunakan untuk perempuan yang lebih tua, bukan laki-laki.",
   "Maaf before his name": "Maaf sebelum namanya",
@@ -626,11 +697,11 @@ const baseId: Record<string, string> = {
   "A waterproof layer, comfortable shoes, and clothes you can layer. A compact umbrella is useful year-round. In winter, add a warm coat, hat, and gloves.": "Lapisan tahan air, sepatu nyaman, dan pakaian yang bisa dilapisi. Payung lipat berguna sepanjang tahun. Pada musim dingin, tambahkan mantel hangat, topi, dan sarung tangan.",
   "UK weather is changeable rather than extreme. Check the forecast, dress in layers, and keep a waterproof layer nearby.": "Cuaca Britania Raya lebih berubah-ubah daripada ekstrem. Periksa prakiraan, berpakaian berlapis, dan simpan lapisan tahan air di dekat kamu.",
   "What Makes the UK Distinct": "Hal Unik dari Britania Raya",
-  "Queuing, understatement, regional accents, and the everyday details visitors notice.": "Antrean, pernyataan yang meremehkan, aksen daerah, dan detail sehari-hari yang diperhatikan pengunjung.",
-  "Some everyday features of the UK often surprise visitors: the importance of queuing, understated humour, regional accents, and a strong tea culture.": "Beberapa ciri sehari-hari Britania Raya sering mengejutkan pengunjung: pentingnya mengantre, humor yang meremehkan, aksen daerah, dan budaya teh yang kuat.",
+  "Queuing, understatement, regional accents, and the everyday details visitors notice.": "Antrean, cara bicara yang tidak berlebihan, aksen daerah, dan detail sehari-hari yang diperhatikan pengunjung.",
+  "Some everyday features of the UK often surprise visitors: the importance of queuing, understated humour, regional accents, and a strong tea culture.": "Beberapa ciri sehari-hari Britania Raya sering menarik perhatian pengunjung: pentingnya mengantre, humor yang tidak berlebihan, aksen daerah, dan budaya teh yang kuat.",
   "People often use indirect language. \"Not bad\" can mean good, and \"a bit of a problem\" can mean a serious one. Tea is a common social offer, and pubs often serve as community spaces. Regional identities and accents are strong.": "Orang sering menggunakan bahasa tidak langsung. \"Not bad\" bisa berarti bagus, dan \"a bit of a problem\" bisa berarti masalah serius. Teh adalah tawaran sosial yang umum, dan pub sering menjadi ruang komunitas. Identitas dan aksen daerah sangat kuat.",
   "These habits come from a long history of local institutions, dense urban life, and a preference for politeness. They are not uniform: London, rural Wales, and the Scottish Highlands can feel very different.": "Kebiasaan ini berasal dari sejarah panjang institusi lokal, kehidupan kota yang padat, dan preferensi pada kesopanan. Semuanya tidak seragam: London, pedesaan Wales, dan Dataran Tinggi Skotlandia bisa terasa sangat berbeda.",
-  "Listen for tone and understatement, queue without crowding, and ask before assuming. A light, self-deprecating joke is often welcome, but avoid sensitive topics with people you have just met.": "Dengarkan nada dan pernyataan yang meremehkan, antre tanpa berdesakan, dan tanyakan sebelum berasumsi. Lelucon ringan yang merendahkan diri sering diterima, tetapi hindari topik sensitif dengan orang yang baru dikenal.",
+  "Listen for tone and understatement, queue without crowding, and ask before assuming. A light, self-deprecating joke is often welcome, but avoid sensitive topics with people you have just met.": "Dengarkan nada dan cara bicara yang tidak berlebihan, antre tanpa berdesakan, dan tanyakan sebelum berasumsi. Lelucon ringan tentang diri sendiri sering diterima, tetapi hindari topik sensitif dengan orang yang baru dikenal.",
   "The UK’s distinctiveness is local and understated. Notice the courtesies, listen for tone, and avoid treating one region as the whole country.": "Ciri khas Britania Raya bersifat lokal dan tidak mencolok. Perhatikan kesopanan, dengarkan nada, dan jangan menganggap satu daerah sebagai seluruh negara.",
   "Entering and sharing space": "Masuk dan berbagi ruang",
   "Meals and family": "Makan dan keluarga",
@@ -640,7 +711,7 @@ const baseId: Record<string, string> = {
   "Local life": "Kehidupan lokal",
   "A Visit to a Friend's Home": "Berkunjung ke Rumah Teman",
   "You are visiting an Indonesian classmate's home for the first time. Her family welcomes you at the door. How will you respond?": "Kamu berkunjung ke rumah teman sekelas Indonesia untuk pertama kali. Keluarganya menyambut kamu di pintu. Bagaimana kamu merespons?",
-  "Dewi opens the door and smiles. Her mother is standing just behind her.": "Dewi membuka pintu dan tersenyum. Ibunya berdiri tepat di belakangnya.",
+  "Dewi opens the door and smiles. Her mother is standing just in front of her.": "Dewi membuka pintu dan tersenyum. Ibunya berdiri tepat di depannya.",
   "Say \"Permisi\" and greet Dewi's mother first with a smile.": "Ucapkan \"Permisi\" dan sapa ibu Dewi lebih dulu dengan senyum.",
   "Greeting the oldest person first fits many Indonesian homes. \"Permisi\" also acknowledges that you are entering someone's space.": "Menyapa orang tertua lebih dulu sesuai dengan banyak rumah Indonesia. \"Permisi\" juga menunjukkan bahwa kamu memasuki ruang milik orang lain.",
   "Say \"Hi, Dewi!\" and walk straight in.": "Katakan \"Hai, Dewi!\" dan langsung masuk.",
@@ -667,7 +738,7 @@ const baseId: Record<string, string> = {
   "Say \"안녕\" (Annyeong) and keep walking.": "Ucapkan \"안녕\" (Annyeong) dan terus berjalan.",
   "The casual greeting is fine with close friends, but it can feel too familiar with a senior you have just met.": "Sapaan santai cocok dengan teman dekat, tetapi bisa terasa terlalu akrab dengan senior yang baru dikenal.",
   "Look down and pretend not to see her.": "Menunduk dan berpura-pura tidak melihatnya.",
-  "Avoiding a direct greeting may seem dismissive. A brief acknowledgment is usually easier for both people.": "Menghindari sapaan langsung bisa terasa meremehkan. Pengakuan singkat biasanya lebih mudah bagi kedua pihak.",
+  "Avoiding a direct greeting may seem dismissive. A brief acknowledgment is usually easier for both people.": "Menghindari sapaan langsung bisa membuat orang merasa tidak diperhatikan. Balasan singkat biasanya lebih nyaman bagi kedua pihak.",
   "In class, the teacher asks whether everyone understands the new grammar point.": "Di kelas, guru bertanya apakah semua orang memahami tata bahasa baru.",
   "Raise your hand and say \"다시 한 번 말씀해 주시겠어요?\" (Das-i han beon malsseumhae jusigesseoyo?).": "Angkat tangan dan ucapkan \"다시 한 번 말씀해 주시겠어요?\" (Das-i han beon malsseumhae jusigesseoyo?).",
   "Asking politely for a repeat is clear and respectful. It shows you are paying attention rather than pretending to understand.": "Meminta pengulangan dengan sopan itu jelas dan hormat. Ini menunjukkan kamu memperhatikan, bukan berpura-pura paham.",
@@ -690,7 +761,7 @@ const baseId: Record<string, string> = {
   "Explain your recent health problems in detail.": "Menjelaskan masalah kesehatan terbaru kamu secara detail.",
   "The question is usually a light greeting. A detailed answer can feel heavier than the moment invites.": "Pertanyaan itu biasanya sapaan ringan. Jawaban detail bisa terasa lebih berat daripada suasana yang diundang.",
   "Nod and walk away.": "Mengangguk dan berjalan pergi.",
-  "A nod is polite, but a brief reply is expected. Walking away can seem cold even when you mean no harm.": "Mengangguk itu sopan, tetapi jawaban singkat diharapkan. Berjalan pergi bisa terasa dingin meskipun kamu tidak bermaksud demikian.",
+  "A nod is polite, but a brief reply is expected. Walking away can seem cold even when you mean no harm.": "Mengangguk itu sopan, tetapi jawaban singkat diharapkan. Berjalan pergi bisa terasa kurang hangat meskipun kamu tidak bermaksud demikian.",
   "Inside, Sarah asks, \"Cup of tea?\"": "Di dalam, Sarah bertanya, \"Cup of tea?\"",
   "Say, \"That'd be lovely, thanks.\"": "Katakan, \"Kedengarannya enak, terima kasih.\"",
   "Accepting a drink is a simple way to be sociable. The warm phrase matches the informal tone of the offer.": "Menerima minuman adalah cara sederhana untuk bersosialisasi. Ungkapan hangat itu sesuai dengan nada informal tawaran.",
@@ -723,17 +794,17 @@ const baseId: Record<string, string> = {
   "Use the polite form until the other person invites a more casual tone": "Gunakan bentuk sopan sampai orang lain mengajak nada yang lebih santai",
   "Starting politely shows respect and leaves room to become closer later.": "Memulai dengan sopan menunjukkan rasa hormat dan memberi ruang untuk menjadi lebih akrab nanti.",
   "Use casual speech immediately to seem friendly": "Langsung gunakan bahasa santai agar terlihat ramah",
-  "Casual speech too early can feel presumptuous, especially with an older classmate.": "Bahasa santai terlalu awal bisa terasa lancang, terutama dengan teman sekelas yang lebih tua.",
+  "Casual speech too early can feel presumptuous, especially with an older classmate.": "Bahasa santai terlalu awal bisa terasa terlalu akrab, terutama dengan teman sekelas yang lebih tua.",
   "Mix both forms in every sentence": "Campur kedua bentuk dalam setiap kalimat",
   "Switching without a reason can confuse the listener.": "Berganti tanpa alasan bisa membingungkan lawan bicara.",
-  "Silence can be read as disinterest rather than politeness.": "Diam bisa dibaca sebagai tidak tertarik, bukan sopan.",
+  "Silence can be read as disinterest rather than politeness.": "Diam bisa disalahartikan sebagai kurang berminat, bukan sebagai kesopanan.",
   "Which phrase is commonly said before starting a meal?": "Ungkapan mana yang umum diucapkan sebelum mulai makan?",
   "It expresses thanks for the food and is commonly said before eating.": "Ungkapan ini menyatakan terima kasih atas makanan dan umum diucapkan sebelum makan.",
   "This is a greeting, not a meal phrase.": "Ini sapaan, bukan ungkapan makan.",
   "This means thank you, but it is not the usual phrase before a meal.": "Ini berarti terima kasih, tetapi bukan ungkapan biasa sebelum makan.",
   "This is a goodbye said to someone who is leaving.": "Ini perpisahan yang diucapkan kepada orang yang pergi.",
   "Everyday Communication, British Checkpoint": "Komunikasi Sehari-hari, Pos Pemeriksaan Britania",
-  "Check your understanding of British small talk, understatement, and everyday courtesy.": "Uji pemahamanmu tentang obrolan ringan Britania, pernyataan yang meremehkan, dan kesopanan sehari-hari.",
+  "Check your understanding of British small talk, understatement, and everyday courtesy.": "Uji pemahamanmu tentang obrolan ringan Britania, cara bicara yang tidak berlebihan, dan kesopanan sehari-hari.",
   "What does \"You alright?\" usually mean in casual British small talk?": "Apa arti \"You alright?\" biasanya dalam obrolan ringan Britania?",
   "A friendly greeting": "Sapaan ramah",
   "It usually works like \"hello\" or \"how are you?\" rather than a request for a medical update.": "Biasanya berfungsi seperti \"halo\" atau \"apa kabar?\", bukan permintaan kabar medis.",
@@ -745,7 +816,7 @@ const baseId: Record<string, string> = {
   "The phrase is not usually a complaint.": "Ungkapan ini biasanya bukan keluhan.",
   "If someone says \"Not bad\", they often mean:": "Jika seseorang berkata \"Not bad\", mereka sering berarti:",
   "Quite good": "Cukup bagus",
-  "British understatement can make a positive answer sound more muted than it is.": "Pernyataan yang meremehkan khas Britania bisa membuat jawaban positif terdengar lebih datar daripada sebenarnya.",
+  "British understatement can make a positive answer sound more muted than it is.": "Cara bicara khas Britania yang tidak berlebihan bisa membuat jawaban positif terdengar lebih lembut daripada maksud sebenarnya.",
   "Very bad": "Sangat buruk",
   "That would usually be expressed more directly.": "Itu biasanya diungkapkan lebih langsung.",
   "They are angry": "Mereka marah",
@@ -763,11 +834,11 @@ const baseId: Record<string, string> = {
   "Sorry is not the usual meaning of cheers.": "Maaf bukan arti umum dari cheers.",
   "Someone says, \"It's a bit of a problem.\" What might they mean?": "Seseorang berkata, \"It's a bit of a problem.\" Apa yang mungkin mereka maksud?",
   "It may be a serious problem": "Itu mungkin masalah serius",
-  "Understatement can soften a serious message. Listen for tone and ask for details if needed.": "Pernyataan yang meremehkan bisa melembutkan pesan serius. Dengarkan nadanya dan tanyakan detail jika perlu.",
+  "Understatement can soften a serious message. Listen for tone and ask for details if needed.": "Cara bicara yang tidak berlebihan bisa melembutkan pesan serius. Dengarkan nadanya dan tanyakan detail jika perlu.",
   "It is a tiny problem": "Itu masalah kecil",
-  "The phrase can be deliberately understated, so do not assume it is small.": "Ungkapan itu bisa sengaja meremehkan, jadi jangan menganggapnya kecil.",
+  "The phrase can be deliberately understated, so do not assume it is small.": "Ungkapan itu bisa sengaja disampaikan lebih ringan, jadi jangan langsung menganggapnya tidak penting.",
   "They are joking": "Mereka bercanda",
-  "It may be serious; context and tone decide.": "Bisa jadi serius; konteks dan nada yang menentukan.",
+  "It may be serious. Context and tone decide.": "Bisa jadi serius. Konteks dan nada yang menentukan.",
   "They have already solved it": "Mereka sudah menyelesaikannya",
   "The phrase describes a problem, not a solution.": "Ungkapan itu menggambarkan masalah, bukan solusi.",
   "Selamat pagi": "Selamat pagi",
@@ -801,10 +872,16 @@ const baseId: Record<string, string> = {
   "Reach level 5.": "Capai level 5.",
   "Dedicated Learner": "Pembelajar Berdedikasi",
   "Earn 1,000 XP in total.": "Kumpulkan total 1.000 XP.",
+
+  // Cross-Cultural Challenge achievements (name keys reuse explorer titles above)
+  "Complete your first Cross-Cultural Challenge.": "Selesaikan Tantangan Lintas Budaya pertamamu.",
+  "Complete three Cross-Cultural Challenges.": "Selesaikan tiga Tantangan Lintas Budaya.",
+  "Two Cultures Open": "Dua Budaya Terbuka",
+  "Complete the required Culture Paths of two countries.": "Selesaikan Perjalanan Budaya wajib di dua negara.",
 };
 
 /** Newer Indonesia/Japan catalog copy, kept separate for easy review. */
-const id: Record<string, string> = { ...baseId, ...idExtra };
+const id: Record<string, string> = { ...baseId, ...idExtra, ...moduleId, ...idFeeds };
 
 /**
  * Category namespace (some category names double as journey titles with
@@ -828,10 +905,12 @@ export function txCat(value: string | null | undefined, locale: Locale): string 
 
 /**
  * Normalize characters that drift between seeder versions (em-dash vs
- * comma, curly vs straight quotes) so lookups still match old DB rows.
+ * comma, curly vs straight quotes, trailing whitespace) so lookups still
+ * match old DB rows.
  */
 function normalize(s: string): string {
   return s
+    .trim()
     .replace(/\s*[—–]\s*/g, ", ")
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/[\u201C\u201D]/g, '"');

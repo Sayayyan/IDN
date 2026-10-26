@@ -2,7 +2,7 @@ export type UserRole = "guest" | "user" | "admin";
 
 export type LearningGoal = "study" | "travel" | "friends" | "cultural_exploration";
 
-export type JourneyStatus = "not_started" | "in_progress" | "completed";
+export type JourneyStatus = "not_started" | "in_progress" | "paused" | "completed";
 
 export type ScenarioFeedback = "great" | "good" | "could_be_better";
 

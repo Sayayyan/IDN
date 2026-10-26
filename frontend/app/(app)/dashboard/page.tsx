@@ -14,11 +14,13 @@ import { ContinueJourney } from "@/features/dashboard/continue-journey";
 import { RecommendedJourneys, type LearningRecommendations } from "@/features/dashboard/recommendations";
 import { LearningActivityChart } from "@/features/dashboard/learning-activity-chart";
 import { CountUp } from "@/components/count-up";
-import type { PassportData } from "@/features/passport/types";
+import { type PassportData } from "@/features/passport/types";
 import { serverFetch, getAuthToken } from "@/services/server";
 import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
 import { tx } from "@/lib/content-id";
+import { cn } from "@/lib/utils";
+import { buttonLinkClasses } from "@/components/ui/button";
 import type {
   User,
   Journey,
@@ -63,6 +65,7 @@ export default async function DashboardPage() {
   const journeyProgress = progressData?.journeys ?? [];
 
   const hasAnyProgress = journeyProgress.length > 0;
+  const pausedCount = journeyProgress.filter((p) => p.status === "paused").length;
 
   // --- Continue Learning: most recently active in-progress journey. ---
   const activeRows = journeyProgress
@@ -88,6 +91,11 @@ export default async function DashboardPage() {
       status: item.status,
     }));
   const earnedStamps = (passport?.countries ?? []).filter((item) => item.stamp !== null);
+
+  // --- Cross-Cultural Challenge: the backend decides eligibility, so the
+  // dashboard only ever shows what the passport payload already unlocked. ---
+  const crossCultural = passport?.crossCultural;
+  const crossAvailable = (crossCultural?.available ?? []).slice(0, 2);
 
   // --- Achievements. ---
   const achievements = achievementsRes?.data ?? [];
@@ -227,7 +235,6 @@ export default async function DashboardPage() {
                 journey={primary}
                 progress={primaryProgress}
                 isId={isId}
-                activeCulture={progressData?.activeCulture ?? null}
               />
             </div>
           ) : (
@@ -237,12 +244,67 @@ export default async function DashboardPage() {
                   ? "Tidak ada perjalanan yang sedang berjalan."
                   : "No journeys in progress."}
               </h2>
-              <Link
-                href="/explore"
-                className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-dark"
-              >
-                {isId ? "Mulai yang baru" : "Start something new"}
-              </Link>
+              <p className="mt-1 text-sm text-text-muted">
+                {isId
+                  ? "Kamu bisa memulai perjalanan baru, atau melanjutkan perjalanan yang pernah dihentikan."
+                  : "Start a new journey, or continue one you stopped earlier."}
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/explore"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-dark"
+                >
+                  {isId ? "Mulai yang baru" : "Start something new"}
+                </Link>
+                {pausedCount > 0 && (
+                  <Link
+                    href="/my-learning?view=paused"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-text-muted hover:text-fg"
+                  >
+                    {isId
+                      ? `Lihat perjalanan yang dihentikan (${pausedCount})`
+                      : `View stopped journeys (${pausedCount})`}
+                  </Link>
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* 1b. Cross-Cultural Challenge: appears only once a pair is unlocked
+              on the backend, so it can never tease a locked feature. */}
+          {crossAvailable.length > 0 && (
+            <section aria-labelledby="cross-challenge-title" className="mb-6 surface-paper rounded-lg p-6">
+              <div className="flex flex-wrap items-center gap-3">
+                <h2 id="cross-challenge-title" className="font-heading text-base font-semibold text-fg">
+                  {isId ? "Tantangan Lintas Budaya" : "Cross-Cultural Challenge"}
+                </h2>
+                <Badge variant="primary">{isId ? "Baru" : "New"}</Badge>
+              </div>
+              <p className="mt-1 text-xs text-text-muted">
+                {isId
+                  ? "Perbandingan baru terbuka: satu situasi nyata, dua budaya, satu pilihan terbaik."
+                  : "A new comparison is open: one real situation, two cultures, one best choice."}
+              </p>
+              <ul className="mt-4 flex flex-col gap-3 lg:flex-row">
+                {crossAvailable.map((pair) => (
+                  <li key={pair.id} className="min-w-0 flex-1 rounded-lg border border-border bg-[#fbf9f4] p-4 dark:bg-surface-elevated">
+                    <p className="text-sm font-semibold text-fg">
+                      {pair.countryA?.flagEmoji} {tx(pair.countryA?.name, locale)}
+                      <span aria-hidden="true" className="mx-2 text-text-muted">×</span>
+                      {pair.countryB?.flagEmoji} {tx(pair.countryB?.name, locale)}
+                    </p>
+                    {pair.title && <p className="mt-1 font-heading text-sm text-fg">{tx(pair.title, locale)}</p>}
+                    <div className="mt-4 flex flex-wrap items-center gap-4">
+                      <Link href={`/cross-cultural/${pair.slug}`} className={cn(buttonLinkClasses.primary, "inline-flex min-h-11 px-5")}>
+                        {isId ? "Mulai Tantangan" : "Start Challenge"}
+                      </Link>
+                      <Link href="/cross-cultural" className="text-xs font-medium text-primary hover:text-primary-dark">
+                        {isId ? "Lihat semua tantangan" : "See all challenges"}
+                      </Link>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
 
@@ -309,6 +371,13 @@ export default async function DashboardPage() {
                 </Link>
               </div>
               <ul className="mt-4 flex flex-col gap-4">
+                {cultureProgress.length === 0 ? (
+                  <li className="text-sm leading-relaxed text-text-muted">
+                    {isId
+                      ? "Progres budaya belum dapat dimuat. Buka halaman Jejak Budaya untuk melihat catatanmu."
+                      : "Culture progress could not be loaded. Open your Passport to see your record."}
+                  </li>
+                ) : null}
                 {cultureProgress.map(({ country, completed, total, percent, status }) => (
                   <li key={country.id}>
                     <div className="mb-1.5 flex items-center justify-between text-sm">

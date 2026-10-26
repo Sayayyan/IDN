@@ -67,8 +67,8 @@ export const idExtra: Record<string, string> = {
     "Meminta maaf kepada teman sekelas setelah tidak sengaja menabraknya.",
   "Polite forms are a baseline":
     "Bentuk sopan adalah titik awal",
-  "The -desu/-masu style is the safest starting point with people you do not know well. It is not stiff in most everyday situations; it simply keeps the relationship comfortable while you learn the setting.":
-    "Gaya -desu/-masu adalah titik awal paling aman dengan orang yang belum dikenal. Dalam banyak situasi sehari-hari gaya ini tidak kaku; ia menjaga hubungan tetap nyaman sambil kamu mempelajari situasinya.",
+  "The -desu/-masu style is the safest starting point with people you do not know well. It is not stiff in most everyday situations. It simply keeps the relationship comfortable while you learn the setting.":
+    "Gaya -desu/-masu adalah titik awal paling aman dengan orang yang belum dikenal. Dalam banyak situasi sehari-hari gaya ini tidak kaku. Ia menjaga hubungan tetap nyaman sambil kamu mempelajari situasinya.",
   "Leaving a room is a social act":
     "Meninggalkan ruangan adalah tindakan sosial",
   "In many Japanese classrooms and workplaces, people say 失礼します when entering or leaving a shared room. It acknowledges the people who remain and marks the change in activity.":
@@ -150,19 +150,19 @@ export const idExtra: Record<string, string> = {
   "Visiting an Indonesian home often begins with a small courtesy: let the host know you have arrived, greet the oldest person first, and wait to be invited in. Exact customs vary by region, religion, and how close you are to the family.":
     "Berkunjung ke rumah Indonesia sering diawali dengan kesopanan kecil: beri tahu tuan rumah bahwa kamu sudah tiba, sapa orang yang paling tua lebih dulu, dan tunggu dipersilakan masuk. Kebiasaan persisnya berbeda menurut daerah, agama, dan kedekatan dengan keluarga.",
   "At the door": "Di pintu",
-  "A simple opening: \"Permisi, selamat sore. Saya [nama], teman [nama teman].\" A smile and a slight nod are usually enough. If an older person offers a hand, use your right hand; some people may prefer not to shake hands for religious reasons, so follow their cue.":
-    "Pembuka sederhana: \"Permisi, selamat sore. Saya [nama], teman [nama teman].\" Senyum dan anggukan kecil biasanya cukup. Jika orang yang lebih tua mengulurkan tangan, gunakan tangan kanan; sebagian orang mungkin memilih tidak berjabat tangan karena alasan agama, jadi ikuti isyaratnya.",
+  "A simple opening: \"Permisi, selamat sore. Saya [nama], teman [nama teman].\" A smile and a slight nod are usually enough. If an older person offers a hand, use your right hand. Some people may prefer not to shake hands for religious reasons, so follow their cue.":
+    "Pembuka sederhana: \"Permisi, selamat sore. Saya [nama], teman [nama teman].\" Senyum dan anggukan kecil biasanya cukup. Jika orang yang lebih tua mengulurkan tangan, gunakan tangan kanan. Sebagian orang mungkin memilih tidak berjabat tangan karena alasan agama, jadi ikuti isyaratnya.",
   "Bringing something small": "Membawa sesuatu yang kecil",
-  "It is common to bring a small gift (oleh-oleh), such as fruit, snacks, or a local specialty. Offer it with your right hand or both hands and say \"Ini oleh-oleh kecil untuk keluarga.\" The host may initially decline; a second gentle offer is usually polite.":
-    "Umumnya membawa hadiah kecil (oleh-oleh), seperti buah, camilan, atau makanan khas daerah. Berikan dengan tangan kanan atau kedua tangan dan ucapkan \"Ini oleh-oleh kecil untuk keluarga.\" Tuan rumah mungkin menolak lebih dulu; menawarkan lagi dengan lembut biasanya sopan.",
+  "It is common to bring a small gift (oleh-oleh), such as fruit, snacks, or a local specialty. Offer it with your right hand or both hands and say \"Ini oleh-oleh kecil untuk keluarga.\" The host may initially decline. A second gentle offer is usually polite.":
+    "Umumnya membawa hadiah kecil (oleh-oleh), seperti buah, camilan, atau makanan khas daerah. Berikan dengan tangan kanan atau kedua tangan dan ucapkan \"Ini oleh-oleh kecil untuk keluarga.\" Tuan rumah mungkin menolak lebih dulu. Menawarkan lagi dengan lembut biasanya sopan.",
   "Shoes and seating": "Alas kaki dan tempat duduk",
-  "Shoes are commonly removed at the door, especially in homes with tiled floors. Wait to be shown where to sit; the host may offer the best seat to a guest.":
-    "Alas kaki biasanya dilepas di pintu, terutama di rumah berlantai keramik. Tunggu sampai dipersilakan duduk; tuan rumah mungkin menawarkan tempat terbaik untuk tamu.",
+  "Shoes are commonly removed at the door, especially in homes with tiled floors. Wait to be shown where to sit. The host may offer the best seat to a guest.":
+    "Alas kaki biasanya dilepas di pintu, terutama di rumah berlantai keramik. Tunggu sampai dipersilakan duduk. Tuan rumah mungkin menawarkan tempat terbaik untuk tamu.",
   "Greet the oldest person, accept the invitation to enter, and offer your gift with care. The goal is to make the host feel respected, not to perform a perfect script.":
     "Sapa orang yang paling tua, terima ajakan masuk, dan berikan hadiah dengan penuh perhatian. Tujuannya membuat tuan rumah merasa dihormati, bukan memainkan naskah yang sempurna.",
   "Greet the oldest person first": "Sapa orang yang paling tua lebih dulu",
-  "In many Indonesian families, age and seniority shape greeting order. Acknowledge the oldest person before younger family members; a smile and a respectful greeting go a long way.":
-    "Di banyak keluarga Indonesia, usia dan senioritas menentukan urutan sapaan. Sapa orang yang paling tua sebelum anggota keluarga yang lebih muda; senyum dan sapaan hormat sangat berarti.",
+  "In many Indonesian families, age and seniority shape greeting order. Acknowledge the oldest person before younger family members. A smile and a respectful greeting go a long way.":
+    "Di banyak keluarga Indonesia, usia dan senioritas menentukan urutan sapaan. Sapa orang yang paling tua sebelum anggota keluarga yang lebih muda. Senyum dan sapaan hormat sangat berarti.",
   "A gift is a gesture, not a price tag":
     "Hadiah adalah gestur, bukan harga",
   "The thought matters more than the cost. Fruit, snacks, or something from your home region are common. Avoid making the gift feel like a transaction, and accept it gracefully if the host offers something in return.":
@@ -172,14 +172,14 @@ export const idExtra: Record<string, string> = {
   "At the Table and Saying Goodbye": "Di Meja dan Pamit",
   "Accepting hospitality at the table and closing the visit with a clear, warm goodbye.":
     "Menerima keramahan di meja makan dan menutup kunjungan dengan pamit yang jelas dan hangat.",
-  "Food is often the centre of an Indonesian visit. The host may offer several dishes and encourage you to eat more; accepting a little and praising the food are easy ways to show appreciation.":
-    "Makanan sering menjadi pusat kunjungan di Indonesia. Tuan rumah mungkin menawarkan beberapa hidangan dan mendorong kamu makan lebih banyak; menerima sedikit dan memuji makanannya adalah cara mudah menunjukkan penghargaan.",
+  "Food is often the centre of an Indonesian visit. The host may offer several dishes and encourage you to eat more. Accepting a little and praising the food are easy ways to show appreciation.":
+    "Makanan sering menjadi pusat kunjungan di Indonesia. Tuan rumah mungkin menawarkan beberapa hidangan dan mendorong kamu makan lebih banyak. Menerima sedikit dan memuji makanannya adalah cara mudah menunjukkan penghargaan.",
   "At the table": "Di meja makan",
   "The host may say \"Silakan makan\" or \"Jangan malu-malu.\" Wait for the invitation, use your right hand, and take a small portion first. If you are full, \"Saya sudah kenyang, terima kasih\" is a polite way to decline more.":
     "Tuan rumah mungkin berkata \"Silakan makan\" atau \"Jangan malu-malu.\" Tunggu ajakan, gunakan tangan kanan, dan ambil porsi kecil lebih dulu. Jika sudah kenyang, \"Saya sudah kenyang, terima kasih\" adalah cara sopan menolak tambahan.",
   "Accepting hospitality": "Menerima keramahan",
   "Refusing food outright can feel abrupt. Taking a little, even if you are not hungry, is often a graceful middle ground. If you have dietary restrictions, explain them simply and early.":
-    "Menolak makanan secara mentah-mentah bisa terasa kurang halus. Mengambil sedikit, meski tidak lapar, sering menjadi jalan tengah yang sopan. Jika ada pantangan makanan, jelaskan dengan sederhana dan sejak awal.",
+    "Menolak makanan secara langsung bisa terasa kurang halus. Mengambil sedikit, meski tidak lapar, sering menjadi jalan tengah yang sopan. Jika ada pantangan makanan, jelaskan dengan sederhana dan sejak awal.",
   "Leaving": "Pamit",
   "Before you go, thank the host for the meal and the visit: \"Terima kasih atas keramahannya.\" Say goodbye to the oldest person first, and ask permission to leave: \"Permisi, saya pamit dulu.\"":
     "Sebelum pergi, ucapkan terima kasih atas makanan dan kunjungan: \"Terima kasih atas keramahannya.\" Pamit kepada orang yang paling tua lebih dulu, dan minta izin untuk pergi: \"Permisi, saya pamit dulu.\"",
@@ -199,8 +199,8 @@ export const idExtra: Record<string, string> = {
   "A Japanese school day often starts with routines that signal the change from home to school: changing shoes, greeting classmates, and settling in before class. Exact rules vary by school.":
     "Hari sekolah Jepang sering dimulai dengan rutinitas yang menandai peralihan dari rumah ke sekolah: berganti alas kaki, menyapa teman sekelas, dan bersiap sebelum pelajaran. Aturan persisnya berbeda antarsekolah.",
   "At the entrance": "Di pintu masuk",
-  "Many schools have shoe lockers (getabako). Students change from outdoor shoes to indoor shoes (uwabaki). Arrive early enough to do this calmly; running in the corridor is usually discouraged.":
-    "Banyak sekolah memiliki loker sepatu (getabako). Siswa berganti dari sepatu luar ke sepatu dalam (uwabaki). Datang lebih awal agar bisa melakukannya dengan tenang; berlari di koridor biasanya tidak dianjurkan.",
+  "Many schools have shoe lockers (getabako). Students change from outdoor shoes to indoor shoes (uwabaki). Arrive early enough to do this calmly. Running in the corridor is usually discouraged.":
+    "Banyak sekolah memiliki loker sepatu (getabako). Siswa berganti dari sepatu luar ke sepatu dalam (uwabaki). Datang lebih awal agar bisa melakukannya dengan tenang. Berlari di koridor biasanya tidak dianjurkan.",
   "Morning greetings": "Sapaan pagi",
   "\"おはようございます\" is a safe greeting for teachers and classmates. With close friends, \"おはよう\" is common. A short nod can accompany the greeting. In class, students often stand and bow when the teacher enters.":
     "\"おはようございます\" adalah sapaan aman untuk guru dan teman sekelas. Dengan teman dekat, \"おはよう\" umum dipakai. Anggukan singkat dapat menyertai sapaan. Di kelas, siswa sering berdiri dan membungkuk saat guru masuk.",
@@ -213,8 +213,8 @@ export const idExtra: Record<string, string> = {
   "Changing shoes marks the line between outside and inside. Keeping the entrance tidy and moving calmly is part of the routine, not just a rule about footwear.":
     "Berganti sepatu menandai batas antara luar dan dalam. Menjaga pintu masuk tetap rapi dan bergerak tenang adalah bagian dari rutinitas, bukan sekadar aturan alas kaki.",
   "Greetings are part of the day": "Sapaan adalah bagian dari hari",
-  "Morning, leaving, and end-of-day greetings are not just words; they acknowledge the people you share the day with. A short greeting can make a busy school feel more connected.":
-    "Sapaan pagi, saat pergi, dan di akhir hari bukan sekadar kata; sapaan mengakui orang-orang yang berbagi hari dengan kamu. Sapaan singkat bisa membuat sekolah yang sibuk terasa lebih terhubung.",
+  "Morning, leaving, and end-of-day greetings are not just words. They acknowledge the people you share the day with. A short greeting can make a busy school feel more connected.":
+    "Sapaan pagi, saat pergi, dan di akhir hari bukan sekadar kata. Sapaan mengakui orang-orang yang berbagi hari dengan kamu. Sapaan singkat bisa membuat sekolah yang sibuk terasa lebih terhubung.",
 
   // -- School Life: Speaking with Teachers and Senpai ------------------------
   "Speaking with Teachers and Senpai": "Berbicara dengan Guru dan Senpai",
@@ -253,13 +253,13 @@ export const idExtra: Record<string, string> = {
   "In many homes and school lunches, everyone says the phrases together or before the first bite. If you are a guest, wait for the host or follow the group.":
     "Di banyak rumah dan makan siang sekolah, semua orang mengucapkannya bersama atau sebelum suapan pertama. Jika kamu tamu, tunggu tuan rumah atau ikuti kelompok.",
   "At a restaurant": "Di restoran",
-  "You may hear staff say \"いらっしゃいませ\" when you enter. It is a welcome, not a question. Say \"いただきます\" before eating if you are with people who do; it is usually appreciated.":
-    "Kamu mungkin mendengar staf berkata \"いらっしゃいませ\" saat masuk. Itu sapaan selamat datang, bukan pertanyaan. Ucapkan \"いただきます\" sebelum makan jika bersama orang yang melakukannya; biasanya dihargai.",
+  "You may hear staff say \"いらっしゃいませ\" when you enter. It is a welcome, not a question. Say \"いただきます\" before eating if you are with people who do. It is usually appreciated.":
+    "Kamu mungkin mendengar staf berkata \"いらっしゃいませ\" saat masuk. Itu sapaan selamat datang, bukan pertanyaan. Ucapkan \"いただきます\" sebelum makan jika bersama orang yang melakukannya. Biasanya ini dihargai.",
   "Starting and ending a meal with gratitude is a simple habit that shows awareness of others.":
     "Memulai dan mengakhiri makan dengan rasa syukur adalah kebiasaan sederhana yang menunjukkan kepedulian pada orang lain.",
   "Gratitude is part of the meal": "Rasa syukur adalah bagian dari makan",
-  "The phrases are not a religious prayer for everyone; they are a social way of acknowledging the food and the effort behind it. Saying them is a small sign of awareness.":
-    "Ungkapan ini bukan doa agama bagi semua orang; ini cara sosial mengakui makanan dan usaha di baliknya. Mengucapkannya adalah tanda kecil kepedulian.",
+  "The phrases are not a religious prayer for everyone. They are a social way of acknowledging the food and the effort behind it. Saying them is a small sign of awareness.":
+    "Ungkapan ini bukan doa agama bagi semua orang. Ini cara sosial mengakui makanan dan usaha di baliknya. Mengucapkannya adalah tanda kecil kepedulian.",
   "Follow the group": "Ikuti kelompok",
   "In many settings, the group starts together. Waiting for the host or the oldest person is a safe habit, especially when you are a guest.":
     "Dalam banyak situasi, kelompok mulai bersama. Menunggu tuan rumah atau orang yang paling tua adalah kebiasaan aman, terutama saat menjadi tamu.",
@@ -271,8 +271,8 @@ export const idExtra: Record<string, string> = {
   "Chopsticks (hashi) are used for most Japanese meals. A few simple rules keep the meal comfortable for everyone.":
     "Sumpit (hashi) dipakai untuk sebagian besar makanan Jepang. Beberapa aturan sederhana menjaga makan tetap nyaman bagi semua.",
   "Using chopsticks": "Menggunakan sumpit",
-  "Hold the lower chopstick between thumb and ring finger, and the upper one like a pencil. Do not stand chopsticks upright in rice, and do not pass food from chopstick to chopstick; both are associated with funeral rituals.":
-    "Pegang sumpit bawah di antara ibu jari dan jari manis, dan sumpit atas seperti pensil. Jangan menancapkan sumpit tegak di nasi, dan jangan memindahkan makanan dari sumpit ke sumpit; keduanya terkait ritual pemakaman.",
+  "Hold the lower chopstick between thumb and ring finger, and the upper one like a pencil. Do not stand chopsticks upright in rice, and do not pass food from chopstick to chopstick. Both are associated with funeral rituals.":
+    "Pegang sumpit bawah di antara ibu jari dan jari manis, dan sumpit atas seperti pensil. Jangan menancapkan sumpit tegak di nasi, dan jangan memindahkan makanan dari sumpit ke sumpit. Keduanya terkait ritual pemakaman.",
   "Sharing dishes": "Berbagi hidangan",
   "When dishes are shared, use the serving chopsticks or the back end of your own chopsticks if no serving utensils are provided. Say \"どうぞ\" when offering food to others.":
     "Saat hidangan dibagi bersama, gunakan sumpit penyajian atau ujung belakang sumpit sendiri jika tidak ada alat saji. Ucapkan \"どうぞ\" saat menawarkan makanan kepada orang lain.",
@@ -364,8 +364,8 @@ export const idExtra: Record<string, string> = {
 
   // -- Expression translations: Dining ---------------------------------------
   "Thank you for the meal (before eating)": "Terima kasih atas makanannya (sebelum makan)",
-  "Said before eating; it expresses gratitude for the food.":
-    "Diucapkan sebelum makan; menyampaikan rasa syukur atas makanan.",
+  "Said before eating. It expresses gratitude for the food.":
+    "Diucapkan sebelum makan. Ini menyampaikan rasa syukur atas makanan.",
   "Before starting a meal at home or school.":
     "Sebelum mulai makan di rumah atau sekolah.",
   "Thank you for the meal (after eating)": "Terima kasih atas makanannya (setelah makan)",
@@ -425,7 +425,7 @@ export const idExtra: Record<string, string> = {
   "Say \"No, thank you\" and explain that you are not hungry.":
     "Katakan \"Tidak, terima kasih\" dan jelaskan bahwa kamu tidak lapar.",
   "Refusing outright can feel abrupt in many Indonesian homes. Accepting a little is often a polite middle ground.":
-    "Menolak mentah-mentah bisa terasa kurang halus di banyak rumah Indonesia. Menerima sedikit sering menjadi jalan tengah yang sopan.",
+    "Menolak secara langsung bisa terasa kurang halus di banyak rumah Indonesia. Menerima sedikit sering menjadi jalan tengah yang sopan.",
   "After a while, you prepare to leave. The family walks you to the door.":
     "Setelah beberapa waktu, kamu bersiap pergi. Keluarga mengantar kamu ke pintu.",
   "Thank them and say \"Permisi, saya pamit dulu.\"":
@@ -457,7 +457,7 @@ export const idExtra: Record<string, string> = {
   "Look down and pretend not to see her.":
     "Menunduk dan berpura-pura tidak melihatnya.",
   "Avoiding a direct greeting may seem dismissive. A brief acknowledgment is usually easier for both people.":
-    "Menghindari sapaan langsung bisa terkesan mengabaikan. Pengakuan singkat biasanya lebih mudah bagi kedua pihak.",
+    "Menghindari sapaan langsung bisa membuat orang merasa tidak diperhatikan. Balasan singkat biasanya lebih nyaman bagi kedua pihak.",
   "In class, the teacher asks whether everyone understands the new grammar point.":
     "Di kelas, guru bertanya apakah semua orang memahami tata bahasa baru.",
   "Raise your hand and say \"すみません、もう一度お願いします。\"":
@@ -476,7 +476,7 @@ export const idExtra: Record<string, string> = {
   "Say \"ありがとうございます\" and wait to be shown where to sit.":
     "Ucapkan \"ありがとうございます\" dan tunggu ditunjukkan tempat duduk.",
   "A polite thank-you and a moment of waiting fit a new group. It lets your classmate include you without making the situation awkward.":
-    "Ucapan terima kasih sopan dan jeda menunggu sesuai dengan kelompok baru. Ini membiarkan teman sekelas memasukkan kamu tanpa membuat situasi canggung.",
+    "Ucapan terima kasih sopan dan jeda menunggu sesuai dengan kelompok baru. Ini membiarkan teman sekelas memasukkan kamu sambil menjaga situasi tetap nyaman.",
   "Sit down immediately and start eating.":
     "Langsung duduk dan mulai makan.",
   "Practical, but waiting briefly for the group is usually expected. It costs little and helps everyone feel included.":
@@ -512,7 +512,7 @@ export const idExtra: Record<string, string> = {
   "Say \"No\" and push the plate away.":
     "Katakan \"Tidak\" dan dorong piringnya.",
   "A blunt refusal can feel abrupt. A softer reply such as \"I'm full, thank you\" keeps the mood warm.":
-    "Penolakan mentah-mentah bisa terasa mendadak. Jawaban lebih lembut seperti \"Saya sudah kenyang, terima kasih\" menjaga suasana tetap hangat.",
+    "Penolakan secara langsung bisa terasa mendadak. Jawaban lebih lembut seperti \"Saya sudah kenyang, terima kasih\" menjaga suasana tetap hangat.",
   "Accept a large portion to be polite.":
     "Terima porsi besar agar terlihat sopan.",
   "Accepting more than you can eat can create waste. A small portion is usually the better middle ground.":
@@ -543,8 +543,8 @@ export const idExtra: Record<string, string> = {
     "\"Sama-sama\" berarti \"terima kasih kembali\", bukan \"permisi\".",
   "This means \"sleep well\" and is not used at the door.":
     "Ini berarti \"tidur nyenyak\" dan tidak dipakai di pintu.",
-  "This means \"thank you\"; it does not announce your arrival.":
-    "Ini berarti \"terima kasih\"; tidak mengumumkan kedatangan.",
+  "This means \"thank you\". It does not announce your arrival.":
+    "Ini berarti \"terima kasih\". Ini tidak mengumumkan kedatangan.",
   "When offered food and you are not hungry, what is often a polite response?":
     "Saat ditawari makanan dan kamu tidak lapar, apa respons yang sering dianggap sopan?",
   "Take a little and say thank you": "Ambil sedikit dan ucapkan terima kasih",
@@ -553,11 +553,11 @@ export const idExtra: Record<string, string> = {
   "Refuse immediately and explain that you dislike the food":
     "Langsung menolak dan menjelaskan bahwa kamu tidak suka makanannya",
   "A blunt refusal can feel abrupt. A softer response is usually better.":
-    "Penolakan mentah-mentah bisa terasa mendadak. Respons yang lebih lembut biasanya lebih baik.",
+    "Penolakan secara langsung bisa terasa mendadak. Respons yang lebih lembut biasanya lebih baik.",
   "Leave the table without saying anything":
     "Meninggalkan meja tanpa berkata apa pun",
   "Leaving silently can make the host feel unsure or unwelcome.":
-    "Pergi diam-diam bisa membuat tuan rumah merasa ragu atau tidak dihargai.",
+    "Pergi diam-diam bisa membuat tuan rumah merasa ragu atau kurang nyaman.",
   "Ask for money instead": "Minta uang sebagai gantinya",
   "This does not fit the social situation at all.":
     "Ini sama sekali tidak sesuai dengan situasi sosialnya.",
@@ -622,8 +622,8 @@ export const idExtra: Record<string, string> = {
     "Apa cara sopan bertanya kepada guru?",
   "This politely gets attention and states that you have a question.":
     "Ini dengan sopan menarik perhatian dan menyatakan bahwa kamu punya pertanyaan.",
-  "This acknowledges someone's hard work; it is not a question.":
-    "Ini mengakui kerja keras seseorang; bukan pertanyaan.",
+  "This acknowledges someone's hard work. It is not a question.":
+    "Ini mengakui kerja keras seseorang. Ini bukan pertanyaan.",
   "This is said before eating.": "Ini diucapkan sebelum makan.",
   "This is said after a meal.": "Ini diucapkan setelah makan.",
 
@@ -778,15 +778,15 @@ export const idExtra: Record<string, string> = {
   "Age, relationship, and politeness":
     "Usia, hubungan, dan kesopanan",
   "In many Korean conversations, age and relationship help people decide which speech style to use. A new classmate may ask your age early on, not to be rude, but to work out how to address you. This is a common pattern, not a rule for every person or situation. School, work, clubs, and online spaces can all have their own habits. If you are unsure, start politely and adjust after you hear how others speak.":
-    "Dalam banyak percakapan Korea, usia dan hubungan membantu orang memilih gaya bicara. Teman sekelas baru mungkin menanyakan usiamu lebih awal, bukan untuk bersikap kasar, tetapi untuk menentukan cara menyapamu. Ini pola yang umum, bukan aturan untuk setiap orang atau situasi. Sekolah, tempat kerja, klub, dan ruang online bisa punya kebiasaan masing-masing. Jika kamu ragu, mulailah dengan sopan dan sesuaikan setelah mendengar cara orang lain berbicara.",
+    "Dalam banyak percakapan Korea, usia dan hubungan membantu orang memilih gaya bicara. Teman sekelas baru mungkin menanyakan usiamu lebih awal, bukan untuk mengganggu, tetapi untuk menentukan cara menyapamu. Ini pola yang umum, bukan aturan untuk setiap orang atau situasi. Sekolah, tempat kerja, klub, dan ruang online bisa punya kebiasaan masing-masing. Jika kamu ragu, mulailah dengan sopan dan sesuaikan setelah mendengar cara orang lain berbicara.",
   "A first meeting at school":
     "Pertemuan pertama di sekolah",
   "You meet a new classmate in the hallway.\n\nYou: 안녕하세요. 저는 미나예요. (Annyeonghaseyo. Jeoneun Mina-yeyo.) — Hello. I am Mina.\nClassmate: 안녕하세요. 저는 지훈이에요. (Annyeonghaseyo. Jeoneun Jihun-ieyo.) — Hello. I am Jihun.\n\nA teacher walks in. You say 안녕하세요 again, with a small bow. Later, after you know each other better, you may hear the shorter 안녕 between friends. Notice how the same greeting changes with the situation.":
     "Kamu bertemu teman sekelas baru di lorong.\n\nKamu: 안녕하세요. 저는 미나예요. (Annyeonghaseyo. Jeoneun Mina-yeyo.) — Halo. Saya Mina.\nTeman sekelas: 안녕하세요. 저는 지훈이에요. (Annyeonghaseyo. Jeoneun Jihun-ieyo.) — Halo. Saya Jihun.\n\nSeorang guru masuk. Kamu mengucapkan 안녕하세요 lagi sambil membungkuk sedikit. Nanti, setelah kalian lebih akrab, kamu mungkin mendengar 안녕 yang lebih singkat di antara teman. Perhatikan bagaimana sapaan yang sama berubah sesuai situasi.",
   "Start polite, then adjust":
     "Mulai dengan sopan, lalu sesuaikan",
-  "Use 안녕하세요 as your default greeting. Listen for how others address you, and ask if you are unsure. Respectful language is not about being perfect; it is about showing that you are paying attention to the relationship.":
-    "Gunakan 안녕하세요 sebagai sapaan utama. Perhatikan cara orang lain menyapamu, dan bertanyalah jika kamu ragu. Bahasa yang sopan bukan soal menjadi sempurna; ini tentang menunjukkan bahwa kamu memperhatikan hubunganmu dengan orang lain.",
+  "Use 안녕하세요 as your default greeting. Listen for how others address you, and ask if you are unsure. Respectful language is not about being perfect. It is about showing that you are paying attention to the relationship.":
+    "Gunakan 안녕하세요 sebagai sapaan utama. Perhatikan cara orang lain menyapamu, dan bertanyalah jika kamu ragu. Bahasa yang sopan bukan soal menjadi sempurna. Ini tentang menunjukkan bahwa kamu memperhatikan hubunganmu dengan orang lain.",
 
   // -- United Kingdom: Polite Small Talk -------------------------------------
   "Learn how small talk works in the UK, from neutral openers to softened language and everyday examples.":
@@ -795,16 +795,16 @@ export const idExtra: Record<string, string> = {
     "Percakapan ringan adalah obrolan singkat dan ramah tentang hal-hal sehari-hari. Ini bisa membuat orang merasa nyaman, dan tidak harus dalam atau panjang.",
   "What small talk does":
     "Apa fungsi percakapan ringan",
-  "Small talk is a short, friendly conversation about everyday things. It can help people feel comfortable before a longer conversation begins. In the UK, small talk often happens when people meet, wait, or share a space. It is usually light and easy to join. You do not need a clever answer; a short reply and a question back are often enough.":
-    "Percakapan ringan adalah obrolan singkat dan ramah tentang hal-hal sehari-hari. Ini bisa membuat orang merasa nyaman sebelum percakapan yang lebih panjang dimulai. Di Inggris, percakapan ringan sering terjadi saat orang bertemu, menunggu, atau berada di ruang yang sama. Biasanya topiknya ringan dan mudah diikuti. Kamu tidak perlu jawaban yang pintar; balasan singkat dan pertanyaan balik sering sudah cukup.",
+  "Small talk is a short, friendly conversation about everyday things. It can help people feel comfortable before a longer conversation begins. In the UK, small talk often happens when people meet, wait, or share a space. It is usually light and easy to join. You do not need a clever answer. A short reply and a question back are often enough.":
+    "Percakapan ringan adalah obrolan singkat dan ramah tentang hal-hal sehari-hari. Ini bisa membuat orang merasa nyaman sebelum percakapan yang lebih panjang dimulai. Di Inggris, percakapan ringan sering terjadi saat orang bertemu, menunggu, atau berada di ruang yang sama. Biasanya topiknya ringan dan mudah diikuti. Kamu tidak perlu jawaban yang pintar. Balasan singkat dan pertanyaan balik sering sudah cukup.",
   "Common small-talk situations":
     "Situasi percakapan ringan yang umum",
-  "People may make small talk while waiting for a bus, in a queue, at school, at work, or with a neighbour. Common openers include \"How are you?\", \"You alright?\", and comments about the weather or the day. A simple reply such as \"Not bad, thanks. You?\" keeps the conversation going. Small talk can be brief; it does not always need to become a long conversation.":
-    "Orang bisa melakukan percakapan ringan saat menunggu bus, mengantre, di sekolah, di tempat kerja, atau dengan tetangga. Pembuka yang umum termasuk \"How are you?\", \"You alright?\", dan komentar tentang cuaca atau hari itu. Balasan sederhana seperti \"Not bad, thanks. You?\" membuat percakapan tetap berjalan. Percakapan ringan bisa singkat; tidak selalu harus menjadi obrolan panjang.",
+  "People may make small talk while waiting for a bus, in a queue, at school, at work, or with a neighbour. Common openers include \"How are you?\", \"You alright?\", and comments about the weather or the day. A simple reply such as \"Not bad, thanks. You?\" keeps the conversation going. Small talk can be brief. It does not always need to become a long conversation.":
+    "Orang bisa melakukan percakapan ringan saat menunggu bus, mengantre, di sekolah, di tempat kerja, atau dengan tetangga. Pembuka yang umum termasuk \"How are you?\", \"You alright?\", dan komentar tentang cuaca atau hari itu. Balasan sederhana seperti \"Not bad, thanks. You?\" membuat percakapan tetap berjalan. Percakapan ringan bisa singkat. Tidak selalu harus menjadi obrolan panjang.",
   "Softened and indirect language":
     "Bahasa yang diperhalus dan tidak langsung",
-  "Some speakers soften what they say to sound friendly or less direct. \"Not bad\" can mean \"good\", and \"a bit of a problem\" can describe something serious. This is a common tendency, not a rule for everyone. Tone, relationship, and context matter. If you are unsure, ask a short follow-up question instead of guessing. Directness is not rude by itself; it is the situation that shapes how it lands.":
-    "Sebagian penutur memperhalus ucapan agar terdengar ramah atau tidak terlalu langsung. \"Not bad\" bisa berarti \"bagus\", dan \"a bit of a problem\" bisa menggambarkan masalah yang cukup serius. Ini kecenderungan yang umum, bukan aturan untuk semua orang. Nada, hubungan, dan konteks itu penting. Jika kamu ragu, ajukan pertanyaan lanjutan singkat daripada menebak. Berbicara langsung tidak otomatis kasar; situasilah yang membentuk bagaimana ucapan itu diterima.",
+  "Some speakers soften what they say to sound friendly or less direct. \"Not bad\" can mean \"good\", and \"a bit of a problem\" can describe something serious. This is a common tendency, not a rule for everyone. Tone, relationship, and context matter. If you are unsure, ask a short follow-up question instead of guessing. Directness is not rude by itself. It is the situation that shapes how it lands.":
+    "Sebagian penutur memperhalus ucapan agar terdengar ramah atau tidak terlalu langsung. \"Not bad\" bisa berarti \"bagus\", dan \"a bit of a problem\" bisa menggambarkan masalah yang cukup serius. Ini kecenderungan yang umum, bukan aturan untuk semua orang. Nada, hubungan, dan konteks itu penting. Jika kamu ragu, ajukan pertanyaan lanjutan singkat daripada menebak. Berbicara langsung juga bisa sopan. Situasilah yang membentuk bagaimana ucapan itu diterima.",
   "Waiting for a bus":
     "Menunggu bus",
   "A neighbour stops next to you at the bus stop.\n\nNeighbour: Bit cold today, isn't it?\nYou: Yeah, quite cold. Are you heading into town?\nNeighbour: Just to the shops. You?\nYou: Same. I need a few things for school.\n\nThe conversation is short and relaxed. The weather is one neutral topic here, but it is not the only one. You could also ask about the bus, the area, or the day ahead.":

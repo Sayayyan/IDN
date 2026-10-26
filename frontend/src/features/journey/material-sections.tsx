@@ -1,4 +1,5 @@
 import { KnowledgeCheck } from "./knowledge-check";
+import { ScriptText } from "@/components/ui/script-text";
 import { tx } from "@/lib/content-id";
 import type { Locale } from "@/lib/locale";
 import type { LessonSection } from "@/types";
@@ -85,11 +86,11 @@ export function MaterialSections({ sections, locale, materialId }: MaterialSecti
               </p>
               {section.title && (
                 <h2 className="mb-1 font-heading text-base font-semibold text-fg">
-                  {tx(section.title, locale)}
+                  <ScriptText text={tx(section.title, locale)} locale={locale} />
                 </h2>
               )}
               <p className="text-[15px] leading-relaxed text-fg-muted">
-                {tx(section.content ?? "", locale)}
+                <ScriptText text={tx(section.content ?? "", locale)} locale={locale} />
               </p>
             </aside>
           );
@@ -102,12 +103,12 @@ export function MaterialSections({ sections, locale, materialId }: MaterialSecti
                 <span className="mr-2 text-text-subtle">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                {tx(section.title, locale)}
+                <ScriptText text={tx(section.title, locale)} locale={locale} />
               </h2>
             )}
             {section.content && (
               <p className="text-[15px] leading-relaxed text-fg-muted whitespace-pre-line">
-                {tx(section.content, locale)}
+                <ScriptText text={tx(section.content, locale)} locale={locale} />
               </p>
             )}
           </section>

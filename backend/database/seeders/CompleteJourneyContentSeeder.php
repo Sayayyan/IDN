@@ -44,7 +44,7 @@ class CompleteJourneyContentSeeder extends Seeder
             'description' => "You are visiting an Indonesian classmate's home for the first time. Her family welcomes you at the door. How will you respond?",
             'situations' => [
                 [
-                    'story_text' => 'Dewi opens the door and smiles. Her mother is standing just behind her.',
+                    'story_text' => 'Dewi opens the door and smiles. Her mother is standing just in front of her.',
                     'character_name' => 'Dewi',
                     'choices' => [
                         [
@@ -455,7 +455,7 @@ class CompleteJourneyContentSeeder extends Seeder
                     'options' => [
                         ['option_text' => 'It may be a serious problem', 'is_correct' => true, 'explanation' => 'Understatement can soften a serious message. Listen for tone and ask for details if needed.'],
                         ['option_text' => 'It is a tiny problem', 'is_correct' => false, 'explanation' => 'The phrase can be deliberately understated, so do not assume it is small.'],
-                        ['option_text' => 'They are joking', 'is_correct' => false, 'explanation' => 'It may be serious; context and tone decide.'],
+                        ['option_text' => 'They are joking', 'is_correct' => false, 'explanation' => 'It may be serious. Context and tone decide.'],
                         ['option_text' => 'They have already solved it', 'is_correct' => false, 'explanation' => 'The phrase describes a problem, not a solution.'],
                     ],
                 ],
