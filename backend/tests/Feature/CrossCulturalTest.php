@@ -24,6 +24,7 @@ use App\Services\ProgressionService;
 use App\Services\ProgressService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
 /**
@@ -275,6 +276,138 @@ class CrossCulturalTest extends TestCase
             ->where('reason', 'cross_cultural_completed')->count());
     }
 
+    #[TestWith(['en', 'Two Cultures', 'A cross-cultural story.', 'EN'])]
+    #[TestWith(['id', 'Dua Budaya', 'Cerita lintas budaya.', 'ID'])]
+    public function test_show_and_complete_localize_each_field_with_null_and_empty_fallbacks(string $locale, string $title, string $description, string $language): void
+    {
+        $a = $this->country('Alpha');
+        $b = $this->country('Beta');
+        $challenge = $this->publish($this->challenge($a, $b, 'alpha-beta'));
+        $this->completeJourney($this->journey($a, 1));
+        $this->completeJourney($this->journey($b, 1));
+
+        $situationFields = [
+            'title' => 'title', 'situation' => 'situation',
+            'culture_a_context' => 'cultureAContext', 'culture_b_context' => 'cultureBContext', 'note' => 'note',
+        ];
+        $choiceFields = ['text' => 'text', 'feedback' => 'feedback', 'cultural_reason' => 'culturalReason'];
+        $translations = [
+            'title' => ['ID title 0', null, ''],
+            'situation' => [null, '', 'ID situation 2'],
+            'cultureAContext' => ['', 'ID cultureAContext 1', null],
+            'cultureBContext' => ['ID cultureBContext 0', null, ''],
+            'note' => [null, '', 'ID note 2'],
+            'text' => ['ID text 0', null, ''],
+            'feedback' => [null, '', 'ID feedback 2'],
+            'culturalReason' => ['', 'ID culturalReason 1', null],
+        ];
+        $expected = [
+            'title' => [$language.' title 0', 'EN title 1', 'EN title 2'],
+            'situation' => ['EN situation 0', 'EN situation 1', $language.' situation 2'],
+            'cultureAContext' => ['EN cultureAContext 0', $language.' cultureAContext 1', 'EN cultureAContext 2'],
+            'cultureBContext' => [$language.' cultureBContext 0', 'EN cultureBContext 1', 'EN cultureBContext 2'],
+            'note' => ['EN note 0', 'EN note 1', $language.' note 2'],
+            'text' => [$language.' text 0', 'EN text 1', 'EN text 2'],
+            'feedback' => ['EN feedback 0', 'EN feedback 1', $language.' feedback 2'],
+            'culturalReason' => ['EN culturalReason 0', $language.' culturalReason 1', 'EN culturalReason 2'],
+        ];
+        $situations = $challenge->situations()->with('choices')->orderBy('order')->get();
+        foreach ($situations as $index => $situation) {
+            $attributes = [];
+            foreach ($situationFields as $column => $key) {
+                $attributes[$column] = "EN {$key} {$index}";
+                $attributes[$column.'_id'] = $translations[$key][$index];
+            }
+            $situation->update($attributes);
+            foreach ($situation->choices as $choice) {
+                $attributes = [];
+                foreach ($choiceFields as $column => $key) {
+                    $attributes[$column] = "EN {$key} {$index}";
+                    $attributes[$column.'_id'] = $translations[$key][$index];
+                }
+                $choice->update($attributes);
+            }
+        }
+        $answers = [
+            $situations[0]->choices[0]->id,
+            $situations[1]->choices[1]->id,
+            $situations[2]->choices[0]->id,
+        ];
+
+        $show = $this->actingAs($this->user)->getJson('/api/cross-cultural/alpha-beta?locale='.$locale)
+            ->assertOk()
+            ->assertJsonPath('data.title', $title)
+            ->assertJsonPath('data.description', $description);
+        $result = $this->postJson('/api/cross-cultural/alpha-beta/complete?locale='.$locale, ['answers' => $answers])
+            ->assertOk()
+            ->assertJsonPath('data.title', $title)
+            ->assertJsonPath('data.mastered', [$language.' title 0', 'EN title 2'])
+            ->assertJsonPath('data.revisit', ['EN title 1'])
+            ->assertJsonPath('data.xpAwarded', 150);
+
+        foreach ([0, 1, 2] as $index) {
+            foreach ($situationFields as $key) {
+                $show->assertJsonPath("data.situations.{$index}.{$key}", $expected[$key][$index]);
+            }
+            foreach (['title', 'cultureAContext', 'cultureBContext', 'note'] as $key) {
+                $result->assertJsonPath("data.situations.{$index}.{$key}", $expected[$key][$index]);
+            }
+            foreach ($choiceFields as $key) {
+                $show->assertJsonPath("data.situations.{$index}.choices.0.{$key}", $expected[$key][$index]);
+            }
+            foreach (['choiceText' => 'text', 'feedback' => 'feedback', 'culturalReason' => 'culturalReason'] as $key => $source) {
+                $result->assertJsonPath("data.situations.{$index}.{$key}", $expected[$source][$index]);
+            }
+            $show->assertJsonPath("data.situations.{$index}.relatedTopic", 'greetings')
+                ->assertJsonPath("data.situations.{$index}.learningObjective", 'Objective '.($index + 1));
+            $result->assertJsonPath("data.situations.{$index}.relatedTopic", 'greetings');
+        }
+        $this->assertDatabaseCount('cross_cultural_completions', 1);
+    }
+
+    #[TestWith([null])]
+    #[TestWith([''])]
+    public function test_challenge_title_and_description_fall_back_independently(?string $missingTranslation): void
+    {
+        $a = $this->country('Alpha');
+        $b = $this->country('Beta');
+        $challenge = $this->publish($this->challenge($a, $b, 'alpha-beta'));
+        $this->completeJourney($this->journey($a, 1));
+        $this->completeJourney($this->journey($b, 1));
+        $challenge->update(['title_id' => $missingTranslation]);
+
+        $this->actingAs($this->user)->getJson('/api/cross-cultural/alpha-beta?locale=id')->assertOk()
+            ->assertJsonPath('data.title', 'Two Cultures')
+            ->assertJsonPath('data.description', 'Cerita lintas budaya.');
+        $this->postJson('/api/cross-cultural/alpha-beta/complete?locale=id', ['answers' => $this->answers($challenge)])
+            ->assertOk()->assertJsonPath('data.title', 'Two Cultures');
+
+        $challenge->update(['title_id' => 'Dua Budaya', 'description_id' => $missingTranslation]);
+        $this->getJson('/api/cross-cultural/alpha-beta?locale=id')->assertOk()
+            ->assertJsonPath('data.title', 'Dua Budaya')
+            ->assertJsonPath('data.description', 'A cross-cultural story.');
+    }
+
+    #[TestWith(['en', 'Situation 1', 'Situation 2'])]
+    #[TestWith(['id', 'Situasi 1', 'Situasi 2'])]
+    public function test_result_groups_use_localized_numbered_labels_when_titles_are_empty(string $locale, string $mastered, string $revisit): void
+    {
+        $a = $this->country('Alpha');
+        $b = $this->country('Beta');
+        $challenge = $this->publish($this->challenge($a, $b, 'alpha-beta'));
+        $this->completeJourney($this->journey($a, 1));
+        $this->completeJourney($this->journey($b, 1));
+        $situations = $challenge->situations()->with('choices')->orderBy('order')->get();
+        $situations[0]->update(['title' => '', 'title_id' => null]);
+        $situations[1]->update(['title' => '', 'title_id' => '']);
+
+        $this->actingAs($this->user)->postJson('/api/cross-cultural/alpha-beta/complete?locale='.$locale, [
+            'answers' => [$situations[0]->choices[0]->id, $situations[1]->choices[1]->id, $situations[2]->choices[0]->id],
+        ])->assertOk()
+            ->assertJsonPath('data.mastered', [$mastered, 'Situation 3'])
+            ->assertJsonPath('data.revisit', [$revisit]);
+    }
+
     public function test_invalid_answers_are_rejected(): void
     {
         $a = $this->country('Alpha');
@@ -331,8 +464,15 @@ class CrossCulturalTest extends TestCase
 
     public function test_passport_payload_contains_cross_cultural_section(): void
     {
+        $this->freezeTime();
         $a = $this->country('Alpha');
         $b = $this->country('Beta');
+        $a->update(['flag_emoji' => '🇮🇩']);
+        $b->update(['flag_emoji' => '🇯🇵']);
+        $pair = [
+            'countryA' => ['id' => $a->id, 'name' => 'Alpha', 'slug' => $a->slug, 'flagEmoji' => '🇮🇩'],
+            'countryB' => ['id' => $b->id, 'name' => 'Beta', 'slug' => $b->slug, 'flagEmoji' => '🇯🇵'],
+        ];
         $challenge = $this->publish($this->challenge($a, $b, 'alpha-beta'));
 
         $this->completeJourney($this->journey($a, 1));
@@ -342,18 +482,88 @@ class CrossCulturalTest extends TestCase
 
         $this->completeJourney($this->journey($b, 1));
 
-        // The unlocked-but-uncompleted pair appears as available.
-        $this->actingAs($this->user)->getJson('/api/me/passport')->assertOk()
+        $passport = $this->getJson('/api/me/passport')->assertOk()
             ->assertJsonPath('data.crossCultural.available.0.id', $challenge->id)
-            ->assertJsonPath('data.crossCultural.stamps', []);
+            ->assertJsonPath('data.crossCultural.available.0.slug', 'alpha-beta')
+            ->assertJsonPath('data.crossCultural.available.0.title', 'Two Cultures')
+            ->assertJsonPath('data.crossCultural.available.0.titleId', 'Dua Budaya')
+            ->assertJsonPath('data.crossCultural.stamps', [])
+            ->assertJsonPath('data.crossCultural.nodes', array_values($pair));
+        $catalogue = $this->getJson('/api/cross-cultural?locale=id')->assertOk()
+            ->assertJsonPath('data.challenges.0.title', 'Dua Budaya')
+            ->assertJsonPath('data.challenges.0.titleId', 'Dua Budaya');
+        $show = $this->getJson('/api/cross-cultural/alpha-beta')->assertOk();
+        foreach ($pair as $key => $country) {
+            $passport->assertJsonPath('data.crossCultural.available.0.'.$key, $country);
+            $catalogue->assertJsonPath('data.challenges.0.'.$key, $country);
+            $show->assertJsonPath('data.'.$key, $country);
+        }
 
-        // Completing the challenge earns the cross-cultural stamp exactly once.
-        $this->actingAs($this->user)->postJson('/api/cross-cultural/alpha-beta/complete', ['answers' => $this->answers($challenge)])
+        $result = $this->postJson('/api/cross-cultural/alpha-beta/complete', ['answers' => $this->answers($challenge)])
             ->assertOk();
+        foreach ($pair as $key => $country) {
+            $result->assertJsonPath('data.'.$key, $country);
+        }
+        $stamped = $this->getJson('/api/me/passport?locale=id')->assertOk()
+            ->assertJsonCount(1, 'data.crossCultural.stamps')
+            ->assertJsonPath('data.crossCultural.available', [])
+            ->assertJsonPath('data.crossCultural.stamps.0.id', $challenge->id)
+            ->assertJsonPath('data.crossCultural.stamps.0.slug', 'alpha-beta')
+            ->assertJsonPath('data.crossCultural.stamps.0.title', 'Two Cultures')
+            ->assertJsonPath('data.crossCultural.stamps.0.titleId', 'Dua Budaya');
+        foreach ($pair as $key => $country) {
+            $stamped->assertJsonPath('data.crossCultural.stamps.0.'.$key, $country);
+        }
 
-        $this->actingAs($this->user)->getJson('/api/me/passport')->assertOk()
-            ->assertJsonPath('data.crossCultural.stamps.0.id', $challenge->id);
-        $this->assertSame(1, CrossCulturalCompletion::count());
+        $this->travel(1)->day();
+        $this->postJson('/api/cross-cultural/alpha-beta/complete', ['answers' => $this->answers($challenge)])
+            ->assertOk()->assertJsonPath('data.xpAwarded', 0);
+        $this->getJson('/api/me/passport')->assertOk()
+            ->assertJsonPath('data.crossCultural', $stamped->json('data.crossCultural'));
+        $this->getJson('/api/cross-cultural')->assertOk()
+            ->assertJsonPath('data.challenges.0.status', 'completed');
+        $this->assertDatabaseCount('cross_cultural_completions', 1);
+    }
+
+    public function test_completion_and_replay_leave_core_learning_summaries_and_journeys_unchanged(): void
+    {
+        $a = $this->country('Alpha');
+        $b = $this->country('Beta');
+        $challenge = $this->publish($this->challenge($a, $b, 'alpha-beta'));
+        $journeys = [$this->journey($a, 1), $this->journey($b, 1)];
+        foreach ($journeys as $journey) {
+            $this->completeJourney($journey);
+        }
+        $this->actingAs($this->user);
+        $passport = $this->getJson('/api/me/passport')->assertOk()->json('data');
+        $progress = $this->getJson('/api/me/progress')->assertOk()->json('data');
+        $journeyProgress = [];
+        foreach ($journeys as $journey) {
+            $journeyProgress[$journey->id] = $this->getJson('/api/me/progress/journeys/'.$journey->id)
+                ->assertOk()->json('data');
+        }
+        $storedProgress = DB::table('user_journey_progress')->orderBy('id')->get()
+            ->map(fn ($row): array => (array) $row)->all();
+
+        foreach ([150, 0] as $xpAwarded) {
+            $this->postJson('/api/cross-cultural/alpha-beta/complete', ['answers' => $this->answers($challenge)])
+                ->assertOk()->assertJsonPath('data.xpAwarded', $xpAwarded);
+
+            $this->getJson('/api/me/passport')->assertOk()
+                ->assertJsonPath('data.countries', $passport['countries'])
+                ->assertJsonPath('data.summary', array_replace($passport['summary'], ['totalXp' => $passport['summary']['totalXp'] + 150]));
+            $after = $this->getJson('/api/me/progress')->assertOk()->json('data');
+            foreach (['culturesExplored', 'journeysCompleted', 'journeysInProgress', 'lessonsCompleted'] as $key) {
+                $this->assertSame($progress['summary'][$key], $after['summary'][$key]);
+            }
+            $this->assertSame($progress['journeys'], $after['journeys']);
+            foreach ($journeys as $journey) {
+                $this->getJson('/api/me/progress/journeys/'.$journey->id)->assertOk()
+                    ->assertJsonPath('data', $journeyProgress[$journey->id]);
+            }
+            $this->assertSame($storedProgress, DB::table('user_journey_progress')->orderBy('id')->get()
+                ->map(fn ($row): array => (array) $row)->all());
+        }
     }
 
     public function test_cross_cultural_achievement_counts_only_published_completions(): void

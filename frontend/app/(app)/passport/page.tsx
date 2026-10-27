@@ -5,6 +5,7 @@ import { requireUser, serverFetch } from "@/services/server";
 import { getLocale } from "@/services/locale";
 import { tx } from "@/lib/content-id";
 import type { PassportCrossCultural } from "@/features/passport/types";
+import { ConnectionMap } from "@/features/passport/connection-map";
 
 export const dynamic = "force-dynamic";
 
@@ -164,35 +165,6 @@ function formatDuration(startIso: string, endIso: string, isId: boolean): string
   return parts.join(" ");
 }
 
-/** Node ring positions for the connection map; one slot per completed country. */
-function mapLayout(nodes: PassportCrossCultural["nodes"]): Array<PassportCrossCultural["nodes"][number] & { x: number; y: number }> {
-  return nodes.map((node, index, all) => {
-    const angle = (2 * Math.PI * index) / Math.max(all.length, 1) - Math.PI / 2;
-    return { ...node, x: 160 + 118 * Math.cos(angle), y: 160 + 118 * Math.sin(angle) };
-  });
-}
-
-/** Solid lines for earned stamps, dashed for open ones; both need both nodes. */
-function mapLines(
-  placed: ReturnType<typeof mapLayout>,
-  pairs: Array<{ id?: number; countryA: PassportCrossCultural["stamps"][number]["countryA"]; countryB: PassportCrossCultural["stamps"][number]["countryB"] }>,
-  dashed: boolean,
-): Array<{ x1: number; y1: number; x2: number; y2: number; dashed: boolean }> {
-  const byId = new Map(placed.map((node) => [node.id, node]));
-  const drawn = new Set<string>();
-  const lines: Array<{ x1: number; y1: number; x2: number; y2: number; dashed: boolean }> = [];
-  for (const pair of pairs) {
-    const a = pair.countryA ? byId.get(pair.countryA.id) : null;
-    const b = pair.countryB ? byId.get(pair.countryB.id) : null;
-    if (!a || !b || a.id === b.id) continue;
-    const dedupeKey = dashed ? [a.id, b.id].sort((x, y) => x - y).join("-") : `s-${pair.id ?? `${a.id}-${b.id}`}`;
-    if (drawn.has(dedupeKey)) continue;
-    drawn.add(dedupeKey);
-    lines.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, dashed });
-  }
-  return lines;
-}
-
 export default async function PassportPage() {
   const locale = await getLocale();
   const text = copy[locale];
@@ -224,7 +196,6 @@ export default async function PassportPage() {
   const dateTime = new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", {
     day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit",
   });
-  const placedNodes = mapLayout(passport.crossCultural.nodes);
 
   return (
     <div className="w-full pb-10">
@@ -340,21 +311,18 @@ export default async function PassportPage() {
                 {passport.crossCultural.stamps.map((stamp) => {
                   const completedAt = new Date(stamp.completedAt);
                   return (
-                    <li key={stamp.id} className="surface-paper rounded-lg p-5">
-                      <div className="flex h-32 w-32 flex-col items-center justify-center gap-1 rounded-full border-[3px] border-double border-[#9d792f] text-center text-[#765818] dark:border-[#d5b46e] dark:text-[#e5ca90]">
-                        <span className="flex" aria-hidden="true">
-                          <span className="text-2xl">{stamp.countryA?.flagEmoji || "◎"}</span>
-                          <span className="text-2xl">{stamp.countryB?.flagEmoji || "◎"}</span>
+                    <li key={stamp.id} className="surface-paper min-w-0 rounded-lg p-5">
+                      <div className="mx-auto flex min-h-40 w-full max-w-56 flex-col items-center justify-center gap-3 rounded-sm border-4 border-double border-[#9d792f] px-3 py-4 text-center text-[#765818] dark:border-[#d5b46e] dark:text-[#e5ca90]">
+                        <span className="break-words font-heading text-sm font-semibold">
+                          {[stamp.countryA, stamp.countryB].filter((country) => country !== null).map((country) => tx(country.name, locale)).join(" × ")}
                         </span>
-                        <span className="max-w-28 text-[10px] font-bold uppercase leading-relaxed tracking-widest">{text.crossStamp}</span>
-                        <time dateTime={stamp.completedAt} className="text-[10px] tabular-nums">{date.format(completedAt)}</time>
+                        <span className="font-semibold text-sm uppercase leading-relaxed tracking-widest">{text.crossStamp}</span>
+                        <time dateTime={stamp.completedAt} className="text-xs tabular-nums">{date.format(completedAt)}</time>
                       </div>
-                      <p className="mt-4 break-words font-heading text-base font-semibold text-fg">{tx(stamp.title, locale)}</p>
-                      {stamp.countryA && stamp.countryB && (
-                        <p className="mt-1 text-xs text-muted">
-                          {tx(stamp.countryA.name, locale)} · {tx(stamp.countryB.name, locale)}
-                        </p>
-                      )}
+                      <h3 className="mt-4 break-words font-heading text-base font-semibold text-fg">{locale === "id" ? stamp.titleId?.trim() || stamp.title : stamp.title}</h3>
+                      <Link href={`/cross-cultural/${stamp.slug}`} className={`mt-2 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-primary ${focus}`}>
+                        {locale === "id" ? "Ulangi Tantangan" : "Review Challenge"}
+                      </Link>
                     </li>
                   );
                 })}
@@ -365,7 +333,7 @@ export default async function PassportPage() {
                 {passport.crossCultural.available.map((pair) => (
                   <li key={pair.id} className="surface-paper flex flex-col gap-3 rounded-lg border border-border p-4 sm:flex-row sm:items-center sm:justify-between">
                     <span className="min-w-0">
-                      <span className="block break-words font-heading text-sm font-semibold text-fg">{tx(pair.title, locale)}</span>
+                      <span className="block break-words font-heading text-sm font-semibold text-fg">{locale === "id" ? pair.titleId?.trim() || pair.title : pair.title}</span>
                       {pair.countryA && pair.countryB && (
                         <span className="mt-1 block text-xs text-muted">
                           {tx(pair.countryA.name, locale)} · {tx(pair.countryB.name, locale)}
@@ -380,51 +348,11 @@ export default async function PassportPage() {
               </ul>
             )}
 
-            <div className="surface-paper mt-8 rounded-lg p-5 sm:p-6">
-              <h3 className="text-sm font-semibold text-fg">{text.connectionMap}</h3>
-              {passport.crossCultural.nodes.length === 0 ? (
-                <p className="mt-3 text-xs text-muted">{text.connectionEmpty}</p>
-              ) : (
-                <>
-                  <div aria-hidden="true" className="mx-auto mt-4 w-full max-w-sm text-muted">
-                    <svg viewBox="0 0 320 320" className="h-auto w-full" role="presentation">
-                      {[...mapLines(placedNodes, passport.crossCultural.available, true), ...mapLines(placedNodes, passport.crossCultural.stamps, false)].map((line, index) => (
-                        <line
-                          key={index}
-                          x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2}
-                          strokeWidth={2}
-                          strokeDasharray={line.dashed ? "7 7" : undefined}
-                          className={line.dashed ? "stroke-current opacity-50" : "stroke-current"}
-                        />
-                      ))}
-                      {placedNodes.map((node) => (
-                        <g key={node.id}>
-                          <circle cx={node.x} cy={node.y} r={30} className="fill-[#f7f4ee] stroke-[#36415b]" strokeWidth={1.5} />
-                          <text x={node.x} y={node.y + 7} textAnchor="middle" fontSize={20}>{node.flagEmoji || "◎"}</text>
-                        </g>
-                      ))}
-                    </svg>
-                  </div>
-                  <p className="mt-4 text-xs leading-relaxed text-muted">
-                    <span className="font-semibold text-fg">{text.connectionNodes}: </span>
-                    {passport.crossCultural.nodes.map((node) => `${node.flagEmoji || ""} ${tx(node.name, locale)}`).join(" · ")}
-                  </p>
-                  <ul className="mt-2 space-y-1 text-xs leading-relaxed text-muted">
-                    <li className="flex items-center gap-2">
-                      <span aria-hidden="true" className="inline-block h-px w-6 border-t-2 border-solid border-current" />
-                      {text.connectionLineStamped}
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span aria-hidden="true" className="inline-block h-px w-6 border-t-2 border-dashed border-current" />
-                      {text.connectionLineAvailable}
-                    </li>
-                  </ul>
-                </>
-              )}
-            </div>
           </>
         )}
       </section>
+
+      <ConnectionMap data={passport.crossCultural} locale={locale} />
 
       <aside aria-labelledby="passport-legend" className="mt-8 surface-paper rounded-lg p-5 sm:p-6">
         <h2 id="passport-legend" className="text-sm font-semibold text-fg">{text.legend}</h2>

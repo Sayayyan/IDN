@@ -36,6 +36,21 @@ class CrossCulturalChallengeService
         return $base;
     }
 
+    /** @return array{id: int, name: string, slug: string, flagEmoji: ?string}|null */
+    private function countryPayload(?Country $country): ?array
+    {
+        if ($country === null) {
+            return null;
+        }
+
+        return [
+            'id' => $country->id,
+            'name' => $country->name,
+            'slug' => $country->slug,
+            'flagEmoji' => $country->flag_emoji,
+        ];
+    }
+
     // ------------------------------------------------------------------
     // Availability
     // ------------------------------------------------------------------
@@ -90,8 +105,8 @@ class CrossCulturalChallengeService
                     'slug' => $challenge->slug,
                     'title' => $this->pick($isId, $challenge->title, $challenge->title_id),
                     'titleId' => $challenge->title_id,
-                    'countryA' => $challenge->countryA?->only(['id', 'name', 'slug', 'flagEmoji']),
-                    'countryB' => $challenge->countryB?->only(['id', 'name', 'slug', 'flagEmoji']),
+                    'countryA' => $this->countryPayload($challenge->countryA),
+                    'countryB' => $this->countryPayload($challenge->countryB),
                     'countryAComplete' => in_array((int) $challenge->country_a_id, $completedCountryIds, true),
                     'countryBComplete' => in_array((int) $challenge->country_b_id, $completedCountryIds, true),
                     'unlocked' => $unlocked,
@@ -137,8 +152,8 @@ class CrossCulturalChallengeService
             'slug' => $challenge->slug,
             'title' => $this->pick($isId, $challenge->title, $challenge->title_id),
             'description' => $this->pick($isId, $challenge->description, $challenge->description_id),
-            'countryA' => $challenge->countryA?->only(['id', 'name', 'slug', 'flagEmoji']),
-            'countryB' => $challenge->countryB?->only(['id', 'name', 'slug', 'flagEmoji']),
+            'countryA' => $this->countryPayload($challenge->countryA),
+            'countryB' => $this->countryPayload($challenge->countryB),
             'estimatedMinutes' => $challenge->estimated_minutes,
             'completedAt' => $completion?->completed_at,
             'situations' => $this->situationsFor($challenge, $isId),
@@ -273,8 +288,8 @@ class CrossCulturalChallengeService
                     return;
                 }
 
-                $topic = $this->pick($isId, $situation->related_topic ?: $situation->learning_objective, null)
-                    ?: ($this->pick($isId, $situation->title, $situation->title_id) ?? '');
+                $topic = $this->pick($isId, $situation->title, $situation->title_id)
+                    ?: (($isId ? 'Situasi ' : 'Situation ').$situation->order);
 
                 if ($choice->suitability === CrossCulturalChoice::SUITABILITY_HIGHLY) {
                     $mastered[] = $topic !== '' ? $topic : null;
@@ -301,8 +316,8 @@ class CrossCulturalChallengeService
             'challengeId' => $challenge->id,
             'slug' => $challenge->slug,
             'title' => $this->pick($isId, $challenge->title, $challenge->title_id),
-            'countryA' => $challenge->countryA?->only(['id', 'name', 'slug', 'flagEmoji']),
-            'countryB' => $challenge->countryB?->only(['id', 'name', 'slug', 'flagEmoji']),
+            'countryA' => $this->countryPayload($challenge->countryA),
+            'countryB' => $this->countryPayload($challenge->countryB),
             'mastered' => array_values(array_filter($mastered, fn ($t) => $t !== null)),
             'revisit' => array_values(array_filter($revisit, fn ($t) => $t !== null)),
             'situations' => $situations,
@@ -394,8 +409,8 @@ class CrossCulturalChallengeService
                 'slug' => $challenge->slug,
                 'title' => $challenge->title,
                 'titleId' => $challenge->title_id,
-                'countryA' => $challenge->countryA?->only(['id', 'name', 'slug', 'flagEmoji']),
-                'countryB' => $challenge->countryB?->only(['id', 'name', 'slug', 'flagEmoji']),
+                'countryA' => $this->countryPayload($challenge->countryA),
+                'countryB' => $this->countryPayload($challenge->countryB),
             ];
 
             if ($completion !== null) {

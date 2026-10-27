@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { apiConfig } from "@/config/site";
 import { isSameOriginRequest, readJsonBody } from "@/lib/request-security";
 import { TOKEN_COOKIE } from "@/services/server";
+import { LOCALE_COOKIE, normalizeLocale } from "@/lib/locale";
 
 /**
  * Authenticated BFF proxy for learner progress + quiz actions.
@@ -148,7 +149,8 @@ export async function POST(
     segments.length === 3 && segments[0] === "cross-cultural-challenges" &&
     /^[a-z0-9-]+$/.test(segments[1]) && segments[2] === "complete"
   ) {
-    return proxy(request, "POST", `/cross-cultural/${segments[1]}/complete`);
+    const locale = normalizeLocale(request.cookies.get(LOCALE_COOKIE)?.value);
+    return proxy(request, "POST", `/cross-cultural/${segments[1]}/complete?locale=${locale}`);
   }
 
   return badRequest("Not found.", 404);

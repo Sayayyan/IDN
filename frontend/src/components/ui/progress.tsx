@@ -4,6 +4,7 @@ export interface ProgressProps {
   value: number;
   max?: number;
   label?: string;
+  "aria-label"?: string;
   className?: string;
   indicatorClassName?: string;
 }
@@ -15,6 +16,7 @@ export function Progress({
   value,
   max = 100,
   label,
+  "aria-label": accessibleLabel,
   className,
   indicatorClassName,
 }: ProgressProps) {
@@ -33,7 +35,7 @@ export function Progress({
         aria-valuenow={value}
         aria-valuemin={0}
         aria-valuemax={max}
-        aria-label={label}
+        aria-label={accessibleLabel ?? label}
         className={cn(
           "relative h-2 w-full overflow-hidden rounded-xs border border-border-strong bg-bg-deep",
           className

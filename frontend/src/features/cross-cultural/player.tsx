@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/locale-provider";
 import { tx } from "@/lib/content-id";
 import { cn } from "@/lib/utils";
@@ -24,6 +24,7 @@ const suitabilityCopy: Record<Suitability, { id: string; en: string }> = {
 const copy = {
   id: {
     start: "Mulai Tantangan",
+    review: "Tinjau Tantangan",
     situationOf: (a: number, b: number) => `Situasi ${a} dari ${b}`,
     yourResponse: "Responsmu",
     why: "Kenapa?",
@@ -46,6 +47,7 @@ const copy = {
   },
   en: {
     start: "Start Challenge",
+    review: "Review Challenge",
     situationOf: (a: number, b: number) => `Situation ${a} of ${b}`,
     yourResponse: "Your response",
     why: "Why?",
@@ -98,21 +100,26 @@ function FeedbackCard({
   countryBName: string;
   isId: boolean;
 }) {
+  const feedbackHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    feedbackHeading.current?.focus();
+  }, [choiceId]);
+
   const choice = situation.choices.find((c) => c.id === choiceId);
   if (!choice) return null;
   const text = (key: keyof (typeof copy)["id"]) => (isId ? copy.id[key] : copy.en[key]) as string;
 
   return (
     <section aria-label={text("why")} className="surface-paper rounded-lg p-5">
-      <h3 className="text-xs font-semibold uppercase tracking-widest text-text-muted">{text("yourResponse")}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-fg">{choice.text}</p>
-      <div className="mt-3">
+      <h3 ref={feedbackHeading} tabIndex={-1} aria-describedby={`challenge-feedback-response challenge-feedback-suitability${choice.feedback ? " challenge-feedback-explanation" : ""}`} className="text-xs font-semibold uppercase tracking-widest text-text-muted">{text("yourResponse")}</h3>
+      <p id="challenge-feedback-response" className="mt-2 text-sm leading-relaxed text-fg">{choice.text}</p>
+      <div id="challenge-feedback-suitability" className="mt-3">
         <SuitabilityTag suitability={choice.suitability} isId={isId} />
       </div>
       {choice.feedback && (
         <div className="mt-4">
           <h3 className="text-sm font-semibold text-fg">{text("why")}</h3>
-          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-text-muted">{choice.feedback}</p>
+          <p id="challenge-feedback-explanation" className="mt-2 whitespace-pre-line text-sm leading-relaxed text-text-muted">{choice.feedback}</p>
         </div>
       )}
       {(situation.cultureAContext || situation.cultureBContext) && (
@@ -156,13 +163,12 @@ export function CrossCulturalPlayer({ challenge }: { challenge: CrossCulturalCha
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (phase !== "intro") heading.current?.focus();
+    if (phase === "playing" || phase === "result") heading.current?.focus();
   }, [phase, index]);
 
-  const topics = useMemo(
-    () => Array.from(new Set(challenge.situations.map((s) => s.relatedTopic).filter((topic): topic is string => Boolean(topic)))),
-    [challenge.situations]
-  );
+  const topics = Array.from(new Set(challenge.situations.map(
+    (s, i) => tx(s.title, locale).trim() || t.situationOf(i + 1, challenge.situations.length)
+  )));
 
   const total = challenge.situations.length;
   const situation = challenge.situations[index] ?? null;
@@ -202,28 +208,28 @@ export function CrossCulturalPlayer({ challenge }: { challenge: CrossCulturalCha
 
   if (phase === "result" && result) {
     return (
-      <div className="mx-auto w-full max-w-2xl">
+      <div className="mx-auto min-w-0 w-full max-w-2xl break-words">
         <section aria-labelledby="challenge-result-title" className="surface-paper rounded-lg p-6 sm:p-8">
           <p className="kicker mb-2">{pairLabel}</p>
-          <h1 id="challenge-result-title" ref={phase === "result" ? undefined : heading} tabIndex={-1} className="display-lg text-[1.75rem] text-fg sm:text-[2rem]">
+          <h2 id="challenge-result-title" ref={heading} tabIndex={-1} className="display-lg text-[1.75rem] text-fg sm:text-[2rem]">
             {t.resultTitle}
-          </h1>
+          </h2>
           {result.alreadyCompleted && <p className="mt-3 text-sm text-text-muted">{t.replayDone}</p>}
 
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
-            <div>
-              <h2 className="text-sm font-semibold text-fg">{t.mastered}</h2>
+            <div className="min-w-0">
+              <h3 className="text-sm font-semibold text-fg">{t.mastered}</h3>
               <ul className="mt-2 space-y-1.5 text-sm text-text-muted">
                 {result.mastered.map((topic, i) => (
-                  <li key={i} className="flex items-start gap-2"><span aria-hidden="true">✓</span>{topic}</li>
+                  <li key={i} className="flex min-w-0 items-start gap-2"><span aria-hidden="true" className="shrink-0">✓</span><span className="min-w-0">{tx(topic, locale)}</span></li>
                 ))}
               </ul>
             </div>
-            <div>
-              <h2 className="text-sm font-semibold text-fg">{t.revisit}</h2>
+            <div className="min-w-0">
+              <h3 className="text-sm font-semibold text-fg">{t.revisit}</h3>
               <ul className="mt-2 space-y-1.5 text-sm text-text-muted">
                 {result.revisit.map((topic, i) => (
-                  <li key={i} className="flex items-start gap-2"><span aria-hidden="true">○</span>{topic}</li>
+                  <li key={i} className="flex min-w-0 items-start gap-2"><span aria-hidden="true" className="shrink-0">○</span><span className="min-w-0">{tx(topic, locale)}</span></li>
                 ))}
               </ul>
             </div>
@@ -235,16 +241,16 @@ export function CrossCulturalPlayer({ challenge }: { challenge: CrossCulturalCha
             {result.unlockedAchievements.length > 0 && (
               <p className="mt-2 text-sm text-text-muted">
                 {isId ? "Pencapaian baru: " : "New achievement: "}
-                {result.unlockedAchievements.map((a) => a.name).join(", ")}
+                {result.unlockedAchievements.map((a) => tx(a.name, locale)).join(", ")}
               </p>
             )}
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/passport" className="inline-flex min-h-11 items-center rounded-sm bg-primary px-6 text-sm font-semibold text-primary-ink hover:bg-primary/90">
+            <Link href="/passport" className="inline-flex min-h-11 max-w-full items-center rounded-sm bg-primary px-6 py-2 text-sm font-semibold text-primary-ink hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
               {t.viewPassport}
             </Link>
-            <Link href="/cross-cultural" className="inline-flex min-h-11 items-center rounded-sm border border-border-strong px-6 text-sm font-semibold text-fg hover:bg-surface-elevated">
+            <Link href="/cross-cultural" className="inline-flex min-h-11 max-w-full items-center rounded-sm border border-border-strong px-6 py-2 text-sm font-semibold text-fg hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
               {t.backToChallenges}
             </Link>
           </div>
@@ -255,18 +261,18 @@ export function CrossCulturalPlayer({ challenge }: { challenge: CrossCulturalCha
 
   if (phase === "intro") {
     return (
-      <div className="mx-auto w-full max-w-2xl">
+      <div className="mx-auto min-w-0 w-full max-w-2xl break-words">
         <section className="surface-paper rounded-lg p-6 sm:p-8">
           <p className="kicker mb-2">{pairLabel}</p>
-          <h1 className="display-lg text-[1.75rem] text-fg sm:text-[2rem]">{challenge.title}</h1>
+          <h2 className="display-lg text-[1.75rem] text-fg sm:text-[2rem]">{challenge.title || pairLabel}</h2>
           {challenge.description && <p className="mt-3 text-sm leading-relaxed text-text-muted">{challenge.description}</p>}
           <p className="mt-2 text-xs text-text-muted">{t.minutes(challenge.estimatedMinutes)}</p>
           {topics.length > 0 && (
             <div className="mt-5">
-              <h2 className="text-xs font-semibold uppercase tracking-widest text-text-muted">{t.allTopicsLabel}</h2>
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-text-muted">{t.allTopicsLabel}</h3>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {topics.map((topic) => (
-                  <li key={topic} className="rounded-sm border border-border px-2 py-1 text-xs font-medium text-fg">{topic}</li>
+                  <li key={topic} className="min-w-0 max-w-full rounded-sm border border-border px-2 py-1 text-xs font-medium text-fg">{topic}</li>
                 ))}
               </ul>
             </div>
@@ -276,7 +282,7 @@ export function CrossCulturalPlayer({ challenge }: { challenge: CrossCulturalCha
             onClick={() => setPhase("playing")}
             className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-sm bg-primary px-6 text-sm font-semibold text-primary-ink hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg sm:w-auto"
           >
-            {t.start}
+            {challenge.completedAt ? t.review : t.start}
           </button>
         </section>
       </div>
@@ -287,7 +293,7 @@ export function CrossCulturalPlayer({ challenge }: { challenge: CrossCulturalCha
   if (!situation) return null;
 
   return (
-    <div className="mx-auto w-full max-w-2xl">
+    <div className="mx-auto min-w-0 w-full max-w-2xl break-words">
       <div className="mb-5">
         <div className="flex items-center justify-between gap-3">
           <p aria-live="polite" className="text-xs font-semibold text-text-muted">{t.situationOf(index + 1, total)}</p>
@@ -299,7 +305,7 @@ export function CrossCulturalPlayer({ challenge }: { challenge: CrossCulturalCha
       </div>
 
       <section className="surface-paper rounded-lg p-5 sm:p-6">
-        {situation.title && <h2 ref={heading} tabIndex={-1} className="font-heading text-lg font-semibold text-fg">{situation.title}</h2>}
+        <h2 ref={heading} tabIndex={-1} className="font-heading text-lg font-semibold text-fg">{tx(situation.title, locale).trim() || t.situationOf(index + 1, total)}</h2>
         <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-fg">{situation.situation}</p>
 
         <div role="group" aria-label={isId ? "Pilihan tanggapan" : "Response choices"} className="mt-5 grid gap-3">
@@ -314,7 +320,7 @@ export function CrossCulturalPlayer({ challenge }: { challenge: CrossCulturalCha
                 aria-pressed={Boolean(isChosen)}
                 onClick={() => choose(choice.id)}
                 className={cn(
-                  "min-h-11 rounded-lg border p-4 text-left text-sm leading-relaxed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+                  "min-h-11 min-w-0 rounded-lg border p-4 text-left text-sm leading-relaxed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
                   isChosen ? "border-primary bg-surface" : "border-border bg-surface hover:border-border-strong",
                   isDimmed && "opacity-60"
                 )}

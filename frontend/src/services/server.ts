@@ -64,7 +64,8 @@ export async function requireAdmin(): Promise<User> {
 
 export async function serverFetch<T>(
   path: string,
-  options: RequestInit = {}
+  options: RequestInit = {},
+  behavior: { throwOnForbidden?: boolean } = {}
 ): Promise<T | null> {
   const token = await getAuthToken();
   const res = await fetch(`${apiConfig.baseUrl}${path}`, {
@@ -78,7 +79,8 @@ export async function serverFetch<T>(
     cache: options.cache ?? "no-store",
   });
 
-  if (res.status === 401 || res.status === 403) return null;
+  if (res.status === 401) return null;
+  if (res.status === 403 && !behavior.throwOnForbidden) return null;
   if (!res.ok) throw new ApiError(`API error ${res.status}`, res.status);
   return res.json() as Promise<T>;
 }

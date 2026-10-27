@@ -17,10 +17,10 @@ export async function generateMetadata() {
 
 function CountryStack({ countryA, countryB, isId }: { countryA: PairCountry | null; countryB: PairCountry | null; isId: boolean }) {
   return (
-    <p className="text-sm font-semibold text-fg">
-      {countryA?.flagEmoji} {tx(countryA?.name, isId ? "id" : "en")}
+    <p className="min-w-0 break-words text-sm font-semibold text-fg">
+      <span aria-hidden="true">{countryA?.flagEmoji}</span> {tx(countryA?.name, isId ? "id" : "en")}
       <span aria-hidden="true" className="mx-2 text-text-muted">×</span>
-      {countryB?.flagEmoji} {tx(countryB?.name, isId ? "id" : "en")}
+      <span aria-hidden="true">{countryB?.flagEmoji}</span> {tx(countryB?.name, isId ? "id" : "en")}
     </p>
   );
 }
@@ -30,7 +30,7 @@ function StatusBadge({ status, isId }: { status: ChallengeCatalogueItem["status"
   return (
     <span
       className={cn(
-        "rounded-sm border px-2 py-0.5 text-[10px] font-semibold tracking-widest",
+        "shrink-0 rounded-sm border px-2 py-0.5 text-[10px] font-semibold tracking-widest",
         status === "completed" && "border-primary text-primary",
         status === "available" && "border-border-strong text-fg",
         status === "locked" && "border-border text-text-muted"
@@ -44,17 +44,19 @@ function StatusBadge({ status, isId }: { status: ChallengeCatalogueItem["status"
 function ChallengeCard({ item, isId }: { item: ChallengeCatalogueItem; isId: boolean }) {
   return (
     <article className="min-w-0 rounded-lg border border-border bg-[#fbf9f4] p-5 dark:bg-surface-elevated">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <CountryStack countryA={item.countryA} countryB={item.countryB} isId={isId} />
         <StatusBadge status={item.status} isId={isId} />
       </div>
-      {item.title && <h3 className="mt-2 font-heading text-lg font-semibold text-fg">{item.title}</h3>}
+      {item.title && <h3 className="mt-2 break-words font-heading text-lg font-semibold text-fg">{item.title}</h3>}
       <p className="mt-1 text-xs text-text-muted">
         {item.situationCount} {isId ? "situasi" : "situations"} · {isId ? `±${item.estimatedMinutes} menit` : `about ${item.estimatedMinutes} min`}
       </p>
       {item.unlocked ? (
         <Link href={`/cross-cultural/${item.slug}`} className={cn(buttonLinkClasses.primary, "mt-4 inline-flex min-h-11 px-5")}>
-          {isId ? "Mulai Tantangan" : "Start Challenge"}
+          {item.status === "completed"
+            ? (isId ? "Tinjau Tantangan" : "Review Challenge")
+            : (isId ? "Mulai Tantangan" : "Start Challenge")}
         </Link>
       ) : (
         <p className="mt-4 text-xs leading-relaxed text-text-muted">

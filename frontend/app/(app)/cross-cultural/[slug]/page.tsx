@@ -6,6 +6,7 @@ import { ApiError } from "@/services/api";
 import { buttonLinkClasses } from "@/components/ui/button";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/content-id";
 import { CrossCulturalPlayer } from "@/features/cross-cultural/player";
 import type { CrossCulturalChallenge } from "@/features/cross-cultural/types";
 
@@ -17,7 +18,11 @@ export async function generateMetadata() {
 }
 
 async function loadChallenge(slug: string, locale: string): Promise<CrossCulturalChallenge | null> {
-  const response = await serverFetch<{ data: CrossCulturalChallenge }>(`/cross-cultural/${slug}?locale=${locale}`);
+  const response = await serverFetch<{ data: CrossCulturalChallenge }>(
+    `/cross-cultural/${slug}?locale=${locale}`,
+    {},
+    { throwOnForbidden: true }
+  );
   return response?.data ?? null;
 }
 
@@ -46,9 +51,9 @@ export default async function ChallengePage({ params }: { params: Promise<{ slug
 
   if (!challenge) {
     return (
-      <div className="mx-auto w-full max-w-2xl pb-10">
+      <div className="mx-auto min-w-0 w-full max-w-2xl break-words pb-10">
         <section className="rounded-lg border border-dashed border-border bg-surface p-6 sm:p-8">
-          <h2 className="font-heading text-lg font-semibold text-fg">{isId ? "Belum Terbuka" : "Not Open Yet"}</h2>
+          <h1 className="font-heading text-lg font-semibold text-fg">{isId ? "Belum Terbuka" : "Not Open Yet"}</h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-muted">
             {isId
               ? "Selesaikan Perjalanan Budaya pada kedua negara yang berpasangan untuk membuka tantangan ini."
@@ -63,9 +68,9 @@ export default async function ChallengePage({ params }: { params: Promise<{ slug
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl pb-10">
+    <div className="mx-auto min-w-0 w-full max-w-3xl break-words pb-10">
       <DashboardHeader
-        kicker={`${challenge.countryA?.name ?? ""} × ${challenge.countryB?.name ?? ""}`}
+        kicker={`${tx(challenge.countryA?.name, locale)} × ${tx(challenge.countryB?.name, locale)}`}
         title={isId ? "Tantangan Lintas Budaya" : "Cross-Cultural Challenge"}
         subtitle={
           isId

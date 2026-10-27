@@ -2,7 +2,6 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import {
   ZapIcon,
@@ -129,14 +128,12 @@ export default async function DashboardPage() {
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-text-muted">
             {isId
-              ? "Data belajarmu aman. Periksa koneksi backend, lalu muat ulang halaman ini."
-              : "Your learning data is safe. Check the backend connection, then reload this page."}
+              ? "Data belajarmu aman. Periksa koneksimu, lalu muat ulang halaman ini."
+              : "Your learning data is safe. Check your connection, then reload this page."}
           </p>
           <div className="mt-6">
-            <Link href="/dashboard">
-              <Button size="md">
-                {isId ? "Muat ulang" : "Reload"}
-              </Button>
+            <Link href="/dashboard" className={buttonLinkClasses.primary}>
+              {isId ? "Muat ulang" : "Reload"}
             </Link>
           </div>
         </section>
@@ -159,10 +156,8 @@ export default async function DashboardPage() {
                 : "Explore your first culture, learn the language, understand the context, then apply it in a Culture Simulation."}
             </p>
             <div className="mt-6">
-              <Link href="/explore">
-                <Button size="md">
-                  {isId ? "Jelajahi Budaya" : "Explore Cultures"}
-                </Button>
+              <Link href="/explore" className={buttonLinkClasses.primary}>
+                {isId ? "Jelajahi Budaya" : "Explore Cultures"}
               </Link>
             </div>
           </section>
@@ -282,23 +277,23 @@ export default async function DashboardPage() {
               </div>
               <p className="mt-1 text-xs text-text-muted">
                 {isId
-                  ? "Perbandingan baru terbuka: satu situasi nyata, dua budaya, satu pilihan terbaik."
-                  : "A new comparison is open: one real situation, two cultures, one best choice."}
+                  ? "Tantangan baru tersedia. Latih pilihan bahasa ketika dua konteks budaya bertemu."
+                  : "A new cross-cultural challenge is available. Practise language choices where two cultural contexts meet."}
               </p>
               <ul className="mt-4 flex flex-col gap-3 lg:flex-row">
                 {crossAvailable.map((pair) => (
                   <li key={pair.id} className="min-w-0 flex-1 rounded-lg border border-border bg-[#fbf9f4] p-4 dark:bg-surface-elevated">
                     <p className="text-sm font-semibold text-fg">
-                      {pair.countryA?.flagEmoji} {tx(pair.countryA?.name, locale)}
+                      <span aria-hidden="true">{pair.countryA?.flagEmoji}</span> {tx(pair.countryA?.name, locale)}
                       <span aria-hidden="true" className="mx-2 text-text-muted">×</span>
-                      {pair.countryB?.flagEmoji} {tx(pair.countryB?.name, locale)}
+                      <span aria-hidden="true">{pair.countryB?.flagEmoji}</span> {tx(pair.countryB?.name, locale)}
                     </p>
-                    {pair.title && <p className="mt-1 font-heading text-sm text-fg">{tx(pair.title, locale)}</p>}
+                    {pair.title && <p className="mt-1 font-heading text-sm text-fg">{isId ? pair.titleId?.trim() || pair.title : pair.title}</p>}
                     <div className="mt-4 flex flex-wrap items-center gap-4">
                       <Link href={`/cross-cultural/${pair.slug}`} className={cn(buttonLinkClasses.primary, "inline-flex min-h-11 px-5")}>
                         {isId ? "Mulai Tantangan" : "Start Challenge"}
                       </Link>
-                      <Link href="/cross-cultural" className="text-xs font-medium text-primary hover:text-primary-dark">
+                      <Link href="/cross-cultural" className="inline-flex min-h-11 items-center rounded-sm text-xs font-medium text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                         {isId ? "Lihat semua tantangan" : "See all challenges"}
                       </Link>
                     </div>
@@ -397,7 +392,7 @@ export default async function DashboardPage() {
                         </span>
                       )}
                     </div>
-                    <Progress value={percent} max={100} />
+                    <Progress value={percent} max={100} aria-label={`${tx(country.name, locale)}: ${isId ? "progres budaya" : "culture progress"}`} />
                   </li>
                 ))}
               </ul>

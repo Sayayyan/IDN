@@ -92,7 +92,7 @@ class CrossCulturalSeedContentA
                                 't' => 'Smile and answer, then let her choose what to talk about next.',
                                 'ti' => 'Senyum dan jawab, lalu biarkan ia memilih topik berikutnya.',
                                 'f' => 'This is polite and calm, though the chat can fade early. One gentle question usually keeps a new classmate engaged longer.',
-                                'fi' => 'Ini sopan dan tenang, meski obrolan bisa cepat town. Satu pertanyaan lembut biasanya membuat teman baru lebih lama terlibat.',
+                                'fi' => 'Ini sopan dan tenang, meski obrolan bisa cepat berakhir. Satu pertanyaan lembut biasanya membuat teman baru lebih lama terlibat.',
                                 'r' => 'Silence after an answer is acceptable in a Japanese first meeting, and many Indonesian classmates would prompt you again anyway.',
                                 'ri' => 'Hening setelah jawaban wajar di perkenalan Jepang pertama, dan kebanyakan teman di Indonesia justru akan menyodorkan topik lagi.',
                             ],
