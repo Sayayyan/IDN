@@ -1,26 +1,533 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   CULTUREBRIDGE — "ATLAS" DESIGN SYSTEM
+   A printed cultural atlas: warm paper, ink, one brick accent, ochre & teal
+   support inks. Depth comes from layered paper, hairline rules and tinted
+   shadows — no glass, blur or gradients.
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* --- paper & ink --- */
+  --background: #f1eadd;
+  --background-deep: #e7ddcd;
+  --foreground: #1c1813;
+  --card: #fdfaf3;
+  --surface-alt: #e7ddcb;
+  --surface-elevated-raw: #fffdf7;
+  --input-bg: #fffdf7;
+
+  /* --- one committed accent: brick --- */
+  --primary: #a8342a;
+  --primary-light: #c8574a;
+  --primary-dark: #82241d;
+  --primary-ink: #ffffff;
+
+  /* --- support inks (used sparingly for data) --- */
+  --secondary: #1f5a52;
+  --accent: #a9751f;
+  --success: #3c6b3a;
+  --warning: #b07a1c;
+  --danger: #a3312a;
+  /* Filled destructive buttons stay a true red with white ink in both themes,
+     so "red button" always reads as white text rather than inheriting a
+     theme ink that can turn dark. `--danger` itself stays a text colour. */
+  --danger-fill: #a3312a;
+  --danger-ink: #ffffff;
+  --coral: #bd5843;
+  --lavender: #6a4a63;
+  --lime: #6d7c3a;
+  --sky: #3a6880;
+  --yellow: #a9751f;
+
+  /* --- text & rules --- */
+  --muted: #5d5545;
+  --text-subtle: #776b56;
+  --border: #d7cbb5;
+  --border-strong: #bdae94;
+  --rule-ink: #1c1813;
+
+  /* --- shadows: warm, single light source (top-left) --- */
+  --shadow-xs: 0 1px 1px rgba(78, 54, 30, 0.07);
+  --shadow-sm: 0 1px 2px rgba(78, 54, 30, 0.09), 0 2px 6px -3px rgba(78, 54, 30, 0.12);
+  --shadow-md: 0 2px 5px -2px rgba(78, 54, 30, 0.14), 0 14px 28px -18px rgba(78, 54, 30, 0.38);
+  --shadow-lg: 0 4px 10px -4px rgba(78, 54, 30, 0.16), 0 30px 60px -34px rgba(78, 54, 30, 0.45);
+  --shadow-print: 5px 5px 0 var(--print-ink);
+  --print-ink: #1c1813;
+
+  /* --- texture --- */
+  --grain-opacity: 0.055;
+  --grain-blend: multiply;
+  --hairline: rgba(28, 24, 19, 0.12);
+
+  --scrollbar-track: #e7ddcd;
+  --scrollbar-thumb: #c3b49b;
+  --scrollbar-thumb-hover: #a89a80;
+  --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
+}
+
+.dark {
+  --background: #14110e;
+  --background-deep: #0f0c0a;
+  --foreground: #f4ecdd;
+  --card: #221d18;
+  --surface-alt: #2a241d;
+  --surface-elevated-raw: #2f2822;
+  --input-bg: #221d18;
+
+  --primary: #e2734f;
+  --primary-light: #ef977a;
+  --primary-dark: #c25a3b;
+  --primary-ink: #17110d;
+
+  --secondary: #58a394;
+  --accent: #d8a45e;
+  --success: #7d9d62;
+  --warning: #d9a45a;
+  --danger: #e0705e;
+  /* Darker red for filled buttons so white ink keeps AA contrast on the
+     lighter dark-theme surface. `--danger` stays the readable text tone. */
+  --danger-fill: #b8432f;
+  --danger-ink: #ffffff;
+  --coral: #d97b62;
+  --lavender: #a98ba3;
+  --lime: #9aa869;
+  --sky: #6f9fb5;
+  --yellow: #d8a45e;
+
+  --muted: #c3b6a0;
+  --text-subtle: #a2947a;
+  --border: #3a322a;
+  --border-strong: #55493c;
+  --rule-ink: #f4ecdd;
+
+  --shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45), 0 2px 6px -3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 2px 6px -2px rgba(0, 0, 0, 0.5), 0 16px 32px -20px rgba(0, 0, 0, 0.75);
+  --shadow-lg: 0 6px 14px -6px rgba(0, 0, 0, 0.55), 0 34px 64px -36px rgba(0, 0, 0, 0.85);
+  --shadow-print: 6px 6px 0 rgba(226, 115, 79, 0.20), 0 22px 48px -28px rgba(0, 0, 0, 0.95);
+  --print-ink: rgba(226, 115, 79, 0.20);
+
+  --grain-opacity: 0.075;
+  --grain-blend: screen;
+  --hairline: rgba(244, 236, 221, 0.14);
+
+  --scrollbar-track: #1d1915;
+  --scrollbar-thumb: #3d352c;
+  --scrollbar-thumb-hover: #55503f;
+  --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
 }
 
 @theme inline {
+  --color-bg: var(--background);
+  --color-bg-deep: var(--background-deep);
+  --color-fg: var(--foreground);
+  /* Aliases so existing `bg-background` / `text-foreground` / `text-muted`
+     utilities resolve to the same tokens instead of silently doing nothing. */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-subtle: var(--text-subtle);
+  --color-dark: #1c1813;
+  --color-surface: var(--card);
+  --color-surface-elevated: var(--surface-elevated-raw);
+  --color-surface-alt: var(--surface-alt);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text-muted: var(--muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-ink: var(--primary-ink);
+  /* Alias kept so `text-primary-fg` resolves to the same readable ink instead
+     of silently falling back to the inherited page colour. */
+  --color-primary-fg: var(--primary-ink);
+  --color-secondary: var(--secondary);
+  --color-lavender: var(--lavender);
+  --color-coral: var(--coral);
+  --color-lime: var(--lime);
+  --color-sky: var(--sky);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-danger-fill: var(--danger-fill);
+  --color-danger-ink: var(--danger-ink);
+  --color-card: var(--card);
+  --color-input: var(--input-bg);
+  --color-rule: var(--rule-ink);
+
+  --font-heading: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-stack), ui-monospace, "SFMono-Regular", monospace;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 7px;
+  --radius-lg: 11px;
+  --radius-xl: 16px;
+  --radius-2xl: 22px;
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-print: var(--shadow-print);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Paper grain — a fixed, non-interactive film over the whole page. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: var(--grain-blend);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Keep real content above the paper film. */
+  body > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-variation-settings: "SOFT" 0, "WONK" 1;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-ink);
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  /* Tabular figures for all data-ish text. */
+  table, .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-body {
-  background: var(--background);
+/* ============================================================================
+   SURFACES — flat paper planes, layered by rules and shadows
+   ========================================================================== */
+
+.surface-paper {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), var(--shadow-sm);
+}
+
+.dark .surface-paper {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 218, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    0 18px 38px -24px rgba(0, 0, 0, 0.9);
+}
+
+.surface-plate {
+  background-color: var(--surface-elevated-raw);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), var(--shadow-md);
+}
+
+.dark .surface-plate {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 218, 0.09),
+    0 0 0 1px rgba(0, 0, 0, 0.5),
+    0 4px 8px rgba(0, 0, 0, 0.45),
+    0 28px 60px -30px rgba(0, 0, 0, 0.95);
+}
+
+/* Hard offset shadow — risograph / letterpress print feel. */
+.surface-print {
+  background-color: var(--card);
+  border: 1px solid var(--rule-ink);
+  box-shadow: var(--shadow-print);
+}
+
+/* Hairline rule that behaves like a printed book rule. */
+.rule-t {
+  border-top: 1px solid var(--hairline);
+}
+.rule-b {
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* ============================================================================
+   TYPE — editorial kickers, display settings, numeric labels
+   ========================================================================== */
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kicker-ink {
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+.display-xl {
+  font-family: var(--font-heading);
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+  font-weight: 560;
+  letter-spacing: -0.032em;
+  line-height: 0.94;
+}
+
+.display-lg {
+  font-family: var(--font-heading);
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+  font-weight: 560;
+  letter-spacing: -0.026em;
+  line-height: 1.0;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Passport stamp — outlined, rotated, used for gamification accents. */
+.stamp {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  border-radius: 2px;
+  padding: 0.2rem 0.45rem;
+  transform: rotate(-4deg);
+  opacity: 0.85;
+}
+
+/* ============================================================================
+   SCROLLBAR
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 0;
+  border: 2px solid var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* ============================================================================
+   MOTION
+   ========================================================================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-page-in {
+  animation: pageIn 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s both;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.82; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  will-change: opacity, transform;
+  transform: translateY(34px) scale(0.99);
+  transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.reveal[data-inview] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.reveal-up { transform: translateY(34px) scale(0.99); }
+.reveal-up[data-inview] { transform: translateY(0) scale(1); }
+.reveal-left { transform: translateX(-40px); }
+.reveal-left[data-inview] { transform: translateX(0); }
+.reveal-right { transform: translateX(40px); }
+.reveal-right[data-inview] { transform: translateX(0); }
+
+.reveal-load {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeIn 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal, .reveal-load {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Theme switch (View Transitions API cross-fade) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: ease-in-out;
+}
+
+/* Hover: lift + tinted shadow, always the same light direction. */
+.hover-lift {
+  transition: transform 0.22s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.btn-press:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+/* Skeleton: flat warm tint, no gradient sweep. */
+.skeleton-shimmer {
+  background: color-mix(in srgb, var(--card) 86%, var(--border));
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+html.larger-text {
+  font-size: 18px;
+}
+
+html.high-contrast {
+  --muted: #38311f;
+  --text-subtle: #4b4331;
+  --border: #8b7f66;
+  --border-strong: #6b6149;
+  --hairline: rgba(28, 24, 19, 0.5);
+}
+
+html.high-contrast.dark {
+  --muted: #e6ddc9;
+  --text-subtle: #d6cbb4;
+  --border: #857a66;
+  --border-strong: #a79a83;
+  --hairline: rgba(244, 236, 221, 0.5);
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.reduce-motion .reveal,
+html.reduce-motion .reveal-load {
+  opacity: 1;
+  transform: none;
+  animation: none;
+  transition: none;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 1rem;
+  z-index: 9999;
+  padding: 0.75rem 1rem;
+  background: var(--primary);
+  color: var(--primary-ink);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 1rem;
+}
+
+/* Autofill — keep the warm paper surface in both themes. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+select:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--foreground);
+  -webkit-box-shadow: 0 0 0px 1000px var(--input-bg) inset !important;
+  box-shadow: 0 0 0px 1000px var(--input-bg) inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+  caret-color: var(--foreground);
 }

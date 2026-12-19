@@ -2,24 +2,31 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            CountrySeeder::class,
+            CategorySeeder::class,
+            JourneySeeder::class,
+            ScenarioSeeder::class,
+            QuizSeeder::class,
+            AchievementSeeder::class,
+            AdminUserSeeder::class,
+            LearningMaterialSeeder::class,
         ]);
+
+        $this->call(LearningMaterialBackfillSeeder::class);
+        $this->call(KoreaUkRequiredContentSeeder::class);
+        $this->call(MissionLearningLinksSeeder::class);
+        $this->call(CompleteJourneyContentSeeder::class);
+        $this->call(IndonesiaJapanEnrichmentSeeder::class);
+        $this->call(ComparisonContentSeeder::class);
+        $this->call(PracticeSeeder::class);
+        $this->call(ModuleContentSeeder::class);
+        $this->call(CrossCulturalContentSeeder::class);
     }
 }
