@@ -9,6 +9,16 @@ Audit menemukan **satu kebocoran stack trace**, **dua celah integritas penilaian
 
 Semua temuan yang dapat diperbaiki di kode sudah diperbaiki dan diuji. Temuan yang bergantung pada keputusan deployment (password admin, kredensial database, rotasi secret Google, HTTPS, verifikasi email) didokumentasikan di bagian **Risiko residual**.
 
+## Status setelah integrasi terbaru (19 Desember 2026)
+
+Catatan ini ditambahkan setelah commit integrasi `77e41ef`; angka pada bagian bukti di bawah tetap merupakan snapshot audit 21 Oktober 2026.
+
+- Verifikasi checkout terintegrasi: `252` backend tests / `2.787` assertions lulus; Pint, ESLint, dan production build Next.js `16.4.2` lulus.
+- Regression test `AdminUserSeederTest` (3 tests) memverifikasi guard produksi dan akun demo terdokumentasi; full suite juga lulus dengan override `SESSION_ENCRYPT=true`.
+- Risiko residual 1–7 dan 9–12 masih terbuka; butir 8 (nama mailer pada respons forgot-password) sudah ditutup setelah audit dan diverifikasi di kode saat ini. Konfigurasi lokal saat ini masih memakai `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` kosong, `MAIL_MAILER=log`, MySQL `root` tanpa password, dan akun demo `password123`; `.env` lokal dan template `.env.example` kini memakai `SESSION_ENCRYPT=true`. Jangan memakai konfigurasi demo lokal untuk produksi.
+- Next.js `16.4.2` memunculkan peringatan upgrade keamanan pada kompilasi/build pertama (`SecurityFatalError`); retry dalam jendela 5 menit berhasil. Upgrade dependency belum dilakukan.
+- Perubahan 19 Desember hanya template `.env.example` dan `.env` lokal (`SESSION_ENCRYPT=true`), regression test `AdminUserSeederTest`, dan dokumentasi; kode aplikasi/runtime tidak diubah.
+
 ## Temuan dan perbaikan
 
 ### SEC-01 — Endpoint admin tanpa login mengembalikan 500 + stack trace
@@ -157,8 +167,8 @@ Temuan berikut **tidak** dapat diselesaikan hanya dengan mengubah kode aplikasi,
 4. **HTTPS dan cookie** — production harus memakai HTTPS, `APP_ENV=production`, `APP_DEBUG=false`, cookie `Secure`, serta HSTS. Kode sudah mengirim HSTS hanya saat URL aplikasi HTTPS.
 5. **Verifikasi email dan kebijakan password** — registrasi belum mewajibkan verifikasi email; password hanya minimal 8 karakter. Ini hardening yang membutuhkan keputusan produk.
 6. **Umur token** — token bearer berlaku 30 hari dan tidak dirotasi otomatis. Logout sekarang mencabut token, tetapi rotasi/expiry lebih pendek disarankan untuk production.
-7. **`SESSION_ENCRYPT=false`** — sesi Laravel tidak dienkripsi; aplikasi memakai bearer token di cookie httpOnly, tetapi production sebaiknya mengaktifkan enkripsi sesi dan cookie `Secure`.
-8. **Password-reset `mailer` disclosure** — respons forgot-password masih menyebut nama mailer (`log`) karena UI demo menjelaskan bahwa email ditulis ke log. Ini informasi environment-wide, bukan data akun, tetapi sebaiknya dihapus di production.
+7. **Enkripsi sesi deployment** — template `.env.example` dan `.env` lokal kini memakai `SESSION_ENCRYPT=true`, tetapi `.env` deployment yang sudah ada harus diset eksplisit. Production juga harus memakai HTTPS dan cookie `Secure`.
+8. **Password-reset `mailer` disclosure — sudah ditutup setelah audit.** `AuthController::forgotPassword` kini mengembalikan pesan generik tanpa nama mailer; `PasswordResetTest` memastikan path `data.mailer` tidak ada, dan halaman `/forgot-password` menampilkan pesan generik. Tidak ada pekerjaan kode lanjutan untuk butir ini.
 9. **Demo Culture Mission** — `/scenarios/1?demo=1` sengaja menampilkan feedback untuk pengunjung. Karena skenario 1 juga dipakai di Journey 1, pengguna yang login dapat melihat feedback lewat URL demo. Ini risiko integritas konten, bukan bypass autentikasi. Rekomendasi: buat salinan skenario demo terpisah yang tidak menjadi bagian journey bernilai XP.
 10. **`X-Powered-By` pada route 404 yang tidak cocok** — header sudah dihapus global lewat `public/index.php`; route 404 yang tidak melewati grup API tetap tidak memiliki CSP/header API, tetapi hanya mengembalikan pesan generik tanpa stack trace.
 11. **CSP memakai `'unsafe-inline'`** — diperlukan oleh inline script Next.js saat ini. CSP tetap menutup framing, object, base-uri, dan form-action, tetapi nonce-based CSP adalah hardening berikutnya.
