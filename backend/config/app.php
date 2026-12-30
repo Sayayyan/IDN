@@ -71,6 +71,13 @@ return [
     // password", and production refuses to seed an admin without it.
     'admin_seed_password' => env('ADMIN_SEED_PASSWORD'),
 
+    // Learner demo accounts are skipped in production unless this is
+    // explicitly enabled (for example for a competition judging deployment).
+    'seed_demo_accounts' => (bool) env('SEED_DEMO_ACCOUNTS', false),
+
+    // Separate password for those production demo accounts, never the admin one.
+    'demo_account_password' => env('DEMO_ACCOUNT_PASSWORD'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

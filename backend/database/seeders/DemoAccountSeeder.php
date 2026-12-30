@@ -14,20 +14,26 @@ use Illuminate\Database\Seeder;
  *   lands straight on the dashboard. No XP, progress or stamps are seeded:
  *   everything shown in a demo comes from real activity on the account.
  *
- * Never runs in production. The password is ADMIN_SEED_PASSWORD when set,
- * otherwise the local default `password123`.
+ * Outside production the password is ADMIN_SEED_PASSWORD when set, otherwise
+ * the local default `password123`. In production the accounts are only made
+ * when SEED_DEMO_ACCOUNTS=true, and then with their own DEMO_ACCOUNT_PASSWORD
+ * so sharing the demo login never exposes the admin password.
  */
 class DemoAccountSeeder extends Seeder
 {
     public function run(): void
     {
         if (app()->environment('production')) {
-            $this->command?->warn('Skipping demo accounts in production.');
+            $password = (string) config('app.demo_account_password', '');
 
-            return;
+            if (! config('app.seed_demo_accounts') || $password === '') {
+                $this->command?->warn('Skipping demo accounts in production (set SEED_DEMO_ACCOUNTS=true and DEMO_ACCOUNT_PASSWORD to create them).');
+
+                return;
+            }
+        } else {
+            $password = (string) config('app.admin_seed_password', '') ?: 'password123';
         }
-
-        $password = (string) config('app.admin_seed_password', '') ?: 'password123';
 
         $fresh = User::firstOrCreate(
             ['email' => 'sofian@culturebridge.test'],

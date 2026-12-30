@@ -426,6 +426,10 @@ php artisan db:seed --class=DemoAccountSeeder
 | `npm run build` | frontend | Production build |
 | `npm run lint` | frontend | Cek kualitas kode |
 
+### Deploy Online
+
+Frontend dan backend di-deploy ke **Vercel** (backend memakai runtime `vercel-php`), dengan database MySQL di **TiDB Cloud Serverless**. Semuanya gratis. Panduan langkah demi langkah ada di [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+
 ---
 
 ## 8. API Ringkas

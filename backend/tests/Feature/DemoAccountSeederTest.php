@@ -6,6 +6,7 @@ use App\Models\User;
 use Database\Seeders\CountrySeeder;
 use Database\Seeders\DemoAccountSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class DemoAccountSeederTest extends TestCase
@@ -47,5 +48,27 @@ class DemoAccountSeederTest extends TestCase
         $this->app->make(DemoAccountSeeder::class)->run();
 
         $this->assertSame(0, User::count());
+    }
+
+    public function test_production_needs_both_the_flag_and_a_dedicated_password(): void
+    {
+        $this->app['env'] = 'production';
+        config(['app.seed_demo_accounts' => true, 'app.demo_account_password' => null, 'app.admin_seed_password' => 'admin-secret']);
+
+        $this->app->make(DemoAccountSeeder::class)->run();
+
+        $this->assertSame(0, User::count());
+    }
+
+    public function test_production_can_seed_demo_accounts_with_their_own_password(): void
+    {
+        $this->app['env'] = 'production';
+        config(['app.seed_demo_accounts' => true, 'app.demo_account_password' => 'judge-demo-pass', 'app.admin_seed_password' => 'admin-secret']);
+
+        $this->app->make(DemoAccountSeeder::class)->run();
+
+        $demo = User::where('email', 'demo@culturebridge.test')->firstOrFail();
+        $this->assertTrue(Hash::check('judge-demo-pass', $demo->password));
+        $this->assertFalse(Hash::check('admin-secret', $demo->password));
     }
 }
