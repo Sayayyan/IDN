@@ -18,7 +18,7 @@ export interface SectionCardProps {
 
 /**
  * A paper section with a ruled header. The header rule is what separates this
- * from a generic bordered card — it mimics a chapter opening on a page.
+ * from a generic bordered card, it mimics a chapter opening on a page.
  */
 export function SectionCard({
   title,

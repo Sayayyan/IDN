@@ -158,7 +158,7 @@ export function ExplorerMap({
                 <Link
                   key={country.id}
                   href={`/explore/${country.slug}`}
-                  aria-label={`${name} — ${statusLabel}, ${percent}% ${
+                  aria-label={`${name}: ${statusLabel}, ${percent}% ${
                     isId ? "selesai" : "complete"
                   }, ${total} ${journeyWord(total)}`}
                   className="group absolute z-10 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt"

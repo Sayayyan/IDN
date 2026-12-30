@@ -122,7 +122,7 @@ class CrossCulturalTest extends TestCase
         ], $attributes));
     }
 
-    /** One choice id per situation — the complete, valid answer set. */
+    /** One choice id per situation, the complete, valid answer set. */
     private function answers(CrossCulturalChallenge $challenge): array
     {
         return $challenge->situations()->with('choices')->get()
@@ -166,12 +166,12 @@ class CrossCulturalTest extends TestCase
             ->assertJsonPath('data.challenges.0.status', 'locked')
             ->assertJsonPath('data.challenges.0.unlocked', false);
 
-        // Only one country completed — still locked.
+        // Only one country completed, still locked.
         $this->completeJourney($this->journey($a, 1));
         $this->actingAs($this->user)->getJson('/api/cross-cultural')->assertOk()
             ->assertJsonPath('data.challenges.0.unlocked', false);
 
-        // Second country completes — the pair unlocks (core learning was never gated).
+        // Second country completes, the pair unlocks (core learning was never gated).
         $this->completeJourney($this->journey($b, 1));
         $this->actingAs($this->user)->getJson('/api/cross-cultural')->assertOk()
             ->assertJsonPath('data.challenges.0.status', 'available')
@@ -575,7 +575,7 @@ class CrossCulturalTest extends TestCase
         $this->completeJourney($this->journey($a, 1));
         $this->completeJourney($this->journey($b, 1));
 
-        // An unpublished challenge cannot be completed at all — so it can
+        // An unpublished challenge cannot be completed at all, so it can
         // never count towards (or block) achievements.
         $this->challenge($b, $c, 'beta-gamma');
         $inside = CrossCulturalChallenge::where('slug', 'beta-gamma')->firstOrFail();

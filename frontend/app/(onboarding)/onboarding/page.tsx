@@ -17,7 +17,7 @@ export default async function OnboardingPage() {
 
   const user = await getCurrentUser();
   if (!user) redirect("/login");
-  // Already onboarded — nothing to do here.
+  // Already onboarded, nothing to do here.
   if (user.profile?.onboardingCompleted) redirect("/dashboard");
 
   const locale = await getLocale();

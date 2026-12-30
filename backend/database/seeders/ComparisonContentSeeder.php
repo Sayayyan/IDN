@@ -163,7 +163,7 @@ class ComparisonContentSeeder extends Seeder
 
                 ComparisonEntry::firstOrCreate(['topic_id' => $topic->id, 'country_id' => $journey->country_id], [
                     ...$definition[$country],
-                    'source_note' => 'CultureBridge learning materials: '.$journey->title.' — '.$lesson->title.'. Student introduction exercise adapted from this material. It is not an external citation or a universal cultural rule.',
+                    'source_note' => 'CultureBridge learning materials: '.$journey->title.', '.$lesson->title.'. Student introduction exercise adapted from this material. It is not an external citation or a universal cultural rule.',
                     'related_lesson_id' => $lesson->id,
                     'is_published' => true,
                 ]);

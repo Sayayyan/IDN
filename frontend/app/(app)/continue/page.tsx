@@ -23,8 +23,8 @@ export default async function ContinuePage() {
 
   const progress = response.data;
 
-  // Prefer the journey with the most recent activity — the same row the
-  // dashboard names on its "continue" card — so every "Continue Journey"
+  // Prefer the journey with the most recent activity, the same row the
+  // dashboard names on its "continue" card, so every "Continue Journey"
   // entry point opens the journey the learner last touched. `nextAction`
   // belongs to the active culture's path and may name a different journey,
   // so it is only the last resort when nothing is in progress or paused.

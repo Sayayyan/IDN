@@ -62,7 +62,7 @@ export const contentApi = {
     api.post<ApiResponse<{ practiceCompleted: boolean; alreadyCompleted: boolean }>>(
       `/api/progress/journeys/${journeyId}/practice/complete`
     ),
-  // Latihan (Practice) — the backend grades the answer and owns the XP. A
+  // Latihan (Practice), the backend grades the answer and owns the XP. A
   // word builder submits tokens, a choice submits the picked option id.
   submitPracticeAttempt: (
     practiceId: number,

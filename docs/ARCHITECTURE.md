@@ -1,4 +1,4 @@
-# CultureBridge — Architecture & ERD
+# CultureBridge: Architecture & ERD
 
 ## High-Level Architecture
 
@@ -15,7 +15,7 @@ MySQL 8
 ## Authentication Strategy
 
 - Laravel Sanctum issues plain-text API tokens on login/register.
-- Tokens are stored in an **httpOnly cookie** via Next.js Route Handlers (BFF pattern) — never in localStorage.
+- Tokens are stored in an **httpOnly cookie** via Next.js Route Handlers (BFF pattern), never in localStorage.
 - Frontend reads token server-side and forwards `Authorization: Bearer <token>` to Laravel.
 - Google OAuth uses an authorization-code flow. The Next.js BFF validates a short-lived `state` cookie, Laravel exchanges the code directly with Google, and only the resulting Sanctum token is stored in the browser's `httpOnly` cookie.
 - A verified Google email creates a user or links the matching existing account without changing its role. New Google users continue through onboarding.
@@ -35,7 +35,7 @@ MySQL 8
 
 - `users` (id, name, email, google_id nullable unique, password, role, xp_total, level, timestamps)
 - `user_profiles` (user_id 1:1, origin_country_id, learning_goal, display_name, avatar, preferred_theme, onboarding_completed)
-- `user_culture_interests` (user_id, country_id) — M:N pivot
+- `user_culture_interests` (user_id, country_id), M:N pivot
 
 ### Content (CMS-driven)
 
@@ -65,12 +65,12 @@ MySQL 8
 - `user_journey_progress` (user_id, journey_id UNIQUE, status, language_score, culture_score, communication_score, started_at, completed_at)
 - `user_lesson_progress` (user_id, lesson_id, completed_at)
 - `user_scenario_attempts` (id, user_id, scenario_id, started_at, completed_at, communication_score, respect_score, adaptability_score, cultural_knowledge_score, is_completed)
-- `user_scenario_choices` (attempt_id, situation_id, choice_id, selected_at) — decision log
+- `user_scenario_choices` (attempt_id, situation_id, choice_id, selected_at), decision log
 - `quiz_attempts` (id, user_id, quiz_id, started_at, completed_at, score, total, is_passed)
 - `quiz_answers` (attempt_id, question_id, option_id)
 - `achievements` (id, slug, name, description, icon, xp_reward, requirement_type, requirement_value)
 - `user_achievements` (user_id, achievement_id, unlocked_at) UNIQUE
-- `xp_transactions` (id, user_id, amount, reason, source_type, source_id, created_at) — audit trail
+- `xp_transactions` (id, user_id, amount, reason, source_type, source_id, created_at), audit trail
 - `passport_stamps` (id, user_id, country_id, stamp_type, stamp_name, unlocked_at) UNIQUE(user_id, country_id, stamp_type)
 
 ## API Endpoints (Conceptual)

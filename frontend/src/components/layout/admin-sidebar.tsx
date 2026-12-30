@@ -72,7 +72,7 @@ export function AdminSidebar() {
           <span className="stamp border-primary/60 text-primary">Admin</span>
         </div>
 
-        {/* Navigation — vertically centered, with hover background on each item. */}
+        {/* Navigation, vertically centered, with hover background on each item. */}
         <nav
           className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto px-3 pb-6 pt-4"
           aria-label={isId ? "Navigasi admin" : "Admin navigation"}

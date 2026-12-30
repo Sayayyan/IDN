@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "culturebridge/backend",
     "type": "project",
-    "description": "CultureBridge backend API — cross-cultural learning platform built with Laravel.",
+    "description": "CultureBridge backend API, cross-cultural learning platform built with Laravel.",
     "keywords": ["laravel", "culturebridge", "education", "api", "cultural-learning"],
     "license": "MIT",
     "require": {

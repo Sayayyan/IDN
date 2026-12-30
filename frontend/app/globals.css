@@ -3,10 +3,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================================================
-   CULTUREBRIDGE — "ATLAS" DESIGN SYSTEM
+   CULTUREBRIDGE, "ATLAS" DESIGN SYSTEM
    A printed cultural atlas: warm paper, ink, one brick accent, ochre & teal
    support inks. Depth comes from layered paper, hairline rules and tinted
-   shadows — no glass, blur or gradients.
+   shadows, no glass, blur or gradients.
    ========================================================================== */
 
 :root {
@@ -200,7 +200,7 @@
     overflow-x: hidden;
   }
 
-  /* Paper grain — a fixed, non-interactive film over the whole page. */
+  /* Paper grain, a fixed, non-interactive film over the whole page. */
   body::before {
     content: "";
     position: fixed;
@@ -247,7 +247,7 @@
 }
 
 /* ============================================================================
-   SURFACES — flat paper planes, layered by rules and shadows
+   SURFACES, flat paper planes, layered by rules and shadows
    ========================================================================== */
 
 .surface-paper {
@@ -278,7 +278,7 @@
     0 28px 60px -30px rgba(0, 0, 0, 0.95);
 }
 
-/* Hard offset shadow — risograph / letterpress print feel. */
+/* Hard offset shadow, risograph / letterpress print feel. */
 .surface-print {
   background-color: var(--card);
   border: 1px solid var(--rule-ink);
@@ -294,7 +294,7 @@
 }
 
 /* ============================================================================
-   TYPE — editorial kickers, display settings, numeric labels
+   TYPE, editorial kickers, display settings, numeric labels
    ========================================================================== */
 
 .kicker {
@@ -332,7 +332,7 @@
   letter-spacing: -0.02em;
 }
 
-/* Passport stamp — outlined, rotated, used for gamification accents. */
+/* Passport stamp, outlined, rotated, used for gamification accents. */
 .stamp {
   font-family: var(--font-mono);
   font-size: 0.625rem;
@@ -519,7 +519,7 @@ html.reduce-motion .reveal-load {
   left: 1rem;
 }
 
-/* Autofill — keep the warm paper surface in both themes. */
+/* Autofill, keep the warm paper surface in both themes. */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,

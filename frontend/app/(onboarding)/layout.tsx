@@ -7,7 +7,7 @@ import { getLocale } from "@/services/locale";
 
 /**
  * Focused onboarding shell (spec §30).
- * Intentionally does NOT use the authenticated dashboard sidebar —
+ * Intentionally does NOT use the authenticated dashboard sidebar
  * onboarding shows only logo, progress content, and minimal actions.
  */
 export default async function OnboardingLayout({ children }: { children: ReactNode }) {

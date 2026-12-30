@@ -12,7 +12,7 @@ import type { MissionAttempt } from "@/types";
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {
   const isId = (await getLocale()) === "id";
-  return { title: isId ? "Jalur Keputusan — Simulasi Budaya" : "Decision Path — Culture Simulation" };
+  return { title: isId ? "Jalur Keputusan · Simulasi Budaya" : "Decision Path · Culture Simulation" };
 }
 
 export default async function DecisionMapPage({ params }: { params: Promise<{ id: string; attempt: string }> }) {

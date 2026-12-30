@@ -1,7 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
 /**
- * Dashboard skeleton — mirrors the final layout:
+ * Dashboard skeleton, mirrors the final layout:
  * header → continue-learning card → 4 stat tiles → two-column section
  * recommendation cards. Prevents layout shift.
  */

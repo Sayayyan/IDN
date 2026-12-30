@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * Public quiz payload. Correct answers are intentionally excluded — the
+ * Public quiz payload. Correct answers are intentionally excluded, the
  * client learns the outcome only after submitting the attempt.
  */
 class QuizResource extends JsonResource

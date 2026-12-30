@@ -68,7 +68,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('me/mission-attempts', [MissionHistoryController::class, 'index']);
     Route::get('culture-comparison', [CultureComparisonController::class, 'index']);
 
-    // Cross-Cultural Challenge — backend-authoritative unlock and rewards.
+    // Cross-Cultural Challenge, backend-authoritative unlock and rewards.
     Route::get('cross-cultural', [CrossCulturalController::class, 'index']);
     Route::get('cross-cultural/{slug}', [CrossCulturalController::class, 'show']);
     Route::post('cross-cultural/{slug}/complete', [CrossCulturalController::class, 'complete']);
@@ -80,11 +80,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('me/recommendations', [RecommendationController::class, 'index']);
     Route::post('me/onboarding', [MeController::class, 'onboarding']);
 
-    // Quiz attempts — scoring happens on the server.
+    // Quiz attempts, scoring happens on the server.
     Route::post('quizzes/{quiz}/attempts', [QuizController::class, 'startAttempt']);
     Route::post('quizzes/attempts/{attempt}/submit', [QuizController::class, 'submit']);
 
-    // Learning progress — server-authoritative.
+    // Learning progress, server-authoritative.
     Route::get('me/progress', [ProgressController::class, 'index']);
     Route::get('me/learning-progress', [ProgressController::class, 'learningProgress']);
     Route::get('me/progress/journeys/{journey}', [ProgressController::class, 'journey']);
@@ -92,14 +92,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('lessons/{lesson}/complete', [ProgressController::class, 'completeLesson']);
     Route::get('me/quiz-attempts', [ProgressController::class, 'quizAttempts']);
 
-    // Learning materials (Bahan Belajar) — gated reading stage.
+    // Learning materials (Bahan Belajar), gated reading stage.
     Route::get('journeys/{slug}/materials', [LearningMaterialController::class, 'index']);
     Route::get('journeys/{slug}/materials/{material}', [LearningMaterialController::class, 'show']);
     Route::post('materials/{material}/checks/{section}', [KnowledgeCheckController::class, 'submit']);
     Route::post('materials/{lesson}/start', [LearningMaterialController::class, 'start']);
     Route::post('materials/{lesson}/complete', [LearningMaterialController::class, 'complete']);
 
-    // Practice stage (Word Builder) — completion is a prerequisite for scenario.
+    // Practice stage (Word Builder), completion is a prerequisite for scenario.
     Route::get('journeys/{slug}/practice', [PracticeController::class, 'show']);
     Route::post('practices/{practice}/attempts', [PracticeController::class, 'submit'])->middleware('throttle:60,1');
     Route::post('journeys/{journey}/practice/complete', [LearningMaterialController::class, 'completePractice']);
@@ -114,7 +114,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('me/achievements/unlocked', [AchievementController::class, 'unlocked']);
 });
 
-// Admin CMS — restricted to administrators.
+// Admin CMS, restricted to administrators.
 Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->name('admin.')->group(function () {
     Route::get('analytics/overview', [AdminAnalyticsController::class, 'overview']);
     Route::get('analytics/xp-trend', [AdminAnalyticsController::class, 'xpTrend']);

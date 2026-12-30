@@ -40,7 +40,7 @@ class KoreaUkRequiredContent
                     [
                         'type' => 'example',
                         'title' => 'A first meeting at school',
-                        'content' => "You meet a new classmate in the hallway.\n\nYou: 안녕하세요. 저는 미나예요. (Annyeonghaseyo. Jeoneun Mina-yeyo.) — Hello. I am Mina.\nClassmate: 안녕하세요. 저는 지훈이에요. (Annyeonghaseyo. Jeoneun Jihun-ieyo.) — Hello. I am Jihun.\n\nA teacher walks in. You say 안녕하세요 again, with a small bow. Later, after you know each other better, you may hear the shorter 안녕 between friends. Notice how the same greeting changes with the situation.",
+                        'content' => "You meet a new classmate in the hallway.\n\nYou: 안녕하세요. 저는 미나예요. (Annyeonghaseyo. Jeoneun Mina-yeyo.), Hello. I am Mina.\nClassmate: 안녕하세요. 저는 지훈이에요. (Annyeonghaseyo. Jeoneun Jihun-ieyo.), Hello. I am Jihun.\n\nA teacher walks in. You say 안녕하세요 again, with a small bow. Later, after you know each other better, you may hear the shorter 안녕 between friends. Notice how the same greeting changes with the situation.",
                     ],
                     [
                         'type' => 'key_takeaway',

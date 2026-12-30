@@ -112,7 +112,7 @@ class ProgressService
         // Materials stage done when every published required lesson is complete.
         // Journey completion itself is governed by the ProgressionService stage
         // rules (materials + practice + scenario + quiz) and is recalculated
-        // there — not by lesson completion alone.
+        // there, not by lesson completion alone.
         $required = $journey->lessons->where('is_published', true)->where('is_required', true);
         $requiredTotal = $required->count();
         $requiredDone = $requiredTotal > 0

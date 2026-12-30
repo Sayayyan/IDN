@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   /** `accent` marks the card as the focal surface of a section. */
   variant?: "default" | "accent";
-  /** Render as a different element — e.g. an `<a>` when the whole card is a link. */
+  /** Render as a different element, e.g. an `<a>` when the whole card is a link. */
   as?: "div" | "section" | "article";
 }
 
@@ -29,7 +29,7 @@ export function Card({ className, variant = "default", as: Tag = "div", ...props
 export interface CardHeaderProps {
   title: ReactNode;
   description?: ReactNode;
-  /** Optional eyebrow above the title — set in mono small caps. */
+  /** Optional eyebrow above the title, set in mono small caps. */
   kicker?: ReactNode;
   /** Right-aligned slot, usually a "view all" link. */
   action?: ReactNode;

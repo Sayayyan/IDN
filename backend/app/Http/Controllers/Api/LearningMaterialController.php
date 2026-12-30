@@ -19,7 +19,7 @@ use Illuminate\Routing\Controller;
  *
  * Reading a material records "started" only; completion happens explicitly
  * via POST /materials/{lesson}/complete. Later stages (practice, scenario,
- * quiz) remain locked until all required materials are completed — enforced
+ * quiz) remain locked until all required materials are completed, enforced
  * here, server-side.
  */
 class LearningMaterialController extends Controller

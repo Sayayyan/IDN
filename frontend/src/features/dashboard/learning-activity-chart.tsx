@@ -35,7 +35,7 @@ export function LearningActivityChart({ points, isId }: LearningActivityChartPro
 
   return (
     <div>
-      {/* Accessible summary (screen readers) — the bars are individually labelled too. */}
+      {/* Accessible summary (screen readers), the bars are individually labelled too. */}
       <p className="sr-only">
         {isId
           ? `Total ${weekTotal} XP dalam ${points.length} hari, aktif ${activeDays} hari.`

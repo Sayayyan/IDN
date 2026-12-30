@@ -13,8 +13,8 @@ import {
 export type { CountryCardState };
 
 /**
- * Explore entry. The identity band is a printed plate — flag, index number and
- * journey count on ruled paper — instead of a tinted gradient header. State is
+ * Explore entry. The identity band is a printed plate, flag, index number and
+ * journey count on ruled paper, instead of a tinted gradient header. State is
  * carried by a stamped label and by text, never by colour alone.
  */
 export function CountryCard({

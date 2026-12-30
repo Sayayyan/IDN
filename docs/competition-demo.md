@@ -1,4 +1,4 @@
-# CultureBridge — panduan demo kompetisi
+# CultureBridge: panduan demo kompetisi
 
 ## Persiapan
 
@@ -10,17 +10,17 @@
 
 ## Urutan presentasi
 
-1. **Onboarding dan dashboard** — pilih tujuan dan minat sebenarnya. Tunjukkan alasan rekomendasi; katalog yang belum cocok dengan tujuan memakai fallback eksplorasi, bukan menyatakan kecocokan palsu.
-2. **Pilih Culture Path aktif** — jelaskan satu budaya aktif dan progres budaya sebelumnya tetap tersimpan. Mulai dari materi wajib Japan.
-3. **Bahan Belajar** — baca contoh situasi, ungkapan, dan konteks. Membuka halaman hanya memulai materi. Tekan **Tandai Selesai** untuk menyelesaikan secara eksplisit. Tunjukkan juga bahwa isi materi mengikuti bahasa antarmuka: ganti **ID/EN** di pojok kanan atas, lalu judul, ringkasan, judul bagian, dan isi materi ikut berubah — tanpa mencampur dua bahasa di satu halaman.
-4. **Latihan** — jelaskan alur konteks → situasi/tugas → susun jawaban → periksa → alasan → catatan budaya → lanjut. Coba jawaban yang salah lebih dulu: yang muncul hanya "COBA LAGI" tanpa jawaban benar, XP, atau catatan budaya. Jawaban benar memberi alasan, catatan budaya, dan XP yang dicatat server; susun ulang latihan yang sudah selesai tidak menambah XP. Tunjukkan bahwa tahap selesai setelah semua latihan wajib benar (bukan tombol "tandai selesai"), lalu tombol utama berubah menjadi lanjut ke Culture Mission (perjalanan tanpa misi terbit menampilkan tautan kembali ke perjalanan).
-5. **Culture Mission** — pilih respons tanpa melihat kategori atau jawaban terbaik sebelumnya. Tunjukkan feedback sesudah memilih, konteks budaya, dan tautan materi. Poin adalah aktivitas dalam aplikasi, bukan kompetensi ilmiah.
-6. **Decision Map** — buka hasil dan tampilkan keputusan yang benar-benar tersimpan. Reload halaman. Riwayat dapat dibuka kembali dari halaman misi, tanpa membuat sistem histori baru.
-7. **Final Challenge dan Review** — jawab sesuai pemahaman. Jika ada kesalahan, Review Center menautkan langkah belajar konkret. Attempt selesai yang lebih baik menggantikan sinyal lama; jangan sengaja mengubah database untuk membuat hasil.
-8. **Passport** — tunjukkan progres yang sebenarnya. Cap baru didapat setelah Culture Path wajib benar-benar selesai; ulangi aktivitas tidak menggandakan XP/cap.
-9. **Budaya kedua dan Comparison** — setelah aturan path mengizinkan budaya berikutnya, selesaikan materi Indonesia. Comparison terbuka setelah materi pada dua budaya selesai dan ada konten terbit. Bandingkan konteks, bukan menilai budaya mana lebih baik.
-10. **Learning Mastery dan preferensi** — tunjukkan bukti/formula dan indikator tanpa bukti sebagai belum tersedia. Coba bahasa, tema, teks besar, kurangi gerakan, serta kontras tinggi di Profil.
-11. **Admin CMS** — gunakan draft untuk menunjukkan authoring misi, materi, Latihan (buat/urutkan/terbitkan dan pratinjau seperti pelajar), Knowledge Check, dan comparison. Knowledge Checks opsional dan tidak menghasilkan XP atau menyelesaikan materi otomatis.
+1. **Onboarding dan dashboard**: pilih tujuan dan minat sebenarnya. Tunjukkan alasan rekomendasi; katalog yang belum cocok dengan tujuan memakai fallback eksplorasi, bukan menyatakan kecocokan palsu.
+2. **Pilih Culture Path aktif**: jelaskan satu budaya aktif dan progres budaya sebelumnya tetap tersimpan. Mulai dari materi wajib Japan.
+3. **Bahan Belajar**: baca contoh situasi, ungkapan, dan konteks. Membuka halaman hanya memulai materi. Tekan **Tandai Selesai** untuk menyelesaikan secara eksplisit. Tunjukkan juga bahwa isi materi mengikuti bahasa antarmuka: ganti **ID/EN** di pojok kanan atas, lalu judul, ringkasan, judul bagian, dan isi materi ikut berubah, tanpa mencampur dua bahasa di satu halaman.
+4. **Latihan**: jelaskan alur konteks → situasi/tugas → susun jawaban → periksa → alasan → catatan budaya → lanjut. Coba jawaban yang salah lebih dulu: yang muncul hanya "COBA LAGI" tanpa jawaban benar, XP, atau catatan budaya. Jawaban benar memberi alasan, catatan budaya, dan XP yang dicatat server; susun ulang latihan yang sudah selesai tidak menambah XP. Tunjukkan bahwa tahap selesai setelah semua latihan wajib benar (bukan tombol "tandai selesai"), lalu tombol utama berubah menjadi lanjut ke Culture Mission (perjalanan tanpa misi terbit menampilkan tautan kembali ke perjalanan).
+5. **Culture Mission**: pilih respons tanpa melihat kategori atau jawaban terbaik sebelumnya. Tunjukkan feedback sesudah memilih, konteks budaya, dan tautan materi. Poin adalah aktivitas dalam aplikasi, bukan kompetensi ilmiah.
+6. **Decision Map**: buka hasil dan tampilkan keputusan yang benar-benar tersimpan. Reload halaman. Riwayat dapat dibuka kembali dari halaman misi, tanpa membuat sistem histori baru.
+7. **Final Challenge dan Review**: jawab sesuai pemahaman. Jika ada kesalahan, Review Center menautkan langkah belajar konkret. Attempt selesai yang lebih baik menggantikan sinyal lama; jangan sengaja mengubah database untuk membuat hasil.
+8. **Passport**: tunjukkan progres yang sebenarnya. Cap baru didapat setelah Culture Path wajib benar-benar selesai; ulangi aktivitas tidak menggandakan XP/cap.
+9. **Budaya kedua dan Comparison**: setelah aturan path mengizinkan budaya berikutnya, selesaikan materi Indonesia. Comparison terbuka setelah materi pada dua budaya selesai dan ada konten terbit. Bandingkan konteks, bukan menilai budaya mana lebih baik.
+10. **Learning Mastery dan preferensi**: tunjukkan bukti/formula dan indikator tanpa bukti sebagai belum tersedia. Coba bahasa, tema, teks besar, kurangi gerakan, serta kontras tinggi di Profil.
+11. **Admin CMS**: gunakan draft untuk menunjukkan authoring misi, materi, Latihan (buat/urutkan/terbitkan dan pratinjau seperti pelajar), Knowledge Check, dan comparison. Knowledge Checks opsional dan tidak menghasilkan XP atau menyelesaikan materi otomatis.
 
 ## Batasan yang perlu disampaikan
 
@@ -30,6 +30,6 @@
 - Decision Map memakai referensi konten authored, belum snapshot versi permanen. Perubahan/hapus konten Admin dapat memengaruhi transkrip lama.
 - Materi default masih perlu review editorial/pakar budaya sebelum peluncuran publik. Tidak ada klaim validasi psikometrik, AI personalisasi, atau sertifikasi aksesibilitas.
 - Google OAuth memerlukan URI callback dan kredensial Google Cloud yang sah; login email/password tidak bergantung padanya. Jangan menampilkan atau menyimpan secret di dokumentasi.
-- Explorer map bersifat opsional dan bebas dependensi: di halaman Jelajah, tombol **Peta/Daftar** (default tetap daftar kartu) menampilkan siluet dunia Natural Earth domain publik yang di-inline, tanpa pustaka peta maupun permintaan jaringan. Penanda hanya muncul dari koordinat negara yang diisi Admin, dan setiap budaya tetap muncul di daftar teks di bawah peta — termasuk budaya yang belum punya koordinat. Posisi penanda adalah perkiraan centroid negara, bukan klaim lokasi budaya; di layar kecil label penanda disembunyikan agar tidak bertumpuk. Tanpa koordinat yang diisi, peta menampilkan pesan jujur dan daftar tetap lengkap.
+- Explorer map bersifat opsional dan bebas dependensi: di halaman Jelajah, tombol **Peta/Daftar** (default tetap daftar kartu) menampilkan siluet dunia Natural Earth domain publik yang di-inline, tanpa pustaka peta maupun permintaan jaringan. Penanda hanya muncul dari koordinat negara yang diisi Admin, dan setiap budaya tetap muncul di daftar teks di bawah peta, termasuk budaya yang belum punya koordinat. Posisi penanda adalah perkiraan centroid negara, bukan klaim lokasi budaya; di layar kecil label penanda disembunyikan agar tidak bertumpuk. Tanpa koordinat yang diisi, peta menampilkan pesan jujur dan daftar tetap lengkap.
 
 Semua progres, attempt, cap, serta XP dalam demo harus berasal dari aktivitas akun yang sebenarnya.

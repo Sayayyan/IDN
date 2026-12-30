@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 type Variant = "default" | "primary" | "success" | "warning" | "danger" | "gold" | "outline";
 
 /**
- * Labels, not pills. Square-cut, mono, letter-spaced — they behave like the
+ * Labels, not pills. Square-cut, mono, letter-spaced, they behave like the
  * rubber stamps and side-notes on a printed page.
  */
 const variantClasses: Record<Variant, string> = {

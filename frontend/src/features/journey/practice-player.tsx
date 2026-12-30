@@ -243,7 +243,7 @@ function JourneyContext({
           <p className="text-sm text-text-muted">{isId ? "Latihan Bahasa" : "Language Practice"}</p>
         </div>
 
-        {/* Exercise progress — deliberately distinct from journey progress. */}
+        {/* Exercise progress, deliberately distinct from journey progress. */}
         <ExerciseProgress
           progress={progress}
           index={index}

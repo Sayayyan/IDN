@@ -171,7 +171,7 @@ export default async function DashboardPage() {
             </section>
           )}
 
-          {/* What a journey actually contains — the same four stages the
+          {/* What a journey actually contains, the same four stages the
               journey page unlocks in order. Factual, not marketing filler. */}
           <section aria-labelledby="how-it-works-title" className="mt-8">
             <h2 id="how-it-works-title" className="mb-4 font-heading text-lg font-semibold text-fg">
@@ -303,7 +303,7 @@ export default async function DashboardPage() {
             </section>
           )}
 
-          {/* 2. Progress summary — one plate, four cells: fewer boxes, same data. */}
+          {/* 2. Progress summary, one plate, four cells: fewer boxes, same data. */}
           <section
             aria-label={isId ? "Ringkasan progres" : "Progress summary"}
             className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4"

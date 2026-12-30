@@ -143,7 +143,7 @@ export default async function MaterialReadingPage({ params }: PageProps) {
           <div className="mt-12 flex max-w-[72ch] flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-text-subtle" aria-live="polite">
               {progress.allRequiredMaterialsCompleted
-                ? (isId ? "Semua bahan belajar wajib selesai — Latihan terbuka!" : "All required learning materials complete — Practice unlocked!")
+                ? (isId ? "Semua bahan belajar wajib selesai. Latihan terbuka!" : "All required learning materials complete. Practice unlocked!")
                 : (isId
                   ? `${progress.requiredMaterialsCompleted} dari ${progress.requiredMaterialsTotal} bahan belajar wajib selesai`
                   : `${progress.requiredMaterialsCompleted} of ${progress.requiredMaterialsTotal} required learning materials complete`)}

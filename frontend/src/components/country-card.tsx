@@ -47,7 +47,7 @@ export function CountryCard({ country, className }: { country: CountryCardData; 
         className
       )}
     >
-      {/* Flag plate — a squared stamp, not a rounded app icon. */}
+      {/* Flag plate, a squared stamp, not a rounded app icon. */}
       <div className="mb-4 flex items-start justify-between">
         <span
           className="flex h-11 w-11 items-center justify-center rounded-xs border border-border bg-surface-alt text-2xl leading-none transition-transform duration-300 group-hover:-rotate-3"

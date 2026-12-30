@@ -185,7 +185,7 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
             : "font-medium text-text-muted hover:bg-surface-alt hover:text-fg"
         )}
       >
-        {/* Active indicator bar — works together with tint, not color alone. */}
+        {/* Active indicator bar, works together with tint, not color alone. */}
         <span
           aria-hidden="true"
           className={cn(
@@ -206,7 +206,7 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
   return (
     <>
       {/* Mobile top navbar: menu trigger + language/theme/avatar controls.
-          Brand lives inside the drawer only. Desktop (lg+) hides it — the
+          Brand lives inside the drawer only. Desktop (lg+) hides it, the
           persistent sidebar takes over. */}
       <header
         className={cn(

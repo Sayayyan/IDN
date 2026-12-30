@@ -20,7 +20,7 @@ export interface GuestScenarioProps {
 
 /**
  * Guest-accessible scenario player.
- * Plays entirely client-side — no attempt tracking, no XP, no backend writes.
+ * Plays entirely client-side, no attempt tracking, no XP, no backend writes.
  * Logged-in users get the full ScenarioClient (with backend attempt tracking)
  * via the parent page; this is the fallback for guests.
  */
@@ -56,7 +56,7 @@ export function GuestScenarioPlayer({ scenario, isDemo = false }: GuestScenarioP
       }
 
       // In guest mode, we read feedback directly from the choice object
-      // (the resource reveals it for demo scenarios via a flag — see backend).
+      // (the resource reveals it for demo scenarios via a flag, see backend).
       const fb = choice as ScenarioChoice & {
         feedbackTitle?: string;
         feedbackBody?: string;

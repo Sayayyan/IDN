@@ -174,7 +174,7 @@ export default async function AdminPage() {
         }
       />
 
-      {/* Stats strip — one plate, six cells. */}
+      {/* Stats strip, one plate, six cells. */}
       <div className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3 xl:grid-cols-6">
         {stats.map((s) => (
           <div key={s.label} className="bg-card p-4">

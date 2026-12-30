@@ -26,7 +26,7 @@ interface CompleteResponse {
 
 /**
  * Marks a lesson complete through the BFF proxy. The server owns the
- * resulting state, XP, and journey status — this button only requests it.
+ * resulting state, XP, and journey status, this button only requests it.
  */
 export function CompleteLessonButton({
   lessonId,

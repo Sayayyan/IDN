@@ -145,7 +145,7 @@ export async function DELETE(request: NextRequest) {
   return noStore(response);
 }
 
-/** GET /api/auth/me — resolve the signed-in user from the session cookie. */
+/** GET /api/auth/me, resolve the signed-in user from the session cookie. */
 export async function GET(request: NextRequest) {
   const token = request.cookies.get(TOKEN_COOKIE)?.value;
   if (!token) {

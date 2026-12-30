@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 /**
- * A Learning Material ("Bahan Belajar") — a structured, reading-first
+ * A Learning Material ("Bahan Belajar"), a structured, reading-first
  * lesson within a Journey. Backed by the existing lessons table so
  * user_lesson_progress stays the single source of progress truth.
  */

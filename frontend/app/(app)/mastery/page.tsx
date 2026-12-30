@@ -113,7 +113,7 @@ export default async function LearningProgressPage() {
   const nextAction = data?.nextAction;
 
   // Culture completions, newest first. Each stamp is a culture whose required
-  // journeys have all been finished — the record the learner asked to see.
+  // journeys have all been finished, the record the learner asked to see.
   const completedCultures = (passportResponse?.data.countries ?? [])
     .filter((entry): entry is PassportCountrySummary & { stamp: { earnedAt: string } } =>
       entry.stamp !== null

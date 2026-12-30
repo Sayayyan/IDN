@@ -18,7 +18,7 @@ Platform belajar budaya lintas negara lewat materi, latihan, simulasi situasi ny
 ![PHP](https://img.shields.io/badge/PHP_8.3-777BB4?style=flat-square&logo=php&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL_8-4479A1?style=flat-square&logo=mysql&logoColor=white)
 
-**Submission for IDN IT FEST 2026 — Web Development**
+**Submission for IDN IT FEST 2026 · Web Development**
 
 </div>
 
@@ -47,7 +47,7 @@ Belajar budaya negara lain sering terasa asing dan tidak terarah. Informasi ters
 
 ### Solusi
 
-CultureBridge mengajarkan bahasa **di dalam situasi nyata** — kapan, mengapa, dan bagaimana sebuah ungkapan dipakai. Setiap perjalanan belajar (*journey*) mengikuti empat tahap yang wajib dilalui berurutan:
+CultureBridge mengajarkan bahasa **di dalam situasi nyata**: kapan, mengapa, dan bagaimana sebuah ungkapan dipakai. Setiap perjalanan belajar (*journey*) mengikuti empat tahap yang wajib dilalui berurutan:
 
 ```
 Bahan Belajar  →  Latihan  →  Simulasi Budaya  →  Kuis Akhir  →  Journey Selesai
@@ -63,7 +63,7 @@ Setiap tahap **dikunci di backend** dan baru terbuka setelah tahap sebelumnya se
 | **Target pengguna** | Pelajar, mahasiswa, dan masyarakat umum yang ingin memahami budaya negara lain |
 | **Nilai lebih** | Prasyarat tahap di-enforce backend, konten non-stereotip, gamifikasi jujur (XP hanya dari aktivitas nyata), dua bahasa |
 
-Budaya yang tersedia saat ini: 🇮🇩 **Indonesia**, 🇯🇵 **Jepang**, 🇰🇷 **Korea Selatan**, dan 🇬🇧 **Britania Raya** — semuanya dapat ditambah lewat Admin CMS.
+Budaya yang tersedia saat ini: 🇮🇩 **Indonesia**, 🇯🇵 **Jepang**, 🇰🇷 **Korea Selatan**, dan 🇬🇧 **Britania Raya**. Semuanya dapat ditambah lewat Admin CMS.
 
 ---
 
@@ -97,7 +97,7 @@ Budaya yang tersedia saat ini: 🇮🇩 **Indonesia**, 🇯🇵 **Jepang**, 🇰
 |---|---|
 | 🧭 **Onboarding personal** | Tiga langkah: asal negara, minat budaya, dan tujuan belajar untuk rekomendasi awal |
 | 🗺️ **Jelajahi Budaya** | Katalog negara dengan tampilan daftar atau peta, topik budaya, dan daftar journey |
-| 📖 **Bahan Belajar** | Materi terstruktur per section: catatan budaya, ungkapan, tips, dan poin penting — dua bahasa (ID/EN) |
+| 📖 **Bahan Belajar** | Materi terstruktur per section: catatan budaya, ungkapan, tips, dan poin penting, tersedia dalam dua bahasa (ID/EN) |
 | ✍️ **Latihan** | Susun respons yang tepat untuk situasi tertentu; jawaban salah hanya diberi "coba lagi" tanpa membocorkan kunci |
 | 🎭 **Simulasi & Culture Mission** | Skenario percakapan nyata dengan pilihan respons, feedback, konteks budaya, dan Decision Map |
 | ✅ **Kuis Akhir** | Kuis dengan nilai kelulusan (*pass threshold*) yang dapat diatur per kuis |
@@ -105,7 +105,7 @@ Budaya yang tersedia saat ini: 🇮🇩 **Indonesia**, 🇯🇵 **Jepang**, 🇰
 | 🛂 **Culture Path & Paspor Budaya** | Satu budaya aktif per pengguna; cap paspor otomatis saat semua journey wajib selesai |
 | ⚖️ **Bandingkan Budaya** | Membandingkan cara dua budaya menghadapi situasi yang sama setelah materi keduanya selesai |
 | 📈 **Perkembangan Belajar** | Ringkasan progres tiap tahap berdasarkan bukti aktivitas, bukan angka buatan |
-| 🏆 **Gamifikasi** | XP, level, dan pencapaian — idempoten, mengulang aktivitas tidak menggandakan XP |
+| 🏆 **Gamifikasi** | XP, level, dan pencapaian. Mengulang aktivitas tidak menggandakan XP |
 | 🛠️ **Admin CMS** | Kelola negara, kategori, journey, materi & section, latihan, skenario, kuis, perbandingan, XP rules, dan analitik |
 | 🌗 **Aksesibilitas** | Bahasa Indonesia/English, dark mode, teks besar, kurangi gerakan, kontras tinggi |
 
@@ -163,7 +163,7 @@ Dokumen belajar pribadi: setiap budaya yang tuntas mendapatkan cap.
 ![Pencapaian](docs/screenshots/13-achievements.png)
 
 ### Admin CMS
-Admin mengelola seluruh konten — materi, latihan, skenario, kuis, perbandingan — dengan status draft/terbit.
+Admin mengelola seluruh konten (materi, latihan, skenario, kuis, perbandingan) dengan status draft/terbit.
 
 ![Admin CMS](docs/screenshots/14-admin-cms.png)
 
@@ -369,11 +369,11 @@ php artisan migrate --seed
 **5. Jalankan server**
 
 ```bash
-# Terminal 1 — backend
+# Terminal 1: backend
 cd backend
 powershell -File start-dev.ps1     # atau: php artisan serve
 
-# Terminal 2 — frontend
+# Terminal 2: frontend
 cd frontend
 npm run dev
 ```
@@ -427,11 +427,11 @@ Endpoint admin berada di bawah prefix `/admin/*` dan hanya dapat diakses akun be
 ## 9. Testing
 
 ```bash
-# Backend — feature tests
+# Backend: feature tests
 cd backend
 php artisan test --compact
 
-# Frontend — lint & build
+# Frontend: lint & build
 cd frontend
 npm run lint
 npm run build
@@ -448,7 +448,8 @@ Cakupan test meliputi progres materi, gating tahap, kuis & threshold, Culture Pa
 | Nama | Peran | Kontak |
 |---|---|---|
 | **Sofian Bahtiar** | Full Stack Developer | [GitHub - Sayayyan](https://github.com/Sayayyan) |
-| **Hanif Maulana G** | Front-end, UI/UX | - |
+| **Hanif Maulana Ghufron** | Front-end, UI/UX | [GitHub - Hanzyzy](https://github.com/Hanzyzy) |
+| **Anas Ahmad Arsyafi** | Developer | [GitHub - Arsyvi](https://github.com/Arsyvi) |
 
 ### Lisensi
 
@@ -460,7 +461,7 @@ Proyek ini dilisensikan di bawah [MIT License](LICENSE).
 
 <img src="docs/screenshots/logo.png" alt="CultureBridge" height="56" />
 
-**CultureBridge** — IDN IT FEST 2026
+**CultureBridge** · IDN IT FEST 2026
 
 Dibuat oleh Tim bismillah akur
 

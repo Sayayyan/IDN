@@ -14,7 +14,7 @@ interface Props {
 
 /**
  * Explicit completion ("Tandai Selesai & Lanjutkan"). Completion is recorded
- * by the backend only when the user presses this — opening the page never
+ * by the backend only when the user presses this, opening the page never
  * marks a material complete. Idempotent.
  */
 export function CompleteMaterialButton({

@@ -99,10 +99,10 @@ export function PracticeManager({ lesson, isId }: PracticeManagerProps) {
   }));
 
   const expressionOptions = [
-    { value: "", label: isId ? "— tanpa ekspresi —" : "— no expression —" },
+    { value: "", label: isId ? "(tanpa ekspresi)" : "(no expression)" },
     ...(lesson.expressions ?? []).map((expression) => ({
       value: String(expression.id),
-      label: `${expression.originalText} — ${expression.translation}`,
+      label: `${expression.originalText} (${expression.translation})`,
     })),
   ];
 
@@ -734,7 +734,7 @@ function PracticePreview({
                   option.isCorrect ? "border-success/50 bg-success/5" : "border-border bg-surface"
                 )}
               >
-                <span className="font-heading text-base text-fg">{option.label ?? "—"}</span>
+                <span className="font-heading text-base text-fg">{option.label ?? "-"}</span>
                 <span className="text-xs text-text-muted">
                   {option.isCorrect ? (isId ? "Jawaban benar" : "Correct answer") : option.formality ?? ""}
                 </span>

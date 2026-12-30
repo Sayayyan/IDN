@@ -306,7 +306,7 @@ class ProgressController extends Controller
         };
     }
 
-    /** Mark a lesson complete. Idempotent — repeating the call is safe. */
+    /** Mark a lesson complete. Idempotent, repeating the call is safe. */
     public function completeLesson(Request $request, Lesson $lesson): JsonResponse
     {
         $result = $this->progress->completeLesson($request->user(), $lesson);

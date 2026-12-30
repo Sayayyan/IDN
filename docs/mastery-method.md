@@ -1,4 +1,4 @@
-# Mastery indicators — method v1
+# Mastery indicators: method v1
 
 ## Purpose and scope
 
@@ -12,7 +12,7 @@ There is no migration, score persistence, snapshot/history, XP award, progressio
 
 Scores use full-precision intermediate arithmetic and are rounded **once to one decimal place** at output (PHP `round`). Each dimension exposes `numerator`, `denominator`, `evidenceCount`, and a human-readable `method`; numerator is serialized to six decimal places at most. All scores are 0–100 or `null`.
 
-### `learningFoundation` — coverage, not ability
+### `learningFoundation`: coverage, not ability
 
 - Eligible units: required (`lessons.is_required=true`), published lessons in the published hierarchy. The journey itself need not be required.
 - Numerator: number of eligible lessons with this user's `user_lesson_progress.completed_at IS NOT NULL`.
@@ -21,7 +21,7 @@ Scores use full-precision intermediate arithmetic and are rounded **once to one 
 - `evidenceCount`: numerator (completed eligible lessons). Starting/opening a material is not completion.
 - A nonempty catalog with no completions returns score **0**, evidenceCount **0**. This means zero coverage, not inability.
 
-### `practiceCoverage` — coverage, not practice accuracy
+### `practiceCoverage`: coverage, not practice accuracy
 
 - Eligible units: **required published journeys with at least one published lesson**, in published countries. That lesson may be optional. Empty journeys and journeys containing only draft lessons are excluded.
 - Numerator: number of eligible journeys with this user's `user_journey_progress.practice_completed_at IS NOT NULL`.
@@ -29,7 +29,7 @@ Scores use full-precision intermediate arithmetic and are rounded **once to one 
 - Score: `100 × numerator / denominator`; `null` if denominator is zero.
 - `evidenceCount`: numerator. Zero with eligible journeys means zero coverage, not inability. No solved-word count or practice accuracy is inferred from the completion marker.
 
-### `missionApplication` — observed authored-feedback points
+### `missionApplication`: observed authored-feedback points
 
 1. For each eligible published mission, select this user's **latest completed attempt**, requiring both `is_completed=true` and non-null `completed_at`.
 2. Latest means `completed_at DESC, id DESC`. Selection happens **before** inspecting feedback. Incomplete newer attempts never replace completed evidence. A new completed attempt replaces the entire older branch, including recovery or regression.
@@ -38,7 +38,7 @@ Scores use full-precision intermediate arithmetic and are rounded **once to one 
 
 This is **decision-weighted**, not an average of mission totals or mission averages; longer visited paths contribute more observations. Unvisited alternatives contribute nothing. Authored feedback categories are contextual judgements; their assigned points are a product convention, not a validated scale. Empty latest logs produce no score and do not revive old evidence. Current choice categories are used; editing/deleting content can change the derived result.
 
-### `finalChallenge` — observed latest quiz performance
+### `finalChallenge`: observed latest quiz performance
 
 1. For each eligible published quiz, select this user's latest attempt with non-null `completed_at`, ordered `completed_at DESC, id DESC`, before validating the score.
 2. Accept only known `score` and `total`, with `total > 0` and `0 <= score <= total`. `score` is the server-recorded correct-answer count, not a percentage. A valid zero score is included. An invalid latest attempt is excluded; do not fall back to an older valid result.

@@ -2,7 +2,7 @@
   "name": "culturebridge-frontend",
   "version": "0.1.0",
   "private": true,
-  "description": "CultureBridge frontend — cross-cultural learning platform built with Next.js.",
+  "description": "CultureBridge frontend, cross-cultural learning platform built with Next.js.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

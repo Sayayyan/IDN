@@ -10,7 +10,7 @@ import { useLocale } from "@/components/locale-provider";
 /**
  * Masthead, not an app bar: the wordmark sits on the page's left margin, the
  * section index is optically centred, and the account pair closes on the right
- * gutter. A single hairline is the only separation — no blur, no shadow.
+ * gutter. A single hairline is the only separation, no blur, no shadow.
  */
 export function LandingNavbar() {
   const [open, setOpen] = useState(false);

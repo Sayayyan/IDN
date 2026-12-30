@@ -15,7 +15,7 @@ interface ContinueJourneyProps {
   isId: boolean;
 }
 
-/** Stage accent colors — fixed brand shares per learning stage. */
+/** Stage accent colors, fixed brand shares per learning stage. */
 const stageAccents: Record<string, string> = {
   materials: "bg-primary",
   practice: "bg-lavender",

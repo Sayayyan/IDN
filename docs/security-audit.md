@@ -11,7 +11,7 @@ Semua temuan yang dapat diperbaiki di kode sudah diperbaiki dan diuji. Temuan ya
 
 ## Temuan dan perbaikan
 
-### SEC-01 — Endpoint admin tanpa login mengembalikan 500 + stack trace
+### SEC-01: Endpoint admin tanpa login mengembalikan 500 + stack trace
 
 **Fitur:** semua route API yang dilindungi (`GET /api/admin/users`, dan route terproteksi lain yang dipanggil tanpa `Accept: application/json`).
 
@@ -25,7 +25,7 @@ Semua temuan yang dapat diperbaiki di kode sudah diperbaiki dan diuji. Temuan ya
 
 **Verifikasi:** `GET /api/admin/users` sekarang `401 {"message":"Unauthenticated."}` tanpa `exception`/`trace`; route 404 hanya mengembalikan pesan generik. Regression test: `SecurityHardeningTest::test_unauthenticated_api_requests_return_json_401_instead_of_a_debug_500`.
 
-### SEC-02 — CORS wildcard
+### SEC-02: CORS wildcard
 
 **Fitur:** semua endpoint API.
 
@@ -35,7 +35,7 @@ Semua temuan yang dapat diperbaiki di kode sudah diperbaiki dan diuji. Temuan ya
 
 **Verifikasi:** origin `https://evil.example` tidak menerima `Access-Control-Allow-Origin`; origin `http://localhost:3000` diterima. Test: `SecurityHardeningTest::test_cors_only_allows_the_configured_frontend_origin`. Tidak ada lagi wildcard atau refleksi origin penyerang.
 
-### SEC-03 — Header keamanan backend belum ada
+### SEC-03: Header keamanan backend belum ada
 
 **Fitur:** seluruh respons API.
 
@@ -50,7 +50,7 @@ Semua temuan yang dapat diperbaiki di kode sudah diperbaiki dan diuji. Temuan ya
 
 **Verifikasi:** respons 200 dan 401 memiliki header tersebut; `X-Powered-By` hilang. Test: `SecurityHardeningTest::test_api_responses_include_security_headers`.
 
-### SEC-04 — Jawaban benar latihan bocor pada percobaan pertama
+### SEC-04: Jawaban benar latihan bocor pada percobaan pertama
 
 **Fitur:** `POST /api/practices/{practice}/attempts` (Word Builder / pilihan).
 
@@ -60,7 +60,7 @@ Semua temuan yang dapat diperbaiki di kode sudah diperbaiki dan diuji. Temuan ya
 
 **Verifikasi:** percobaan salah tidak lagi memiliki field `tokens`; test baru `PracticeTest::test_wrong_attempt_does_not_leak_the_correct_token_order`. Uji live dengan curl juga menunjukkan field `tokens` tidak ada.
 
-### SEC-05 — Tahap Latihan bisa diselesaikan tanpa mengerjakan soal
+### SEC-05: Tahap Latihan bisa diselesaikan tanpa mengerjakan soal
 
 **Fitur:** `POST /api/journeys/{journey}/practice/complete`.
 
@@ -70,7 +70,7 @@ Semua temuan yang dapat diperbaiki di kode sudah diperbaiki dan diuji. Temuan ya
 
 **Verifikasi:** panggilan langsung setelah materi selesai tetapi sebelum soal dijawab menghasilkan 403; setelah soal dijawab benar, tahap selesai dan XP tetap idempoten. Test: `PracticeTest::test_practice_completion_requires_evidence_from_every_required_exercise`.
 
-### SEC-06 — Open redirect pada login dan Google OAuth
+### SEC-06: Open redirect pada login dan Google OAuth
 
 **Fitur:** parameter `?redirect=` di `/login` dan `/api/auth/google`.
 
@@ -80,7 +80,7 @@ Semua temuan yang dapat diperbaiki di kode sudah diperbaiki dan diuji. Temuan ya
 
 **Verifikasi:** browser test memakai `?redirect=%2F%5Cevil.example`; setelah login tetap di `localhost:3000`. Redirect internal yang sah (`/mastery`) tetap bekerja. 10/10 pemeriksaan browser keamanan lulus.
 
-### SEC-07 — BFF tidak memeriksa Origin, ukuran body, 5xx, dan path admin
+### SEC-07: BFF tidak memeriksa Origin, ukuran body, 5xx, dan path admin
 
 **Fitur:** `/api/auth`, `/api/admin/[...action]`, `/api/progress/[...action]`, `/api/onboarding`.
 
@@ -94,7 +94,7 @@ Semua temuan yang dapat diperbaiki di kode sudah diperbaiki dan diuji. Temuan ya
 
 **Verifikasi:** request lintas situs → 403; body 300 KB → 413; `/api/admin/%2e%2e/users` → 404; respons backend 5xx tidak lagi diteruskan mentah. Browser security check: 10/10 lulus.
 
-### SEC-08 — Header CORS aneh pada route auth BFF
+### SEC-08: Header CORS aneh pada route auth BFF
 
 **Fitur:** `POST/DELETE /api/auth`.
 
@@ -104,7 +104,7 @@ Semua temuan yang dapat diperbaiki di kode sudah diperbaiki dan diuji. Temuan ya
 
 **Verifikasi:** login/logout browser tetap bekerja; tidak ada header kredensial lintas-origin pada route auth.
 
-### SEC-09 — Throttle login global dan registrasi tanpa throttle
+### SEC-09: Throttle login global dan registrasi tanpa throttle
 
 **Fitur:** `POST /api/auth/login`, `POST /api/auth/register`.
 
@@ -117,7 +117,7 @@ Route memakai `throttle:login` dan `throttle:register`.
 
 **Verifikasi:** 10 percobaan login untuk satu email menghasilkan 422/401, percobaan ke-11 menghasilkan **429**. Limiter per akun tidak mengunci akun lain.
 
-### SEC-10 — Logout tidak mencabut token server-side
+### SEC-10: Logout tidak mencabut token server-side
 
 **Fitur:** logout BFF.
 
@@ -127,7 +127,7 @@ Route memakai `throttle:login` dan `throttle:register`.
 
 **Verifikasi:** setelah logout, token lama dipakai ke `GET /api/auth/me` backend → **401**; BFF tanpa cookie → **401**. Uji browser: `logout=200 revokedTokenStatus=401 bffMeStatus=401`.
 
-### SEC-11 — Password admin/demo di-hardcode
+### SEC-11: Password admin/demo di-hardcode
 
 **Fitur:** `AdminUserSeeder`.
 
@@ -137,7 +137,7 @@ Route memakai `throttle:login` dan `throttle:register`.
 
 **Verifikasi:** full test suite tetap lulus; `ADMIN_SEED_PASSWORD` terdokumentasi di `.env.example`. **Catatan:** akun admin lokal yang sudah ada masih memakai password lama; ganti sebelum deployment.
 
-### SEC-12 — Image optimizer menerima host remote apa pun
+### SEC-12: Image optimizer menerima host remote apa pun
 
 **Fitur:** `next.config.ts` (`images.remotePatterns`).
 
@@ -151,18 +151,18 @@ Route memakai `throttle:login` dan `throttle:register`.
 
 Temuan berikut **tidak** dapat diselesaikan hanya dengan mengubah kode aplikasi, atau sengaja dipertahankan karena merupakan fitur demo:
 
-1. **Secret Google di `.env`** — `.env` tidak dilacak git, tetapi berisi client secret nyata. Rotasi secret di Google Cloud Console dan pembatasan authorized redirect URI `http://localhost:3000/api/auth/google` harus dilakukan oleh pemilik proyek. Jangan menyalin secret ke laporan/commit.
-2. **Password admin lokal** — akun `admin@culturebridge.test` yang sudah ada masih memakai `password123`. Ganti password sebelum demo/deployment, atau jalankan seeder dengan `ADMIN_SEED_PASSWORD` yang kuat.
-3. **Database lokal** — MySQL `root` tanpa password adalah konfigurasi pengembangan. Production harus memakai user database khusus, password kuat, dan jaringan terbatas.
-4. **HTTPS dan cookie** — production harus memakai HTTPS, `APP_ENV=production`, `APP_DEBUG=false`, cookie `Secure`, serta HSTS. Kode sudah mengirim HSTS hanya saat URL aplikasi HTTPS.
-5. **Verifikasi email dan kebijakan password** — registrasi belum mewajibkan verifikasi email; password hanya minimal 8 karakter. Ini hardening yang membutuhkan keputusan produk.
-6. **Umur token** — token bearer berlaku 30 hari dan tidak dirotasi otomatis. Logout sekarang mencabut token, tetapi rotasi/expiry lebih pendek disarankan untuk production.
-7. **`SESSION_ENCRYPT=false`** — sesi Laravel tidak dienkripsi; aplikasi memakai bearer token di cookie httpOnly, tetapi production sebaiknya mengaktifkan enkripsi sesi dan cookie `Secure`.
-8. **Password-reset `mailer` disclosure** — respons forgot-password masih menyebut nama mailer (`log`) karena UI demo menjelaskan bahwa email ditulis ke log. Ini informasi environment-wide, bukan data akun, tetapi sebaiknya dihapus di production.
-9. **Demo Culture Mission** — `/scenarios/1?demo=1` sengaja menampilkan feedback untuk pengunjung. Karena skenario 1 juga dipakai di Journey 1, pengguna yang login dapat melihat feedback lewat URL demo. Ini risiko integritas konten, bukan bypass autentikasi. Rekomendasi: buat salinan skenario demo terpisah yang tidak menjadi bagian journey bernilai XP.
-10. **`X-Powered-By` pada route 404 yang tidak cocok** — header sudah dihapus global lewat `public/index.php`; route 404 yang tidak melewati grup API tetap tidak memiliki CSP/header API, tetapi hanya mengembalikan pesan generik tanpa stack trace.
-11. **CSP memakai `'unsafe-inline'`** — diperlukan oleh inline script Next.js saat ini. CSP tetap menutup framing, object, base-uri, dan form-action, tetapi nonce-based CSP adalah hardening berikutnya.
-12. **Batas body BFF** — `Content-Length` dan ukuran body dicek, tetapi body chunked yang sangat besar masih dibaca oleh runtime sebelum ditolak. Reverse proxy juga harus memasang batas body.
+1. **Secret Google di `.env`**: `.env` tidak dilacak git, tetapi berisi client secret nyata. Rotasi secret di Google Cloud Console dan pembatasan authorized redirect URI `http://localhost:3000/api/auth/google` harus dilakukan oleh pemilik proyek. Jangan menyalin secret ke laporan/commit.
+2. **Password admin lokal**: akun `admin@culturebridge.test` yang sudah ada masih memakai `password123`. Ganti password sebelum demo/deployment, atau jalankan seeder dengan `ADMIN_SEED_PASSWORD` yang kuat.
+3. **Database lokal**: MySQL `root` tanpa password adalah konfigurasi pengembangan. Production harus memakai user database khusus, password kuat, dan jaringan terbatas.
+4. **HTTPS dan cookie**: production harus memakai HTTPS, `APP_ENV=production`, `APP_DEBUG=false`, cookie `Secure`, serta HSTS. Kode sudah mengirim HSTS hanya saat URL aplikasi HTTPS.
+5. **Verifikasi email dan kebijakan password**: registrasi belum mewajibkan verifikasi email; password hanya minimal 8 karakter. Ini hardening yang membutuhkan keputusan produk.
+6. **Umur token**: token bearer berlaku 30 hari dan tidak dirotasi otomatis. Logout sekarang mencabut token, tetapi rotasi/expiry lebih pendek disarankan untuk production.
+7. **`SESSION_ENCRYPT=false`**: sesi Laravel tidak dienkripsi; aplikasi memakai bearer token di cookie httpOnly, tetapi production sebaiknya mengaktifkan enkripsi sesi dan cookie `Secure`.
+8. **Password-reset `mailer` disclosure**: respons forgot-password masih menyebut nama mailer (`log`) karena UI demo menjelaskan bahwa email ditulis ke log. Ini informasi environment-wide, bukan data akun, tetapi sebaiknya dihapus di production.
+9. **Demo Culture Mission**: `/scenarios/1?demo=1` sengaja menampilkan feedback untuk pengunjung. Karena skenario 1 juga dipakai di Journey 1, pengguna yang login dapat melihat feedback lewat URL demo. Ini risiko integritas konten, bukan bypass autentikasi. Rekomendasi: buat salinan skenario demo terpisah yang tidak menjadi bagian journey bernilai XP.
+10. **`X-Powered-By` pada route 404 yang tidak cocok**: header sudah dihapus global lewat `public/index.php`; route 404 yang tidak melewati grup API tetap tidak memiliki CSP/header API, tetapi hanya mengembalikan pesan generik tanpa stack trace.
+11. **CSP memakai `'unsafe-inline'`**: diperlukan oleh inline script Next.js saat ini. CSP tetap menutup framing, object, base-uri, dan form-action, tetapi nonce-based CSP adalah hardening berikutnya.
+12. **Batas body BFF**: `Content-Length` dan ukuran body dicek, tetapi body chunked yang sangat besar masih dibaca oleh runtime sebelum ditolak. Reverse proxy juga harus memasang batas body.
 
 ## Bukti verifikasi
 

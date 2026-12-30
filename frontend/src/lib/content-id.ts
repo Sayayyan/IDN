@@ -95,8 +95,6 @@ const baseId: Record<string, string> = {
     "Sangat serbaguna: permintaan maaf, penarik perhatian, atau terima kasih yang lembut.",
   "Approaching a stranger to ask for directions.": "Menghampiri orang asing untuk menanyakan arah.",
   "Formality shapes everything": "Formalitas membentuk segalanya",
-  "In many situations, the relationship between speakers (age, status, closeness) determines which form of a word to use. When unsure, the more formal option is commonly the safer choice. This is not about being cold, it is about showing respect until closeness is established.":
-    "Dalam banyak situasi, hubungan antar penutur (usia, status, kedekatan) menentukan bentuk kata yang digunakan. Jika ragu, pilihan yang lebih formal biasanya lebih aman. Ini bukan berarti bersikap kaku, melainkan menunjukkan hormat sampai kedekatan terjalin.",
   "Yoroshiku onegaishimasu has no equivalent": "Yoroshiku onegaishimasu tidak ada padanannya",
   'This phrase acknowledges that a relationship is beginning and asks for goodwill. Depending on context, it can mean "please take care of me," "let us work well together," or simply "pleased to meet you." It is one of the most culturally loaded phrases in Japanese.':
     'Ungkapan ini mengakui bahwa sebuah hubungan dimulai dan memohon niat baik. Tergantung konteks, bisa berarti "mohon jaga saya," "mari bekerja sama dengan baik," atau sekadar "senang bertemu denganmu." Ini salah satu ungkapan Jepang yang paling sarat budaya.',
@@ -124,8 +122,6 @@ const baseId: Record<string, string> = {
     'Landasan kesopanan. Menambah "banyak" ("Terima kasih banyak") berarti "terima kasih banyak".',
   "Receiving a gift, help, or a meal.": "Menerima hadiah, bantuan, atau makanan.",
   "The smile has many meanings": "Senyuman memiliki banyak makna",
-  "In Indonesia a smile is not only happiness, it can signal empathy, apology, shyness, or soften a difficult moment. Reading the context matters more than reading the smile itself.":
-    "Di Indonesia senyuman bukan hanya kebahagiaan, bisa menandakan empati, permintaan maaf, rasa malu, atau melembutkan momen sulit. Membaca konteks lebih penting daripada membaca senyuman itu sendiri.",
   "Addressing elders respectfully": "Menyapa yang lebih tua dengan hormat",
   "When greeting someone older, it is common to use \"Pak\" (Bapak, for men) or \"Bu\" (Ibu, for women) before their name. This small gesture signals respect for seniority, which is commonly valued across the archipelago.":
     "Saat menyapa orang yang lebih tua, umum menggunakan \"Pak\" (Bapak, untuk laki-laki) atau \"Bu\" (Ibu, untuk perempuan) sebelum nama. Gestur kecil ini menandakan hormat pada senioritas, yang umumnya dihargai di seluruh nusantara.",
@@ -144,8 +140,6 @@ const baseId: Record<string, string> = {
   'The standard response to "terima kasih".': 'Respons standar untuk "terima kasih".',
   "After someone thanks you.": "Setelah seseorang berterima kasih kepada kamu.",
   "Gotong royong: mutual help": "Gotong royong: tolong-menolong",
-  "The idea of gotong royong, communal mutual assistance, shapes how people offer and accept help. Refusing help can sometimes read as cold. Accepting it gracefully is part of building trust.":
-    "Gagasan gotong royong, bantuan timbal balik komunal, membentuk cara orang menawarkan dan menerima bantuan. Menolak bantuan kadang bisa terasa kurang hangat. Menerimanya dengan lapang adalah bagian membangun kepercayaan.",
 
   // -- Lessons (Korea) ------------------------------------------------------
   "Greetings & Honorifics": "Sapaan & Sebutan Hormat",
@@ -171,19 +165,17 @@ const baseId: Record<string, string> = {
   "In Korea, asking someone's age early in a relationship is commonly not considered impolite: it is how people work out which speech level and titles to use. Hierarchy by age shapes much of everyday speech.":
     "Di Korea, menanyakan usia seseorang di awal hubungan umumnya dianggap wajar: begitulah cara orang menentukan tingkat tuturan dan gelar yang digunakan. Hierarki usia membentuk banyak bagian tuturan sehari-hari.",
   "Sunbae and hoobae": "Sunbae dan hoobae",
-  "A sunbae (senior) is someone who started before you, at school, work, or a club. A hoobae (junior) came after. The sunbae-hoobae relationship carries expectations of guidance and respect that last for years.":
-    "Sunbae (senior) adalah seseorang yang mulai lebih dulu dari kamu, di sekolah, tempat kerja, atau klub. Hoobae (junior) datang setelahnya. Hubungan sunbae-hoobae membawa harapan bimbingan dan hormat yang bertahan bertahun-tahun.",
 
   // Existing installs may keep the earlier em-dash versions of these notes.
-  "In many situations, the relationship between speakers (age, status, closeness) determines which form of a word to use. When unsure, the more formal option is commonly the safer choice. This is not about being cold — it is about showing respect until closeness is established.":
+  "In many situations, the relationship between speakers (age, status, closeness) determines which form of a word to use. When unsure, the more formal option is commonly the safer choice. This is not about being cold, it is about showing respect until closeness is established.":
     "Dalam banyak situasi, hubungan antar penutur (usia, status, kedekatan) menentukan bentuk kata yang digunakan. Jika ragu, pilihan yang lebih formal biasanya lebih aman. Ini bukan berarti bersikap kaku, melainkan menunjukkan hormat sampai kedekatan terjalin.",
-  "In Indonesia a smile is not only happiness — it can signal empathy, apology, shyness, or soften a difficult moment. Reading the context matters more than reading the smile itself.":
+  "In Indonesia a smile is not only happiness, it can signal empathy, apology, shyness, or soften a difficult moment. Reading the context matters more than reading the smile itself.":
     "Di Indonesia senyuman bukan hanya kebahagiaan, bisa menandakan empati, permintaan maaf, rasa malu, atau melembutkan momen sulit. Membaca konteks lebih penting daripada membaca senyuman itu sendiri.",
-  "The idea of gotong royong — communal mutual assistance — shapes how people offer and accept help. Refusing help can sometimes read as cold. Accepting it gracefully is part of building trust.":
+  "The idea of gotong royong, communal mutual assistance, shapes how people offer and accept help. Refusing help can sometimes read as cold. Accepting it gracefully is part of building trust.":
     "Gagasan gotong royong, bantuan timbal balik komunal, membentuk cara orang menawarkan dan menerima bantuan. Menolak bantuan kadang bisa terasa kurang hangat. Menerimanya dengan lapang adalah bagian membangun kepercayaan.",
-  "In Korea, asking someone's age early in a relationship is not impolite — it is how people figure out which speech level and titles to use. Hierarchy by age is woven into everyday speech.":
+  "In Korea, asking someone's age early in a relationship is not impolite, it is how people figure out which speech level and titles to use. Hierarchy by age is woven into everyday speech.":
     "Di Korea, menanyakan usia seseorang di awal hubungan bukan hal yang tidak sopan. Begitulah cara orang menentukan tingkat tuturan dan gelar yang digunakan. Hierarki usia terjalin dalam tuturan sehari-hari.",
-  "A sunbae (senior) is someone who started before you — at school, work, or a club. A hoobae (junior) came after. The sunbae-hoobae relationship carries expectations of guidance and respect that last for years.":
+  "A sunbae (senior) is someone who started before you, at school, work, or a club. A hoobae (junior) came after. The sunbae-hoobae relationship carries expectations of guidance and respect that last for years.":
     "Sunbae (senior) adalah seseorang yang mulai lebih dulu dari kamu, di sekolah, tempat kerja, atau klub. Hoobae (junior) datang setelahnya. Hubungan sunbae-hoobae membawa harapan bimbingan dan hormat yang bertahan bertahun-tahun.",
 
   // -- Lessons (UK) ---------------------------------------------------------
@@ -534,8 +526,6 @@ const baseId: Record<string, string> = {
   'Say "Yoroshiku onegaishimasu" and ask about the class.':
     'Berkata "Yoroshiku onegaishimasu" dan bertanya tentang kelas.',
   "Using \"yoroshiku onegaishimasu\" here shows cultural awareness. It signals you understand the relationship is beginning and you ask for goodwill, a phrase with no real English equivalent.":
-    "Menggunakan \"yoroshiku onegaishimasu\" di sini menunjukkan kesadaran budaya. Ini menandakan kamu memahami hubungan baru dimulai dan kamu memohon niat baik, ungkapan yang tidak ada padanannya dalam bahasa Inggris.",
-  "Using \"yoroshiku onegaishimasu\" here shows cultural awareness. It signals you understand the relationship is beginning and you ask for goodwill — a phrase with no real English equivalent.":
     "Menggunakan \"yoroshiku onegaishimasu\" di sini menunjukkan kesadaran budaya. Ini menandakan kamu memahami hubungan baru dimulai dan kamu memohon niat baik. Ungkapan ini tidak memiliki padanan langsung dalam bahasa Inggris.",
   'Ask "What\'s your name?" directly.': 'Bertanya "Siapa namamu?" secara langsung.',
   "Good approach": "Pendekatan yang baik",
@@ -845,8 +835,6 @@ const baseId: Record<string, string> = {
   "Selamat malam": "Selamat malam",
   "Terima kasih": "Terima kasih",
   "Sama-sama": "Sama-sama",
-  "Welcome, empathy, apology, or shyness — context matters": "Sambutan, empati, permintaan maaf, atau rasa malu — konteks penting",
-  "Meeting New People — Indonesian Checkpoint": "Bertemu Orang Baru, Pos Pemeriksaan Indonesia",
 
   "Shoes, shared meals, and the quiet routines that shape a Korean home.": "Alas kaki, makan bersama, dan rutinitas tenang yang membentuk rumah Korea.",
   "Teacher": "Guru",
@@ -904,14 +892,14 @@ export function txCat(value: string | null | undefined, locale: Locale): string 
 }
 
 /**
- * Normalize characters that drift between seeder versions (em-dash vs
+ * Normalize characters that drift between seeder versions (long dash vs
  * comma, curly vs straight quotes, trailing whitespace) so lookups still
  * match old DB rows.
  */
 function normalize(s: string): string {
   return s
     .trim()
-    .replace(/\s*[—–]\s*/g, ", ")
+    .replace(/\s*[\u2014\u2013]\s*/g, ", ")
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/[\u201C\u201D]/g, '"');
 }
