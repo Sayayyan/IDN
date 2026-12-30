@@ -9,8 +9,15 @@ const REDIRECT_COOKIE = "cb_google_oauth_redirect";
 const AUTH_MAX_AGE = 60 * 60 * 24 * 30;
 const OAUTH_MAX_AGE = 10 * 60;
 
+const getBaseUrl = (request: Request) => {
+  if (process.env.NEXT_PUBLIC_APP_URL) return process.env.NEXT_PUBLIC_APP_URL;
+  const host = request.headers.get("x-forwarded-host") || request.headers.get("host");
+  const proto = request.headers.get("x-forwarded-proto") || "https";
+  return `${proto}://${host}`;
+};
+
 function loginError(request: NextRequest, error: string) {
-  return NextResponse.redirect(new URL(`/login?google_error=${error}`, request.url));
+  return NextResponse.redirect(new URL(`/login?google_error=${error}`, getBaseUrl(request)));
 }
 
 function clearOAuthCookies(response: NextResponse) {
@@ -90,7 +97,7 @@ export async function GET(request: NextRequest) {
     : !user?.profile?.onboardingCompleted
       ? "/onboarding"
       : requestedRedirect ?? "/dashboard";
-  const response = NextResponse.redirect(new URL(destination, request.url));
+  const response = NextResponse.redirect(new URL(destination, getBaseUrl(request)));
   response.cookies.set(TOKEN_COOKIE, payload.token, {
     httpOnly: true,
     secure: secureCookiesEnabled(),
