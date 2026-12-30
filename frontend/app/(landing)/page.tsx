@@ -478,7 +478,7 @@ export default async function LandingPage() {
         <div className="mx-auto max-w-6xl px-5 pb-10 pt-12 sm:px-8">
           <div className="flex flex-col gap-9 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-sm">
-              <Logo className="gap-2.5 [&_svg]:h-9 [&_svg]:w-9 [&_span]:text-lg" />
+              <Logo className="gap-2.5 [&_img]:h-10 [&_span]:text-lg" />
               <p className="mt-4 text-sm leading-6 text-text-muted">
                 {isId ? "Platform pembelajaran bahasa dan budaya untuk membantu generasi muda berkomunikasi lintas budaya dengan lebih percaya diri." : "A language and culture learning platform helping young people communicate across cultures with confidence."}
               </p>

@@ -33,7 +33,7 @@ export function LandingNavbar() {
           href="/"
           className="inline-flex min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          <Logo className="gap-2.5 [&_svg]:h-8 [&_svg]:w-8 [&_span]:text-[1.0625rem]" />
+          <Logo className="gap-2.5 [&_img]:h-9 [&_span]:text-[1.0625rem]" />
         </Link>
 
         <div className="hidden items-center gap-8 justify-self-center lg:flex">
