@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { OnboardingForm } from "@/features/auth/onboarding-form";
 import { OnboardingAside } from "@/features/auth/onboarding-aside";
-import { LearningStages } from "@/components/layout/auth-showcase";
+import { LearningStages } from "@/components/layout/learning-stages";
 import { contentApi } from "@/services/content";
 import { getAuthToken, getCurrentUser } from "@/services/server";
 import { getLocale } from "@/services/locale";

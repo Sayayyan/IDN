@@ -12,7 +12,8 @@ export const apiConfig = {
 
 export const publicNav = [
   { label: "Explore", href: "/#cultures" },
-  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Culture Trail", href: "/#jejak-budaya" },
+  { label: "About", href: "/#about" },
   { label: "Culture Simulation Demo", href: "/scenarios/1" },
 ] as const;
 
@@ -22,6 +23,7 @@ export const userNav = [
   { label: "Continue Journey", href: "/continue" },
   { label: "My Learning", href: "/my-learning" },
   { label: "Explore", href: "/explore" },
+  { label: "Culture Missions", href: "/cross-cultural" },
   { label: "Learning Materials", href: "/materials" },
   { label: "Practice", href: "/practice" },
   { label: "Review Center", href: "/review" },
@@ -29,6 +31,7 @@ export const userNav = [
   { label: "Learning Progress", href: "/mastery" },
   { label: "Achievements", href: "/achievements" },
   { label: "Compare Cultures", href: "/compare" },
+  { label: "Team Board", href: "/teams" },
 ] as const;
 
 /** Secondary authenticated navigation (bottom of the sidebar / "More" menu). */

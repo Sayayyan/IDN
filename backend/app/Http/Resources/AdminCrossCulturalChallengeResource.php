@@ -20,6 +20,8 @@ class AdminCrossCulturalChallengeResource extends JsonResource
             'countryBId' => $this->country_b_id,
             'countryA' => $this->whenLoaded('countryA', fn () => new AdminCountryResource($this->countryA)),
             'countryB' => $this->whenLoaded('countryB', fn () => new AdminCountryResource($this->countryB)),
+            'category' => $this->category,
+            'difficulty' => $this->difficulty,
             'estimatedMinutes' => $this->estimated_minutes,
             'sortOrder' => $this->sort_order,
             'isPublished' => $this->is_published,

@@ -19,6 +19,7 @@ use App\Http\Controllers\Api\CountryController;
 use App\Http\Controllers\Api\CrossCulturalController;
 use App\Http\Controllers\Api\CultureComparisonController;
 use App\Http\Controllers\Api\CulturePathController;
+use App\Http\Controllers\Api\DailyExpressionController;
 use App\Http\Controllers\Api\GoogleAuthController;
 use App\Http\Controllers\Api\JourneyController;
 use App\Http\Controllers\Api\KnowledgeCheckController;
@@ -33,6 +34,7 @@ use App\Http\Controllers\Api\QuizController;
 use App\Http\Controllers\Api\RecommendationController;
 use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\ScenarioController;
+use App\Http\Controllers\Api\TeamController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
@@ -108,6 +110,15 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('me/culture-path', [CulturePathController::class, 'show']);
     Route::delete('cultures/active', [CulturePathController::class, 'cancel']);
     Route::post('cultures/{country}/start', [CulturePathController::class, 'start']);
+
+    // Team Board, cross-school teams ranked by members' XP.
+    Route::get('teams', [TeamController::class, 'index']);
+    Route::post('teams', [TeamController::class, 'store'])->middleware('throttle:10,1');
+    Route::post('teams/{team}/join', [TeamController::class, 'join'])->middleware('throttle:20,1');
+    Route::delete('teams/membership', [TeamController::class, 'leave']);
+
+    // Expression of the day.
+    Route::get('expressions/daily', [DailyExpressionController::class, 'show']);
 
     // Achievements.
     Route::get('me/achievements', [AchievementController::class, 'index']);

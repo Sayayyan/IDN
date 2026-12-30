@@ -145,6 +145,14 @@ export async function POST(
     return proxy(request, "POST", `/quizzes/attempts/${segments[1]}/submit`);
   }
 
+  if (segments.length === 1 && segments[0] === "teams") {
+    return proxy(request, "POST", "/teams");
+  }
+
+  if (segments.length === 3 && segments[0] === "teams" && /^\d+$/.test(segments[1]) && segments[2] === "join") {
+    return proxy(request, "POST", `/teams/${segments[1]}/join`);
+  }
+
   if (
     segments.length === 3 && segments[0] === "cross-cultural-challenges" &&
     /^[a-z0-9-]+$/.test(segments[1]) && segments[2] === "complete"
@@ -162,6 +170,10 @@ export async function DELETE(
 ) {
   const { action } = await params;
   const segments = action ?? [];
+
+  if (segments.length === 2 && segments[0] === "teams" && segments[1] === "membership") {
+    return proxy(request, "DELETE", "/teams/membership");
+  }
 
   if (segments.length === 2 && segments[0] === "cultures" && segments[1] === "active") {
     return proxy(request, "DELETE", "/cultures/active");

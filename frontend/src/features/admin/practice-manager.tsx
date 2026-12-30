@@ -366,7 +366,7 @@ export function PracticeManager({ lesson, isId }: PracticeManagerProps) {
                 )}
               </div>
 
-              <div className="flex shrink-0 flex-wrap items-center gap-1">
+              <div className="flex w-full min-w-0 flex-wrap items-center gap-1 sm:w-auto sm:shrink-0">
                 <Button
                   size="sm"
                   variant="ghost"

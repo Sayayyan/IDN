@@ -25,6 +25,21 @@ class CrossCulturalContentSeeder extends Seeder
     /** Choice payload keys (kept short because the data files are wordy). */
     private const SUITABILITY = ['h' => 'highly_appropriate', 'a' => 'acceptable', 'l' => 'less_appropriate'];
 
+    /**
+     * Mission track and difficulty for the challenges in parts A-C, which
+     * predate the categories. Part D carries its own values.
+     *
+     * @var array<string, array{0: string, 1: string}>
+     */
+    private const TRACKS = [
+        'first-day-introductions' => ['language', 'beginner'],
+        'classrooms-and-clubs' => ['leadership', 'beginner'],
+        'everyday-politeness' => ['language', 'beginner'],
+        'visiting-a-friends-home' => ['language', 'intermediate'],
+        'gifts-and-thanks' => ['language', 'intermediate'],
+        'sharing-a-meal' => ['language', 'intermediate'],
+    ];
+
     public function run(): void
     {
         $countries = Country::query()->where('is_published', true)->get()->keyBy('slug');
@@ -32,7 +47,8 @@ class CrossCulturalContentSeeder extends Seeder
         foreach (array_merge(
             CrossCulturalSeedContentA::challenges(),
             CrossCulturalSeedContentB::challenges(),
-            CrossCulturalSeedContentC::challenges()
+            CrossCulturalSeedContentC::challenges(),
+            CrossCulturalSeedContentD::challenges()
         ) as $data) {
             $countryA = $countries->get($data['a']);
             $countryB = $countries->get($data['b']);
@@ -47,6 +63,8 @@ class CrossCulturalContentSeeder extends Seeder
                     'title_id' => $data['title_id'],
                     'description' => $data['description'],
                     'description_id' => $data['description_id'],
+                    'category' => $data['category'] ?? self::TRACKS[$data['slug']][0] ?? 'language',
+                    'difficulty' => $data['difficulty'] ?? self::TRACKS[$data['slug']][1] ?? 'beginner',
                     'country_a_id' => $countryA->id,
                     'country_b_id' => $countryB->id,
                     'estimated_minutes' => $data['minutes'],

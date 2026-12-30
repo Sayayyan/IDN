@@ -15,6 +15,7 @@ import { LearningActivityChart } from "@/features/dashboard/learning-activity-ch
 import { CountUp } from "@/components/count-up";
 import { type PassportData } from "@/features/passport/types";
 import { serverFetch, getAuthToken } from "@/services/server";
+import { DailyExpressionCard, type DailyExpression } from "@/features/dashboard/daily-expression-card";
 import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
 import { tx } from "@/lib/content-id";
@@ -47,7 +48,7 @@ export default async function DashboardPage() {
   if (!user.profile?.onboardingCompleted) redirect("/onboarding");
 
   // Fetch everything in parallel; each widget degrades independently on error.
-  const [progress, journeysRes, passportRes, activityRes, achievementsRes, recommendationsRes] =
+  const [progress, journeysRes, passportRes, activityRes, achievementsRes, recommendationsRes, dailyRes] =
     await Promise.all([
       serverFetch<{ data: LearnerProgress }>(`/me/progress`).catch(() => null),
       contentApi.journeys().catch(() => [] as Journey[]),
@@ -55,6 +56,7 @@ export default async function DashboardPage() {
       serverFetch<{ data: AnalyticsXpPoint[] }>(`/me/activity?days=7`).catch(() => null),
       serverFetch<AchievementsResponse>(`/me/achievements`).catch(() => null),
       serverFetch<{ data: LearningRecommendations }>("/me/recommendations").catch(() => null),
+      serverFetch<{ data: DailyExpression | null }>("/expressions/daily").catch(() => null),
     ]);
 
   const journeys = journeysRes;
@@ -282,7 +284,7 @@ export default async function DashboardPage() {
               </p>
               <ul className="mt-4 flex flex-col gap-3 lg:flex-row">
                 {crossAvailable.map((pair) => (
-                  <li key={pair.id} className="min-w-0 flex-1 rounded-lg border border-border bg-[#fbf9f4] p-4 dark:bg-surface-elevated">
+                  <li key={pair.id} className="min-w-0 flex-1 rounded-lg border border-border bg-surface p-4 dark:bg-surface-elevated">
                     <p className="text-sm font-semibold text-fg">
                       <span aria-hidden="true">{pair.countryA?.flagEmoji}</span> {tx(pair.countryA?.name, locale)}
                       <span aria-hidden="true" className="mx-2 text-text-muted">×</span>
@@ -421,6 +423,8 @@ export default async function DashboardPage() {
               </div>
             </section>
           </div>
+
+          {dailyRes?.data && <DailyExpressionCard expression={dailyRes.data} locale={locale} />}
 
           {/* 4. Recommendations. */}
           {recommendations && (

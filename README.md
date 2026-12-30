@@ -99,7 +99,10 @@ Budaya yang tersedia saat ini: 🇮🇩 **Indonesia**, 🇯🇵 **Jepang**, 🇰
 | 🗺️ **Jelajahi Budaya** | Katalog negara dengan tampilan daftar atau peta, topik budaya, dan daftar journey |
 | 📖 **Bahan Belajar** | Materi terstruktur per section: catatan budaya, ungkapan, tips, dan poin penting, tersedia dalam dua bahasa (ID/EN) |
 | ✍️ **Latihan** | Susun respons yang tepat untuk situasi tertentu; jawaban salah hanya diberi "coba lagi" tanpa membocorkan kunci |
-| 🎭 **Simulasi & Culture Mission** | Skenario percakapan nyata dengan pilihan respons, feedback, konteks budaya, dan Decision Map |
+| 🎭 **Simulasi Budaya** | Skenario percakapan nyata dengan pilihan respons, feedback, konteks budaya, dan Decision Map |
+| 🎯 **Misi Budaya** | 11 misi dalam kategori Teknologi, Bahasa, dan Kepemimpinan, dengan pencarian, filter, tingkat kesulitan, dan estimasi waktu |
+| 👥 **Papan Tim** | Tim lintas sekolah dengan peringkat berdasarkan jumlah XP anggota |
+| 💬 **Ungkapan Hari Ini** | Satu ungkapan beserta konteks budayanya di dashboard, berganti setiap hari |
 | ✅ **Kuis Akhir** | Kuis dengan nilai kelulusan (*pass threshold*) yang dapat diatur per kuis |
 | 🔒 **Gating 4 tahap** | Tahap terkunci di server dengan error terstruktur `PREREQUISITE_NOT_COMPLETED` |
 | 🛂 **Culture Path & Paspor Budaya** | Satu budaya aktif per pengguna; cap paspor otomatis saat semua journey wajib selesai |
@@ -114,12 +117,16 @@ Budaya yang tersedia saat ini: 🇮🇩 **Indonesia**, 🇯🇵 **Jepang**, 🇰
 ## 4. Screenshot
 
 ### Landing Page
-Halaman depan memperkenalkan konsep belajar lewat situasi, lengkap dengan contoh simulasi interaktif.
+Halaman depan dibuka dengan pernyataan utama dan mainan interaktif: pilih budaya, lalu lihat bagaimana sapaan pagi kepada guru berubah beserta catatan budayanya. Cap paspor yang melayang mengisi sisi kiri dan kanan layar lebar.
 
 ![Landing page](docs/screenshots/01-landing.png)
 
+Bagian **Jejak Budaya** menjelaskan jalur empat tahap lewat jalan lurus di tengah halaman. Saat di-scroll, kendaraan melaju mengikuti posisi baca dan berganti dari motor, mobil, bus, hingga pesawat di setiap tahap, tanpa menahan scroll. Landing juga memuat katalog budaya, fitur, dan bagian **Tentang YEN**.
+
+![Jejak Budaya](docs/screenshots/01b-culture-trail.png)
+
 ### Registrasi & Masuk
-Pengguna membuat akun dengan email/password atau Google. Di samping form, panel **Atlas Budaya** memperkenalkan empat tahap belajar, contoh ungkapan beserta catatan budayanya, dan budaya yang tersedia. Di layar kecil, panel ini disembunyikan agar form tetap fokus.
+Pengguna membuat akun dengan email/password atau Google lewat kartu form sederhana di tengah halaman.
 
 ![Registrasi](docs/screenshots/02-register.png)
 
@@ -131,7 +138,7 @@ Tiga langkah singkat: asal, minat, dan tujuan belajar. Panel samping menjelaskan
 ![Onboarding](docs/screenshots/03-onboarding.png)
 
 ### Dashboard
-Menampilkan Culture Path aktif, progres tiap tahap, XP, budaya yang sedang dipelajari, aktivitas belajar, dan rekomendasi langkah berikutnya.
+Menampilkan Culture Path aktif, progres tiap tahap, XP, budaya yang sedang dipelajari, aktivitas belajar, **kartu ungkapan hari ini**, dan rekomendasi langkah berikutnya.
 
 ![Dashboard](docs/screenshots/04-dashboard.png)
 
@@ -147,12 +154,20 @@ Reader materi dengan section bernomor, contoh percakapan, daftar materi di sampi
 
 ![Bahan belajar](docs/screenshots/07-material-reader.png)
 
-### Latihan & Culture Mission
-Latihan menyusun respons yang tepat, lalu Culture Mission menguji keputusan dalam situasi lintas budaya.
+### Latihan
+Pelajar menyusun atau memilih respons yang tepat untuk situasi tertentu.
 
-| Latihan | Culture Mission |
-|---|---|
-| ![Latihan](docs/screenshots/08-practice.png) | ![Culture Mission](docs/screenshots/09-culture-mission.png) |
+![Latihan](docs/screenshots/08-practice.png)
+
+### Misi Budaya
+11 misi lintas budaya dalam tiga kategori (**Teknologi**, **Bahasa**, **Kepemimpinan**), masing-masing dengan tingkat kesulitan, estimasi waktu, dan hadiah XP. Pelajar bisa mencari dan memfilter misi berdasarkan kategori, tingkat, dan status terbuka.
+
+![Misi Budaya](docs/screenshots/09-culture-mission.png)
+
+### Papan Tim
+Pelajar membuat atau bergabung ke tim lintas sekolah (maksimal 10 anggota, satu tim per pelajar). Peringkat tim dihitung dari jumlah XP seluruh anggota, sehingga selalu sesuai dengan aktivitas nyata.
+
+![Papan Tim](docs/screenshots/15-team-board.png)
 
 ### Paspor Budaya
 Dokumen belajar pribadi: setiap budaya yang tuntas mendapatkan cap.
@@ -387,12 +402,19 @@ Buka **http://localhost:3000**. Backend berjalan di `http://localhost:8000`.
 
 ### Akun Demo (lokal)
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | `admin@culturebridge.test` | `password123` |
-| Pengguna | `sofian@culturebridge.test` | `password123` |
+Akun demo dibuat otomatis oleh `php artisan migrate --seed`. Untuk membuat ulang akun pengguna demo saja:
 
-> Password demo hanya berlaku di lingkungan lokal/non-production (lihat `AdminUserSeeder`).
+```bash
+php artisan db:seed --class=DemoAccountSeeder
+```
+
+| Role | Email | Password | Keterangan |
+|---|---|---|---|
+| Admin | `admin@culturebridge.test` | `password123` | Akses Admin CMS (`AdminUserSeeder`) |
+| Pengguna | `sofian@culturebridge.test` | `password123` | Akun baru, mulai dari onboarding (`DemoAccountSeeder`) |
+| Pengguna | `demo@culturebridge.test` | `password123` | Onboarding sudah selesai, langsung ke dashboard (`DemoAccountSeeder`) |
+
+> Akun pengguna demo tidak dibuat di production. Password memakai `ADMIN_SEED_PASSWORD` bila diisi; jika kosong, password lokal `password123` dipakai. Akun demo tidak diberi XP atau progres buatan.
 
 ### Perintah Penting
 
@@ -424,6 +446,10 @@ Base URL: `http://localhost:8000/api`
 | `/me/progress` | GET | Progres, budaya aktif, dan `nextAction` |
 | `/me/culture-path` | GET | Status Culture Path |
 | `/cultures/{country}/start` | POST | Mulai budaya (satu aktif dalam satu waktu) |
+| `/cross-cultural` | GET | Daftar Misi Budaya beserta kategori, tingkat kesulitan, dan status |
+| `/teams` | GET · POST | Papan Tim (peringkat) · buat tim baru |
+| `/teams/{team}/join` · `/teams/membership` | POST · DELETE | Gabung tim · keluar dari tim |
+| `/expressions/daily` | GET | Ungkapan hari ini |
 
 Endpoint admin berada di bawah prefix `/admin/*` dan hanya dapat diakses akun ber-role admin.
 

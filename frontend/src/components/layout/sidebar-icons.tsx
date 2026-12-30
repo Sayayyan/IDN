@@ -16,6 +16,8 @@ export {
   RefreshIcon,
   ScaleIcon,
   TrophyIcon,
+  TargetIcon,
+  UsersIcon,
 } from "@/components/ui/icons";
 
 export const MenuIcon = (p: SVGProps<SVGSVGElement>) => (

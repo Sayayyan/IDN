@@ -10,12 +10,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
-    'slug', 'title', 'title_id', 'description', 'description_id',
+    'slug', 'title', 'title_id', 'description', 'description_id', 'category', 'difficulty',
     'country_a_id', 'country_b_id', 'estimated_minutes',
     'sort_order', 'is_published',
 ])]
 class CrossCulturalChallenge extends Model
 {
+    /** Mission tracks from the Explorer Passport brief. */
+    public const CATEGORIES = ['technology', 'language', 'leadership'];
+
+    public const DIFFICULTIES = ['beginner', 'intermediate', 'advanced'];
+
     protected $table = 'cross_cultural_challenges';
 
     protected $casts = [

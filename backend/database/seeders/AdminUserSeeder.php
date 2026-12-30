@@ -14,7 +14,7 @@ class AdminUserSeeder extends Seeder
         if ($password === '') {
             if (app()->environment('production')) {
                 $this->command?->warn(
-                    'Skipping default admin/demo accounts: set ADMIN_SEED_PASSWORD to seed an admin safely.',
+                    'Skipping the default admin account: set ADMIN_SEED_PASSWORD to seed an admin safely.',
                 );
 
                 return;
@@ -33,19 +33,5 @@ class AdminUserSeeder extends Seeder
             ],
         );
         $admin->profile()->firstOrCreate([], ['preferred_theme' => 'system']);
-
-        if (app()->environment('production')) {
-            return;
-        }
-
-        $demo = User::firstOrCreate(
-            ['email' => 'sofian@culturebridge.test'],
-            [
-                'name' => 'Sofian Explorer',
-                'password' => $password,
-                'role' => 'user',
-            ],
-        );
-        $demo->profile()->firstOrCreate([], ['preferred_theme' => 'system']);
     }
 }

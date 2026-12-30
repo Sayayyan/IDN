@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\CrossCulturalChallenge;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -22,6 +23,8 @@ class CrossCulturalChallengeRequest extends FormRequest
             'descriptionId' => ['nullable', 'string'],
             'countryA' => ['required', 'integer', 'exists:countries,id'],
             'countryB' => ['required', 'integer', 'exists:countries,id', 'different:countryA'],
+            'category' => ['sometimes', 'string', Rule::in(CrossCulturalChallenge::CATEGORIES)],
+            'difficulty' => ['sometimes', 'string', Rule::in(CrossCulturalChallenge::DIFFICULTIES)],
             'estimatedMinutes' => ['sometimes', 'integer', 'min:1', 'max:120'],
             'sortOrder' => ['sometimes', 'integer', 'min:0', 'max:65535'],
             'isPublished' => ['sometimes', 'boolean'],
@@ -38,6 +41,8 @@ class CrossCulturalChallengeRequest extends FormRequest
             'descriptionId' => 'description_id',
             'countryA' => 'country_a_id',
             'countryB' => 'country_b_id',
+            'category' => 'category',
+            'difficulty' => 'difficulty',
             'estimatedMinutes' => 'estimated_minutes',
             'sortOrder' => 'sort_order',
             'isPublished' => 'is_published',

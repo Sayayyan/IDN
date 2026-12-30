@@ -17,10 +17,10 @@ export function LandingNavbar() {
   const { locale } = useLocale();
   const isId = locale === "id";
   const links = [
-    { label: isId ? "Jelajah" : "Explore", href: "/#cultures" },
-    { label: isId ? "Cara Kerja" : "How It Works", href: "/#how-it-works" },
-    { label: isId ? "Perjalanan" : "Journey", href: "/#journey" },
-    { label: isId ? "Jejak Budaya" : "Culture Passport", href: "/passport" },
+    { label: isId ? "Jejak Budaya" : "Culture Trail", href: "/#jejak-budaya" },
+    { label: isId ? "Budaya" : "Cultures", href: "/#cultures" },
+    { label: isId ? "Fitur" : "Features", href: "/#features" },
+    { label: isId ? "Tentang" : "About", href: "/#about" },
   ];
 
   return (

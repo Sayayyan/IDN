@@ -10,14 +10,14 @@
    ========================================================================== */
 
 :root {
-  /* --- paper & ink --- */
-  --background: #f1eadd;
-  --background-deep: #e7ddcd;
-  --foreground: #1c1813;
-  --card: #fdfaf3;
-  --surface-alt: #e7ddcb;
-  --surface-elevated-raw: #fffdf7;
-  --input-bg: #fffdf7;
+  /* --- clean white paper & ink --- */
+  --background: #ffffff;
+  --background-deep: #f4f5f7;
+  --foreground: #15171c;
+  --card: #ffffff;
+  --surface-alt: #f1f2f5;
+  --surface-elevated-raw: #ffffff;
+  --input-bg: #ffffff;
 
   /* --- one committed accent: brick --- */
   --primary: #a8342a;
@@ -43,28 +43,28 @@
   --yellow: #a9751f;
 
   /* --- text & rules --- */
-  --muted: #5d5545;
-  --text-subtle: #776b56;
-  --border: #d7cbb5;
-  --border-strong: #bdae94;
-  --rule-ink: #1c1813;
+  --muted: #545a64;
+  --text-subtle: #6b7280;
+  --border: #e2e4e9;
+  --border-strong: #c7cbd3;
+  --rule-ink: #15171c;
 
   /* --- shadows: warm, single light source (top-left) --- */
-  --shadow-xs: 0 1px 1px rgba(78, 54, 30, 0.07);
-  --shadow-sm: 0 1px 2px rgba(78, 54, 30, 0.09), 0 2px 6px -3px rgba(78, 54, 30, 0.12);
-  --shadow-md: 0 2px 5px -2px rgba(78, 54, 30, 0.14), 0 14px 28px -18px rgba(78, 54, 30, 0.38);
-  --shadow-lg: 0 4px 10px -4px rgba(78, 54, 30, 0.16), 0 30px 60px -34px rgba(78, 54, 30, 0.45);
+  --shadow-xs: 0 1px 1px rgba(16, 24, 40, 0.07);
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.09), 0 2px 6px -3px rgba(16, 24, 40, 0.12);
+  --shadow-md: 0 2px 5px -2px rgba(16, 24, 40, 0.14), 0 14px 28px -18px rgba(16, 24, 40, 0.38);
+  --shadow-lg: 0 4px 10px -4px rgba(16, 24, 40, 0.16), 0 30px 60px -34px rgba(16, 24, 40, 0.45);
   --shadow-print: 5px 5px 0 var(--print-ink);
-  --print-ink: #1c1813;
+  --print-ink: #15171c;
 
   /* --- texture --- */
-  --grain-opacity: 0.055;
+  --grain-opacity: 0;
   --grain-blend: multiply;
-  --hairline: rgba(28, 24, 19, 0.12);
+  --hairline: rgba(21, 23, 28, 0.1);
 
-  --scrollbar-track: #e7ddcd;
-  --scrollbar-thumb: #c3b49b;
-  --scrollbar-thumb-hover: #a89a80;
+  --scrollbar-track: #f1f2f5;
+  --scrollbar-thumb: #c7cbd3;
+  --scrollbar-thumb-hover: #9ca3af;
   --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
 }
 
@@ -530,4 +530,36 @@ textarea:-webkit-autofill {
   box-shadow: 0 0 0px 1000px var(--input-bg) inset !important;
   transition: background-color 5000s ease-in-out 0s;
   caret-color: var(--foreground);
+}
+
+/* Landing ride: a vehicle rolls in when the chapter changes. */
+@keyframes vehicle-in {
+  from { opacity: 0; transform: translateX(-28px) scale(0.86); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* Landing hero: the greeting card swaps with a short lift. */
+@keyframes greeting-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Landing road: a small bounce when the vehicle changes at a chapter. */
+@keyframes vehicle-wobble {
+  0% { transform: none; }
+  35% { transform: translateY(-8%) rotate(-6deg) scale(1.08); }
+  70% { transform: translateY(2%) rotate(3deg) scale(0.98); }
+  100% { transform: none; }
+}
+
+/* Landing hero: stamps drift gently in the side margins. */
+@keyframes float-soft {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+/* Landing road: the new vehicle settles in from slightly above. */
+@keyframes vehicle-drop {
+  from { opacity: 0; transform: translateY(-18px) scale(0.8); }
+  to { opacity: 1; transform: none; }
 }

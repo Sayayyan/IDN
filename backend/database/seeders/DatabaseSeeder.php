@@ -16,6 +16,8 @@ class DatabaseSeeder extends Seeder
             QuizSeeder::class,
             AchievementSeeder::class,
             AdminUserSeeder::class,
+            DemoAccountSeeder::class,
+            TeamSeeder::class,
             LearningMaterialSeeder::class,
         ]);
 

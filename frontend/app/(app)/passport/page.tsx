@@ -220,7 +220,7 @@ export default async function PassportPage() {
 
       <dl aria-label={text.record} className="my-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3 xl:grid-cols-7">
         {summaryKeys.map((key) => (
-          <div key={key} className="bg-[#f7f4ee] p-4 dark:bg-surface-elevated sm:p-5">
+          <div key={key} className="bg-surface-alt p-4 dark:bg-surface-elevated sm:p-5">
             <dt className="text-xs leading-relaxed text-muted">{text[key]}</dt>
             <dd className="mt-2 text-2xl font-semibold tabular-nums text-[#15233d] dark:text-fg">{number.format(passport.summary[key])}</dd>
           </div>
@@ -241,7 +241,7 @@ export default async function PassportPage() {
               const countryName = tx(entry.country.name, locale);
               const earnedAt = entry.stamp ? new Date(entry.stamp.earnedAt) : null;
               return (
-                <details key={entry.country.id} className="group overflow-hidden rounded-lg border border-border bg-[#fbf9f4] dark:bg-surface-elevated">
+                <details key={entry.country.id} className="group overflow-hidden rounded-lg border border-border bg-surface dark:bg-surface-elevated">
                   <summary aria-controls={`passport-country-${entry.country.id}`} className={`min-h-11 cursor-pointer list-none rounded-lg p-5 [&::-webkit-details-marker]:hidden ${focus}`}>
                     <div className="flex items-start justify-between gap-3">
                       <span className="min-w-0">

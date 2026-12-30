@@ -26,6 +26,8 @@ import {
   RefreshIcon,
   ScaleIcon,
   TrophyIcon,
+  TargetIcon,
+  UsersIcon,
   type IconComponent,
 } from "./sidebar-icons";
 
@@ -34,6 +36,8 @@ const navIcons: Record<string, IconComponent> = {
   "/materials": BookOpenIcon,
   "/practice": ClipboardCheckIcon,
   "/explore": GlobeIcon,
+  "/cross-cultural": TargetIcon,
+  "/teams": UsersIcon,
   "/my-learning": MapIcon,
   "/continue": PlayCircleIcon,
   "/review": RefreshIcon,
@@ -99,6 +103,8 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
     "Learning Materials": isId ? "Bahan Belajar" : "Learning Materials",
     Practice: isId ? "Latihan" : "Practice",
     Explore: isId ? "Jelajahi Budaya" : "Explore",
+    "Culture Missions": isId ? "Misi Budaya" : "Culture Missions",
+    "Team Board": isId ? "Papan Tim" : "Team Board",
     "My Learning": isId ? "Perjalanan Saya" : "My Learning",
     "Continue Journey": isId ? "Lanjutkan Belajar" : "Continue Journey",
     "Review Center": isId ? "Ulasan Belajar" : "Review",
@@ -116,6 +122,7 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
     "/continue": "learn",
     "/my-learning": "learn",
     "/explore": "learn",
+    "/cross-cultural": "learn",
     "/materials": "practice",
     "/practice": "practice",
     "/review": "practice",
@@ -123,6 +130,7 @@ export function UserSidebar({ locked = false, name = "", email = "" }: UserSideb
     "/mastery": "progress",
     "/achievements": "progress",
     "/compare": "progress",
+    "/teams": "progress",
   };
   const sections = (
     [

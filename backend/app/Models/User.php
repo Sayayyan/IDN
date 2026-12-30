@@ -37,6 +37,11 @@ class User extends Authenticatable
         return $this->hasOne(UserProfile::class);
     }
 
+    public function teamMembership(): HasOne
+    {
+        return $this->hasOne(TeamMember::class);
+    }
+
     public function cultureInterests(): BelongsToMany
     {
         return $this->belongsToMany(Country::class, 'user_culture_interests');

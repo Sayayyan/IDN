@@ -32,6 +32,8 @@ export interface CrossCulturalChallenge {
   slug: string;
   title: string | null;
   description: string | null;
+  category?: MissionCategory;
+  difficulty?: MissionDifficulty;
   countryA: PairCountry | null;
   countryB: PairCountry | null;
   estimatedMinutes: number;
@@ -71,10 +73,17 @@ export interface CrossCulturalResult {
   unlockedAchievements: Array<{ id: number; name: string; description?: string }>;
 }
 
+export type MissionCategory = "technology" | "language" | "leadership";
+export type MissionDifficulty = "beginner" | "intermediate" | "advanced";
+
 export interface ChallengeCatalogueItem {
   id: number;
   slug: string;
   title: string | null;
+  description: string | null;
+  category: MissionCategory;
+  difficulty: MissionDifficulty;
+  xpReward: number;
   countryA: PairCountry | null;
   countryB: PairCountry | null;
   countryAComplete: boolean;
