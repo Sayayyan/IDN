@@ -40,14 +40,15 @@ services:
       DB_USERNAME: "${DB_USERNAME:-culturebridge}"
       DB_PASSWORD: "${DB_PASSWORD:-culturebridge_db_password}"
       SESSION_DRIVER: database
+      SESSION_SECURE_COOKIE: "${COOKIE_SECURE:-false}"
       CACHE_STORE: database
       QUEUE_CONNECTION: sync
       FILESYSTEM_DISK: local
       LOG_CHANNEL: stderr
       LOG_LEVEL: info
-      ADMIN_SEED_PASSWORD: "${ADMIN_SEED_PASSWORD:-password123}"
-      SEED_DEMO_ACCOUNTS: "${SEED_DEMO_ACCOUNTS:-true}"
-      DEMO_ACCOUNT_PASSWORD: "${DEMO_ACCOUNT_PASSWORD:-password123}"
+      ADMIN_SEED_PASSWORD: "${ADMIN_SEED_PASSWORD:-}"
+      SEED_DEMO_ACCOUNTS: "${SEED_DEMO_ACCOUNTS:-false}"
+      DEMO_ACCOUNT_PASSWORD: "${DEMO_ACCOUNT_PASSWORD:-}"
       GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
       GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}"
       GOOGLE_REDIRECT_URI: "${GOOGLE_REDIRECT_URI:-http://localhost:3000/api/auth/google}"
@@ -90,7 +91,7 @@ services:
       NEXT_PUBLIC_APP_URL: "${NEXT_PUBLIC_APP_URL:-http://localhost:3000}"
       COOKIE_SECURE: "${COOKIE_SECURE:-}"
     ports:
-      - "${APP_PORT:-3000}:3000"
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 15s

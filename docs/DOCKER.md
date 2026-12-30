@@ -4,11 +4,11 @@ Setup Docker di repository ini menjalankan seluruh aplikasi dalam tiga container
 
 | Container | Isi | Akses |
 |---|---|---|
-| `frontend` | Next.js (production, standalone) | publik di port `APP_PORT` (default `3000`) |
+| `frontend` | Next.js (production, standalone) | hanya `127.0.0.1:APP_PORT` (default `3000`), diakses lewat reverse proxy |
 | `backend` | Laravel API + Apache + PHP 8.3 | internal saja, opsional `127.0.0.1:8000` untuk debug |
 | `mysql` | MySQL 8.0 | internal saja, data di volume `mysql_data` |
 
-Frontend menjadi satu-satunya pintu masuk publik. Browser memanggil API lewat proxy same-origin `/api-backend/*` di server Next.js, lalu Next.js meneruskannya ke container `backend`. Dengan begitu tidak perlu mengatur IP server di environment dan tidak perlu CORS tambahan.
+Frontend menjadi satu-satunya pintu masuk dari reverse proxy (Nginx/Caddy). Browser memanggil API lewat proxy same-origin `/api-backend/*` di server Next.js (`frontend/next.config.ts` mem-*rewrite* ke `API_INTERNAL_URL`), lalu Next.js meneruskannya ke container `backend`. Dengan begitu tidak perlu mengatur IP server di environment, tidak perlu CORS tambahan, dan Nginx cukup meneruskan semua path ke `127.0.0.1:3000`.
 
 ## 1. Jalankan di server
 
@@ -34,7 +34,12 @@ Saat pertama kali start, container backend otomatis:
 3. Menjalankan migrasi database.
 4. Mengisi konten dan akun awal (seeding).
 
-Buka **http://IP-SERVER:3000** di browser.
+Karena port frontend hanya di-bind ke `127.0.0.1`, akses dari luar harus lewat reverse proxy (lihat contoh Nginx di bagian 3) atau SSH tunnel untuk pengecekan lokal:
+
+```bash
+ssh -L 3000:127.0.0.1:3000 user@IP-SERVER
+# lalu buka http://localhost:3000 di laptop
+```
 
 Cek status container:
 
@@ -48,75 +53,63 @@ Ketiganya harus berstatus `Up` / `healthy`.
 
 Dibuat otomatis saat seeding pertama kali:
 
-| Role | Email | Password default |
+| Role | Email | Password |
 |---|---|---|
-| Admin | `admin@culturebridge.test` | `password123` (dari `ADMIN_SEED_PASSWORD`) |
-| Pengguna demo | `demo@culturebridge.test` | `password123` (dari `DEMO_ACCOUNT_PASSWORD`) |
-| Pengguna baru | `sofian@culturebridge.test` | `password123` (dari `DEMO_ACCOUNT_PASSWORD`) |
+| Admin | `admin@culturebridge.test` | dari `ADMIN_SEED_PASSWORD` (wajib di production) |
+| Pengguna demo | `demo@culturebridge.test` | dari `DEMO_ACCOUNT_PASSWORD` (hanya jika `SEED_DEMO_ACCOUNTS=true`) |
+| Pengguna baru | `sofian@culturebridge.test` | dari `DEMO_ACCOUNT_PASSWORD` (hanya jika `SEED_DEMO_ACCOUNTS=true`) |
 
-> **Penting:** ganti password default sebelum server dibuka ke publik. Buat file `.env` di root project (salin dari `.env.docker.example`), isi `ADMIN_SEED_PASSWORD` dan `DEMO_ACCOUNT_PASSWORD`, lalu jalankan `docker compose down -v && docker compose up -d --build` **sebelum ada data penting**. Mengubah environment setelah database terisi tidak otomatis mengganti password akun yang sudah dibuat.
+> **Penting:** buat file `.env` di root project sebelum start pertama kali. Untuk VPS production salin dari `.env.production.example`: isi `ADMIN_SEED_PASSWORD`, `DB_PASSWORD`, `DB_ROOT_PASSWORD`, `APP_URL`, `NEXT_PUBLIC_APP_URL`, dan biarkan `SEED_DEMO_ACCOUNTS=false`. Seeder production tidak membuat admin jika `ADMIN_SEED_PASSWORD` kosong. Jika database sudah terisi, mengubah environment tidak otomatis mengganti password akun yang sudah dibuat.
 
 ## 3. Konfigurasi (opsional)
 
-Semua variabel sudah punya nilai default di `docker-compose.yml`, jadi Docker bisa langsung jalan tanpa `.env`. Untuk mengubahnya:
+Untuk VPS production, salin template production lalu isi semua placeholder `DOMAIN_ANDA` dan variabel wajib:
 
 ```bash
-cp .env.docker.example .env
+cp .env.production.example .env
 ```
 
-Variabel yang paling sering diubah:
+Untuk kebutuhan pengembangan Docker lokal, bisa memakai `.env.docker.example`. Variabel yang paling sering diubah:
 
 | Variabel | Default | Keterangan |
 |---|---|---|
-| `APP_PORT` | `3000` | Port publik frontend. Bisa diisi `80` jika port 80 kosong. |
-| `NEXT_PUBLIC_APP_URL` | `http://localhost:3000` | URL publik yang dibuka browser. Ganti ke `http://IP-SERVER:3000` atau `https://domain-anda`. |
-| `COOKIE_SECURE` | kosong (otomatis) | Flag `Secure` pada cookie login. Otomatis `true` jika `NEXT_PUBLIC_APP_URL` berawalan `https://`. |
-| `DB_PASSWORD`, `DB_ROOT_PASSWORD` | ada default | Password MySQL internal. |
-| `ADMIN_SEED_PASSWORD` | `password123` | Password admin saat seeding pertama. |
-| `SEED_DEMO_ACCOUNTS` | `true` | Set `false` bila tidak ingin akun demo dibuat. |
-| `DEMO_ACCOUNT_PASSWORD` | `password123` | Password akun demo. |
+| `APP_PORT` | `3000` | Port frontend di `127.0.0.1` (tidak terbuka ke publik). Reverse proxy di host meneruskan domain ke `127.0.0.1:APP_PORT`. |
+| `NEXT_PUBLIC_APP_URL` | `http://localhost:3000` | URL publik yang dibuka browser. Ganti ke `https://domain-anda`. |
+| `APP_URL` | `http://localhost:8000` | URL backend (sebaiknya sama dengan `https://domain-anda` di production). |
+| `COOKIE_SECURE` | `false` di backend, otomatis di frontend | Flag `Secure` pada cookie. Set `true` untuk HTTPS production. |
+| `DB_PASSWORD`, `DB_ROOT_PASSWORD` | ada default | Password MySQL internal; **wajib diganti** di production. |
+| `ADMIN_SEED_PASSWORD` | kosong | Password admin saat seeding pertama (wajib diisi di production). |
+| `SEED_DEMO_ACCOUNTS` | `false` | Set `true` bila ingin akun demo dibuat (butuh `DEMO_ACCOUNT_PASSWORD`). |
+| `DEMO_ACCOUNT_PASSWORD` | kosong | Password akun demo. |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | kosong | Untuk login Google (opsional). |
 | `MAIL_*` | `log` | Untuk email reset password (opsional). |
 
 > `NEXT_PUBLIC_*` dibaca saat **build** frontend. Setelah mengubah `NEXT_PUBLIC_APP_URL` (misalnya dari `http://localhost:3000` ke `http://IP-SERVER:3000` atau `https://domain`), jalankan ulang dengan `docker compose up -d --build`.
 
-### Contoh: akses lewat IP server di port 3000
+### Contoh: akses lokal lewat SSH tunnel
 
 ```env
 APP_PORT=3000
-NEXT_PUBLIC_APP_URL=http://103.xx.xx.xx:3000
+NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-### Contoh: domain + HTTPS di reverse proxy (Nginx/Caddy)
-
-Jalankan container di belakang reverse proxy yang meneruskan domain ke `127.0.0.1:3000`, lalu isi `.env`:
-
-```env
-APP_PORT=3000
-NEXT_PUBLIC_APP_URL=https://culturebridge.example.com
-COOKIE_SECURE=true
+```bash
+ssh -L 3000:127.0.0.1:3000 user@IP-SERVER
 ```
 
-Contoh blok Nginx:
+### Domain + HTTPS di VPS Ubuntu (Nginx host + Certbot)
 
-```nginx
-server {
-    listen 443 ssl;
-    server_name culturebridge.example.com;
+Jalankan container di belakang Nginx host yang meneruskan domain ke `127.0.0.1:3000`, lalu isi `.env` dari `.env.production.example` (ganti `DOMAIN_ANDA`, set `COOKIE_SECURE=true`). Konfigurasi Nginx siap pakai tersedia di [`deploy/nginx/culturebridge.conf`](../deploy/nginx/culturebridge.conf): sudah berisi `proxy_pass` ke frontend, blok `/storage/` ke backend, header WebSocket, `X-Forwarded-*`, dan `client_max_body_size 20M`. `/api-backend/*` sudah di-*rewrite* oleh Next.js ke backend, jadi tidak perlu blok khusus untuk API.
 
-    location / {
-        proxy_pass http://127.0.0.1:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-Host $host;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Real-IP $remote_addr;
-    }
-}
+```bash
+sudo cp deploy/nginx/culturebridge.conf /etc/nginx/sites-available/culturebridge.conf
+sudo nano /etc/nginx/sites-available/culturebridge.conf   # ganti DOMAIN_ANDA
+sudo ln -s /etc/nginx/sites-available/culturebridge.conf /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot --nginx -d DOMAIN_ANDA -d www.DOMAIN_ANDA
 ```
 
-Jika memakai login Google, tambahkan juga `https://culturebridge.example.com/api/auth/google` di **Authorized redirect URIs** Google Cloud Console dan isi `GOOGLE_REDIRECT_URI` dengan URL tersebut.
+Jika memakai login Google, tambahkan juga `https://DOMAIN_ANDA/api/auth/google` di **Authorized redirect URIs** Google Cloud Console dan isi `GOOGLE_REDIRECT_URI` dengan URL tersebut. Laravel sudah mengaktifkan `trustProxies(at: '*')` di `backend/bootstrap/app.php` agar header `X-Forwarded-Proto`/`X-Forwarded-For` dari Nginx dibaca benar.
 
 Setelah mengubah `.env`, jalankan:
 

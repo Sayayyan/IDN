@@ -408,7 +408,7 @@ Jika Docker Engine + Docker Compose sudah terpasang di server, seluruh stack (fr
 docker compose up -d --build
 ```
 
-Buka **http://IP-SERVER:3000**. Migrasi database, seeding awal, dan pembuatan `APP_KEY` berjalan otomatis saat container pertama kali start. Panduan lengkap (domain/HTTPS, ganti password, update, dan troubleshooting) ada di [`docs/DOCKER.md`](docs/DOCKER.md).
+Port frontend hanya di-bind ke `127.0.0.1:3000`, jadi akses publik lewat reverse proxy Nginx/Caddy (atau SSH tunnel untuk pengecekan lokal). Migrasi database, seeding awal, dan pembuatan `APP_KEY` berjalan otomatis saat container pertama kali start. Panduan lengkap (domain/HTTPS, ganti password, update, dan troubleshooting) ada di [`docs/DOCKER.md`](docs/DOCKER.md).
 
 ### Akun Demo (lokal)
 

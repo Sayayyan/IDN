@@ -16,6 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Nginx on the VPS terminates TLS and forwards X-Forwarded-Proto,
+        // X-Forwarded-For, and X-Forwarded-Host through Next.js. Trust the
+        // proxy chain so URL generation, cookies, and OAuth redirects use HTTPS.
+        $middleware->trustProxies(at: '*');
         $middleware->statefulApi();
         $middleware->api(
             // SecurityHeaders must wrap auth/validation failures too, so it
