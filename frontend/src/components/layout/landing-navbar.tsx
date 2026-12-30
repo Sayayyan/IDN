@@ -12,7 +12,7 @@ import { useLocale } from "@/components/locale-provider";
  * section index is optically centred, and the account pair closes on the right
  * gutter. A single hairline is the only separation, no blur, no shadow.
  */
-export function LandingNavbar() {
+export function LandingNavbar({ dashboardHref = null }: { dashboardHref?: string | null }) {
   const [open, setOpen] = useState(false);
   const { locale } = useLocale();
   const isId = locale === "id";
@@ -56,18 +56,29 @@ export function LandingNavbar() {
           <LanguageSwitcher />
           <ThemeToggle className="h-8 w-8 rounded-sm" />
           <span aria-hidden="true" className="mx-1 h-5 w-px bg-border" />
-          <Link
-            href="/login"
-            className="px-2 text-[0.8125rem] font-semibold text-fg transition-colors hover:text-primary"
-          >
-            {isId ? "Masuk" : "Login"}
-          </Link>
-          <Link
-            href="/register"
-            className="inline-flex min-h-9 items-center justify-center rounded-sm border border-fg bg-fg px-4 text-[0.8125rem] font-semibold text-bg transition-colors hover:bg-primary hover:border-primary hover:text-primary-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-          >
-            {isId ? "Daftar" : "Sign up"}
-          </Link>
+          {dashboardHref ? (
+            <Link
+              href={dashboardHref}
+              className="inline-flex min-h-9 items-center justify-center rounded-sm border border-fg bg-fg px-4 text-[0.8125rem] font-semibold text-bg transition-colors hover:bg-primary hover:border-primary hover:text-primary-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            >
+              Dashboard
+            </Link>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="px-2 text-[0.8125rem] font-semibold text-fg transition-colors hover:text-primary"
+              >
+                {isId ? "Masuk" : "Login"}
+              </Link>
+              <Link
+                href="/register"
+                className="inline-flex min-h-9 items-center justify-center rounded-sm border border-fg bg-fg px-4 text-[0.8125rem] font-semibold text-bg transition-colors hover:bg-primary hover:border-primary hover:text-primary-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              >
+                {isId ? "Daftar" : "Sign up"}
+              </Link>
+            </>
+          )}
         </div>
 
         <button
@@ -102,20 +113,32 @@ export function LandingNavbar() {
                 <ThemeToggle className="h-8 w-8 rounded-sm" />
               </div>
               <div className="flex items-center gap-2">
-                <Link
-                  href="/login"
-                  onClick={() => setOpen(false)}
-                  className="inline-flex min-h-10 items-center justify-center rounded-sm border border-border px-4 text-sm font-semibold text-fg transition-colors hover:bg-surface-alt active:bg-surface-alt"
-                >
-                  {isId ? "Masuk" : "Login"}
-                </Link>
-                <Link
-                  href="/register"
-                  onClick={() => setOpen(false)}
-                  className="inline-flex min-h-10 items-center justify-center rounded-sm border border-fg bg-fg px-4 text-sm font-semibold text-bg transition-colors hover:bg-primary hover:border-primary hover:text-primary-ink"
-                >
-                  {isId ? "Daftar" : "Sign up"}
-                </Link>
+                {dashboardHref ? (
+                  <Link
+                    href={dashboardHref}
+                    onClick={() => setOpen(false)}
+                    className="inline-flex min-h-10 items-center justify-center rounded-sm border border-fg bg-fg px-4 text-sm font-semibold text-bg transition-colors hover:bg-primary hover:border-primary hover:text-primary-ink"
+                  >
+                    Dashboard
+                  </Link>
+                ) : (
+                  <>
+                    <Link
+                      href="/login"
+                      onClick={() => setOpen(false)}
+                      className="inline-flex min-h-10 items-center justify-center rounded-sm border border-border px-4 text-sm font-semibold text-fg transition-colors hover:bg-surface-alt active:bg-surface-alt"
+                    >
+                      {isId ? "Masuk" : "Login"}
+                    </Link>
+                    <Link
+                      href="/register"
+                      onClick={() => setOpen(false)}
+                      className="inline-flex min-h-10 items-center justify-center rounded-sm border border-fg bg-fg px-4 text-sm font-semibold text-bg transition-colors hover:bg-primary hover:border-primary hover:text-primary-ink"
+                    >
+                      {isId ? "Daftar" : "Sign up"}
+                    </Link>
+                  </>
+                )}
               </div>
             </div>
           </div>

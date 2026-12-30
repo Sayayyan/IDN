@@ -5,6 +5,7 @@ import { Reveal } from "@/components/reveal";
 import { tx } from "@/lib/content-id";
 import { contentApi } from "@/services/content";
 import { getLocale } from "@/services/locale";
+import { getCurrentUser } from "@/services/server";
 import { GreetingSwitcher } from "@/features/landing/greeting-switcher";
 import { JourneyRoad } from "@/features/landing/journey-road";
 import type { Country } from "@/types";
@@ -142,6 +143,8 @@ function CountryItem({ country, isId }: { country: Country; isId: boolean }) {
 export default async function LandingPage() {
   const locale = await getLocale();
   const isId = locale === "id";
+  const user = await getCurrentUser().catch(() => null);
+  const dashboardHref = user ? (user.role === "admin" ? "/admin" : "/dashboard") : null;
   let countries: Country[] = [];
   let loadError = false;
 
@@ -172,7 +175,9 @@ export default async function LandingPage() {
               : "CultureBridge teaches language inside real situations: when, why, and how an expression is used in Indonesia, Japan, South Korea, and the United Kingdom."}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/register" className={primaryCta}>{isId ? "Mulai gratis" : "Start for free"}</Link>
+            <Link href={dashboardHref ?? "/register"} className={primaryCta}>
+              {dashboardHref ? "Dashboard" : isId ? "Mulai gratis" : "Start for free"}
+            </Link>
             <Link href="/scenarios/1" className={secondaryCta}>{isId ? "Coba simulasi tanpa login" : "Try a scenario without login"}</Link>
           </div>
         </div>
@@ -281,7 +286,9 @@ export default async function LandingPage() {
               : "Create a free account, pick one culture, and collect your first stamp in the Culture Passport."}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/register" className={primaryCta}>{isId ? "Buat akun gratis" : "Create free account"}</Link>
+            <Link href={dashboardHref ?? "/register"} className={primaryCta}>
+              {dashboardHref ? "Dashboard" : isId ? "Buat akun gratis" : "Create free account"}
+            </Link>
             <Link href="/scenarios/1" className={secondaryCta}>{isId ? "Coba simulasi dulu" : "Try a scenario first"}</Link>
           </div>
         </Reveal>
@@ -319,8 +326,14 @@ export default async function LandingPage() {
               <div className="min-w-0">
                 <h3 className="kicker mb-3">{isId ? "Akun" : "Account"}</h3>
                 <ul className="space-y-2 text-[0.8125rem] text-text-muted">
-                  <li><Link href="/login" className="transition-colors hover:text-primary">{isId ? "Masuk" : "Login"}</Link></li>
-                  <li><Link href="/register" className="transition-colors hover:text-primary">{isId ? "Daftar" : "Sign up"}</Link></li>
+                  {dashboardHref ? (
+                    <li><Link href={dashboardHref} className="transition-colors hover:text-primary">Dashboard</Link></li>
+                  ) : (
+                    <>
+                      <li><Link href="/login" className="transition-colors hover:text-primary">{isId ? "Masuk" : "Login"}</Link></li>
+                      <li><Link href="/register" className="transition-colors hover:text-primary">{isId ? "Daftar" : "Sign up"}</Link></li>
+                    </>
+                  )}
                 </ul>
               </div>
               <div className="min-w-0">
