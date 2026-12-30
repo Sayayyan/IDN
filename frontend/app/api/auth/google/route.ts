@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { apiConfig } from "@/config/site";
+import { secureCookiesEnabled } from "@/lib/cookie-security";
 import { TOKEN_COOKIE } from "@/services/server";
 import { safeRedirectPath } from "@/lib/safe-redirect";
 
@@ -49,7 +50,7 @@ export async function GET(request: NextRequest) {
     const response = NextResponse.redirect(payload.data.url);
     const cookieOptions = {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: secureCookiesEnabled(),
       sameSite: "lax" as const,
       path: "/",
       maxAge: OAUTH_MAX_AGE,
@@ -92,7 +93,7 @@ export async function GET(request: NextRequest) {
   const response = NextResponse.redirect(new URL(destination, request.url));
   response.cookies.set(TOKEN_COOKIE, payload.token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: secureCookiesEnabled(),
     sameSite: "lax",
     path: "/",
     maxAge: AUTH_MAX_AGE,

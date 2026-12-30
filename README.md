@@ -400,6 +400,16 @@ npm run dev
 
 Buka **http://localhost:3000**. Backend berjalan di `http://localhost:8000`.
 
+### Jalankan dengan Docker (untuk server)
+
+Jika Docker Engine + Docker Compose sudah terpasang di server, seluruh stack (frontend Next.js, backend Laravel, MySQL) bisa dijalankan dengan satu perintah dari root project:
+
+```bash
+docker compose up -d --build
+```
+
+Buka **http://IP-SERVER:3000**. Migrasi database, seeding awal, dan pembuatan `APP_KEY` berjalan otomatis saat container pertama kali start. Panduan lengkap (domain/HTTPS, ganti password, update, dan troubleshooting) ada di [`docs/DOCKER.md`](docs/DOCKER.md).
+
 ### Akun Demo (lokal)
 
 Akun demo dibuat otomatis oleh `php artisan migrate --seed`. Untuk membuat ulang akun pengguna demo saja:
@@ -429,6 +439,8 @@ php artisan db:seed --class=DemoAccountSeeder
 ### Deploy Online
 
 Frontend dan backend di-deploy ke **Vercel** (backend memakai runtime `vercel-php`), dengan database MySQL di **TiDB Cloud Serverless**. Semuanya gratis. Panduan langkah demi langkah ada di [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+
+Untuk server sendiri, gunakan Docker Compose: lihat [`docs/DOCKER.md`](docs/DOCKER.md).
 
 ---
 

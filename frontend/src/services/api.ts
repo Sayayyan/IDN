@@ -20,9 +20,18 @@ interface RequestOptions extends RequestInit {
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { params, headers, ...rest } = options;
 
-  const url = path.startsWith("/api/")
-    ? new URL(path, typeof window === "undefined" ? siteConfig.url : window.location.origin)
-    : new URL(`${apiConfig.baseUrl}${path}`);
+  const baseUrl = apiConfig.baseUrl.replace(/\/+$/, "");
+  const isBffPath = path.startsWith("/api/");
+  // Relative base URLs (for example "/api-backend" in Docker) are resolved
+  // against the browser origin; absolute URLs are used as-is.
+  const isRelativeBase = baseUrl.startsWith("/");
+  const url =
+    isBffPath || isRelativeBase
+      ? new URL(
+          isBffPath ? path : `${baseUrl}${path}`,
+          typeof window === "undefined" ? siteConfig.url : window.location.origin
+        )
+      : new URL(`${baseUrl}${path}`);
   if (params) {
     Object.entries(params).forEach(([key, value]) => {
       if (value !== undefined) url.searchParams.set(key, String(value));

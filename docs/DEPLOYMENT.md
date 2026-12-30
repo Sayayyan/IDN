@@ -1,5 +1,7 @@
 # Panduan Deploy CultureBridge (Vercel + TiDB Cloud)
 
+> Butuh deploy di server sendiri? Gunakan Docker Compose: lihat [`DOCKER.md`](DOCKER.md).
+
 Seluruh layanan di bawah ini gratis. Hasil akhirnya:
 
 | Bagian | Layanan | Contoh alamat |

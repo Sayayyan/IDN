@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { apiConfig } from "@/config/site";
+import { secureCookiesEnabled } from "@/lib/cookie-security";
 import { isSameOriginRequest, readJsonBody } from "@/lib/request-security";
 
 const TOKEN_COOKIE = "cb_auth_token";
@@ -105,7 +106,7 @@ export async function POST(request: NextRequest) {
   );
   response.cookies.set(TOKEN_COOKIE, data.token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: secureCookiesEnabled(),
     sameSite: "lax",
     path: "/",
     maxAge: MAX_AGE,

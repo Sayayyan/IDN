@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV !== "production";
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 const isHttps = appUrl.startsWith("https://");
+const internalApiUrl = (
+  process.env.API_INTERNAL_URL ?? "http://127.0.0.1:8000/api"
+).replace(/\/+$/, "");
 
 function apiOrigin(): string {
   const raw = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api";
@@ -46,9 +49,20 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   poweredByHeader: false,
   // The floating dev badge sits on top of the sidebar footer; keep the shell clean.
   devIndicators: false,
+  async rewrites() {
+    // Same-origin backend proxy used by the Docker setup. The browser calls
+    // /api-backend/* on the frontend origin; Next forwards it to Laravel.
+    return [
+      {
+        source: "/api-backend/:path*",
+        destination: `${internalApiUrl}/:path*`,
+      },
+    ];
+  },
   async headers() {
     return [
       {

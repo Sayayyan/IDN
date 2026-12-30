@@ -1,3 +1,7 @@
+const publicApiBaseUrl =
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api";
+const serverApiBaseUrl = process.env.API_INTERNAL_URL ?? publicApiBaseUrl;
+
 export const siteConfig = {
   name: "CultureBridge",
   tagline: "Explore Beyond Borders",
@@ -7,7 +11,10 @@ export const siteConfig = {
 };
 
 export const apiConfig = {
-  baseUrl: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api",
+  // Server-side code (RSC + BFF route handlers) talks to Laravel directly via
+  // API_INTERNAL_URL inside Docker, while the browser uses NEXT_PUBLIC_API_URL.
+  baseUrl:
+    typeof window === "undefined" ? serverApiBaseUrl : publicApiBaseUrl,
 };
 
 export const publicNav = [
