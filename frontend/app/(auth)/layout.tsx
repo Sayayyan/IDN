@@ -4,6 +4,7 @@ import { Logo } from "@/components/layout/logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { getLocale } from "@/services/locale";
+import { AuthShowcase } from "@/components/layout/auth-showcase";
 
 export default async function AuthLayout({ children }: { children: ReactNode }) {
   const locale = await getLocale();
@@ -31,8 +32,9 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
         </div>
       </header>
 
-      <main id="main-content" className="flex flex-1 items-center justify-center overflow-y-auto">
-        {children}
+      <main id="main-content" className="grid flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="flex items-center justify-center overflow-y-auto">{children}</div>
+        <AuthShowcase isId={locale === "id"} className="hidden border-l border-border bg-bg-deep lg:flex" />
       </main>
     </div>
   );

@@ -118,12 +118,17 @@ Halaman depan memperkenalkan konsep belajar lewat situasi, lengkap dengan contoh
 
 ![Landing page](docs/screenshots/01-landing.png)
 
-### Registrasi & Onboarding
-Pengguna membuat akun (email/password atau Google), lalu mengisi tiga langkah onboarding: asal, minat, dan tujuan.
+### Registrasi & Masuk
+Pengguna membuat akun dengan email/password atau Google. Di samping form, panel **Atlas Budaya** memperkenalkan empat tahap belajar, contoh ungkapan beserta catatan budayanya, dan budaya yang tersedia. Di layar kecil, panel ini disembunyikan agar form tetap fokus.
 
-| Registrasi | Onboarding |
-|---|---|
-| ![Registrasi](docs/screenshots/02-register.png) | ![Onboarding](docs/screenshots/03-onboarding.png) |
+![Registrasi](docs/screenshots/02-register.png)
+
+![Masuk](docs/screenshots/02b-login.png)
+
+### Onboarding
+Tiga langkah singkat: asal, minat, dan tujuan belajar. Panel samping menjelaskan alasan setiap pertanyaan dan apa yang terjadi setelahnya, sedangkan strip di bawah form menampilkan alur belajar yang akan ditempuh di setiap journey.
+
+![Onboarding](docs/screenshots/03-onboarding.png)
 
 ### Dashboard
 Menampilkan Culture Path aktif, progres tiap tahap, XP, budaya yang sedang dipelajari, aktivitas belajar, dan rekomendasi langkah berikutnya.

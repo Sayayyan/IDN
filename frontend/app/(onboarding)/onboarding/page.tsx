@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
 import { OnboardingForm } from "@/features/auth/onboarding-form";
+import { OnboardingAside } from "@/features/auth/onboarding-aside";
+import { LearningStages } from "@/components/layout/auth-showcase";
 import { contentApi } from "@/services/content";
 import { getAuthToken, getCurrentUser } from "@/services/server";
 import { getLocale } from "@/services/locale";
@@ -42,8 +44,19 @@ export default async function OnboardingPage() {
             : "Complete three short steps to set up your journey."}
         </p>
       </header>
-      <div className="flex flex-1 items-start justify-center">
-        <OnboardingForm countries={countries} />
+      <div className="grid flex-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="flex flex-col gap-8">
+          <div className="surface-plate flex justify-center rounded-lg p-5 sm:p-8">
+            <OnboardingForm countries={countries} />
+          </div>
+          <section aria-labelledby="stages-title">
+            <h2 id="stages-title" className="kicker mb-3">
+              {isId ? "Alur belajarmu di setiap journey" : "Your path in every journey"}
+            </h2>
+            <LearningStages isId={isId} className="grid-cols-2 md:grid-cols-4" />
+          </section>
+        </div>
+        <OnboardingAside isId={isId} />
       </div>
     </div>
   );
