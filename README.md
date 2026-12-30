@@ -454,7 +454,7 @@ Cakupan test meliputi progres materi, gating tahap, kuis & threshold, Culture Pa
 |---|---|---|
 | **Sofian Bahtiar** | Full Stack Developer | [GitHub - Sayayyan](https://github.com/Sayayyan) |
 | **Hanif Maulana Ghufron** | Front-end, UI/UX | [GitHub - Hanzyzy](https://github.com/Hanzyzy) |
-| **Anas Ahmad Arsyafi** | Developer | [GitHub - Arsyvi](https://github.com/Arsyvi) |
+| **Anas Ahmad Arsyafi** | Backend Developer | [GitHub - Arsyvi](https://github.com/Arsyvi) |
 
 ### Lisensi
 
